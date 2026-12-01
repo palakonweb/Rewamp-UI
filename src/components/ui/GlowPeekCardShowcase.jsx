@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
-// Site's own CTA purple (#9578BA, see Hero.jsx) in place of the reference's
+// Site's own CTA pink (#FF008C, see Hero.jsx) in place of the reference's
 // amber/orange glow, so this card reads as Rewamp UI's own material rather
 // than a literal copy of the screenshot's palette.
-const GLOW = '149, 120, 186';
+const GLOW = '255, 0, 140';
 
 function Eye({ pupilX, pupilY, blink, radius, rotate }) {
     return (
@@ -15,7 +15,7 @@ function Eye({ pupilX, pupilY, blink, radius, rotate }) {
             style={{ borderRadius: radius, rotate }}
         >
             <motion.span
-                style={{ x: pupilX, y: pupilY, rotate: -rotate, backgroundColor: '#453659' }}
+                style={{ x: pupilX, y: pupilY, rotate: -rotate, backgroundColor: '#5C0033' }}
                 className="w-[8px] h-[8px] sm:w-[9px] sm:h-[9px] rounded-full"
             />
         </motion.div>
@@ -117,7 +117,7 @@ export default function GlowPeekCardShowcase() {
                     </div>
                 </div>
 
-                {/* Glow stage: a uniform pale purple base tint, with a more
+                {/* Glow stage: a uniform pale pink base tint, with a more
                     saturated organic blob (blurred, slightly off-center,
                     breathing gently) layered on top, plus a grain overlay so
                     it reads as a soft painted cloud rather than a flat CSS

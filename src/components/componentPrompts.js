@@ -601,6 +601,24 @@ export const componentPrompts = {
 - Tech Stack: React, TypeScript, inline SVG filters, zero external dependencies.
 - Dependencies: none beyond React`,
 
+  "todo-list": `Create a Todo List in React:
+- Layout: Pill-shaped to-do rows with a circular checkbox, label, and strikethrough.
+- Mechanics: Checking a row pops an accent-colored check with a halo burst, draws a strikethrough, then after a pause sinks the row beneath the others and it settles at the bottom via a FLIP (first/last/invert/play) animation using the Web Animations API; unchecking floats it back up immediately. No animation library - raw \`element.animate()\`.
+- Tech Stack: React, TypeScript, Web Animations API, zero external dependencies.
+- Dependencies: none beyond React`,
+
+  "task-card": `Create a Task Card in React:
+- Layout: A collapsed task header (segmented progress ring, title, status pill, due date, stacked assignee avatars) that expands on hover into a checklist with a footer.
+- Mechanics: Clicking the status pill opens an inline status picker; hovering a checklist row reveals its assignee avatar and updates the footer to "Assigned to / Done by"; hovering an avatar spotlights that person's tasks (fading the rest) and shows their done/total count in the footer. Light and dark themes via a theme prop.
+- Tech Stack: React, TypeScript, CSS-in-JS (grid 0fr/1fr expand-collapse), zero external dependencies.
+- Dependencies: none beyond React`,
+
+  "notification-bell-stack": `Create a Notification Bell Stack in React:
+- Layout: A white bell button with a red unread-count badge; clicking it unfurls a stack of four notification toasts above it (New comment / Reminder / Build Complete / Mention), each a rounded pill with a pastel-gradient circular icon badge, bold title, and gray subtitle, plus a "View all notifications" label above the stack.
+- Mechanics: Toasts cascade in with a staggered spring (closest to the bell animates in last, so it reads as unfurling upward) and collapse back down into the bell in reverse when closed.
+- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
+- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
+
   "process-steps-card": `Create a Process Steps Card in React:
 - Layout: A vertical step list (Choose Wallet / Choose Amount / Choose coin), each with a circular icon badge and label, connected by vertical lines.
 - Mechanics: Clicking a step makes it active - its badge becomes a glossy blue gradient circle (earlier steps show a checkmark instead of their own icon, later steps stay flat gray) and the connector lines between completed steps animate filling blue from top to bottom.

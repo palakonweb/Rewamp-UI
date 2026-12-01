@@ -50,12 +50,15 @@
 
 @layer base {
   :root {
-    --lilac-600: #C1B4D8;
-    --lilac-500: #D4CBE5; /* primary */
-    --lilac-400: #E4DDF0;
-    --lilac-300: #EEEAF7;
-    --lilac-200: #F6F4FB;
-    --lilac-100: #FBFAFE;
+    /* Brand Pink ramp (see src/Agent.md): FF008C (primary), Raspberry
+       #C53771 and Blush #FBDAE5 are named highlight colors, not invented
+       interpolations - 400/200/100 fill the gaps between them. */
+    --pink-600: #FF008C; /* primary / strongest brand accent */
+    --pink-500: #C53771; /* Raspberry */
+    --pink-400: #FF6FAE;
+    --pink-300: #FBDAE5; /* Blush */
+    --pink-200: #FDE9F0;
+    --pink-100: #FFF6FA;
 
     --neutral-900: #171717;
     --neutral-800: #262626;
@@ -74,9 +77,9 @@
     --text-primary: var(--neutral-900);
     --text-secondary: var(--neutral-700);
     --text-subtle: var(--neutral-600);
-    --brand: var(--lilac-500);
-    --brand-strong: var(--lilac-600);
-    --brand-soft: var(--lilac-300);
+    --brand: var(--pink-500);
+    --brand-strong: var(--pink-600);
+    --brand-soft: var(--pink-300);
 
     --text: var(--text-primary);
     --text-2: var(--text-secondary);
@@ -106,9 +109,9 @@
     --text-primary: #f5f3fa;
     --text-secondary: #b8b3c4;
     --text-subtle: #8a8494;
-    --brand: var(--lilac-400);
-    --brand-strong: var(--lilac-300);
-    --brand-soft: rgba(212, 203, 229, 0.12);
+    --brand: var(--pink-400);
+    --brand-strong: var(--pink-300);
+    --brand-soft: rgba(197, 55, 113, 0.12);
 
     --text: var(--text-primary);
     --text-2: var(--text-secondary);

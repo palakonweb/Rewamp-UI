@@ -562,7 +562,7 @@ export default function GradientCardCarousel({
 const CSS = `
 .gcc-stage{
   position:relative; width:100%; height:640px; overflow:hidden;
-  background:#ffffff; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none;
+  background:transparent; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none;
   outline:none; overscroll-behavior:contain;
   font-family:"Inter","SF Pro Display",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   -webkit-font-smoothing:antialiased;
