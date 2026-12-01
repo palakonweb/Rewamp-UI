@@ -4,7 +4,7 @@ import React from 'react';
 /**
  * Shared Skeleton primitive
  * Pulsing block styled with brand tokens and subtle lilac shimmer sweep:
- * linear-gradient(90deg, transparent, rgba(255, 0, 140,0.15), transparent) ~1.5s ease-in-out infinite.
+ * linear-gradient(90deg, transparent, rgba(29, 86, 207,0.15), transparent) ~1.5s ease-in-out infinite.
  */
 export function Skeleton({ className = '', style = {}, children, ...props }) {
   return (
@@ -20,7 +20,7 @@ export function Skeleton({ className = '', style = {}, children, ...props }) {
         className="pointer-events-none absolute inset-0 -translate-x-full animate-shimmer"
         style={{
           background:
-            'linear-gradient(90deg, transparent 0%, rgba(255, 0, 140, 0.18) 50%, transparent 100%)',
+            'linear-gradient(90deg, transparent 0%, rgba(29, 86, 207, 0.18) 50%, transparent 100%)',
         }}
       />
       {children}

@@ -213,6 +213,7 @@ export const categories = [
             { ...makeLazy('Notification Bell Stack', 'notification-bell-stack', () => import('./ui/NotificationBellStackShowcase'), 'NotificationBellStackShowcase'), isNew: true },
             { ...makeLazy('Task Card', 'task-card', () => import('./ui/TaskCardShowcase'), 'TaskCardShowcase'), isNew: true },
             { ...makeLazy('Todo List', 'todo-list', () => import('./ui/TodoListShowcase'), 'TodoListShowcase'), isNew: true },
+            { ...makeLazy('Receipt Printer', 'receipt-printer', () => import('./ui/ReceiptPrinterShowcase'), 'ReceiptPrinterShowcase'), isNew: true },
         ],
     },
     {

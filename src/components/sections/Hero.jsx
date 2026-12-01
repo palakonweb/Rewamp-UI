@@ -74,10 +74,10 @@ export function Hero() {
               <button
                 onClick={() => navigate('/components')}
                 className="group inline-flex items-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-sm font-semibold text-white transition-transform active:scale-95 cursor-pointer shadow-sm hover:opacity-95"
-                style={{ background: '#FF008C' }}
+                style={{ background: '#1D56CF' }}
               >
                 Browse Components
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white transition-transform group-hover:translate-x-0.5" style={{ color: '#FF008C' }}>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white transition-transform group-hover:translate-x-0.5" style={{ color: '#1D56CF' }}>
                   <ArrowRight size={15} />
                 </span>
               </button>
@@ -89,7 +89,7 @@ export function Hero() {
                 className="group inline-flex items-center gap-3 rounded-full bg-[var(--text-primary)] py-1.5 pl-6 pr-1.5 text-sm font-semibold text-[var(--bg)] transition-transform active:scale-95 cursor-pointer shadow-sm hover:opacity-95"
               >
                 Star on GitHub
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white transition-transform group-hover:translate-x-0.5" style={{ background: '#FF008C' }}>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white transition-transform group-hover:translate-x-0.5" style={{ background: '#1D56CF' }}>
                   <GithubIcon />
                 </span>
               </a>

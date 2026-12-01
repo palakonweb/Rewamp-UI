@@ -6,7 +6,7 @@ import { Copy, Check } from 'lucide-react';
 const promptContent = `brand-pink meteor streaks - bright falling heads trailing a tapered luminous tail across a dark canvas`;
 
 // Brand pink palette (from index.css --pink-*) used for the meteor heads/tails.
-const METEOR_COLORS = ['255,0,140', '197,55,113', '255,111,174'];
+const METEOR_COLORS = ['29, 86, 207', '74, 119, 214', '118, 151, 221'];
 
 class Beam {
     constructor(canvas) {

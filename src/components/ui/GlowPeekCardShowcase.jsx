@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
-// Site's own CTA pink (#FF008C, see Hero.jsx) in place of the reference's
+// Site's own CTA pink (#1D56CF, see Hero.jsx) in place of the reference's
 // amber/orange glow, so this card reads as Rewamp UI's own material rather
 // than a literal copy of the screenshot's palette.
-const GLOW = '255, 0, 140';
+const GLOW = '29, 86, 207';
 
 function Eye({ pupilX, pupilY, blink, radius, rotate }) {
     return (

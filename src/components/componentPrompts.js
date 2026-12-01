@@ -619,6 +619,12 @@ export const componentPrompts = {
 - Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
 
+  "receipt-printer": `Create a Receipt Printer in React:
+- Layout: A mobile "Payment Status" screen with a WebGL thermal-printer rig: a realistic cloth-simulated receipt sheet (cream thermal paper, grain, lit shading) feeds out of a printer slot line by line.
+- Mechanics: Pressing "Print receipt" feeds the receipt out (red LED blinking) and pops confetti when done (green LED). Drag the sheet to bend it; pull down firmly and it tears off at the slot with a serrated edge, flutters away under cloth physics, and the printer prints a duplicate copy. Built with a mass-spring cloth sim + a custom GLSL shader for the paper material - no animation library.
+- Tech Stack: React, TypeScript, Three.js, GLSL, zero other dependencies.
+- Dependencies: npm install three`,
+
   "process-steps-card": `Create a Process Steps Card in React:
 - Layout: A vertical step list (Choose Wallet / Choose Amount / Choose coin), each with a circular icon badge and label, connected by vertical lines.
 - Mechanics: Clicking a step makes it active - its badge becomes a glossy blue gradient circle (earlier steps show a checkmark instead of their own icon, later steps stay flat gray) and the connector lines between completed steps animate filling blue from top to bottom.

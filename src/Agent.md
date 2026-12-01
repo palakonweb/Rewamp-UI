@@ -26,17 +26,19 @@ Rules:
 
 ---
 
-## Brand Colors - Rewamp Color Palette v1.0
+## Brand Colors - Rewamp Color Palette v3.0 (FINAL)
 
-**Primary (Lilac)**
+**Primary (Blue)** - replaces every earlier palette (Lilac/purple/lavender, then the interim hot-pink/baby-pink pink ramp) everywhere on the site. This is the final brand palette; do not swap it again without explicit instruction.
 | Token | Hex | Usage |
 |---|---|---|
-| lilac-600 | `#C1B4D8` | strongest brand accent |
-| lilac-500 | `#D4CBE5` | primary brand color |
-| lilac-400 | `#E4DDF0` | secondary accent, dark-mode brand |
-| lilac-300 | `#EEEAF7` | soft tint / glow |
-| lilac-200 | `#F6F4FB` | very light tint |
-| lilac-100 | `#FBFAFE` | near-white tint |
+| pink-600 | `#1D56CF` (Monday Blues) | **primary brand color** - the one hex to reach for when in doubt |
+| pink-500 | `#4A77D6` | everyday default accent (calmer than pink-600) |
+| pink-400 | `#7697DD` | secondary accent, dark-mode brand |
+| pink-300 | `#A3B8E4` | soft tint / glow |
+| pink-200 | `#D0D8EB` | very light tint |
+| pink-100 | `#FDF9F2` (Oat Milk) | near-white tint |
+
+Named anchors: **Monday Blues `#1D56CF`** (primary) and **Oat Milk `#FDF9F2`** (lightest tint) - the other ramp steps are interpolated between these two, not invented independently. Never use purple, lavender, violet, lilac, magenta, or pink anywhere on the site going forward - this blue ramp is the brand now. (The CSS variable names still say `--pink-*` for historical/code-continuity reasons - don't rename them without instruction, just don't read anything "pink" into the actual color values.)
 
 **Neutrals**
 | Token | Hex | Usage |
@@ -52,9 +54,9 @@ Rules:
 | neutral-50  | `#FAFAFA` | Elevated BG |
 
 Rules:
-- Source every color from these tokens via CSS variables - never hardcode a hex value directly in component code.
-- Brand (lilac) is used sparingly as accent/highlight (focus rings, active states, glows, hover accents) - never as a full-bleed background that overwhelms the neutral base.
-- Light/dark mode both derive from this same palette (lilac shifts lighter in dark mode: use lilac-400/300 instead of lilac-600/500 for brand elements on dark backgrounds) - see the theme CSS variables already established for the shell (`--bg`, `--surface`, `--elevated`, `--border`, `--text-primary`, `--text-secondary`, `--brand`, `--brand-strong`).
+- Source every color from these tokens via CSS variables - never hardcode a hex value directly in component code. (Canvas/WebGL contexts that can't read CSS vars at runtime are the one exception - hardcode the matching pink hex there instead, and say so in a comment.)
+- Brand (blue) is used sparingly as accent/highlight (focus rings, active states, glows, hover accents) - never as a full-bleed background that overwhelms the neutral base.
+- Light/dark mode both derive from this same palette (blue shifts lighter in dark mode: use pink-400/300 instead of pink-600/500 for brand elements on dark backgrounds) - see the theme CSS variables already established for the shell (`--bg`, `--surface`, `--elevated`, `--border`, `--text-primary`, `--text-secondary`, `--brand`, `--brand-strong`).
 
 ---
 

@@ -50,15 +50,17 @@
 
 @layer base {
   :root {
-    /* Brand Pink ramp (see src/Agent.md): FF008C (primary), Raspberry
-       #C53771 and Blush #FBDAE5 are named highlight colors, not invented
-       interpolations - 400/200/100 fill the gaps between them. */
-    --pink-600: #FF008C; /* primary / strongest brand accent */
-    --pink-500: #C53771; /* Raspberry */
-    --pink-400: #FF6FAE;
-    --pink-300: #FBDAE5; /* Blush */
-    --pink-200: #FDE9F0;
-    --pink-100: #FFF6FA;
+    /* Brand ramp (see src/Agent.md), FINAL: Monday Blues #1D56CF (primary)
+       and Oat Milk #FDF9F2 (lightest tint) are the two named anchors -
+       500/400/300/200 are interpolated between them, not invented
+       independently. Variable name kept as --pink-* for historical/code
+       continuity even though the palette is blue now. */
+    --pink-600: #1D56CF; /* Monday Blues - primary / strongest brand accent */
+    --pink-500: #4A77D6;
+    --pink-400: #7697DD;
+    --pink-300: #A3B8E4;
+    --pink-200: #D0D8EB;
+    --pink-100: #FDF9F2; /* Oat Milk */
 
     --neutral-900: #171717;
     --neutral-800: #262626;
@@ -102,16 +104,16 @@
   }
 
   [data-theme="dark"] {
-    --bg: #0d0c10;
-    --surface: #17151c;
-    --elevated: #1e1b24;
-    --border: #2b2732;
-    --text-primary: #f5f3fa;
-    --text-secondary: #b8b3c4;
-    --text-subtle: #8a8494;
+    --bg: #121212;
+    --surface: #1a1a1a;
+    --elevated: #242424;
+    --border: #333333;
+    --text-primary: #f5f5f5;
+    --text-secondary: #b3b3b3;
+    --text-subtle: #8a8a8a;
     --brand: var(--pink-400);
     --brand-strong: var(--pink-300);
-    --brand-soft: rgba(197, 55, 113, 0.12);
+    --brand-soft: rgba(74, 119, 214, 0.12);
 
     --text: var(--text-primary);
     --text-2: var(--text-secondary);

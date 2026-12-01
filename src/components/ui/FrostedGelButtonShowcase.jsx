@@ -8,13 +8,13 @@ export default function FrostedGelButtonShowcase() {
                 {/* Outer ambient glow: large and soft, concentrated just above
                     and behind the button rather than a uniform ring, bleeding
                     outward into the page before fully fading. Uses the site's
-                    actual CTA pink (#FF008C, see Hero.jsx) instead of a
+                    actual CTA blue (#1D56CF, see Hero.jsx) instead of a
                     one-off hex pulled from the reference. */}
                 <motion.div
                     className="absolute w-[160%] h-[190%] rounded-full pointer-events-none"
                     style={{
                         background:
-                            'radial-gradient(40% 38% at 50% 36%, rgba(255,0,140,0.5), rgba(255,0,140,0.18) 55%, transparent 75%)',
+                            'radial-gradient(40% 38% at 50% 36%, rgba(29, 86, 207,0.5), rgba(29, 86, 207,0.18) 55%, transparent 75%)',
                         filter: 'blur(28px)',
                     }}
                     animate={{ opacity: [0.75, 1, 0.75] }}
@@ -39,11 +39,11 @@ export default function FrostedGelButtonShowcase() {
                     transition={{ type: 'spring', stiffness: 360, damping: 22 }}
                     className="relative w-[150px] h-[64px] sm:w-[180px] sm:h-[72px] rounded-2xl overflow-hidden"
                     style={{
-                        // Site pink ramp (#FF008C core -> --pink-400 -> --pink-100
+                        // Site blue ramp (#1D56CF core -> --pink-400 -> --pink-100
                         // -> --pink-200), no white stop so the fill never bleaches
                         // out at the corners.
-                        background: 'radial-gradient(72% 95% at 45% 55%, #FF008C 0%, #FF6FAE 36%, #FFF6FA 66%, #FDE9F0 100%)',
-                        boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.4), inset 0 -6px 14px rgba(255,0,140,0.3)',
+                        background: 'radial-gradient(72% 95% at 45% 55%, #1D56CF 0%, #7697DD 36%, #FDF9F2 66%, #D0D8EB 100%)',
+                        boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.4), inset 0 -6px 14px rgba(29, 86, 207,0.3)',
                     }}
                 >
                     {/* Soft inner glow sitting within the shape, breathing
@@ -51,7 +51,7 @@ export default function FrostedGelButtonShowcase() {
                     <motion.div
                         className="absolute inset-0 pointer-events-none"
                         style={{
-                            background: 'radial-gradient(60% 70% at 50% 42%, rgba(255,0,140,0.45), transparent 70%)',
+                            background: 'radial-gradient(60% 70% at 50% 42%, rgba(29, 86, 207,0.45), transparent 70%)',
                             filter: 'blur(8px)',
                         }}
                         animate={{ opacity: [0.6, 0.95, 0.6] }}

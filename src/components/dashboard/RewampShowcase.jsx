@@ -202,15 +202,15 @@ function FlowerIcon({ className = "w-4 h-4" }) {
       xmlns="http://www.w3.org/2000/svg"
     >
       {/* 6 Blooming Petals in Lilac Palette */}
-      <circle cx="12" cy="5.8" r="3.6" fill="#FF008C" stroke="#C53771" strokeWidth="0.8" />
-      <circle cx="17.4" cy="8.9" r="3.6" fill="#FF008C" stroke="#C53771" strokeWidth="0.8" />
-      <circle cx="17.4" cy="15.1" r="3.6" fill="#FF008C" stroke="#C53771" strokeWidth="0.8" />
-      <circle cx="12" cy="18.2" r="3.6" fill="#FF008C" stroke="#C53771" strokeWidth="0.8" />
-      <circle cx="6.6" cy="15.1" r="3.6" fill="#FF008C" stroke="#C53771" strokeWidth="0.8" />
-      <circle cx="6.6" cy="8.9" r="3.6" fill="#FF008C" stroke="#C53771" strokeWidth="0.8" />
+      <circle cx="12" cy="5.8" r="3.6" fill="#1D56CF" stroke="#4A77D6" strokeWidth="0.8" />
+      <circle cx="17.4" cy="8.9" r="3.6" fill="#1D56CF" stroke="#4A77D6" strokeWidth="0.8" />
+      <circle cx="17.4" cy="15.1" r="3.6" fill="#1D56CF" stroke="#4A77D6" strokeWidth="0.8" />
+      <circle cx="12" cy="18.2" r="3.6" fill="#1D56CF" stroke="#4A77D6" strokeWidth="0.8" />
+      <circle cx="6.6" cy="15.1" r="3.6" fill="#1D56CF" stroke="#4A77D6" strokeWidth="0.8" />
+      <circle cx="6.6" cy="8.9" r="3.6" fill="#1D56CF" stroke="#4A77D6" strokeWidth="0.8" />
       {/* Center Core */}
       <circle cx="12" cy="12" r="3.4" fill="#262626" stroke="#FAFAFA" strokeWidth="0.8" />
-      <circle cx="12" cy="12" r="1.3" fill="#FF008C" />
+      <circle cx="12" cy="12" r="1.3" fill="#1D56CF" />
     </svg>
   );
 }
@@ -251,7 +251,7 @@ function DockIcon({ children, label, onClick, theme, accent = false, active = fa
         title={label}
         className={`relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full cursor-pointer transition-colors ${
           accent
-            ? 'bg-[#FF008C] text-[#171717] shadow-[0_4px_14px_rgba(197, 55, 113,0.5)]'
+            ? 'bg-[#1D56CF] text-[#171717] shadow-[0_4px_14px_rgba(74, 119, 214,0.5)]'
             : active
             ? (theme === 'light' ? 'bg-black/10 text-black' : 'bg-white/20 text-white')
             : (theme === 'light'
@@ -795,7 +795,7 @@ export default function RewampShowcase() {
                       r={isActive ? 0 : node.level === 0 ? 3.2 : 2}
                       fill={
                         node.level === 0
-                          ? (isCovered ? '#C53771' : '#FF008C')
+                          ? (isCovered ? '#4A77D6' : '#1D56CF')
                           : isCovered
                           ? (theme === 'light' ? '#404040' : '#A8A8A8')
                           : (theme === 'light' ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)')
@@ -879,7 +879,7 @@ export default function RewampShowcase() {
                     {node.isNew && (
                       <span
                         className="shrink-0 text-[9px] font-bold uppercase tracking-wide px-1.5 py-[1px] rounded-full"
-                        style={{ backgroundColor: 'var(--brand-strong)', color: '#2C2420' }}
+                        style={{ backgroundColor: 'var(--brand-strong)', color: theme === 'light' ? '#ffffff' : '#171717' }}
                       >
                         New
                       </span>
@@ -897,7 +897,7 @@ export default function RewampShowcase() {
   return (
     <div 
       className={`relative h-[100dvh] w-full overflow-hidden p-1.5 sm:p-2.5 flex gap-2.5 font-sans select-none transition-colors duration-250 ${
-        theme === 'light' ? 'bg-[#FAFAFA]' : 'bg-[#0D0C10]'
+        theme === 'light' ? 'bg-[#FAFAFA]' : 'bg-[#121212]'
       }`}
     >
       {/* ── 1. Airplane Flightpath Sidebar (All 74 Components) ── */}
@@ -920,7 +920,7 @@ export default function RewampShowcase() {
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
               className="fixed inset-y-0 left-0 z-50 h-full w-[280px] overflow-hidden shadow-2xl border-r border-[var(--border)] md:hidden flex flex-col justify-between"
               style={{
-                backgroundColor: theme === 'light' ? '#FAFAFA' : '#0D0C10'
+                backgroundColor: theme === 'light' ? '#FAFAFA' : '#121212'
               }}
             >
               {renderSidebarInner(true)}
@@ -936,7 +936,7 @@ export default function RewampShowcase() {
           width: sidebarCollapsed ? 0 : 280,
           opacity: sidebarCollapsed ? 0 : 1,
           pointerEvents: sidebarCollapsed ? 'none' : 'auto',
-          backgroundColor: theme === 'light' ? '#FAFAFA' : '#0D0C10'
+          backgroundColor: theme === 'light' ? '#FAFAFA' : '#121212'
         }}
       >
         {renderSidebarInner(false)}
@@ -1015,7 +1015,7 @@ export default function RewampShowcase() {
         {/* Canvas Stage - shrinks on desktop when a panel is open, stays full width on mobile/tablet */}
         <div
           className={`h-full rounded-[22px] sm:rounded-[36px] relative overflow-hidden flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            theme === 'light' ? 'bg-[#EAEAEA]' : 'bg-[#141218]'
+            theme === 'light' ? 'bg-[#EAEAEA]' : 'bg-[#181818]'
           }`}
           style={{
             flex: isDesktop && panelOpen ? '1 1 54%' : '1 1 100%',
@@ -1092,9 +1092,9 @@ export default function RewampShowcase() {
           {isDocsView ? (
             <div
               className={`w-full h-full overflow-y-auto no-scrollbar rounded-[20px] sm:rounded-[24px] p-6 pt-16 pb-16 sm:p-10 sm:pt-10 lg:p-14 ${
-                theme === 'light' ? 'bg-white text-neutral-900' : 'bg-[#18151E] text-white'
+                theme === 'light' ? 'bg-white text-neutral-900' : 'bg-[#1A1A1A] text-white'
               }`}
-              style={{ '--text': theme === 'light' ? '#171717' : '#FAFAFA', '--text-2': theme === 'light' ? '#737373' : '#A3A3A3', '--border': theme === 'light' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)', '--surface': theme === 'light' ? '#F5F5F5' : '#221E2B', '--elevated': theme === 'light' ? '#EDEDED' : '#2A2533', '--accent': '#C53771' }}
+              style={{ '--text': theme === 'light' ? '#171717' : '#FAFAFA', '--text-2': theme === 'light' ? '#737373' : '#A3A3A3', '--border': theme === 'light' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)', '--surface': theme === 'light' ? '#F5F5F5' : '#242424', '--elevated': theme === 'light' ? '#EDEDED' : '#2E2E2E', '--accent': '#4A77D6' }}
             >
               <div className="max-w-[720px] mx-auto">
                 <DocumentationContent />
@@ -1171,17 +1171,17 @@ export default function RewampShowcase() {
               style={{
                 minWidth: 0,
                 background: theme === 'light'
-                  ? 'linear-gradient(165deg, rgba(255,255,255,0.85) 0%, rgba(255, 0, 140,0.15) 100%)'
+                  ? 'linear-gradient(165deg, rgba(255,255,255,0.85) 0%, rgba(29, 86, 207,0.15) 100%)'
                   : 'linear-gradient(165deg, rgba(36,32,44,0.85) 0%, rgba(196,180,224,0.08) 100%)',
-                borderColor: theme === 'light' ? 'rgba(197, 55, 113,0.35)' : 'rgba(197, 55, 113,0.18)',
+                borderColor: theme === 'light' ? 'rgba(74, 119, 214,0.35)' : 'rgba(74, 119, 214,0.18)',
                 boxShadow: theme === 'light'
-                  ? '0 24px 60px -20px rgba(197, 55, 113,0.35), inset 0 1px 1px rgba(255,255,255,0.9)'
+                  ? '0 24px 60px -20px rgba(74, 119, 214,0.35), inset 0 1px 1px rgba(255,255,255,0.9)'
                   : '0 24px 60px -20px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.06)',
               }}
             >
               {/* Header bar with Install, Expand, Close, Copy */}
               <div className={`flex items-center justify-between px-4 py-3 border-b shrink-0 ${
-                theme === 'light' ? 'border-[#C53771]/20' : 'border-[#C53771]/10'
+                theme === 'light' ? 'border-[#4A77D6]/20' : 'border-[#4A77D6]/10'
               }`}>
                 <div className="flex items-center gap-2">
                   <span className={`font-semibold text-sm ${theme === 'light' ? 'text-neutral-900' : 'text-white'}`}>
@@ -1225,13 +1225,13 @@ export default function RewampShowcase() {
 
               {/* Code section tabs */}
               <div className={`flex items-center gap-1 px-4 py-2 border-b shrink-0 ${
-                theme === 'light' ? 'border-[#C53771]/20' : 'border-[#C53771]/10'
+                theme === 'light' ? 'border-[#4A77D6]/20' : 'border-[#4A77D6]/10'
               }`}>
                 <button
                   onClick={() => setCodeTab('install')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
                     codeTab === 'install'
-                      ? 'bg-gradient-to-br from-[#FF008C] to-[#B8A8D4] text-neutral-900 shadow-sm'
+                      ? 'bg-gradient-to-br from-[#1D56CF] to-[#B8A8D4] text-neutral-900 shadow-sm'
                       : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#24202C]')
                   }`}
                 >
@@ -1241,7 +1241,7 @@ export default function RewampShowcase() {
                   onClick={() => setCodeTab('component')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
                     codeTab === 'component'
-                      ? 'bg-gradient-to-br from-[#FF008C] to-[#B8A8D4] text-neutral-900 shadow-sm'
+                      ? 'bg-gradient-to-br from-[#1D56CF] to-[#B8A8D4] text-neutral-900 shadow-sm'
                       : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#24202C]')
                   }`}
                 >
@@ -1252,7 +1252,7 @@ export default function RewampShowcase() {
                     onClick={() => setCodeTab('css')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
                       codeTab === 'css'
-                        ? 'bg-gradient-to-br from-[#FF008C] to-[#B8A8D4] text-neutral-900 shadow-sm'
+                        ? 'bg-gradient-to-br from-[#1D56CF] to-[#B8A8D4] text-neutral-900 shadow-sm'
                         : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#24202C]')
                     }`}
                   >
@@ -1264,7 +1264,7 @@ export default function RewampShowcase() {
                     onClick={() => setCodeTab('usage')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
                       codeTab === 'usage'
-                        ? 'bg-gradient-to-br from-[#FF008C] to-[#B8A8D4] text-neutral-900 shadow-sm'
+                        ? 'bg-gradient-to-br from-[#1D56CF] to-[#B8A8D4] text-neutral-900 shadow-sm'
                         : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#24202C]')
                     }`}
                   >
@@ -1276,7 +1276,7 @@ export default function RewampShowcase() {
                     onClick={() => setCodeTab('deps')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
                       codeTab === 'deps'
-                        ? 'bg-gradient-to-br from-[#FF008C] to-[#B8A8D4] text-neutral-900 shadow-sm'
+                        ? 'bg-gradient-to-br from-[#1D56CF] to-[#B8A8D4] text-neutral-900 shadow-sm'
                         : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#24202C]')
                     }`}
                   >
@@ -1383,7 +1383,7 @@ export default function RewampShowcase() {
                                     : 'bg-[#24202C] text-neutral-300 border border-[#2B2732]'
                                 }`}
                               >
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#FF008C] shrink-0" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#1D56CF] shrink-0" />
                                 {dep}
                               </code>
                             ))}
@@ -1416,17 +1416,17 @@ export default function RewampShowcase() {
               style={{
                 minWidth: 0,
                 background: theme === 'light'
-                  ? 'linear-gradient(165deg, rgba(255,255,255,0.85) 0%, rgba(255, 0, 140,0.15) 100%)'
+                  ? 'linear-gradient(165deg, rgba(255,255,255,0.85) 0%, rgba(29, 86, 207,0.15) 100%)'
                   : 'linear-gradient(165deg, rgba(36,32,44,0.85) 0%, rgba(196,180,224,0.08) 100%)',
-                borderColor: theme === 'light' ? 'rgba(197, 55, 113,0.35)' : 'rgba(197, 55, 113,0.18)',
+                borderColor: theme === 'light' ? 'rgba(74, 119, 214,0.35)' : 'rgba(74, 119, 214,0.18)',
                 boxShadow: theme === 'light'
-                  ? '0 24px 60px -20px rgba(197, 55, 113,0.35), inset 0 1px 1px rgba(255,255,255,0.9)'
+                  ? '0 24px 60px -20px rgba(74, 119, 214,0.35), inset 0 1px 1px rgba(255,255,255,0.9)'
                   : '0 24px 60px -20px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.06)',
               }}
             >
               {/* Header bar */}
               <div className={`flex items-center justify-between px-4 py-3 border-b shrink-0 ${
-                theme === 'light' ? 'border-[#C53771]/20' : 'border-[#C53771]/10'
+                theme === 'light' ? 'border-[#4A77D6]/20' : 'border-[#4A77D6]/10'
               }`}>
                 <div className="flex items-center gap-2">
                   <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${
@@ -1564,7 +1564,7 @@ export default function RewampShowcase() {
                             <span className={`mt-[7px] w-1.5 h-1.5 rounded-full shrink-0 ${
                               isSubBullet
                                 ? (theme === 'light' ? 'bg-neutral-300' : 'bg-neutral-600')
-                                : 'bg-[#C53771]'
+                                : 'bg-[#4A77D6]'
                             }`} />
                             <p className={`text-[13px] leading-relaxed ${
                               theme === 'light' ? 'text-neutral-700' : 'text-neutral-300'

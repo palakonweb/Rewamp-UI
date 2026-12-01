@@ -43,19 +43,19 @@ const DEFAULT_WORDS = [
 
 // RewampUI Lilac & Neutral brand palette
 const DEFAULT_COLORS = [
-  '#FF008C', // brand lilac primary → dark text
+  '#1D56CF', // brand lilac primary → dark text
   '#171717', // neutral-900         → white text
-  '#FF6FAE', // lilac-400           → dark text
+  '#7697DD', // lilac-400           → dark text
   '#404040', // neutral-700         → white text
-  '#C53771', // lilac-600           → dark text
+  '#4A77D6', // lilac-600           → dark text
   '#262626', // neutral-800         → white text
-  '#FBDAE5', // lilac-300           → dark text
-  '#8C0057', // deep lilac          → white text
+  '#A3B8E4', // lilac-300           → dark text
+  '#0F2E73', // deep lilac          → white text
   '#525252', // neutral-600         → white text
 ];
 
 // Light pills requiring dark typography
-const LIGHT_COLORS = new Set(['#FF008C', '#FF6FAE', '#FBDAE5', '#C53771', '#FDE9F0', '#FFFFFF']);
+const LIGHT_COLORS = new Set(['#1D56CF', '#7697DD', '#A3B8E4', '#4A77D6', '#D0D8EB', '#FFFFFF']);
 
 interface NodePos {
   x: number;

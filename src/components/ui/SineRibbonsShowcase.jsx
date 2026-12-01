@@ -46,10 +46,10 @@ export default function SineRibbonsShowcase() {
                     { freq: 0.006, amp: 24, speed: 0.018 },
                     { freq: 0.012, amp: 10, speed: -0.01 },
                 ],
-                colorStart: 'rgba(255, 0, 140, 0.55)', // lilac-500 (#FF008C)
-                colorMid: 'rgba(197, 55, 113, 0.40)',   // lilac-600 (#C53771)
-                colorEnd: 'rgba(140, 0, 87, 0.12)',  // deep lilac (#8C0057)
-                edgeColor: 'rgba(251, 218, 229, 0.92)',  // lilac-300 (#FBDAE5)
+                colorStart: 'rgba(29, 86, 207, 0.55)', // lilac-500 (#1D56CF)
+                colorMid: 'rgba(74, 119, 214, 0.40)',   // lilac-600 (#4A77D6)
+                colorEnd: 'rgba(15, 46, 115, 0.12)',  // deep lilac (#0F2E73)
+                edgeColor: 'rgba(163, 184, 228, 0.92)',  // lilac-300 (#A3B8E4)
                 lineWidth: 1.8,
             },
             {
@@ -63,9 +63,9 @@ export default function SineRibbonsShowcase() {
                     { freq: 0.005, amp: 30, speed: -0.014 },
                     { freq: 0.009, amp: 14, speed: 0.022 },
                 ],
-                colorStart: 'rgba(255, 111, 174, 0.50)', // lilac-400 (#FF6FAE)
+                colorStart: 'rgba(118, 151, 221, 0.50)', // lilac-400 (#7697DD)
                 colorMid: 'rgba(107, 79, 148, 0.35)',   // deep plum (#6B4F94)
-                colorEnd: 'rgba(255, 0, 140, 0.10)',  // lilac-500 (#FF008C)
+                colorEnd: 'rgba(29, 86, 207, 0.10)',  // lilac-500 (#1D56CF)
                 edgeColor: 'rgba(255, 255, 255, 0.95)',  // pure specular white
                 lineWidth: 1.6,
             },
@@ -80,10 +80,10 @@ export default function SineRibbonsShowcase() {
                     { freq: 0.0045, amp: 28, speed: 0.015 },
                     { freq: 0.008, amp: 16, speed: -0.012 },
                 ],
-                colorStart: 'rgba(140, 0, 87, 0.50)', // deep lilac (#8C0057)
-                colorMid: 'rgba(197, 55, 113, 0.35)',   // lilac-600 (#C53771)
-                colorEnd: 'rgba(251, 218, 229, 0.08)',  // lilac-300 (#FBDAE5)
-                edgeColor: 'rgba(255, 111, 174, 0.88)',  // lilac-400 (#FF6FAE)
+                colorStart: 'rgba(15, 46, 115, 0.50)', // deep lilac (#0F2E73)
+                colorMid: 'rgba(74, 119, 214, 0.35)',   // lilac-600 (#4A77D6)
+                colorEnd: 'rgba(163, 184, 228, 0.08)',  // lilac-300 (#A3B8E4)
+                edgeColor: 'rgba(118, 151, 221, 0.88)',  // lilac-400 (#7697DD)
                 lineWidth: 1.5,
             },
             {
@@ -97,10 +97,10 @@ export default function SineRibbonsShowcase() {
                     { freq: 0.0075, amp: 20, speed: 0.024 },
                     { freq: 0.014, amp: 8, speed: -0.018 },
                 ],
-                colorStart: 'rgba(197, 55, 113, 0.45)', // lilac-600 (#C53771)
-                colorMid: 'rgba(255, 0, 140, 0.30)',   // lilac-500 (#FF008C)
+                colorStart: 'rgba(74, 119, 214, 0.45)', // lilac-600 (#4A77D6)
+                colorMid: 'rgba(29, 86, 207, 0.30)',   // lilac-500 (#1D56CF)
                 colorEnd: 'rgba(107, 79, 148, 0.08)',   // deep plum (#6B4F94)
-                edgeColor: 'rgba(246, 244, 251, 0.92)',  // lilac-200 (#FDE9F0)
+                edgeColor: 'rgba(246, 244, 251, 0.92)',  // lilac-200 (#D0D8EB)
                 lineWidth: 1.7,
             },
             {
@@ -114,9 +114,9 @@ export default function SineRibbonsShowcase() {
                     { freq: 0.009, amp: 16, speed: -0.02 },
                     { freq: 0.016, amp: 6, speed: 0.028 },
                 ],
-                colorStart: 'rgba(246, 244, 251, 0.40)', // lilac-200 (#FDE9F0)
-                colorMid: 'rgba(255, 111, 174, 0.28)',   // lilac-400 (#FF6FAE)
-                colorEnd: 'rgba(197, 55, 113, 0.08)',  // lilac-600 (#C53771)
+                colorStart: 'rgba(246, 244, 251, 0.40)', // lilac-200 (#D0D8EB)
+                colorMid: 'rgba(118, 151, 221, 0.28)',   // lilac-400 (#7697DD)
+                colorEnd: 'rgba(74, 119, 214, 0.08)',  // lilac-600 (#4A77D6)
                 edgeColor: 'rgba(255, 255, 255, 0.90)',  // pure specular white
                 lineWidth: 1.4,
             },
@@ -190,7 +190,7 @@ export default function SineRibbonsShowcase() {
 
             // Soft atmospheric brand lilac glow behind ribbons
             const glowGrad = ctx.createRadialGradient(w * 0.5, h * 0.55, 20, w * 0.5, h * 0.55, w * 0.6);
-            glowGrad.addColorStop(0, 'rgba(197, 55, 113, 0.16)'); // lilac-600
+            glowGrad.addColorStop(0, 'rgba(74, 119, 214, 0.16)'); // lilac-600
             glowGrad.addColorStop(0.4, 'rgba(107, 79, 148, 0.08)'); // brand plum
             glowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
             ctx.fillStyle = glowGrad;

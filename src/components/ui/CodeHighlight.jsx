@@ -1,7 +1,7 @@
 import React from 'react';
 
 // Lightweight, dependency-free JS/JSX/CSS syntax highlighter. Colors use the
-// app's own brand pink ramp (different shades/weights) instead of the usual
+// app's own brand blue ramp (different shades/weights) instead of the usual
 // vscode blue/orange/green palette, so code blocks stay on-brand.
 const KEYWORDS = new Set([
   'import', 'export', 'default', 'from', 'const', 'let', 'var', 'function',
@@ -11,29 +11,29 @@ const KEYWORDS = new Set([
   'get', 'set', 'true', 'false', 'null', 'undefined', 'void', 'delete',
 ]);
 
-// Token colors — every hue stays inside the brand's pink/magenta/raspberry
+// Token colors — every hue stays inside the brand's blue
 // family (varying lightness/saturation to tell tokens apart), the way a
 // vscode theme differentiates tokens by shade rather than switching hue.
 const COLORS = {
   dark: {
-    keyword: '#FF7FC2',   // bright pink
-    string: '#FFB3D1',    // warm rose-pink
-    comment: '#9A8690',   // muted gray-pink
-    tag: '#FF4DA8',       // vivid magenta-pink (JSX tags)
-    attr: '#F48FC2',      // mid pink (JSX attributes)
-    number: '#E0399B',    // deep raspberry-magenta
-    punct: '#F7D9E8',     // near-white pink-tinted
-    plain: '#FBEAF2',
+    keyword: '#6A94E0',   // bright blue
+    string: '#A9C3EC',    // soft sky blue
+    comment: '#8691A6',   // muted gray-blue
+    tag: '#3D6AD4',       // vivid blue (JSX tags)
+    attr: '#7FA0E2',      // mid blue (JSX attributes)
+    number: '#2E5FC9',    // deep royal blue
+    punct: '#DCE4F3',     // near-white blue-tinted
+    plain: '#EDF1FA',
   },
   light: {
-    keyword: '#B8005F',   // deep magenta
-    string: '#A8205E',    // muted rose-magenta
-    comment: '#9C8690',   // muted gray-pink
-    tag: '#8C0057',       // deep magenta
-    attr: '#99235F',      // mid deep pink
-    number: '#C53771',    // Raspberry
-    punct: '#4A2635',     // near-black pink-tinted
-    plain: '#2E1A22',
+    keyword: '#15399E',   // deep navy
+    string: '#1E4AB8',    // muted mid blue
+    comment: '#8691A6',   // muted gray-blue
+    tag: '#0F2E73',       // deep navy
+    attr: '#1E4AB8',      // mid deep blue
+    number: '#4A77D6',    // Monday Blues
+    punct: '#1C2742',     // near-black blue-tinted
+    plain: '#14182A',
   },
 };
 

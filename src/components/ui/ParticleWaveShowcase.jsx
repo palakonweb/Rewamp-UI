@@ -63,7 +63,7 @@ export default function ParticleWaveShowcase() {
                     const size = Math.max(0.1, perspective * 2);
                     const opacity = Math.max(0, perspective - 0.2); // fade out distant
                     
-                    ctx.fillStyle = `rgba(255, 0, 140, ${opacity})`; // Brand lilac #FF008C
+                    ctx.fillStyle = `rgba(29, 86, 207, ${opacity})`; // Brand lilac #1D56CF
                     ctx.beginPath();
                     ctx.arc(screenX, screenY, size, 0, Math.PI * 2);
                     ctx.fill();

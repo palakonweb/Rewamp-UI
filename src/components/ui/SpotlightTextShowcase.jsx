@@ -51,7 +51,7 @@ export default function SpotlightTextShowcase() {
                     }}
                 >
                     {/* The text has a vibrant background-clip gradient in brand lilac */}
-                    <h2 className="text-6xl sm:text-8xl md:text-9xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-[#8C0057] via-[#FF008C] to-[#FFFFFF] text-center w-full">
+                    <h2 className="text-6xl sm:text-8xl md:text-9xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-[#0F2E73] via-[#1D56CF] to-[#FFFFFF] text-center w-full">
                         EXPLORE
                     </h2>
                 </motion.div>
