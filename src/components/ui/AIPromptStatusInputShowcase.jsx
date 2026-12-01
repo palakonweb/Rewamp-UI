@@ -1,20 +1,77 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, animate, useMotionValue, useTransform } from 'framer-motion';
 import {
     Paperclip,
-    LayoutGrid,
-    CircleDashed,
-    PenLine,
+    Figma,
+    Slack,
+    Code2,
     Sparkles,
-    AudioLines,
+    Send,
+    Check,
     Loader2,
     FileUp,
     ImageUp,
     FolderUp,
+    Sparkle,
 } from 'lucide-react';
+
+// Sparkle count/spread scales with the level - more, brighter flecks at
+// High than at Low.
+const SLIDER_SPARKLE_SETS = [
+    [{ left: '30%', size: 6, delay: 0 }],
+    [
+        { left: '20%', size: 6, delay: 0 },
+        { left: '55%', size: 7, delay: 0.5 },
+        { left: '85%', size: 5, delay: 0.25 },
+    ],
+    [
+        { left: '10%', size: 6, delay: 0 },
+        { left: '28%', size: 8, delay: 0.3 },
+        { left: '46%', size: 5, delay: 0.6 },
+        { left: '63%', size: 7, delay: 0.15 },
+        { left: '80%', size: 9, delay: 0.45 },
+        { left: '93%', size: 5, delay: 0.75 },
+    ],
+];
 
 const SPRING = { type: 'spring', stiffness: 380, damping: 32 };
 const POPOVER_SPRING = { type: 'spring', stiffness: 420, damping: 34 };
+
+// Renders the popover into document.body at a fixed position measured from
+// the trigger's real bounding box, so it can never get clipped by an
+// ancestor's fixed-height showcase frame the way an absolutely-positioned
+// child confined to this component would.
+function PopoverPortal({ open, anchorRef, width, children }) {
+    const [coords, setCoords] = useState(null);
+
+    useEffect(() => {
+        if (open && anchorRef.current) {
+            const rect = anchorRef.current.getBoundingClientRect();
+            setCoords({ top: rect.bottom + 12, left: rect.left });
+        }
+    }, [open, anchorRef, width]);
+
+    if (!coords || typeof document === 'undefined') return null;
+
+    return createPortal(
+        <AnimatePresence>
+            {open && (
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.94, y: -6 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.94, y: -6, transition: { duration: 0.12 } }}
+                    transition={POPOVER_SPRING}
+                    style={{ position: 'fixed', top: coords.top, left: coords.left, width, originY: 0 }}
+                    className="z-50"
+                >
+                    {children}
+                </motion.div>
+            )}
+        </AnimatePresence>,
+        document.body
+    );
+}
 
 const attachOptions = [
     { id: 'file', icon: FileUp, label: 'Upload file' },
@@ -22,13 +79,12 @@ const attachOptions = [
     { id: 'drive', icon: FolderUp, label: 'Add from Drive' },
 ];
 
-// Generic icon substitutes for each integration, not literal logo
-// reproductions: four-square grid for Slack, a dashed circle for Figma
-// (its own mark is a ring of circles), a pencil for VS Code.
+// Slack and Figma use lucide's own brand icons directly. VS Code has no
+// lucide brand icon, so Code2 (a generic code-editor glyph) stands in.
 const CONNECTORS = [
-    { id: 'slack', icon: LayoutGrid, label: 'Slack', color: '#6B3FA0' },
-    { id: 'figma', icon: CircleDashed, label: 'Figma', color: '#A259FF' },
-    { id: 'vscode', icon: PenLine, label: 'VS Code', color: '#2680C2' },
+    { id: 'slack', icon: Slack, label: 'Slack', color: '#6B3FA0' },
+    { id: 'figma', icon: Figma, label: 'Figma', color: '#A259FF' },
+    { id: 'vscode', icon: Code2, label: 'VS Code', color: '#2680C2' },
 ];
 
 function ConnectorIcon({ connector, status, onClick }) {
@@ -80,18 +136,18 @@ const EFFORT_DESCRIPTIONS = ['Fastest', 'Balanced', 'Most capable, slowest'];
 // Sparkle intensity scales with the selected level - bigger icon, more
 // glow, and (at High only) two extra sparkle flecks pop in around it.
 const SPARKLE_SCALE = [0.8, 1, 1.25];
-const THUMB_SIZE = 48;
+const THUMB_SIZE = 34;
 
 // Equalizer-style bar icon inside the slider thumb - bars fill in dark as
 // the level rises, matching the reference.
 function LevelBars({ level }) {
-    const heights = [7, 11, 15];
+    const heights = [5, 8, 11];
     return (
-        <div className="flex items-end gap-[3px]">
+        <div className="flex items-end gap-[2px]">
             {heights.map((h, i) => (
                 <span
                     key={i}
-                    className="w-[3px] rounded-sm"
+                    className="w-[2px] rounded-sm"
                     style={{ height: h, backgroundColor: i <= level ? '#171717' : '#D4D4D4' }}
                 />
             ))}
@@ -99,9 +155,9 @@ function LevelBars({ level }) {
     );
 }
 
-// Draggable thumb on a dark track with a glowing, grain-textured plasma
-// trail filling in behind it - snaps to the nearest of the three levels on
-// release.
+// Draggable thumb on a soft white-to-purple track - the displayed level
+// (and sparkle count) update live while dragging, not just on release, and
+// it snaps to the nearest of the three stops once you let go.
 function EffortSlider({ level, onChange }) {
     const trackRef = useRef(null);
     const [travel, setTravel] = useState(0);
@@ -122,10 +178,17 @@ function EffortSlider({ level, onChange }) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [travel]);
 
+    const nearestLevel = () => {
+        if (travel <= 0) return level;
+        const pct = x.get() / travel;
+        return Math.round(pct * (EFFORT_LEVELS.length - 1));
+    };
+
+    const handleDrag = () => onChange(nearestLevel());
+
     const handleDragEnd = () => {
         if (travel <= 0) return;
-        const pct = x.get() / travel;
-        const nearest = Math.round(pct * (EFFORT_LEVELS.length - 1));
+        const nearest = nearestLevel();
         const target = (nearest / (EFFORT_LEVELS.length - 1)) * travel;
         animate(x, target, { type: 'spring', stiffness: 420, damping: 34 });
         onChange(nearest);
@@ -136,27 +199,32 @@ function EffortSlider({ level, onChange }) {
     return (
         <div
             ref={trackRef}
-            className="relative h-12 rounded-full overflow-hidden select-none"
-            style={{ backgroundColor: '#0A0A0A' }}
+            className="relative h-9 rounded-full overflow-hidden select-none"
+            style={{ background: 'linear-gradient(135deg, #FDFCFF 0%, #E6DCFB 55%, #C7AFF2 100%)' }}
         >
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 h-1 w-1 rounded-full bg-white/25" />
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 h-1 w-1 rounded-full bg-white/25" />
+            <span className="absolute left-2.5 top-1/2 -translate-y-1/2 h-1 w-1 rounded-full bg-black/10" />
+            <span className="absolute right-2.5 top-1/2 -translate-y-1/2 h-1 w-1 rounded-full bg-black/10" />
 
-            {/* Glowing plasma trail behind the thumb */}
+            {/* Soft white-to-purple glow with twinkling silver sparkles,
+                behind the thumb - more of them the higher the level. */}
             <motion.div className="absolute inset-y-0 left-0 overflow-hidden pointer-events-none" style={{ width: fillWidth }}>
                 <motion.div
                     className="absolute inset-0"
-                    style={{ background: 'radial-gradient(45% 160% at 100% 50%, rgba(120,255,221,0.65), transparent 70%)' }}
-                    animate={{ opacity: [0.55, 1, 0.55] }}
-                    transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                    style={{ background: 'linear-gradient(90deg, rgba(255,255,255,0.1), rgba(168,130,245,0.75))' }}
+                    animate={{ opacity: [0.75, 1, 0.75] }}
+                    transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
                 />
-                <svg className="absolute inset-0 w-full h-full mix-blend-screen opacity-50" aria-hidden="true">
-                    <filter id="effort-plasma-grain">
-                        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.25" numOctaves="2" seed="7" />
-                        <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 1  0 0 0 0 0.85  0 0 0 0.55 0" />
-                    </filter>
-                    <rect width="100%" height="100%" filter="url(#effort-plasma-grain)" />
-                </svg>
+                {SLIDER_SPARKLE_SETS[level].map((s, i) => (
+                    <motion.span
+                        key={i}
+                        className="absolute top-1/2"
+                        style={{ left: s.left, marginTop: -s.size / 2 }}
+                        animate={{ opacity: [0.2, 1, 0.2], scale: [0.7, 1.1, 0.7] }}
+                        transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut', delay: s.delay }}
+                    >
+                        <Sparkle size={s.size} className="text-white drop-shadow-[0_0_3px_rgba(255,255,255,0.9)]" fill="currentColor" strokeWidth={0} />
+                    </motion.span>
+                ))}
             </motion.div>
 
             {/* Draggable thumb */}
@@ -165,6 +233,7 @@ function EffortSlider({ level, onChange }) {
                 dragConstraints={{ left: 0, right: travel }}
                 dragElastic={0}
                 dragMomentum={false}
+                onDrag={handleDrag}
                 onDragEnd={handleDragEnd}
                 style={{ x, width: THUMB_SIZE, height: THUMB_SIZE }}
                 className="absolute top-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_6px_18px_-4px_rgba(255,255,255,0.45)] flex items-center justify-center cursor-grab active:cursor-grabbing"
@@ -181,7 +250,7 @@ function EffortSparkle({ level }) {
             {level === 2 && (
                 <motion.span
                     className="absolute inset-0 rounded-full"
-                    style={{ backgroundColor: 'rgba(250, 204, 21, 0.35)', filter: 'blur(6px)' }}
+                    style={{ backgroundColor: 'rgba(23, 23, 23, 0.16)', filter: 'blur(6px)' }}
                     animate={{ opacity: [0.5, 0.9, 0.5], scale: [1, 1.3, 1] }}
                     transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
                 />
@@ -191,7 +260,7 @@ function EffortSparkle({ level }) {
                 transition={{ type: 'spring', stiffness: 380, damping: 20 }}
                 className="relative"
             >
-                <Sparkles size={14} strokeWidth={2} className={level === 2 ? 'text-amber-500' : 'text-neutral-800'} />
+                <Sparkles size={14} strokeWidth={2} className="text-neutral-800" />
             </motion.span>
             <AnimatePresence>
                 {level === 2 && (
@@ -201,7 +270,7 @@ function EffortSparkle({ level }) {
                             animate={{ opacity: 1, scale: 1, x: 7, y: -6 }}
                             exit={{ opacity: 0, scale: 0 }}
                             transition={{ delay: 0.05, type: 'spring', stiffness: 400, damping: 18 }}
-                            className="absolute text-amber-400"
+                            className="absolute text-neutral-800"
                         >
                             <Sparkles size={7} strokeWidth={2.5} />
                         </motion.span>
@@ -210,7 +279,7 @@ function EffortSparkle({ level }) {
                             animate={{ opacity: 1, scale: 1, x: -8, y: 5 }}
                             exit={{ opacity: 0, scale: 0 }}
                             transition={{ delay: 0.1, type: 'spring', stiffness: 400, damping: 18 }}
-                            className="absolute text-amber-400"
+                            className="absolute text-neutral-800"
                         >
                             <Sparkles size={6} strokeWidth={2.5} />
                         </motion.span>
@@ -221,53 +290,45 @@ function EffortSparkle({ level }) {
     );
 }
 
-// Popovers in this component open DOWNWARD (below their trigger) - both the
-// attach menu and this one - since opening upward was getting clipped by
-// the showcase frame's top edge.
+// Popovers in this component are portaled to document.body (see
+// PopoverPortal above) and open downward from their trigger, so they can't
+// get clipped by the showcase frame in either direction.
 function ModelEffortButton() {
     const [open, setOpen] = useState(false);
     const [level, setLevel] = useState(1);
+    const anchorRef = useRef(null);
 
     return (
-        <div className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+        <div ref={anchorRef} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
             <div className="flex items-center gap-1.5 h-9 px-3 rounded-full border border-neutral-200 cursor-pointer">
                 <EffortSparkle level={level} />
                 <span className="text-[13px] font-medium text-neutral-800">{EFFORT_LEVELS[level]}</span>
             </div>
 
-            <AnimatePresence>
-                {open && (
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.94, y: -6 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.94, y: -6, transition: { duration: 0.12 } }}
-                        transition={POPOVER_SPRING}
-                        style={{ originY: 0 }}
-                        className="absolute top-full left-0 mt-3 w-56 z-20"
-                    >
-                        <div className="absolute left-6 bottom-full -mb-1.5 h-2.5 w-2.5 rotate-45 bg-white shadow-[2px_2px_3px_-1px_rgba(0,0,0,0.08)]" />
-                        <div className="rounded-2xl bg-white shadow-[0_16px_32px_-12px_rgba(0,0,0,0.25)] p-3">
-                            <div className="flex items-center justify-between px-1 pb-2">
-                                <p className="text-[12px] font-medium text-neutral-400">Thinking effort</p>
-                                <p className="text-[12px] font-semibold text-neutral-700">{EFFORT_LEVELS[level]}</p>
-                            </div>
-                            <EffortSlider level={level} onChange={setLevel} />
-                            <div className="flex items-center justify-center gap-2 pt-3">
-                                <EffortSparkle level={level} />
-                                <span className="text-[13px] font-medium text-neutral-600">{EFFORT_DESCRIPTIONS[level]}</span>
-                            </div>
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            <PopoverPortal open={open} anchorRef={anchorRef} width={224}>
+                <div className="absolute left-6 bottom-full -mb-1.5 h-2.5 w-2.5 rotate-45 bg-white shadow-[2px_2px_3px_-1px_rgba(0,0,0,0.08)]" />
+                <div className="rounded-2xl bg-white shadow-[0_16px_32px_-12px_rgba(0,0,0,0.25)] p-3">
+                    <div className="flex items-center justify-between px-1 pb-2">
+                        <p className="text-[12px] font-medium text-neutral-400">Thinking effort</p>
+                        <p className="text-[12px] font-semibold text-neutral-700">{EFFORT_LEVELS[level]}</p>
+                    </div>
+                    <EffortSlider level={level} onChange={setLevel} />
+                    <div className="flex items-center justify-center gap-2 pt-3">
+                        <EffortSparkle level={level} />
+                        <span className="text-[13px] font-medium text-neutral-600">{EFFORT_DESCRIPTIONS[level]}</span>
+                    </div>
+                </div>
+            </PopoverPortal>
         </div>
     );
 }
 
 function AttachButton() {
     const [open, setOpen] = useState(false);
+    const anchorRef = useRef(null);
+
     return (
-        <div className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+        <div ref={anchorRef} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
             <button
                 type="button"
                 aria-label="Attachments"
@@ -276,34 +337,23 @@ function AttachButton() {
                 <Paperclip size={15} strokeWidth={2} />
             </button>
 
-            <AnimatePresence>
-                {open && (
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.94, y: -6 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.94, y: -6, transition: { duration: 0.12 } }}
-                        transition={POPOVER_SPRING}
-                        style={{ originY: 0 }}
-                        className="absolute top-full left-0 mt-3 w-44 z-20"
-                    >
-                        <div className="absolute left-6 bottom-full -mb-1.5 h-2.5 w-2.5 rotate-45 bg-white shadow-[2px_2px_3px_-1px_rgba(0,0,0,0.08)]" />
-                        <div className="rounded-xl bg-white shadow-[0_16px_32px_-12px_rgba(0,0,0,0.25)] p-1.5">
-                            {attachOptions.map((option) => {
-                                const OptionIcon = option.icon;
-                                return (
-                                    <div
-                                        key={option.id}
-                                        className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium text-neutral-700 hover:bg-neutral-100 cursor-pointer transition-colors"
-                                    >
-                                        <OptionIcon size={15} strokeWidth={2} className="text-neutral-400 shrink-0" />
-                                        {option.label}
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            <PopoverPortal open={open} anchorRef={anchorRef} width={176}>
+                <div className="absolute left-6 bottom-full -mb-1.5 h-2.5 w-2.5 rotate-45 bg-white shadow-[2px_2px_3px_-1px_rgba(0,0,0,0.08)]" />
+                <div className="rounded-xl bg-white shadow-[0_16px_32px_-12px_rgba(0,0,0,0.25)] p-1.5">
+                    {attachOptions.map((option) => {
+                        const OptionIcon = option.icon;
+                        return (
+                            <div
+                                key={option.id}
+                                className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium text-neutral-700 hover:bg-neutral-100 cursor-pointer transition-colors"
+                            >
+                                <OptionIcon size={15} strokeWidth={2} className="text-neutral-400 shrink-0" />
+                                {option.label}
+                            </div>
+                        );
+                    })}
+                </div>
+            </PopoverPortal>
         </div>
     );
 }
@@ -318,8 +368,10 @@ export default function AIPromptStatusInputShowcase() {
     // input - the same banner shape for all three integrations, not just
     // Slack - before running the per-icon connecting animation.
     const [connectBanner, setConnectBanner] = useState(null);
+    const [bannerConnecting, setBannerConnecting] = useState(false);
     const [connectingId, setConnectingId] = useState(null);
     const [connectedIds, setConnectedIds] = useState([]);
+    const [justSent, setJustSent] = useState(false);
 
     const handleConnectorClick = (connector) => {
         if (connectedIds.includes(connector.id)) {
@@ -331,11 +383,16 @@ export default function AIPromptStatusInputShowcase() {
     };
 
     const handleConnect = () => {
-        if (!connectBanner) return;
+        if (!connectBanner || bannerConnecting) return;
         const id = connectBanner.id;
-        setConnectBanner(null);
+        // The button itself flips to "Connecting..." first, in step with
+        // the toolbar icon's own connecting animation, instead of the
+        // banner just vanishing immediately.
+        setBannerConnecting(true);
         setConnectingId(id);
         setTimeout(() => {
+            setConnectBanner(null);
+            setBannerConnecting(false);
             setConnectingId(null);
             setConnectedIds((ids) => [...ids, id]);
         }, 900);
@@ -345,6 +402,10 @@ export default function AIPromptStatusInputShowcase() {
         if (generating || !value.trim()) return;
         setGenerating(true);
         setValue('');
+        // Flip the send button to a "sent" checkmark briefly to confirm the
+        // click landed, then back to the normal icon.
+        setJustSent(true);
+        setTimeout(() => setJustSent(false), 1200);
         // No real backend behind this demo - the "thinking" state just runs
         // for a beat and then clears, standing in for a finished answer.
         setTimeout(() => setGenerating(false), 2400);
@@ -354,7 +415,7 @@ export default function AIPromptStatusInputShowcase() {
     const BannerIcon = connectBanner?.icon;
 
     return (
-        <div className="w-full h-full flex items-center justify-center p-6 sm:p-10" style={{ backgroundColor: 'var(--bg)' }}>
+        <div className="w-full h-full flex items-center justify-center p-6 sm:p-10">
             <div className="w-full max-w-lg">
                 <div
                     className="rounded-[26px] overflow-hidden"
@@ -382,9 +443,10 @@ export default function AIPromptStatusInputShowcase() {
                                     <button
                                         type="button"
                                         onClick={handleConnect}
-                                        className="h-8 px-4 rounded-full bg-neutral-900 text-white text-[13px] font-semibold cursor-pointer"
+                                        disabled={bannerConnecting}
+                                        className="h-8 px-4 rounded-full bg-neutral-900 text-white text-[13px] font-semibold cursor-pointer disabled:cursor-not-allowed disabled:opacity-70"
                                     >
-                                        Connect
+                                        {bannerConnecting ? 'Connecting…' : 'Connect'}
                                     </button>
                                 </div>
                             </motion.div>
@@ -458,7 +520,29 @@ export default function AIPromptStatusInputShowcase() {
                                 aria-label="Send"
                                 className="h-9 w-9 flex items-center justify-center rounded-full bg-neutral-900 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                             >
-                                <AudioLines size={15} strokeWidth={2} className="text-white" />
+                                <AnimatePresence mode="wait" initial={false}>
+                                    {justSent ? (
+                                        <motion.span
+                                            key="sent"
+                                            initial={{ opacity: 0, scale: 0.6 }}
+                                            animate={{ opacity: 1, scale: 1 }}
+                                            exit={{ opacity: 0, scale: 0.6 }}
+                                            transition={{ type: 'spring', stiffness: 500, damping: 20 }}
+                                        >
+                                            <Check size={15} strokeWidth={2.5} className="text-white" />
+                                        </motion.span>
+                                    ) : (
+                                        <motion.span
+                                            key="idle"
+                                            initial={{ opacity: 0, scale: 0.6 }}
+                                            animate={{ opacity: 1, scale: 1 }}
+                                            exit={{ opacity: 0, scale: 0.6 }}
+                                            transition={{ type: 'spring', stiffness: 500, damping: 20 }}
+                                        >
+                                            <Send size={14} strokeWidth={2} className="text-white" />
+                                        </motion.span>
+                                    )}
+                                </AnimatePresence>
                             </motion.button>
                         </div>
                     </div>

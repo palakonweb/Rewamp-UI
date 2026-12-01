@@ -205,6 +205,7 @@ export const categories = [
             makeLazy('Orbital Card Arch', 'orbital-card-arch', () => import('./ui/OrbitalCardArchShowcase'), 'OrbitalCardArchShowcase'),
             makeLazy('Editorial 3D Orbit Carousel', 'editorial-3-d-orbit-carousel', () => import('./ui/Editorial3DOrbitCarouselShowcase'), 'Editorial3DOrbitCarouselShowcase'),
             makeLazy('Arch Card Carousel', 'arch-card-carousel', () => import('./ui/ArchCardCarouselShowcase'), 'ArchCardCarouselShowcase'),
+            makeLazy('Gradient Card Carousel', 'gradient-card-carousel', () => import('./ui/GradientCardCarouselShowcase'), 'GradientCardCarouselShowcase'),
             makeLazy('Folder Tab Card', 'folder-tab-card', () => import('./ui/FolderTabCardShowcase'), 'FolderTabCardShowcase'),
             makeLazy('Glow Peek Card', 'glow-peek-card', () => import('./ui/GlowPeekCardShowcase'), 'GlowPeekCardShowcase'),
             makeLazy('Smooth FAQ Accordion', 'smooth-faq-accordion', () => import('./ui/SmoothFaqAccordionShowcase'), 'SmoothFaqAccordionShowcase'),

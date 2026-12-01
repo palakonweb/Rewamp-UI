@@ -595,6 +595,12 @@ export const componentPrompts = {
 - Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
 
+  "gradient-card-carousel": `Create a Gradient Card Carousel in React:
+- Layout: A scroll/drag-driven infinite carousel of six photo dashboard cards (Success Rate, B2.Score, Revenue Insight, Measure, Operation Performance, Conversion), each a full-bleed photo with a dark scrim and overlaid metric/label UI, seen through a curved glass lens on a white stage.
+- Mechanics: An SVG feDisplacementMap-based lens refracts and chromatically splits (RGB fringing) the cards toward the stage edges, with perspective rotation and blur that intensify with scroll/drag speed; wheel, pointer-drag with momentum, and arrow keys all drive the position with buttery spring-like easing.
+- Tech Stack: React, TypeScript, inline SVG filters, zero external dependencies.
+- Dependencies: none beyond React`,
+
   "process-steps-card": `Create a Process Steps Card in React:
 - Layout: A vertical step list (Choose Wallet / Choose Amount / Choose coin), each with a circular icon badge and label, connected by vertical lines.
 - Mechanics: Clicking a step makes it active - its badge becomes a glossy blue gradient circle (earlier steps show a checkmark instead of their own icon, later steps stay flat gray) and the connector lines between completed steps animate filling blue from top to bottom.
