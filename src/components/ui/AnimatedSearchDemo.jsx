@@ -69,7 +69,7 @@ export default function AnimatedSearchDemo({
           onClick={() => setOverrideMode("dark")}
           className={`flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer ${
             isDark
-              ? "bg-[#221F2B] text-white shadow-xs"
+              ? "bg-[#212121] text-white shadow-xs"
               : "text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200"
           }`}
         >
@@ -94,8 +94,8 @@ export default function AnimatedSearchDemo({
           }}
           className={`h-16 rounded-full flex items-center overflow-hidden cursor-pointer relative transition-colors duration-200 ${
             isDark
-              ? "bg-[#1E1B28] border border-white/[0.12] text-white"
-              : "bg-white border border-black/[0.08] text-[#111827]"
+              ? "bg-[#1D1D1D] border border-white/[0.12] text-white"
+              : "bg-white border border-black/[0.08] text-[#181818]"
           }`}
           style={{
             boxShadow: isDark
@@ -114,11 +114,11 @@ export default function AnimatedSearchDemo({
                 scale: isExpanded ? 1.08 : 1,
                 color: isDark
                   ? isExpanded
-                    ? "#D4CBE5"
-                    : "#8A8494"
+                    ? "#CFCFCF"
+                    : "#868686"
                   : isExpanded
                     ? "#7C3AED"
-                    : "#6B7280",
+                    : "#727272",
               }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
             >
@@ -150,7 +150,7 @@ export default function AnimatedSearchDemo({
                   className={`w-full bg-transparent text-[15px] font-medium outline-none border-none pr-2 cursor-text ${
                     isDark
                       ? "text-white placeholder:text-neutral-500 caret-white"
-                      : "text-[#111827] placeholder:text-[#9CA3AF] caret-neutral-900"
+                      : "text-[#181818] placeholder:text-[#A2A2A2] caret-neutral-900"
                   }`}
                 />
 

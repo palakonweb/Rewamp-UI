@@ -130,11 +130,11 @@ export default function BackgroundHeroOverlay({
                         setShowDemo(!showDemo);
                     }
                 }}
-                className="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 z-30 flex items-center gap-0 sm:gap-2.5 px-1.5 py-1.5 sm:px-3 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md border border-white/10 text-white/80 hover:text-white text-[11px] font-medium shadow-lg select-none cursor-pointer transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4DDF0]"
+                className="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 z-30 flex items-center gap-0 sm:gap-2.5 px-1.5 py-1.5 sm:px-3 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md border border-white/10 text-white/80 hover:text-white text-[11px] font-medium shadow-lg select-none cursor-pointer transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E0E0E0]"
                 title="Toggle hero UI demo overlay"
             >
                 <span className="hidden sm:inline">Demo Content</span>
-                <div className={`w-7 h-4 sm:w-9 sm:h-5 rounded-full transition-colors relative p-0.5 flex items-center ${showDemo ? 'bg-[#D4CBE5]' : 'bg-white/20'}`}>
+                <div className={`w-7 h-4 sm:w-9 sm:h-5 rounded-full transition-colors relative p-0.5 flex items-center ${showDemo ? 'bg-[#CFCFCF]' : 'bg-white/20'}`}>
                     <motion.div
                         className={`w-3 h-3 sm:w-4 sm:h-4 rounded-full shadow-sm transition-colors ${showDemo ? 'bg-[#171717]' : 'bg-white'}`}
                         animate={{ x: showDemo ? (window.innerWidth < 640 ? 12 : 16) : 0 }}

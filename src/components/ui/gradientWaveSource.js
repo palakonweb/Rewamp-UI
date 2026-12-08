@@ -4,8 +4,8 @@ export const gradientWaveCode = `import GradientWaveBackground from './backgroun
 
 <div style={{ width: '100%', height: '600px', position: 'relative' }}>
   <GradientWaveBackground
-    deepColor="#070818"
-    midColor="#15143A"
+    deepColor="#090909"
+    midColor="#171717"
     lineColor="#E11D74"
     edgeColor="#7C3AED"
     speed={0.40}

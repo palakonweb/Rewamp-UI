@@ -9,7 +9,7 @@ const notifications = [
         title: 'New comment',
         body: 'Ava: “Love this shot!”',
         iconColor: '#2F6FE0',
-        badgeBg: 'linear-gradient(160deg, #DCEBFF, #B7D4FA)',
+        badgeBg: 'linear-gradient(160deg, #E9E9E9, #B7D4FA)',
     },
     {
         id: 'reminder',
@@ -25,7 +25,7 @@ const notifications = [
         title: 'Build Complete',
         body: 'v1.4.3 deployed',
         iconColor: '#8B3FD9',
-        badgeBg: 'linear-gradient(160deg, #EDE0FB, #D9BFF4)',
+        badgeBg: 'linear-gradient(160deg, #E5E5E5, #D9BFF4)',
     },
     {
         id: 'mention',

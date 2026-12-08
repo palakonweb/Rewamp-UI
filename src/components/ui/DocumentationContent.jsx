@@ -24,8 +24,8 @@ function CodeCard({ label, footerRight, copyText, className = '', children }) {
   const theme = useSiteTheme();
   const isLight = theme !== 'dark';
   return (
-    <div className={`rounded-[26px] p-2 pb-0 shadow-sm ${isLight ? 'bg-neutral-200' : 'bg-[#0D0B12]'} ${className}`}>
-      <div className={`rounded-2xl p-4 overflow-x-auto no-scrollbar ${isLight ? 'bg-white' : 'bg-[#1A1720]'}`}>
+    <div className={`rounded-[26px] p-2 pb-0 shadow-sm ${isLight ? 'bg-neutral-200' : 'bg-[#0C0C0C]'} ${className}`}>
+      <div className={`rounded-2xl p-4 overflow-x-auto no-scrollbar ${isLight ? 'bg-white' : 'bg-[#181818]'}`}>
         {children}
       </div>
       <div className="flex items-center justify-between flex-wrap gap-y-2 gap-x-3 px-3 py-3">

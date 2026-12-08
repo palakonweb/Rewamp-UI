@@ -79,7 +79,7 @@ function PixelIcon({ dots, active }) {
                                     x: seed * 0.25,
                                     y: -seed * 0.25,
                                     scale: 1,
-                                    backgroundColor: '#a1a1aa',
+                                    backgroundColor: '#A2A2A2',
                                 }
                         }
                         transition={{ type: 'spring', stiffness: 500, damping: 22, mass: 0.5, delay: i * 0.01 }}

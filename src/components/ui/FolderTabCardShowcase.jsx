@@ -14,14 +14,14 @@ export const folderTabCardPrompt = `A tactile modern UI card with an asymmetrica
 - Clicking the diagonal arrow button opens a full gallery grid of the design's shots with a scale+fade transition - header, close button, and a staggered-in tile grid - then can be closed to return to the card.`;
 
 const SHOTS = [
-  { label: 'Hero Section', gradient: 'linear-gradient(135deg, #C1B4D8 0%, #9C8EB8 100%)' },
+  { label: 'Hero Section', gradient: 'linear-gradient(135deg, #B9B9B9 0%, #9C8EB8 100%)' },
   { label: 'Onboarding', gradient: 'linear-gradient(135deg, #7DD3FC 0%, #818CF8 100%)' },
-  { label: 'Dashboard', gradient: 'linear-gradient(135deg, #FBA27A 0%, #E4DDF0 100%)' },
-  { label: 'Pricing', gradient: 'linear-gradient(135deg, #D4CBE5 0%, #A895C2 100%)' },
+  { label: 'Dashboard', gradient: 'linear-gradient(135deg, #FBA27A 0%, #E0E0E0 100%)' },
+  { label: 'Pricing', gradient: 'linear-gradient(135deg, #CFCFCF 0%, #A895C2 100%)' },
   { label: 'Settings', gradient: 'linear-gradient(135deg, #BAE6FD 0%, #C7D2FE 100%)' },
-  { label: 'Profile', gradient: 'linear-gradient(135deg, #FCD5C2 0%, #EEEAF7 100%)' },
+  { label: 'Profile', gradient: 'linear-gradient(135deg, #FCD5C2 0%, #ECECEC 100%)' },
   { label: 'Checkout', gradient: 'linear-gradient(135deg, #9C8EB8 0%, #6A5688 100%)' },
-  { label: 'Empty State', gradient: 'linear-gradient(135deg, #E4DDF0 0%, #D4CBE5 100%)' },
+  { label: 'Empty State', gradient: 'linear-gradient(135deg, #E0E0E0 0%, #CFCFCF 100%)' },
 ];
 
 export default function FolderTabCardShowcase() {

@@ -35,7 +35,7 @@ export function VisitorCounter({ theme = 'light', className = '' }) {
       style={{
         background: theme === 'light' ? 'rgba(255,255,255,0.85)' : 'rgba(30,27,36,0.85)',
         borderColor: 'var(--border)',
-        color: theme === 'light' ? '#525252' : '#d4d0da',
+        color: theme === 'light' ? '#525252' : '#D2D2D2',
       }}
       title="Total visitors to this showcase"
     >

@@ -12,7 +12,7 @@ export default function PillTrailCursorShowcase() {
                     maxSpacing={38}
                     pillHeight={28}
                     fontSize={12}
-                    className="w-full min-h-[420px] sm:min-h-[520px] rounded-[24px] sm:rounded-[32px] bg-white dark:bg-[#0D0B12] border border-black/10 dark:border-white/12 shadow-2xl relative overflow-hidden flex items-center justify-center transition-colors duration-200"
+                    className="w-full min-h-[420px] sm:min-h-[520px] rounded-[24px] sm:rounded-[32px] bg-white dark:bg-[#0C0C0C] border border-black/10 dark:border-white/12 shadow-2xl relative overflow-hidden flex items-center justify-center transition-colors duration-200"
                 >
                     {/* Centered Guide in the Middle of the Cursor Frame */}
                     <div className="pointer-events-none select-none flex flex-col items-center justify-center gap-2 z-10 px-4 text-center">

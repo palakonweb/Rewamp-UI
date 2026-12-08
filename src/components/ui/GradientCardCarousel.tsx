@@ -585,7 +585,7 @@ const CSS = `
 .gcc-ambient{position:absolute; left:50%; width:60%; height:120px; transform:translateX(-50%);
   filter:blur(40px); opacity:.35; pointer-events:none}
 .gcc-ambient--top{top:-70px; background:radial-gradient(closest-side,#bfeaff,#e4c7ff 60%,transparent)}
-.gcc-ambient--bottom{bottom:-80px; background:radial-gradient(closest-side,#ffd9f1,#d8e8ff 60%,transparent)}
+.gcc-ambient--bottom{bottom:-80px; background:radial-gradient(closest-side,#E3E3E3,#E6E6E6 60%,transparent)}
 
 .gcc-slot{
   position:absolute; left:50%; top:50%;
@@ -611,7 +611,7 @@ const CSS = `
 .gcc-title--light{color:rgba(255,255,255,.95); text-shadow:0 1px 4px rgba(0,0,0,.35)}
 
 .gcc-pill{display:inline-flex; align-items:center; gap:5px; height:22px; padding:0 10px;
-  border-radius:999px; background:#fff; color:#22232a; font-size:10px; font-weight:500;
+  border-radius:999px; background:#fff; color:#232323; font-size:10px; font-weight:500;
   box-shadow:0 2px 8px rgba(30,30,60,.08)}
 .gcc-pill--glass{background:rgba(255,255,255,.22); color:#fff; box-shadow:none;
   backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.3)}
@@ -634,7 +634,7 @@ const CSS = `
 
 .gcc-panel{margin:auto -18px 0; padding:22px 18px 4px; background:#fff;
   border-radius:16px 16px 0 0; box-shadow:0 -6px 20px rgba(30,30,60,.1); position:relative; z-index:2}
-.gcc-panel p{margin:0; font-size:10px; line-height:1.5; color:#2a2b33; text-align:center}
+.gcc-panel p{margin:0; font-size:10px; line-height:1.5; color:#2B2B2B; text-align:center}
 
 .gcc-center{display:flex; justify-content:center; margin-top:4px; position:relative; z-index:2}
 
@@ -644,7 +644,7 @@ const CSS = `
 .gcc-copy--perf{color:rgba(255,255,255,.95); text-shadow:0 1px 6px rgba(0,0,0,.4)}
 
 .gcc-conv-box{margin:auto 0 0; background:#fff; border-radius:28px; padding:18px 20px;
-  display:flex; align-items:center; justify-content:space-between; font-size:10px; line-height:1.45; color:#22232a;
+  display:flex; align-items:center; justify-content:space-between; font-size:10px; line-height:1.45; color:#232323;
   box-shadow:0 8px 24px rgba(30,30,60,.1); position:relative; z-index:2}
 .gcc-conv-plus{color:#8a4dff}
 `;

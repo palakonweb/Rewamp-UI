@@ -55,7 +55,7 @@ export default function CreateNewButtonShowcase() {
                             transition={SPRING}
                             onClick={(e) => e.stopPropagation()}
                             className="w-full max-w-sm rounded-[26px] overflow-hidden"
-                            style={{ backgroundColor: '#EFEAE0', boxShadow: '0 30px 60px -20px rgba(0,0,0,0.35)' }}
+                            style={{ backgroundColor: '#EAEAEA', boxShadow: '0 30px 60px -20px rgba(0,0,0,0.35)' }}
                         >
                             {/* Sand-colored header frame, behind the white content card */}
                             <div className="flex items-center justify-between px-6 pt-5 pb-5">

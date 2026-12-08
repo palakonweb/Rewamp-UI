@@ -113,7 +113,7 @@ void main() {
   float violetFold = sin(p.z * 1.5 + p.y * 0.8 - t * 0.35);
 
   // Colors sampled from reference video:
-  // - Pure alabaster milk white (#FFFDF8)
+  // - Pure alabaster milk white (#FDFDFD)
   // - Warm pastel apricot peach (#FFAF88)
   // - Soft glowing coral rose (#FF4B6E)
   // - Vibrant candy ruby (#FF2654)

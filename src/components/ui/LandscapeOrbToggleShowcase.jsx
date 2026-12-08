@@ -6,7 +6,7 @@ const promptContent = `Circular light/dark toggle styled as a landscape orb: a ~
 
 const THEMES = {
     dark: {
-        sky: '#1A0B2E',
+        sky: '#111111',
         skyBottom: '#2B1347',
         wave: '#4C1D95',
         fg: '#7C3AED',
@@ -18,7 +18,7 @@ const THEMES = {
         sky: '#38BDF8',
         skyBottom: '#7DD3FC',
         wave: '#93C5FD',
-        fg: '#E0F2FE',
+        fg: '#EFEFEF',
         glow: 'rgba(56, 189, 248, 0.5)',
         wavePulse: 'rgba(56, 189, 248, 0.6)',
         label: 'Day',

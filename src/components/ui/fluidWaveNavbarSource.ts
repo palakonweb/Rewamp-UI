@@ -5,7 +5,7 @@ export const fluidWaveNavbarPrompt = `Create an interactive floating pill navbar
 - Hover & Motion Dynamics:
   - Works on hover: hovering over any tab smoothly shifts the active state.
   - Active icon springs up (-5px, scale: 1.15) and fills with solid dark grey (#18181B).
-  - Inactive icons sit in muted cool grey (#9CA3AF) outlines.
+  - Inactive icons sit in muted cool grey (#A2A2A2) outlines.
   - A dark grey liquid scoop notch smoothly glides along the bottom edge directly beneath the active item via spring physics, revealing the dark grey background curving upwards into the white bar.
   - A small dark accent dot floats at the crest of the scoop beneath the active icon.
 - Styling: Premium dark grey/graphite tones, tactile micro-interactions, and responsive layout.`;
@@ -83,7 +83,7 @@ export default function FluidWaveNavbar({
       <div
         className={\`relative w-[320px] sm:w-[360px] h-[70px] sm:h-[74px] rounded-[28px] flex items-center justify-between px-2 overflow-hidden border transition-colors duration-200 z-20 shrink-0 \${
           isDark
-            ? 'bg-[#1E1B28] border-white/12 shadow-[0_24px_50px_-12px_rgba(0,0,0,0.65)]'
+            ? 'bg-[#1D1D1D] border-white/12 shadow-[0_24px_50px_-12px_rgba(0,0,0,0.65)]'
             : 'bg-white border-black/[0.08] shadow-[0_20px_45px_-12px_rgba(0,0,0,0.14)]'
         }\`}
       >
@@ -146,14 +146,14 @@ export default function FluidWaveNavbar({
                 animate={{
                   scale: isActive ? 1.15 : 1,
                   y: isActive ? -5 : 0,
-                  color: isActive ? '#18181B' : '#9CA3AF',
+                  color: isActive ? '#18181B' : '#A2A2A2',
                 }}
                 transition={{
                   type: 'spring',
                   stiffness: 420,
                   damping: 22,
                 }}
-                className="relative z-20 flex items-center justify-center text-[#9CA3AF] group-hover:text-[#18181B] transition-colors"
+                className="relative z-20 flex items-center justify-center text-[#A2A2A2] group-hover:text-[#18181B] transition-colors"
               >
                 {item.icon(isActive)}
               </motion.div>

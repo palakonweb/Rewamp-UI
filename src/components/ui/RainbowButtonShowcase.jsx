@@ -25,7 +25,7 @@ export default function RainbowButtonShowcase() {
                     animate={{ backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }}
                     transition={{ duration: 5, repeat: Infinity, ease: 'linear' }}
                 >
-                    <button className="relative z-10 px-10 py-4 min-w-[220px] flex items-center justify-center rounded-[10px] bg-[#fdfdfc] dark:bg-[#121118] text-[#1B1717] dark:text-[#F3F4F6] select-none cursor-pointer transition-colors shadow-xs font-semibold text-[16px]">
+                    <button className="relative z-10 px-10 py-4 min-w-[220px] flex items-center justify-center rounded-[10px] bg-[#fdfdfc] dark:bg-[#121212] text-[#1B1717] dark:text-[#F3F4F6] select-none cursor-pointer transition-colors shadow-xs font-semibold text-[16px]">
                         <span className="relative z-10 tracking-tight">Rainbow Button</span>
                     </button>
                 </motion.div>

@@ -68,7 +68,7 @@ export default function WireframeRingOrbShowcase() {
                                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                                 className="text-[15px] sm:text-[15.5px] font-sans font-medium tracking-normal select-none"
                                 style={{
-                                    backgroundImage: 'linear-gradient(90deg, #18181B 0%, #71717A 40%, #18181B 80%)',
+                                    backgroundImage: 'linear-gradient(90deg, #18181B 0%, #727272 40%, #18181B 80%)',
                                     backgroundSize: '200% 100%',
                                     WebkitBackgroundClip: 'text',
                                     WebkitTextFillColor: 'transparent',

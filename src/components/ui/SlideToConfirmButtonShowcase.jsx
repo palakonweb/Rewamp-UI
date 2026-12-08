@@ -58,7 +58,7 @@ export default function SlideToConfirmButtonShowcase() {
                 <button
                     onClick={run}
                     className="relative w-[340px] h-[70px] rounded-full overflow-hidden select-none"
-                    style={{ background: '#151a26', boxShadow: '0 14px 30px -12px rgba(0,0,0,0.4)' }}
+                    style={{ background: '#1A1A1A', boxShadow: '0 14px 30px -12px rgba(0,0,0,0.4)' }}
                 >
                     {/* package icon */}
                     {phase === 'sliding' && (
@@ -66,7 +66,7 @@ export default function SlideToConfirmButtonShowcase() {
                             className="absolute top-1/2 -translate-y-1/2 w-6 h-6 rounded-md flex items-center justify-center"
                             style={{ left: 30, background: '#d4a95c', opacity: packageOpacity }}
                         >
-                            <Package size={13} className="text-[#151a26]" />
+                            <Package size={13} className="text-[#1A1A1A]" />
                         </div>
                     )}
 

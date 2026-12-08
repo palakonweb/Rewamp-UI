@@ -83,7 +83,7 @@ export default function FolderTabCard({
             {/* Base Background Tint */}
             <div 
               className={`absolute inset-0 transition-colors duration-500 ${
-                isDark ? "bg-[#090710]" : "bg-[#F3EEFA]"
+                isDark ? "bg-[#080808]" : "bg-[#F0F0F0]"
               }`} 
             />
 
@@ -101,7 +101,7 @@ export default function FolderTabCard({
               }}
               className="absolute -top-[35%] -left-[35%] w-[170%] h-[170%] pointer-events-none"
             >
-              {/* Blob 1: Strong Brand Lilac (#9C8EB8 / #C1B4D8) */}
+              {/* Blob 1: Strong Brand Lilac (#9C8EB8 / #B9B9B9) */}
               <motion.div
                 animate={{
                   x: [-55, 50, -35, -55],
@@ -117,8 +117,8 @@ export default function FolderTabCard({
                 className="absolute top-[20%] left-[15%] w-[68%] h-[68%] blur-[22px]"
                 style={{
                   background: isDark
-                    ? "radial-gradient(circle, #C1B4D8 0%, #9C8EB8 45%, #6A5688 80%, rgba(106,86,136,0) 100%)"
-                    : "radial-gradient(circle, #C1B4D8 0%, #D4CBE5 50%, #A895C2 85%, rgba(168,149,194,0) 100%)",
+                    ? "radial-gradient(circle, #B9B9B9 0%, #9C8EB8 45%, #6A5688 80%, rgba(106,86,136,0) 100%)"
+                    : "radial-gradient(circle, #B9B9B9 0%, #CFCFCF 50%, #A895C2 85%, rgba(168,149,194,0) 100%)",
                 }}
               />
 
@@ -138,8 +138,8 @@ export default function FolderTabCard({
                 className="absolute top-[24%] left-[22%] w-[58%] h-[58%] blur-[16px]"
                 style={{
                   background: isDark
-                    ? "radial-gradient(circle, #FFFFFF 0%, #E4DDF0 35%, #D4CBE5 68%, rgba(212,203,229,0) 90%)"
-                    : "radial-gradient(circle, #FFFFFF 0%, #FBFAFE 40%, #D4CBE5 75%, rgba(212,203,229,0) 95%)",
+                    ? "radial-gradient(circle, #FFFFFF 0%, #E0E0E0 35%, #CFCFCF 68%, rgba(212,203,229,0) 90%)"
+                    : "radial-gradient(circle, #FFFFFF 0%, #FBFAFE 40%, #CFCFCF 75%, rgba(212,203,229,0) 95%)",
                 }}
               />
 
@@ -155,7 +155,7 @@ export default function FolderTabCard({
                 style={{
                   background: isDark
                     ? "radial-gradient(circle, #7DD3FC 0%, #818CF8 35%, #9C8EB8 65%, rgba(156,142,184,0) 90%)"
-                    : "radial-gradient(circle, #BAE6FD 0%, #C7D2FE 40%, #D4CBE5 75%, rgba(212,203,229,0) 95%)",
+                    : "radial-gradient(circle, #BAE6FD 0%, #C7D2FE 40%, #CFCFCF 75%, rgba(212,203,229,0) 95%)",
                 }}
               />
 
@@ -170,8 +170,8 @@ export default function FolderTabCard({
                 className="absolute top-[8%] left-[8%] w-[52%] h-[52%] blur-[20px] opacity-80"
                 style={{
                   background: isDark
-                    ? "radial-gradient(circle, #FBA27A 0%, #E4DDF0 45%, rgba(228,221,240,0) 80%)"
-                    : "radial-gradient(circle, #FCD5C2 0%, #EEEAF7 50%, rgba(238,234,247,0) 80%)",
+                    ? "radial-gradient(circle, #FBA27A 0%, #E0E0E0 45%, rgba(228,221,240,0) 80%)"
+                    : "radial-gradient(circle, #FCD5C2 0%, #ECECEC 50%, rgba(238,234,247,0) 80%)",
                 }}
               />
             </motion.div>
@@ -227,7 +227,7 @@ export default function FolderTabCard({
                      L 28 240
                      A 28 28 0 0 1 0 212
                      Z"
-                  fill={isDark ? "#14131A" : "#FFFFFF"}
+                  fill={isDark ? "#141414" : "#FFFFFF"}
                   stroke={isDark ? "rgba(255,255,255,0.09)" : "rgba(0,0,0,0.06)"}
                   strokeWidth="1"
                 />

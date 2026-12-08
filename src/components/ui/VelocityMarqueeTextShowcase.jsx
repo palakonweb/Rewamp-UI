@@ -86,10 +86,10 @@ export default function VelocityMarqueeTextShowcase() {
                 onMouseLeave={handleMouseUp}
             >
                 <div className="w-full flex flex-col gap-4">
-                    <div className="text-neutral-900 dark:text-[#E4DDF0]">
+                    <div className="text-neutral-900 dark:text-[#E0E0E0]">
                         <ParallaxText baseVelocity={-2} isDragging={isDragging} dragDelta={dragDelta}>Creative Velocity</ParallaxText>
                     </div>
-                    <div className="text-[#7A6B94] dark:text-[#C1B4D8]">
+                    <div className="text-[#7A6B94] dark:text-[#B9B9B9]">
                         <ParallaxText baseVelocity={2} isDragging={isDragging} dragDelta={dragDelta}>Limitless Momentum</ParallaxText>
                     </div>
                 </div>

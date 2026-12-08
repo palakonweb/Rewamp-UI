@@ -65,7 +65,7 @@ export default function GlassOrbToggle({
         whileHover={{ scale: 1.015 }}
         whileTap={{ scale: 0.985 }}
         animate={{
-          backgroundColor: isLight ? '#56565E' : '#18181B',
+          backgroundColor: isLight ? '#575757' : '#18181B',
           borderColor: isLight ? 'rgba(255, 255, 255, 0.22)' : 'rgba(255, 255, 255, 0.08)',
           boxShadow: isLight
             ? 'inset 0 3px 8px rgba(0,0,0,0.35), inset 0 -1px 2px rgba(255,255,255,0.2), 0 16px 36px -10px rgba(0,0,0,0.5)'

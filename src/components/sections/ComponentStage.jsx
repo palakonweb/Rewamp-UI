@@ -508,7 +508,7 @@ function CardLiquidGlow() {
         <span className="text-[10px] font-mono text-[#737373]">Shader Mesh</span>
       </div>
 
-      <div className="relative my-auto h-24 rounded-2xl bg-[#0A0910] overflow-hidden flex items-center justify-center border border-white/5">
+      <div className="relative my-auto h-24 rounded-2xl bg-[#0A0A0A] overflow-hidden flex items-center justify-center border border-white/5">
         <motion.div
           animate={{
             scale: [1, 1.35, 0.9, 1],

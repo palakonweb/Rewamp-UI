@@ -168,7 +168,7 @@ export default function ArchCardCarousel({
             bottom: \`-\${effRadius * 2 - (effCardHeight + 85)}px\`,
             left: '50%',
             transform: 'translateX(-50%)',
-            background: 'radial-gradient(circle at 50% 0%, #FFFFFF 0%, #F5F3ED 42%, #E7E3D8 100%)',
+            background: 'radial-gradient(circle at 50% 0%, #FFFFFF 0%, #F3F3F3 42%, #E3E3E3 100%)',
             border: '1px solid rgba(0, 0, 0, 0.07)',
             boxShadow: '0 -20px 50px -15px rgba(0, 0, 0, 0.06), inset 0 2px 4px rgba(255, 255, 255, 0.9)',
           }}

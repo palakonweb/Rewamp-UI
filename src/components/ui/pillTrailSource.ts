@@ -35,7 +35,7 @@ const DEFAULT_COLORS = [
   '#F5D230', '#B80075', '#06B6D4', '#4C1D95',
 ];
 
-const LIGHT_COLORS = new Set(['#D6F52A', '#C8B6FF', '#F5D230', '#CCFF00', '#FACC15', '#DDD6FE']);
+const LIGHT_COLORS = new Set(['#D6F52A', '#C8B6FF', '#F5D230', '#CCFF00', '#FACC15', '#DADADA']);
 
 interface NodePos {
   x: number;

@@ -31,7 +31,7 @@ function TypewriterEffect({ text, speed = 50, className, style }) {
   return (
     <span className={className} style={style}>
       {displayed}
-      <span className="text-[#9C8EB8] dark:text-[#D4CBE5]" style={{ opacity: showCursor ? 1 : 0, transition: 'opacity 0.1s' }}>|</span>
+      <span className="text-[#9C8EB8] dark:text-[#CFCFCF]" style={{ opacity: showCursor ? 1 : 0, transition: 'opacity 0.1s' }}>|</span>
     </span>
   );
 }
@@ -47,7 +47,7 @@ export default function TypewriterTextShowcase() {
         onClick={() => setKey(k => k + 1)}
         className="text-center max-w-xl cursor-pointer select-none group"
       >
-        <div key={key} className="text-[32px] sm:text-[44px] font-bold leading-tight tracking-tight text-neutral-900 dark:text-[#f0ede8] transition-transform duration-200 group-hover:scale-[1.01]">
+        <div key={key} className="text-[32px] sm:text-[44px] font-bold leading-tight tracking-tight text-neutral-900 dark:text-[#EDEDED] transition-transform duration-200 group-hover:scale-[1.01]">
           <TypewriterEffect text="Building the future of design." speed={65} />
         </div>
       </div>

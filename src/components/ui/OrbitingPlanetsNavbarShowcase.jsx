@@ -40,7 +40,7 @@ export default function OrbitingPlanetsNavbarShowcase() {
                     <motion.div 
                         animate={{ scale: isHovered ? 0.82 : 1, x: isHovered ? -150 : 0 }}
                         transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                        className="absolute w-16 h-16 rounded-full bg-gradient-to-tr from-[#9C8EB8] to-[#D4CBE5] shadow-[0_0_20px_rgba(193,180,216,0.4)] flex items-center justify-center z-30 cursor-pointer"
+                        className="absolute w-16 h-16 rounded-full bg-gradient-to-tr from-[#9C8EB8] to-[#CFCFCF] shadow-[0_0_20px_rgba(193,180,216,0.4)] flex items-center justify-center z-30 cursor-pointer"
                     >
                         <Sun size={28} className="text-white" />
                     </motion.div>
@@ -48,7 +48,7 @@ export default function OrbitingPlanetsNavbarShowcase() {
                     {/* Orbit Ring */}
                     <motion.div
                         animate={{ opacity: isHovered ? 0 : 0.25, scale: isHovered ? 0.5 : 1 }}
-                        className="absolute w-[190px] h-[190px] rounded-full border border-[#C1B4D8]/50 border-dashed pointer-events-none"
+                        className="absolute w-[190px] h-[190px] rounded-full border border-[#B9B9B9]/50 border-dashed pointer-events-none"
                     />
 
                     {/* The Planets (Nav Items) Wrapper */}
@@ -80,10 +80,10 @@ export default function OrbitingPlanetsNavbarShowcase() {
                                     }}
                                     transition={{ type: "spring", stiffness: 420, damping: 30, mass: 0.5 }}
                                     whileHover={{ scale: 1.15 }}
-                                    className="absolute w-13 h-13 rounded-full bg-white dark:bg-[#1E1B28] shadow-[0_4px_16px_rgba(0,0,0,0.1)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.6)] border border-black/[0.08] dark:border-white/12 flex items-center justify-center pointer-events-auto z-20 cursor-pointer"
+                                    className="absolute w-13 h-13 rounded-full bg-white dark:bg-[#1D1D1D] shadow-[0_4px_16px_rgba(0,0,0,0.1)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.6)] border border-black/[0.08] dark:border-white/12 flex items-center justify-center pointer-events-auto z-20 cursor-pointer"
                                     style={{ width: 50, height: 50 }}
                                 >
-                                    <Icon size={20} strokeWidth={2.2} className="text-[#5B4B7A] dark:text-[#D4CBE5]" />
+                                    <Icon size={20} strokeWidth={2.2} className="text-[#5B4B7A] dark:text-[#CFCFCF]" />
                                 </motion.button>
                             );
                         })}

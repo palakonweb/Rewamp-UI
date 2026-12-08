@@ -62,8 +62,8 @@ export default function NeumorphicDownloadButtonShowcase() {
   };
 
   const iconColor = phase === 'idle' 
-    ? (isDark ? '#8A8494' : '#9aa0a6') 
-    : lerpColor(isDark ? '#8A8494' : '#9aa0a6', '#D4CBE5', Math.min(1, progress * 1.3));
+    ? (isDark ? '#868686' : '#9F9F9F') 
+    : lerpColor(isDark ? '#868686' : '#9F9F9F', '#CFCFCF', Math.min(1, progress * 1.3));
   const offset = CIRC * (1 - progress);
 
   return (
@@ -73,7 +73,7 @@ export default function NeumorphicDownloadButtonShowcase() {
           onClick={startDownload}
           className="relative flex items-center gap-3 pl-1.5 pr-7 py-1.5 rounded-full select-none transition-all cursor-pointer"
           style={{
-            background: isDark ? '#181520' : '#F1F1F1',
+            background: isDark ? '#161616' : '#F1F1F1',
             border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.04)',
             boxShadow: isDark
               ? '8px 8px 20px rgba(0,0,0,0.65), -6px -6px 18px rgba(255,255,255,0.04), inset 0 1px 1px rgba(255,255,255,0.08)'
@@ -97,7 +97,7 @@ export default function NeumorphicDownloadButtonShowcase() {
                   cx={RING_BOX / 2}
                   cy={RING_BOX / 2}
                   r={RING_R}
-                  stroke={isDark ? '#D4CBE5' : '#D4CBE5'}
+                  stroke={isDark ? '#CFCFCF' : '#CFCFCF'}
                   strokeWidth={STROKE}
                   fill="none"
                   strokeLinecap="round"
@@ -112,7 +112,7 @@ export default function NeumorphicDownloadButtonShowcase() {
               style={{
                 width: DISC,
                 height: DISC,
-                background: isDark ? '#181520' : '#F1F1F1',
+                background: isDark ? '#161616' : '#F1F1F1',
                 boxShadow: isDark
                   ? 'inset 2px 2px 5px rgba(0,0,0,0.65), inset -2px -2px 5px rgba(255,255,255,0.05)'
                   : 'inset 2px 2px 4px rgba(0,0,0,0.06), inset -2px -2px 4px rgba(255,255,255,0.8)',
@@ -125,7 +125,7 @@ export default function NeumorphicDownloadButtonShowcase() {
                   </motion.span>
                 ) : (
                   <motion.span key="done" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: [0.6, 1.2, 1] }} transition={{ duration: 0.35 }}>
-                    <Check size={18} strokeWidth={2.2} className="text-[#D4CBE5]" />
+                    <Check size={18} strokeWidth={2.2} className="text-[#CFCFCF]" />
                   </motion.span>
                 )}
               </AnimatePresence>

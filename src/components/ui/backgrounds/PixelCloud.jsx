@@ -179,7 +179,7 @@ function hexToVector3(hex) {
 }
 
 export default function PixelCloud({
-  cloudColor = '#fbf8f2',
+  cloudColor = '#F8F8F8',
   skyTopColor = '#3876ba',
   skyBottomColor = '#8cbfe8',
   speed = 1,

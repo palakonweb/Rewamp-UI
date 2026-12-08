@@ -194,7 +194,7 @@ export default function SilkWaves({
   speed = 0.45,
   scale = 1.0,
   intensity = 1.0,
-  shadowColor = '#080314',
+  shadowColor = '#050505',
   violetColor = '#461CEB',
   highlightColor = '#B2CEF5',
   ambientColor = '#2F6A82',

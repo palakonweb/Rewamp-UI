@@ -168,7 +168,7 @@ export function KineticReelText({
                     className={`font-sans tracking-[-0.025em] whitespace-nowrap antialiased leading-none text-left ${
                       isCenter
                         ? isDark
-                          ? 'text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-[#D4CBE5]'
+                          ? 'text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-[#CFCFCF]'
                           : 'text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-[#6D5896]'
                         : isDark
                         ? 'text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-medium text-neutral-400'

@@ -100,7 +100,7 @@ export default function SineRibbonsShowcase() {
                 colorStart: 'rgba(74, 119, 214, 0.45)', // lilac-600 (#4A77D6)
                 colorMid: 'rgba(29, 86, 207, 0.30)',   // lilac-500 (#1D56CF)
                 colorEnd: 'rgba(107, 79, 148, 0.08)',   // deep plum (#6B4F94)
-                edgeColor: 'rgba(246, 244, 251, 0.92)',  // lilac-200 (#D0D8EB)
+                edgeColor: 'rgba(246, 244, 251, 0.92)',  // lilac-200 (#D8D8D8)
                 lineWidth: 1.7,
             },
             {
@@ -114,7 +114,7 @@ export default function SineRibbonsShowcase() {
                     { freq: 0.009, amp: 16, speed: -0.02 },
                     { freq: 0.016, amp: 6, speed: 0.028 },
                 ],
-                colorStart: 'rgba(246, 244, 251, 0.40)', // lilac-200 (#D0D8EB)
+                colorStart: 'rgba(246, 244, 251, 0.40)', // lilac-200 (#D8D8D8)
                 colorMid: 'rgba(118, 151, 221, 0.28)',   // lilac-400 (#7697DD)
                 colorEnd: 'rgba(74, 119, 214, 0.08)',  // lilac-600 (#4A77D6)
                 edgeColor: 'rgba(255, 255, 255, 0.90)',  // pure specular white
@@ -182,8 +182,8 @@ export default function SineRibbonsShowcase() {
 
             // Deep brand obsidian background with subtle lilac ambient glow
             const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.45, 10, w * 0.5, h * 0.5, Math.max(w, h));
-            bgGrad.addColorStop(0, '#0E0C16');
-            bgGrad.addColorStop(0.5, '#08070E');
+            bgGrad.addColorStop(0, '#0D0D0D');
+            bgGrad.addColorStop(0.5, '#080808');
             bgGrad.addColorStop(1, '#040307');
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, w, h);
@@ -279,7 +279,7 @@ export default function SineRibbonsShowcase() {
 
     return (
         <div ref={containerRef} className="w-full h-full flex flex-col gap-6 max-w-4xl mx-auto select-none">
-            <div className="relative w-full flex-1 min-h-0 rounded-[24px] overflow-hidden border border-black/5 dark:border-white/10 bg-[#090810] shadow-2xl flex items-center justify-center p-8 group">
+            <div className="relative w-full flex-1 min-h-0 rounded-[24px] overflow-hidden border border-black/5 dark:border-white/10 bg-[#090909] shadow-2xl flex items-center justify-center p-8 group">
                 <canvas ref={canvasRef} className="absolute inset-0 z-0 w-full h-full cursor-crosshair" />
                 
                 <BackgroundHeroOverlay />

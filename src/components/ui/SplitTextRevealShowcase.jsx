@@ -39,7 +39,7 @@ export default function SplitTextRevealShowcase() {
               variants={charVariants} 
               initial="hidden" 
               animate="visible"
-              className="text-[52px] sm:text-[80px] font-extrabold tracking-tight leading-none inline-block text-neutral-900 dark:text-[#E4DDF0]"
+              className="text-[52px] sm:text-[80px] font-extrabold tracking-tight leading-none inline-block text-neutral-900 dark:text-[#E0E0E0]"
               style={{ display: 'inline-block', whiteSpace: 'pre' }}
             >
               {char === ' ' ? '\u00A0' : char}

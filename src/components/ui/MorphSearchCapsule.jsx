@@ -78,7 +78,7 @@ export function MorphSearchCapsule({
 
   const theme = {
     capsule: isDark
-      ? 'bg-[#1E1B24] border-white/12 text-white'
+      ? 'bg-[#1C1C1C] border-white/12 text-white'
       : 'bg-white border-black/[0.08] text-[#18181B]',
     shadow: isDark
       ? '0 14px 34px -6px rgba(0,0,0,0.65), 0 4px 14px rgba(0,0,0,0.35)'

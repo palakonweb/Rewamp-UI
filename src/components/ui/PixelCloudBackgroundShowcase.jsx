@@ -22,7 +22,7 @@ export default function PixelCloudBackgroundShowcase() {
             <div className="relative w-full flex-1 min-h-0 rounded-[24px] overflow-hidden border border-black/5 dark:border-white/10 bg-[#3876ba] shadow-2xl">
                 <div className="absolute inset-0 z-0">
                     <PixelCloud
-                        cloudColor="#fbf8f2"
+                        cloudColor="#F8F8F8"
                         skyTopColor="#3876ba"
                         skyBottomColor="#8cbfe8"
                         speed={1}

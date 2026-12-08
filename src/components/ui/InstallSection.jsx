@@ -131,8 +131,8 @@ function SlidingPillTabs({ options, value, onChange, theme, size = 'md' }) {
 function CodeBlock({ lines, theme, copyText }) {
   const isLight = theme === 'light';
   return (
-    <div className={`rounded-[26px] p-2 pb-0 shadow-sm ${isLight ? 'bg-neutral-200' : 'bg-[#0D0B12]'}`}>
-      <div className={`rounded-2xl px-4 py-3 overflow-x-auto no-scrollbar ${isLight ? 'bg-white' : 'bg-[#1A1720]'}`}>
+    <div className={`rounded-[26px] p-2 pb-0 shadow-sm ${isLight ? 'bg-neutral-200' : 'bg-[#0C0C0C]'}`}>
+      <div className={`rounded-2xl px-4 py-3 overflow-x-auto no-scrollbar ${isLight ? 'bg-white' : 'bg-[#181818]'}`}>
         <pre className="text-[12.5px] leading-[1.8]" style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}>
           {lines.map((line, i) => (
             <div key={i} className="flex">

@@ -38,8 +38,8 @@ export default function GlowButtonShowcase() {
                     <motion.button 
                         className="relative z-10 flex items-center gap-3 bg-gradient-to-b from-[#e78c71] to-[#ba5f4b] border border-[#f0ab97] px-8 py-4 rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),_0_2px_10px_rgba(0,0,0,0.5)]"
                     >
-                        <Sparkles className="w-5 h-5 text-[#3a1c14]" fill="currentColor" />
-                        <span className="text-[#3a1c14] text-[18px] font-bold tracking-wide">Generate</span>
+                        <Sparkles className="w-5 h-5 text-[#222222]" fill="currentColor" />
+                        <span className="text-[#222222] text-[18px] font-bold tracking-wide">Generate</span>
                         
                         {/* Shimmer effect */}
                         <div className="absolute inset-0 rounded-full overflow-hidden pointer-events-none">

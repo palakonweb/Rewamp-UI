@@ -6,8 +6,8 @@ import React, { useEffect, useRef } from 'react';
  * E:\Conjure-UI\public\Recording 2026-09-16 211818.mp4
  * 
  * Works seamlessly in both Light and Dark modes:
- * - Light Mode: Canvas #EAEAEA, with lavender dots (#9C8EB8, #C1B4D8) morphing into luminous white clouds.
- * - Dark Mode: Canvas #141218, with deep purple-slate dots morphing into radiant brand lavender (#D4CBE5, #F0EBFA) clouds.
+ * - Light Mode: Canvas #EAEAEA, with lavender dots (#9C8EB8, #B9B9B9) morphing into luminous white clouds.
+ * - Dark Mode: Canvas #141218, with deep purple-slate dots morphing into radiant brand lavender (#CFCFCF, #EDEDED) clouds.
  */
 export default function HalftonePixelBackground({ theme = 'dark', className = '' }) {
   const canvasRef = useRef(null);
@@ -116,10 +116,10 @@ export default function HalftonePixelBackground({ theme = 'dark', className = ''
               // Deep lavender mist
               ctx.fillStyle = `rgba(156, 142, 184, ${0.2 + t * 0.6})`;
             } else if (t < 0.8) {
-              // Brand lavender #D4CBE5
+              // Brand lavender #CFCFCF
               ctx.fillStyle = `rgba(212, 203, 229, ${0.5 + (t - 0.45) * 1.2})`;
             } else {
-              // Radiant core highlight #F5F1FC
+              // Radiant core highlight #F3F3F3
               ctx.fillStyle = `rgba(245, 241, 252, ${0.85 + (t - 0.8) * 0.75})`;
             }
           } else {

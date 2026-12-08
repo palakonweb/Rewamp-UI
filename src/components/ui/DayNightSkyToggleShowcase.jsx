@@ -55,7 +55,7 @@ export default function DayNightSkyToggleShowcase() {
                 >
                     {/* Sky Background: Night Layer */}
                     <div 
-                        className="absolute inset-0 bg-gradient-to-b from-[#0a1330] to-[#131c42]"
+                        className="absolute inset-0 bg-gradient-to-b from-[#131313] to-[#131c42]"
                     />
 
                     {/* Sky Background: Day Layer (Crossfades smoothly over night layer) */}
@@ -122,7 +122,7 @@ export default function DayNightSkyToggleShowcase() {
                         }}
                         transition={{ duration: 0.6, ease: 'easeInOut' }}
                     >
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" className="text-[#f4f1e6] drop-shadow-[0_0_8px_rgba(244,241,230,0.6)]">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" className="text-[#F1F1F1] drop-shadow-[0_0_8px_rgba(244,241,230,0.6)]">
                             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" />
                         </svg>
                     </motion.div>
@@ -162,7 +162,7 @@ export default function DayNightSkyToggleShowcase() {
                         transition={{ type: 'spring', stiffness: 220, damping: 22, mass: 0.8 }}
                         style={{
                             left: 0,
-                            background: 'radial-gradient(circle at 35% 30%, #ffffff, #eef3fb 60%, #d8e4f4)',
+                            background: 'radial-gradient(circle at 35% 30%, #ffffff, #F3F3F3 60%, #E3E3E3)',
                         }}
                     />
                 </motion.button>

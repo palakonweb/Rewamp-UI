@@ -201,7 +201,7 @@ export default function MessageInputBarShowcase() {
                             transition={{ duration: 2.2, repeat: Infinity, ease: 'linear', repeatDelay: 0.6 }}
                             className="absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/50 to-transparent skew-x-[20deg] pointer-events-none"
                         />
-                        <ArrowUp size={20} strokeWidth={2.4} className="relative" style={{ color: '#2C2420' }} />
+                        <ArrowUp size={20} strokeWidth={2.4} className="relative" style={{ color: '#252525' }} />
                     </motion.button>
                 </div>
             </div>

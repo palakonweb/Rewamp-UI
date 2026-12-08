@@ -80,7 +80,7 @@ export default function FrostedGlassTabBarShowcase() {
                 className="absolute inset-0"
                 style={{
                     background:
-                        'radial-gradient(120% 110% at 88% 8%, #1aa0bd 0%, #0d6179 22%, #073846 45%, #031c25 70%, #01090d 100%)',
+                        'radial-gradient(120% 110% at 88% 8%, #1aa0bd 0%, #0d6179 22%, #073846 45%, #171717 70%, #080808 100%)',
                 }}
             />
             <div

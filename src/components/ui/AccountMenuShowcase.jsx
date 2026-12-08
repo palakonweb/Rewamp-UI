@@ -149,7 +149,7 @@ export default function AccountMenuShowcase() {
                                     {item.badge && (
                                         <span
                                             className="relative rounded-md px-2 py-0.5 text-[11px] font-semibold"
-                                            style={{ backgroundColor: 'var(--brand-strong)', color: '#2C2420' }}
+                                            style={{ backgroundColor: 'var(--brand-strong)', color: '#252525' }}
                                         >
                                             {item.badge}
                                         </span>

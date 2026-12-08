@@ -52,7 +52,7 @@ export default function CosmicSparkleToggleShowcase() {
                 {/* THE TOGGLE WRAPPER */}
                 <div 
                     onClick={handleToggle}
-                    className="relative w-[240px] h-[80px] rounded-full bg-[#11162b] shadow-[inset_0_4px_16px_rgba(0,0,0,0.8),_0_0_0_2px_rgba(255,255,255,0.05)] cursor-pointer flex items-center p-2 select-none"
+                    className="relative w-[240px] h-[80px] rounded-full bg-[#161616] shadow-[inset_0_4px_16px_rgba(0,0,0,0.8),_0_0_0_2px_rgba(255,255,255,0.05)] cursor-pointer flex items-center p-2 select-none"
                 >
                     {/* Stars Explosion Layer */}
                     <div className="absolute inset-0 pointer-events-none overflow-visible">

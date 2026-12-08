@@ -53,7 +53,7 @@ export default function CharacterScrambleTextShowcase() {
         onClick={() => setKey(k => k + 1)}
         className="text-center relative z-10 cursor-pointer select-none group"
       >
-        <h2 className="text-[34px] sm:text-[50px] font-bold tracking-tight leading-none font-mono text-neutral-900 dark:text-[#E4DDF0] transition-transform duration-200 group-hover:scale-[1.01]">
+        <h2 className="text-[34px] sm:text-[50px] font-bold tracking-tight leading-none font-mono text-neutral-900 dark:text-[#E0E0E0] transition-transform duration-200 group-hover:scale-[1.01]">
           <ScrambleText text="PURRFORM DESIGN" trigger={key} />
         </h2>
       </div>

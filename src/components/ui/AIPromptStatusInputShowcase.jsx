@@ -200,7 +200,7 @@ function EffortSlider({ level, onChange }) {
         <div
             ref={trackRef}
             className="relative h-9 rounded-full overflow-hidden select-none"
-            style={{ background: 'linear-gradient(135deg, #FDFCFF 0%, #E6DCFB 55%, #C7AFF2 100%)' }}
+            style={{ background: 'linear-gradient(135deg, #FDFCFF 0%, #E0E0E0 55%, #C7AFF2 100%)' }}
         >
             <span className="absolute left-2.5 top-1/2 -translate-y-1/2 h-1 w-1 rounded-full bg-black/10" />
             <span className="absolute right-2.5 top-1/2 -translate-y-1/2 h-1 w-1 rounded-full bg-black/10" />

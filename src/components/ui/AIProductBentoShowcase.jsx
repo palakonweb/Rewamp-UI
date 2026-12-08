@@ -4,7 +4,7 @@ import { Copy, Check, ArrowUpRight, Sparkles, Zap, BarChart3 } from 'lucide-reac
 
 /*
  * AI Copilot Bento - Dark violet neural network grid
- * Palette: slate #0f1117, soft violet #8b7ec8, warm white #f0ede8
+ * Palette: slate #111111, soft violet #8b7ec8, warm white #EDEDED
  */
 
 const promptContent = `Dark themed AI product bento grid with animated SVG neural network, soft violet accents, interconnected nodes pulsing gently, prompt engine tile with typewriter cursor, latency stat with progress bar, muted palette, buttery smooth animations, premium SaaS UI`;
@@ -51,7 +51,7 @@ function NeuralNetwork() {
       {nodes.map((n, i) => (
         <motion.circle
           key={i} cx={n.x} cy={n.y} r="2.5"
-          fill="#0f1117"
+          fill="#111111"
           stroke="#8b7ec8"
           strokeWidth="0.8"
           initial={{ scale: 0, opacity: 0 }}
@@ -114,7 +114,7 @@ function Tile({ children, className, custom = 0, bg }) {
       whileHover={{ y: -3, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } }}
       className={`relative overflow-hidden rounded-[16px] p-5 flex flex-col ${className}`}
       style={{
-        background: bg || '#161620',
+        background: bg || '#171717',
         border: '1px solid rgba(139,126,200,0.08)',
         boxShadow: '0 4px 24px rgba(0,0,0,0.3)',
       }}
@@ -131,7 +131,7 @@ export default function AIProductBentoShowcase() {
   return (
     <div className="w-full flex flex-col gap-6 max-w-4xl mx-auto px-1 sm:px-0">
       <div className="relative w-full rounded-[24px] overflow-hidden border border-white/[0.04] p-4 sm:p-8"
-        style={{ background: '#0f1117', minHeight: 480 }}>
+        style={{ background: '#111111', minHeight: 480 }}>
 
         {/* Ambient glow */}
         <div className="absolute inset-0 pointer-events-none"
@@ -141,7 +141,7 @@ export default function AIProductBentoShowcase() {
 
           {/* ── Hero: Neural Network (2col × 2row) ── */}
           <Tile className="md:col-span-2 md:row-span-2 justify-between" custom={0}
-            bg="linear-gradient(150deg, #1a1630 0%, #0f1117 100%)">
+            bg="linear-gradient(150deg, #191919 0%, #111111 100%)">
 
             <div className="flex items-start justify-between mb-2">
               <div>
@@ -149,7 +149,7 @@ export default function AIProductBentoShowcase() {
                   style={{ background: 'rgba(139,126,200,0.12)', color: '#b8a9d4', border: '1px solid rgba(139,126,200,0.2)' }}>
                   <Sparkles size={9} /> AI-Powered
                 </div>
-                <h2 className="text-[26px] sm:text-[30px] font-bold leading-[1.1] tracking-tight" style={{ color: '#f0ede8' }}>
+                <h2 className="text-[26px] sm:text-[30px] font-bold leading-[1.1] tracking-tight" style={{ color: '#EDEDED' }}>
                   Build smarter<br />products, faster.
                 </h2>
                 <p className="text-[12px] mt-3 leading-relaxed max-w-[280px]" style={{ color: 'rgba(240,237,232,0.35)' }}>
@@ -194,7 +194,7 @@ export default function AIProductBentoShowcase() {
                 Prompt Engine
               </span>
             </div>
-            <p className="font-semibold text-[14px] leading-snug" style={{ color: '#f0ede8' }}>
+            <p className="font-semibold text-[14px] leading-snug" style={{ color: '#EDEDED' }}>
               Generate any UI from a single sentence.
             </p>
             <div className="flex flex-col gap-1.5 mt-auto">
@@ -234,7 +234,7 @@ export default function AIProductBentoShowcase() {
             </div>
             <div className="flex items-end gap-3">
               <div>
-                <p className="font-bold text-[28px] leading-none" style={{ color: '#f0ede8' }}>
+                <p className="font-bold text-[28px] leading-none" style={{ color: '#EDEDED' }}>
                   <AnimatedCounter value="98.4" suffix="%" />
                 </p>
                 <p className="text-[10px] mt-1" style={{ color: 'rgba(240,237,232,0.3)' }}>Accuracy rate</p>
@@ -271,7 +271,7 @@ export default function AIProductBentoShowcase() {
               </span>
             </div>
             <div>
-              <p className="font-bold text-[32px] leading-none tracking-tight" style={{ color: '#f0ede8' }}>
+              <p className="font-bold text-[32px] leading-none tracking-tight" style={{ color: '#EDEDED' }}>
                 &lt;8ms
               </p>
               <p className="text-[10px] mt-1" style={{ color: 'rgba(126,200,164,0.6)' }}>
@@ -325,7 +325,7 @@ export default function AIProductBentoShowcase() {
                 Throughput
               </span>
             </div>
-            <p className="font-bold text-[26px] leading-none tracking-tight" style={{ color: '#f0ede8' }}>
+            <p className="font-bold text-[26px] leading-none tracking-tight" style={{ color: '#EDEDED' }}>
               4.2M<span className="text-[14px] font-normal" style={{ color: 'rgba(240,237,232,0.3)' }}>/min</span>
             </p>
             {/* Mini sparkline */}

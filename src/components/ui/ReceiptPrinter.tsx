@@ -86,7 +86,7 @@ export const DEMO_INVOICE: Invoice = {
 /*  1. Receipt artwork (2D canvas → paper texture)                     */
 /* ================================================================== */
 
-const PAPER = "#f4f1e9";
+const PAPER = "#F1F1F1";
 const INK = "#1b1b1c";
 const MONO = `"JetBrains Mono","IBM Plex Mono","SFMono-Regular",ui-monospace,Menlo,Consolas,monospace`;
 
@@ -193,7 +193,7 @@ function layoutReceipt(c: CanvasRenderingContext2D, inv: Invoice, W: number, cop
     row(it.label, money(it.amount, cur));
     if (it.note) {
       y += 13;
-      t(it.note, pad + 10, y, { size: 9.5, color: "#55534e" });
+      t(it.note, pad + 10, y, { size: 9.5, color: "#535353" });
     }
   }
   dashes();
@@ -221,7 +221,7 @@ function layoutReceipt(c: CanvasRenderingContext2D, inv: Invoice, W: number, cop
     const nw = c.measureText(name).width;
     c.font = `700 10.5px ${MONO}`;
     const lw = c.measureText(label).width + 8;
-    c.fillStyle = "#6d6b66";
+    c.fillStyle = "#6B6B6B";
     for (let x = pad + nw + 6; x < R - lw - 6; x += 5) c.fillRect(x, y + 3, 1.3, 1.3); // dot leaders
     if (m.paid) t(label, R - 4, y, { size: 10.5, bold: true, align: "right" });
     else tag(label, R, y);
@@ -410,7 +410,7 @@ function makeCloth(W: number, H: number, cols: number, rows: number, topY: numbe
 /*  3b. Confetti                                                       */
 /* ================================================================== */
 
-const CONFETTI_COLORS = ["#33c24d", "#1e2333", "#f5b93a", "#1D56CF", "#5b8def", "#4A77D6", "#f4f1e9"];
+const CONFETTI_COLORS = ["#33c24d", "#232323", "#f5b93a", "#1D56CF", "#5b8def", "#4A77D6", "#F1F1F1"];
 
 function burstConfetti(canvas: HTMLCanvasElement, originY: number) {
   const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -583,7 +583,7 @@ export function ReceiptPrinter({
           uTorn: { value: 0 },
           uAlpha: { value: 1 },
           uSize: { value: new THREE.Vector2(W, H) },
-          uBack: { value: new THREE.Color("#ece9e0") },
+          uBack: { value: new THREE.Color("#E9E9E9") },
         },
       });
       const mesh = new THREE.Mesh(geo, mat);
@@ -1121,6 +1121,6 @@ const CSS = `
 .ps-pay:hover{box-shadow:0 10px 26px rgba(29,86,207,.36)}
 .ps-pay:active{transform:scale(.98)}
 .ps-toast{position:fixed; left:50%; bottom:28px; transform:translate(-50%,10px); opacity:0; pointer-events:none; z-index:20;
-  background:#1e2333; color:#fff; font-size:12.5px; padding:8px 14px; border-radius:999px; transition:all .25s ease}
+  background:#232323; color:#fff; font-size:12.5px; padding:8px 14px; border-radius:999px; transition:all .25s ease}
 .ps-toast.is-on{opacity:1; transform:translate(-50%,0)}
 `;

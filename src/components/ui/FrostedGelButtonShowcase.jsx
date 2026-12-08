@@ -42,7 +42,7 @@ export default function FrostedGelButtonShowcase() {
                         // Site blue ramp (#1D56CF core -> --pink-400 -> --pink-100
                         // -> --pink-200), no white stop so the fill never bleaches
                         // out at the corners.
-                        background: 'radial-gradient(72% 95% at 45% 55%, #1D56CF 0%, #7697DD 36%, #FDF9F2 66%, #D0D8EB 100%)',
+                        background: 'radial-gradient(72% 95% at 45% 55%, #1D56CF 0%, #7697DD 36%, #F9F9F9 66%, #D8D8D8 100%)',
                         boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.4), inset 0 -6px 14px rgba(29, 86, 207,0.3)',
                     }}
                 >

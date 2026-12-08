@@ -42,7 +42,7 @@ export default function CircularRadialNavbarShowcase() {
                                     }}
                                     whileHover={{ scale: 1.15 }}
                                     whileTap={{ scale: 0.9 }}
-                                    className="absolute w-12 h-12 rounded-full bg-white dark:bg-[#1E1B28] shadow-[0_6px_20px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.6)] border border-black/[0.08] dark:border-white/12 flex items-center justify-center z-10 cursor-pointer"
+                                    className="absolute w-12 h-12 rounded-full bg-white dark:bg-[#1D1D1D] shadow-[0_6px_20px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.6)] border border-black/[0.08] dark:border-white/12 flex items-center justify-center z-10 cursor-pointer"
                                     title={item.label}
                                 >
                                     <Icon size={19} className="text-neutral-700 dark:text-neutral-200 hover:text-black dark:hover:text-white transition-colors" />

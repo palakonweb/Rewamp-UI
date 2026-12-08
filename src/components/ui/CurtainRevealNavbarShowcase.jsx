@@ -6,10 +6,10 @@ export default function CurtainRevealNavbarShowcase() {
     const [activeCurtain, setActiveCurtain] = useState(null);
 
     const links = [
-        { id: "home", label: "Home", color: "from-[#121016] to-[#2E283A]" },
+        { id: "home", label: "Home", color: "from-[#121016] to-[#2B2B2B]" },
         { id: "about", label: "About", color: "from-[#171717] to-[#404040]" },
-        { id: "projects", label: "Projects", color: "from-[#2A2433] to-[#5A4E6E]" },
-        { id: "contacts", label: "Contacts", color: "from-[#352D42] to-[#C1B4D8]" }
+        { id: "projects", label: "Projects", color: "from-[#262626] to-[#535353]" },
+        { id: "contacts", label: "Contacts", color: "from-[#303030] to-[#B9B9B9]" }
     ];
 
     return (
@@ -57,7 +57,7 @@ export default function CurtainRevealNavbarShowcase() {
                             {link.label}
                             <ChevronDown size={12} className={`transition-transform duration-300 ${activeCurtain === link.id ? 'rotate-180' : ''}`} />
                             <span
-                                className={`absolute -bottom-1 left-0 right-0 h-[2px] rounded-full bg-[#C1B4D8] origin-left transition-transform duration-300 ${
+                                className={`absolute -bottom-1 left-0 right-0 h-[2px] rounded-full bg-[#B9B9B9] origin-left transition-transform duration-300 ${
                                     activeCurtain === link.id ? 'scale-x-100' : 'scale-x-0'
                                 }`}
                             />

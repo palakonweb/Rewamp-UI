@@ -64,7 +64,7 @@ export default function ParticleMorphOrbShowcase() {
                                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                                 className="text-[15px] sm:text-[15.5px] font-sans font-medium tracking-normal select-none"
                                 style={{
-                                    backgroundImage: 'linear-gradient(90deg, #E4E4E7 0%, #A1A1AA 40%, #E4E4E7 80%)',
+                                    backgroundImage: 'linear-gradient(90deg, #E4E4E7 0%, #A2A2A2 40%, #E4E4E7 80%)',
                                     backgroundSize: '200% 100%',
                                     WebkitBackgroundClip: 'text',
                                     WebkitTextFillColor: 'transparent',

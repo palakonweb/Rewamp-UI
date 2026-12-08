@@ -55,7 +55,7 @@ const DEFAULT_COLORS = [
 ];
 
 // Light pills requiring dark typography
-const LIGHT_COLORS = new Set(['#1D56CF', '#7697DD', '#A3B8E4', '#4A77D6', '#D0D8EB', '#FFFFFF']);
+const LIGHT_COLORS = new Set(['#1D56CF', '#7697DD', '#A3B8E4', '#4A77D6', '#D8D8D8', '#FFFFFF']);
 
 interface NodePos {
   x: number;

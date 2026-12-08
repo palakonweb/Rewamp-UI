@@ -99,7 +99,7 @@ export default function FluidWaveNavbar({
       <div
         className={`relative w-[320px] sm:w-[360px] h-[70px] sm:h-[74px] rounded-[28px] flex items-center justify-between px-2 overflow-hidden border transition-colors duration-200 z-20 shrink-0 ${
           isDark
-            ? 'bg-[#1E1B28] border-white/12 shadow-[0_24px_50px_-12px_rgba(0,0,0,0.65)]'
+            ? 'bg-[#1D1D1D] border-white/12 shadow-[0_24px_50px_-12px_rgba(0,0,0,0.65)]'
             : 'bg-white border-black/[0.08] shadow-[0_20px_45px_-12px_rgba(0,0,0,0.14)]'
         }`}
       >
@@ -162,8 +162,8 @@ export default function FluidWaveNavbar({
                   scale: isActive ? 1.15 : 1,
                   y: isActive ? -5 : 0,
                   color: isDark
-                    ? isActive ? '#FFFFFF' : '#8A8494'
-                    : isActive ? '#18181B' : '#9CA3AF',
+                    ? isActive ? '#FFFFFF' : '#868686'
+                    : isActive ? '#18181B' : '#A2A2A2',
                 }}
                 transition={{
                   type: 'spring',
@@ -172,8 +172,8 @@ export default function FluidWaveNavbar({
                 }}
                 className={`relative z-20 flex items-center justify-center transition-colors ${
                   isDark
-                    ? 'text-[#8A8494] group-hover:text-white'
-                    : 'text-[#9CA3AF] group-hover:text-[#18181B]'
+                    ? 'text-[#868686] group-hover:text-white'
+                    : 'text-[#A2A2A2] group-hover:text-[#18181B]'
                 }`}
               >
                 {item.icon(isActive)}

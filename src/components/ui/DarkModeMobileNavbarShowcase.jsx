@@ -18,7 +18,7 @@ export default function DarkModeMobileNavbarShowcase() {
             {/* THE NAVBAR */}
             <div className="relative flex items-center justify-center">
                 <nav
-                    className="relative inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-[#181622] p-2 border border-black/[0.08] dark:border-white/12 shadow-[0_8px_24px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.6)] transition-colors duration-200"
+                    className="relative inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-[#171717] p-2 border border-black/[0.08] dark:border-white/12 shadow-[0_8px_24px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.6)] transition-colors duration-200"
                     onMouseLeave={() => setHovered(null)}
                 >
                     {navItems.map((item) => {
@@ -43,10 +43,10 @@ export default function DarkModeMobileNavbarShowcase() {
                                             animate={{ opacity: 1, y: 0, scale: 1 }}
                                             exit={{ opacity: 0, y: 6, scale: 0.85 }}
                                             transition={{ type: 'spring', stiffness: 500, damping: 28 }}
-                                            className="absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg px-3 py-1.5 text-[11px] font-medium shadow-[0_4px_16px_rgba(0,0,0,0.18)] pointer-events-none z-30 bg-white dark:bg-[#252030] text-zinc-900 dark:text-white ring-1 ring-black/5 dark:ring-white/10"
+                                            className="absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg px-3 py-1.5 text-[11px] font-medium shadow-[0_4px_16px_rgba(0,0,0,0.18)] pointer-events-none z-30 bg-white dark:bg-[#222222] text-zinc-900 dark:text-white ring-1 ring-black/5 dark:ring-white/10"
                                         >
                                             {item.label}
-                                            <span className="absolute left-1/2 top-full -translate-x-1/2 -mt-[3px] w-2 h-2 rotate-45 bg-white dark:bg-[#252030] ring-1 ring-black/5 dark:ring-white/10" />
+                                            <span className="absolute left-1/2 top-full -translate-x-1/2 -mt-[3px] w-2 h-2 rotate-45 bg-white dark:bg-[#222222] ring-1 ring-black/5 dark:ring-white/10" />
                                         </motion.span>
                                     )}
                                 </AnimatePresence>

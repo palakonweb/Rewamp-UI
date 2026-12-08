@@ -45,7 +45,7 @@ export default function MorphSearchCapsuleShowcase() {
           onClick={() => setOverrideMode('dark')}
           className={`flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer ${
             isDark
-              ? 'bg-[#221F2B] text-white shadow-xs'
+              ? 'bg-[#212121] text-white shadow-xs'
               : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
           }`}
         >

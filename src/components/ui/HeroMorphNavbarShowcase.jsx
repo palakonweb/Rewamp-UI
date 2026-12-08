@@ -6,7 +6,7 @@ export const heroMorphNavbarPrompt = `A responsive, dual-state morphing navigati
 - Top State (Full Header): Full-width navbar (max 1400px, 64px height) with brand logo, typography, clean desktop navigation links (Components, Bento, Live Demo, Docs), and tactile action button.
 - Scrolled State (Floating Dynamic Pill): Smoothly contracts using layout spring physics into a compact floating pill (max 500px, 48px height) with rounded-full geometry, frosted glass backdrop (backdrop-blur-2xl), icon tooltips, and compact chevron action button.
 - Mobile Support: Integrated responsive burger toggle with animated 3-bar icon and frosted slide-down menu sheet.
-- Dark and Light Mode: Supports both dark (#181622) and light (white) themes with subtle borders and elevation shadows.`;
+- Dark and Light Mode: Supports both dark (#171717) and light (white) themes with subtle borders and elevation shadows.`;
 
 export default function HeroMorphNavbarShowcase() {
   const [scrolled, setScrolled] = useState(false);
@@ -74,7 +74,7 @@ export default function HeroMorphNavbarShowcase() {
           onClick={() => scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' })}
           className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer ${
             !scrolled
-              ? 'bg-white dark:bg-[#1E1B28] text-neutral-900 dark:text-white shadow-xs font-semibold'
+              ? 'bg-white dark:bg-[#1D1D1D] text-neutral-900 dark:text-white shadow-xs font-semibold'
               : 'text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-white'
           }`}
         >
@@ -85,7 +85,7 @@ export default function HeroMorphNavbarShowcase() {
           onClick={() => scrollRef.current?.scrollTo({ top: 80, behavior: 'smooth' })}
           className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer ${
             scrolled
-              ? 'bg-white dark:bg-[#1E1B28] text-neutral-900 dark:text-white shadow-xs font-semibold'
+              ? 'bg-white dark:bg-[#1D1D1D] text-neutral-900 dark:text-white shadow-xs font-semibold'
               : 'text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-white'
           }`}
         >
@@ -118,10 +118,10 @@ export default function HeroMorphNavbarShowcase() {
           className={`relative flex items-center justify-between transition-colors duration-300 ${
             scrolled
               ? isDark
-                ? 'px-3 sm:px-4 h-12 rounded-full bg-[#181622]/90 backdrop-blur-2xl border border-white/12 shadow-[0_12px_36px_rgba(0,0,0,0.6)]'
+                ? 'px-3 sm:px-4 h-12 rounded-full bg-[#171717]/90 backdrop-blur-2xl border border-white/12 shadow-[0_12px_36px_rgba(0,0,0,0.6)]'
                 : 'px-3 sm:px-4 h-12 rounded-full bg-white/90 backdrop-blur-2xl border border-black/10 shadow-[0_12px_36px_rgba(0,0,0,0.12)]'
               : isDark
-                ? 'px-4 sm:px-8 h-16 w-full max-w-[640px] rounded-2xl bg-[#181622] border border-white/10 shadow-lg'
+                ? 'px-4 sm:px-8 h-16 w-full max-w-[640px] rounded-2xl bg-[#171717] border border-white/10 shadow-lg'
                 : 'px-4 sm:px-8 h-16 w-full max-w-[640px] rounded-2xl bg-white border border-black/8 shadow-md'
           }`}
           style={{
@@ -186,7 +186,7 @@ export default function HeroMorphNavbarShowcase() {
                       {isActive && (
                         <motion.div
                           layoutId="hero-nav-active-pill"
-                          className="absolute -bottom-1 left-2 right-2 h-0.5 bg-[#D4CBE5] dark:bg-[#D4CBE5] rounded-full"
+                          className="absolute -bottom-1 left-2 right-2 h-0.5 bg-[#CFCFCF] dark:bg-[#CFCFCF] rounded-full"
                           transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                         />
                       )}
@@ -214,8 +214,8 @@ export default function HeroMorphNavbarShowcase() {
               onClick={() => setScrolled(prev => !prev)}
               className={`flex items-center justify-center font-semibold transition-all duration-300 cursor-pointer ${
                 scrolled
-                  ? 'w-8 h-8 rounded-full bg-[#D4CBE5] text-neutral-900 shadow-sm hover:scale-105'
-                  : 'text-xs px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-[#D4CBE5] text-neutral-900 shadow-xs hover:bg-[#C1B4D8]'
+                  ? 'w-8 h-8 rounded-full bg-[#CFCFCF] text-neutral-900 shadow-sm hover:scale-105'
+                  : 'text-xs px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-[#CFCFCF] text-neutral-900 shadow-xs hover:bg-[#B9B9B9]'
               }`}
             >
               {scrolled ? (
@@ -230,7 +230,7 @@ export default function HeroMorphNavbarShowcase() {
           {scrolled && isNarrow && (
             <button
               onClick={() => setScrolled(prev => !prev)}
-              className="flex items-center justify-center w-8 h-8 rounded-full bg-[#D4CBE5] text-neutral-900 shadow-sm hover:scale-105 font-semibold transition-all duration-300 cursor-pointer"
+              className="flex items-center justify-center w-8 h-8 rounded-full bg-[#CFCFCF] text-neutral-900 shadow-sm hover:scale-105 font-semibold transition-all duration-300 cursor-pointer"
             >
               <ChevronRight size={16} strokeWidth={2.4} />
             </button>
@@ -246,7 +246,7 @@ export default function HeroMorphNavbarShowcase() {
                 transition={{ duration: 0.18 }}
                 className={`absolute left-0 right-0 top-[calc(100%+8px)] z-20 flex flex-col gap-1 p-2 rounded-2xl backdrop-blur-2xl border ${
                   isDark
-                    ? 'bg-[#181622]/95 border-white/10'
+                    ? 'bg-[#171717]/95 border-white/10'
                     : 'bg-white/95 border-black/8'
                 } shadow-lg`}
               >
@@ -273,7 +273,7 @@ export default function HeroMorphNavbarShowcase() {
                 })}
                 <button
                   onClick={() => setScrolled(prev => !prev)}
-                  className="mt-1 text-xs px-3 py-2 rounded-xl bg-[#D4CBE5] text-neutral-900 font-semibold shadow-xs hover:bg-[#C1B4D8] cursor-pointer"
+                  className="mt-1 text-xs px-3 py-2 rounded-xl bg-[#CFCFCF] text-neutral-900 font-semibold shadow-xs hover:bg-[#B9B9B9] cursor-pointer"
                 >
                   Explore
                 </button>

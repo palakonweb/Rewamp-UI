@@ -50,8 +50,8 @@ void main() {
   float t = uTime * uSpeed * 0.75;
 
   // Background base: soft warm peach-pink into powder sky blue gradient
-  vec3 bgSky   = vec3(0.89, 0.95, 1.00); // #E3F2FF
-  vec3 bgPeach = vec3(0.99, 0.88, 0.91); // #FDDEE8
+  vec3 bgSky   = vec3(0.89, 0.95, 1.00); // #F0F0F0
+  vec3 bgPeach = vec3(0.99, 0.88, 0.91); // #E5E5E5
   vec3 col = mix(bgPeach, bgSky, clamp(uv.y * 0.7 + uv.x * 0.5, 0.0, 1.0));
 
   // 7 Distinct Papercraft Strata (ordered from deepest layer 6 up to top foreground layer 0)

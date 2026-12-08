@@ -12,15 +12,15 @@ export function LilacFlowerIcon({ className = "w-4 h-4" }) {
       xmlns="http://www.w3.org/2000/svg"
     >
       {/* 6 Blooming Petals in Brand Lilac */}
-      <circle cx="12" cy="5.8" r="3.6" fill="#D4CBE5" stroke="#C1B4D8" strokeWidth="0.8" />
-      <circle cx="17.4" cy="8.9" r="3.6" fill="#D4CBE5" stroke="#C1B4D8" strokeWidth="0.8" />
-      <circle cx="17.4" cy="15.1" r="3.6" fill="#D4CBE5" stroke="#C1B4D8" strokeWidth="0.8" />
-      <circle cx="12" cy="18.2" r="3.6" fill="#D4CBE5" stroke="#C1B4D8" strokeWidth="0.8" />
-      <circle cx="6.6" cy="15.1" r="3.6" fill="#D4CBE5" stroke="#C1B4D8" strokeWidth="0.8" />
-      <circle cx="6.6" cy="8.9" r="3.6" fill="#D4CBE5" stroke="#C1B4D8" strokeWidth="0.8" />
+      <circle cx="12" cy="5.8" r="3.6" fill="#CFCFCF" stroke="#B9B9B9" strokeWidth="0.8" />
+      <circle cx="17.4" cy="8.9" r="3.6" fill="#CFCFCF" stroke="#B9B9B9" strokeWidth="0.8" />
+      <circle cx="17.4" cy="15.1" r="3.6" fill="#CFCFCF" stroke="#B9B9B9" strokeWidth="0.8" />
+      <circle cx="12" cy="18.2" r="3.6" fill="#CFCFCF" stroke="#B9B9B9" strokeWidth="0.8" />
+      <circle cx="6.6" cy="15.1" r="3.6" fill="#CFCFCF" stroke="#B9B9B9" strokeWidth="0.8" />
+      <circle cx="6.6" cy="8.9" r="3.6" fill="#CFCFCF" stroke="#B9B9B9" strokeWidth="0.8" />
       {/* Center Core */}
       <circle cx="12" cy="12" r="3.4" fill="#262626" stroke="#FAFAFA" strokeWidth="0.8" />
-      <circle cx="12" cy="12" r="1.3" fill="#D4CBE5" />
+      <circle cx="12" cy="12" r="1.3" fill="#CFCFCF" />
     </svg>
   );
 }
@@ -51,7 +51,7 @@ export const flowerSidebarPrompt = `A tactile vertical Flower Sidebar Navigation
 - The rail path dynamically draws a filled progress trace up to the active flower node.
 - Supports hierarchical category sections with micro-animations on hover and active states.
 - Clean search bar, brand header with RewampUI logo, and compact responsive profile pill at the bottom.
-- Styled with brand lilac (#D4CBE5), slate (#171717), and translucent frosted glass backdrop.`;
+- Styled with brand lilac (#CFCFCF), slate (#171717), and translucent frosted glass backdrop.`;
 
 export default function FlowerSidebarShowcase() {
   const [activeId, setActiveId] = useState('explore');
@@ -143,7 +143,7 @@ export default function FlowerSidebarShowcase() {
               placeholder="Quick search..."
               value={search}
               onChange={e => setSearch(e.target.value)}
-              className="w-full bg-neutral-100 dark:bg-white/5 border border-black/5 dark:border-white/5 rounded-xl pl-8 pr-3 py-1.5 text-xs text-neutral-900 dark:text-white placeholder-neutral-400 outline-none focus:border-[#D4CBE5] transition-colors"
+              className="w-full bg-neutral-100 dark:bg-white/5 border border-black/5 dark:border-white/5 rounded-xl pl-8 pr-3 py-1.5 text-xs text-neutral-900 dark:text-white placeholder-neutral-400 outline-none focus:border-[#CFCFCF] transition-colors"
             />
           </div>
 
@@ -166,7 +166,7 @@ export default function FlowerSidebarShowcase() {
               <path
                 d={coveredPath}
                 fill="none"
-                stroke="#D4CBE5"
+                stroke="#CFCFCF"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 className="transition-all duration-300"
@@ -178,7 +178,7 @@ export default function FlowerSidebarShowcase() {
                   cx={n.x}
                   cy={n.y}
                   r={n.isCategory ? 2.5 : 2}
-                  fill={n.idx <= activeIdx ? '#D4CBE5' : '#737373'}
+                  fill={n.idx <= activeIdx ? '#CFCFCF' : '#737373'}
                   className="transition-colors duration-200"
                 />
               ))}
@@ -217,13 +217,13 @@ export default function FlowerSidebarShowcase() {
                     style={{ height: itemHeight }}
                     className={`flex items-center justify-between pl-12 pr-3.5 rounded-xl text-xs transition-colors text-left cursor-pointer select-none ${
                       isActive
-                        ? 'font-semibold text-neutral-900 dark:text-white bg-[#D4CBE5]/20 dark:bg-[#D4CBE5]/15'
+                        ? 'font-semibold text-neutral-900 dark:text-white bg-[#CFCFCF]/20 dark:bg-[#CFCFCF]/15'
                         : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5'
                     }`}
                   >
                     <span>{node.label}</span>
                     {isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#D4CBE5]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#CFCFCF]" />
                     )}
                   </button>
                 );

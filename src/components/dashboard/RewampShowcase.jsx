@@ -230,7 +230,7 @@ function DockIcon({ children, label, onClick, theme, accent = false, active = fa
             className={`absolute bottom-full mb-3 left-1/2 -translate-x-1/2 sm:bottom-auto sm:left-auto sm:translate-x-0 sm:right-full sm:mr-3 px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap pointer-events-none z-50 backdrop-blur-md ${
               theme === 'light'
                 ? 'bg-white/95 text-neutral-900 border border-black/10 shadow-[0_4px_16px_rgba(0,0,0,0.08)]'
-                : 'bg-[#1C1A22]/95 text-white border border-white/12 shadow-[0_4px_16px_rgba(0,0,0,0.45)]'
+                : 'bg-[#1B1B1B]/95 text-white border border-white/12 shadow-[0_4px_16px_rgba(0,0,0,0.45)]'
             }`}
           >
             {label}
@@ -1214,7 +1214,7 @@ export default function RewampShowcase() {
                   <button
                     onClick={() => setCodeDrawerOpen(false)}
                     className={`w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition-colors ${
-                      theme === 'light' ? 'hover:bg-neutral-100 text-neutral-500' : 'hover:bg-[#24202C] text-neutral-400'
+                      theme === 'light' ? 'hover:bg-neutral-100 text-neutral-500' : 'hover:bg-[#222222] text-neutral-400'
                     }`}
                     title="Close"
                   >
@@ -1232,7 +1232,7 @@ export default function RewampShowcase() {
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
                     codeTab === 'install'
                       ? 'bg-[var(--accent)] text-[var(--accent-contrast)] shadow-sm'
-                      : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#24202C]')
+                      : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#222222]')
                   }`}
                 >
                   Install
@@ -1242,7 +1242,7 @@ export default function RewampShowcase() {
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
                     codeTab === 'component'
                       ? 'bg-[var(--accent)] text-[var(--accent-contrast)] shadow-sm'
-                      : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#24202C]')
+                      : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#222222]')
                   }`}
                 >
                   Component
@@ -1253,7 +1253,7 @@ export default function RewampShowcase() {
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
                       codeTab === 'css'
                         ? 'bg-[var(--accent)] text-[var(--accent-contrast)] shadow-sm'
-                        : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#24202C]')
+                        : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#222222]')
                     }`}
                   >
                     CSS
@@ -1265,7 +1265,7 @@ export default function RewampShowcase() {
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
                       codeTab === 'usage'
                         ? 'bg-[var(--accent)] text-[var(--accent-contrast)] shadow-sm'
-                        : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#24202C]')
+                        : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#222222]')
                     }`}
                   >
                     Usage
@@ -1277,7 +1277,7 @@ export default function RewampShowcase() {
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
                       codeTab === 'deps'
                         ? 'bg-[var(--accent)] text-[var(--accent-contrast)] shadow-sm'
-                        : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#24202C]')
+                        : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#222222]')
                     }`}
                   >
                     Dependencies
@@ -1304,8 +1304,8 @@ export default function RewampShowcase() {
 
                     {/* Component Code Tab */}
                     {codeTab === 'component' && (
-                      <div className={`rounded-[26px] p-2 pb-0 shadow-sm ${theme === 'light' ? 'bg-neutral-200' : 'bg-[#0D0B12]'}`}>
-                        <div className={`rounded-2xl overflow-x-auto no-scrollbar ${theme === 'light' ? 'bg-white' : 'bg-[#1A1720]'}`}>
+                      <div className={`rounded-[26px] p-2 pb-0 shadow-sm ${theme === 'light' ? 'bg-neutral-200' : 'bg-[#0C0C0C]'}`}>
+                        <div className={`rounded-2xl overflow-x-auto no-scrollbar ${theme === 'light' ? 'bg-white' : 'bg-[#181818]'}`}>
                           <pre className="p-4 font-mono text-[12px] leading-[1.7] whitespace-pre">
                             {sourceInfo.code ? highlightCode(sourceInfo.code, theme) : (
                               <span className={theme === 'light' ? 'text-neutral-400' : 'text-neutral-500'}>// Source unavailable for this component</span>
@@ -1321,8 +1321,8 @@ export default function RewampShowcase() {
 
                     {/* CSS Tab */}
                     {codeTab === 'css' && sourceInfo.css && (
-                      <div className={`rounded-[26px] p-2 pb-0 shadow-sm ${theme === 'light' ? 'bg-neutral-200' : 'bg-[#0D0B12]'}`}>
-                        <div className={`rounded-2xl overflow-x-auto no-scrollbar ${theme === 'light' ? 'bg-white' : 'bg-[#1A1720]'}`}>
+                      <div className={`rounded-[26px] p-2 pb-0 shadow-sm ${theme === 'light' ? 'bg-neutral-200' : 'bg-[#0C0C0C]'}`}>
+                        <div className={`rounded-2xl overflow-x-auto no-scrollbar ${theme === 'light' ? 'bg-white' : 'bg-[#181818]'}`}>
                           <pre className="p-4 font-mono text-[12px] leading-[1.7] whitespace-pre">{highlightCode(sourceInfo.css, theme)}</pre>
                         </div>
                         <div className="flex items-center justify-between px-3 py-3">
@@ -1339,8 +1339,8 @@ export default function RewampShowcase() {
                           <h4 className={`text-xs font-mono uppercase tracking-wider mb-2 ${
                             theme === 'light' ? 'text-neutral-400' : 'text-neutral-500'
                           }`}>Usage Example</h4>
-                          <div className={`rounded-[26px] p-2 pb-0 shadow-sm ${theme === 'light' ? 'bg-neutral-200' : 'bg-[#0D0B12]'}`}>
-                            <div className={`rounded-2xl overflow-x-auto no-scrollbar ${theme === 'light' ? 'bg-white' : 'bg-[#1A1720]'}`}>
+                          <div className={`rounded-[26px] p-2 pb-0 shadow-sm ${theme === 'light' ? 'bg-neutral-200' : 'bg-[#0C0C0C]'}`}>
+                            <div className={`rounded-2xl overflow-x-auto no-scrollbar ${theme === 'light' ? 'bg-white' : 'bg-[#181818]'}`}>
                               <pre className="p-4 font-mono text-[12px] leading-[1.7] whitespace-pre">{highlightCode(sourceInfo.usage, theme)}</pre>
                             </div>
                             <div className="flex items-center justify-between px-3 py-3">
@@ -1359,8 +1359,8 @@ export default function RewampShowcase() {
                           <h4 className={`text-xs font-mono uppercase tracking-wider mb-2 ${
                             theme === 'light' ? 'text-neutral-400' : 'text-neutral-500'
                           }`}>Install Dependencies</h4>
-                          <div className={`rounded-[26px] p-2 pb-0 shadow-sm ${theme === 'light' ? 'bg-neutral-200' : 'bg-[#0D0B12]'}`}>
-                            <div className={`rounded-2xl px-4 py-3 font-mono text-[12px] overflow-x-auto no-scrollbar ${theme === 'light' ? 'bg-white' : 'bg-[#1A1720]'}`}>
+                          <div className={`rounded-[26px] p-2 pb-0 shadow-sm ${theme === 'light' ? 'bg-neutral-200' : 'bg-[#0C0C0C]'}`}>
+                            <div className={`rounded-2xl px-4 py-3 font-mono text-[12px] overflow-x-auto no-scrollbar ${theme === 'light' ? 'bg-white' : 'bg-[#181818]'}`}>
                               <code>{highlightCode(`npm install ${sourceInfo.dependencies.join(' ')}`, theme)}</code>
                             </div>
                             <div className="flex items-center justify-between px-3 py-3">
@@ -1380,7 +1380,7 @@ export default function RewampShowcase() {
                                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono ${
                                   theme === 'light'
                                     ? 'bg-neutral-100 text-neutral-700 border border-neutral-200'
-                                    : 'bg-[#24202C] text-neutral-300 border border-[#2B2732]'
+                                    : 'bg-[#222222] text-neutral-300 border border-[#292929]'
                                 }`}
                               >
                                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0" />
@@ -1430,7 +1430,7 @@ export default function RewampShowcase() {
               }`}>
                 <div className="flex items-center gap-2">
                   <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${
-                    theme === 'light' ? 'bg-neutral-100 text-neutral-500' : 'bg-[#24202C] text-neutral-400'
+                    theme === 'light' ? 'bg-neutral-100 text-neutral-500' : 'bg-[#222222] text-neutral-400'
                   }`}>
                     <Info className="w-3.5 h-3.5" />
                   </div>
@@ -1460,7 +1460,7 @@ export default function RewampShowcase() {
                   <button
                     onClick={() => setDescDrawerOpen(false)}
                     className={`w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition-colors ${
-                      theme === 'light' ? 'hover:bg-neutral-100 text-neutral-500' : 'hover:bg-[#24202C] text-neutral-400'
+                      theme === 'light' ? 'hover:bg-neutral-100 text-neutral-500' : 'hover:bg-[#222222] text-neutral-400'
                     }`}
                     title="Close"
                   >
@@ -1493,7 +1493,7 @@ export default function RewampShowcase() {
                           <code
                             key={dep}
                             className={`px-1.5 py-0.5 rounded font-mono text-[11.5px] ${
-                              theme === 'light' ? 'bg-neutral-100 text-neutral-800' : 'bg-[#24202C] text-neutral-200'
+                              theme === 'light' ? 'bg-neutral-100 text-neutral-800' : 'bg-[#222222] text-neutral-200'
                             }`}
                           >
                             {dep}
@@ -1518,10 +1518,10 @@ export default function RewampShowcase() {
                       {activeDoc.props.length > 0 ? (
                         <div className="space-y-2.5">
                           {activeDoc.props.map((p) => (
-                            <div key={p.name} className={`pb-2.5 border-b last:border-0 ${theme === 'light' ? 'border-neutral-100' : 'border-[#24202C]'}`}>
+                            <div key={p.name} className={`pb-2.5 border-b last:border-0 ${theme === 'light' ? 'border-neutral-100' : 'border-[#222222]'}`}>
                               <div className="flex items-baseline gap-2 flex-wrap">
                                 <code className={`px-1.5 py-0.5 rounded font-mono text-[11.5px] ${
-                                  theme === 'light' ? 'bg-neutral-100 text-neutral-800' : 'bg-[#24202C] text-neutral-200'
+                                  theme === 'light' ? 'bg-neutral-100 text-neutral-800' : 'bg-[#222222] text-neutral-200'
                                 }`}>{p.name}</code>
                                 <span className={`text-[11px] font-mono italic ${theme === 'light' ? 'text-neutral-400' : 'text-neutral-500'}`}>{p.type}</span>
                               </div>
@@ -1544,7 +1544,7 @@ export default function RewampShowcase() {
                 ) : sourceInfo.prompt ? (
                   <div className="space-y-3">
                     <div className={`flex items-center gap-2 pb-1 mb-1 border-b ${
-                      theme === 'light' ? 'border-neutral-100' : 'border-[#24202C]'
+                      theme === 'light' ? 'border-neutral-100' : 'border-[#222222]'
                     }`}>
                       <span className={`text-[10px] font-mono uppercase tracking-widest font-semibold ${
                         theme === 'light' ? 'text-neutral-400' : 'text-neutral-500'
@@ -1574,7 +1574,7 @@ export default function RewampShowcase() {
                                   <code
                                     key={j}
                                     className={`px-1 py-0.5 rounded font-mono text-[11.5px] ${
-                                      theme === 'light' ? 'bg-neutral-100 text-neutral-800' : 'bg-[#24202C] text-neutral-200'
+                                      theme === 'light' ? 'bg-neutral-100 text-neutral-800' : 'bg-[#222222] text-neutral-200'
                                     }`}
                                   >
                                     {part.slice(1, -1)}
@@ -1598,7 +1598,7 @@ export default function RewampShowcase() {
                 ) : (
                   <div className="flex flex-col items-center justify-center gap-2 h-full text-center py-16">
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                      theme === 'light' ? 'bg-neutral-100 text-neutral-400' : 'bg-[#24202C] text-neutral-500'
+                      theme === 'light' ? 'bg-neutral-100 text-neutral-400' : 'bg-[#222222] text-neutral-500'
                     }`}>
                       <Info className="w-5 h-5" />
                     </div>

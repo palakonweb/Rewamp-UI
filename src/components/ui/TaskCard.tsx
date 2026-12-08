@@ -385,14 +385,14 @@ const CSS = `
 .tc-pill:hover{filter:brightness(.97)}
 .tc-pill:active{transform:scale(.96)}
 .tc-pill-label{display:inline-block; animation:tc-fade-up .25s ease}
-.tc-s-todo{background:#eeedfb; color:#5d55d8}
-.tc-s-progress{background:#fdebd9; color:#b0560a}
-.tc-s-review{background:#e6eefe; color:#2e66d6}
-.tc-s-done{background:#e2f5e6; color:#1e8a3b}
-.tc-dark .tc-s-todo{background:#25233d; color:#a49dff}
-.tc-dark .tc-s-progress{background:#3a2a17; color:#f0a95a}
-.tc-dark .tc-s-review{background:#1d2a42; color:#7fa8ff}
-.tc-dark .tc-s-done{background:#183323; color:#5fd17f}
+.tc-s-todo{background:#EEEEEE; color:#5d55d8}
+.tc-s-progress{background:#EEEEEE; color:#b0560a}
+.tc-s-review{background:#EDEDED; color:#2e66d6}
+.tc-s-done{background:#F0F0F0; color:#1e8a3b}
+.tc-dark .tc-s-todo{background:#252525; color:#a49dff}
+.tc-dark .tc-s-progress{background:#2C2C2C; color:#f0a95a}
+.tc-dark .tc-s-review{background:#292929; color:#7fa8ff}
+.tc-dark .tc-s-done{background:#2C2C2C; color:#5fd17f}
 
 .tc-picker{display:flex; flex-wrap:wrap; gap:6px; padding-top:10px}
 .tc-picker .tc-pill{height:26px; padding:0 9px; opacity:0; transform:translateY(-4px)}
@@ -402,12 +402,12 @@ const CSS = `
 /* avatars */
 .tc-av{display:inline-grid; place-items:center; border-radius:50%; font-size:10.5px; font-weight:600; flex:none;
   box-shadow:0 0 0 2px var(--card)}
-.tc-tone-green{background:#d8f1db; color:#2c7a3c}
-.tc-tone-violet{background:#e3dcf8; color:#5a3db3}
-.tc-tone-indigo{background:#dadff9; color:#3a49b2}
+.tc-tone-green{background:#EAEAEA; color:#2c7a3c}
+.tc-tone-violet{background:#E0E0E0; color:#5a3db3}
+.tc-tone-indigo{background:#E0E0E0; color:#3a49b2}
 .tc-tone-amber{background:#fbe8c8; color:#9a5b05}
-.tc-tone-pink{background:#fadbea; color:#ad2f6c}
-.tc-dark .tc-tone-green{background:#244a2c; color:#9be0a8}
+.tc-tone-pink{background:#E3E3E3; color:#ad2f6c}
+.tc-dark .tc-tone-green{background:#404040; color:#9be0a8}
 .tc-dark .tc-tone-violet{background:#352c55; color:#c4b4ff}
 .tc-dark .tc-tone-indigo{background:#2a3157; color:#aeb9ff}
 .tc-dark .tc-tone-amber{background:#4a3612; color:#f5c777}
