@@ -121,7 +121,7 @@ export function InfiniteSpiralGallery() {
             whileInView={{ opacity: 0.3, width: '100vw' }}
             transition={{ delay: 0.3, duration: 0.8, ease: 'easeInOut' }}
             className="absolute inset-auto right-1/2 h-56 overflow-visible"
-            style={{ backgroundImage: 'conic-gradient(from 70deg at center top, #810100, transparent, transparent)' }}
+            style={{ backgroundImage: 'conic-gradient(from 70deg at center top, #0A0A0A, transparent, transparent)' }}
           >
             <div className="absolute w-full left-0 h-40 bottom-0 z-20" style={{ background: 'var(--bg)', maskImage: 'linear-gradient(to top, white, transparent)', WebkitMaskImage: 'linear-gradient(to top, white, transparent)' }} />
             <div className="absolute w-40 h-full left-0 bottom-0 z-20" style={{ background: 'var(--bg)', maskImage: 'linear-gradient(to right, white, transparent)', WebkitMaskImage: 'linear-gradient(to right, white, transparent)' }} />
@@ -132,7 +132,7 @@ export function InfiniteSpiralGallery() {
             whileInView={{ opacity: 0.3, width: '100vw' }}
             transition={{ delay: 0.3, duration: 0.8, ease: 'easeInOut' }}
             className="absolute inset-auto left-1/2 h-56 overflow-visible"
-            style={{ backgroundImage: 'conic-gradient(from 290deg at center top, transparent, transparent, #810100)' }}
+            style={{ backgroundImage: 'conic-gradient(from 290deg at center top, transparent, transparent, #0A0A0A)' }}
           >
             <div className="absolute w-40 h-full right-0 bottom-0 z-20" style={{ background: 'var(--bg)', maskImage: 'linear-gradient(to left, white, transparent)', WebkitMaskImage: 'linear-gradient(to left, white, transparent)' }} />
             <div className="absolute w-full right-0 h-40 bottom-0 z-20" style={{ background: 'var(--bg)', maskImage: 'linear-gradient(to top, white, transparent)', WebkitMaskImage: 'linear-gradient(to top, white, transparent)' }} />
@@ -142,14 +142,14 @@ export function InfiniteSpiralGallery() {
           {/* Backdrop blur strip */}
           <div className="absolute top-1/2 z-50 h-48 w-full bg-transparent opacity-5" style={{ backdropFilter: 'blur(12px)' }} />
           {/* Center glow orb */}
-          <div className="absolute inset-auto z-50 h-36 w-[100vw] -translate-y-1/2 rounded-full opacity-15" style={{ background: '#810100', filter: 'blur(60px)' }} />
+          <div className="absolute inset-auto z-50 h-36 w-[100vw] -translate-y-1/2 rounded-full opacity-15" style={{ background: '#0A0A0A', filter: 'blur(60px)' }} />
           {/* Tight inner glow */}
           <motion.div
             initial={{ width: '24vw' }}
             whileInView={{ width: '50vw' }}
             transition={{ delay: 0.3, duration: 0.8, ease: 'easeInOut' }}
             className="absolute inset-auto z-30 h-36 w-64 -translate-y-[6rem] rounded-full"
-            style={{ background: '#a01010', filter: 'blur(40px)', opacity: 0.15 }}
+            style={{ background: '#262626', filter: 'blur(40px)', opacity: 0.15 }}
           />
           {/* Center bright line */}
           <motion.div
@@ -157,7 +157,7 @@ export function InfiniteSpiralGallery() {
             whileInView={{ width: '100vw' }}
             transition={{ delay: 0.3, duration: 0.8, ease: 'easeInOut' }}
             className="absolute inset-auto z-50 h-0.5 w-[100vw] -translate-y-[7rem]"
-            style={{ background: '#810100', opacity: 0.3 }}
+            style={{ background: '#0A0A0A', opacity: 0.3 }}
           />
           {/* Top mask */}
           <div className="absolute inset-auto z-40 h-44 w-full -translate-y-[12.5rem]" style={{ background: 'linear-gradient(to top, transparent 0%, var(--bg) 70%)' }} />
@@ -196,7 +196,7 @@ export function InfiniteSpiralGallery() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
-                className="font-sans font-thin uppercase tracking-widest text-[clamp(2.5rem,5.5vw,4.5rem)] text-[#810100] select-none inline-block min-h-[1.4em]"
+                className="font-sans font-thin uppercase tracking-widest text-[clamp(2.5rem,5.5vw,4.5rem)] text-[var(--text-primary)] select-none inline-block min-h-[1.4em]"
               >
                 {SWIPE_WORDS[wordIndex].split('').map((char, charIdx) => (
                   <motion.span
@@ -393,7 +393,7 @@ const STYLES = `
     box-shadow:
       0 20px 50px -10px rgba(0,0,0,0.1),
       0 4px 14px -4px rgba(0,0,0,0.05),
-      0 0 0 1px rgba(129,1,0,0.06);
+      0 0 0 1px rgba(0,0,0,0.05);
   }
 
   .vcard-header {

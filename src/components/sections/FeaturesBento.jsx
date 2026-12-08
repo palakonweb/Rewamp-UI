@@ -17,7 +17,7 @@ function SpotlightCard({ children, className = '', delay = 0 }) {
   }
 
   const maskImage = useMotionTemplate`radial-gradient(400px circle at ${springX}px ${springY}px, rgba(255,255,255,1), transparent 80%)`;
-  const borderMask = useMotionTemplate`radial-gradient(300px circle at ${springX}px ${springY}px, rgba(129,1,0,0.8), transparent 60%)`;
+  const borderMask = useMotionTemplate`radial-gradient(300px circle at ${springX}px ${springY}px, rgba(0,0,0,0.55), transparent 60%)`;
 
   return (
     <motion.div
@@ -43,7 +43,7 @@ function SpotlightCard({ children, className = '', delay = 0 }) {
       />
       {/* Spotlight Surface Glow */}
       <motion.div 
-        className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none bg-gradient-to-br from-[#810100]/[0.02] to-transparent rounded-[6px]"
+        className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none bg-gradient-to-br from-black/[0.03] to-transparent rounded-[6px]"
         style={{ maskImage, WebkitMaskImage: maskImage }}
       />
 
@@ -102,7 +102,7 @@ function PromptCard() {
 
         <div className="my-5 relative h-8 w-px flex flex-col items-center justify-center">
           <motion.div 
-            className="w-[2px] bg-gradient-to-b from-transparent via-[#810100]/50 to-transparent absolute"
+            className="w-[2px] bg-gradient-to-b from-transparent via-black/40 to-transparent absolute"
             animate={{ top: ['-100%', '200%'], opacity: [0, 1, 0] }}
             transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
             style={{ height: '30px' }}
@@ -130,7 +130,7 @@ function PromptCard() {
                 <div className="flex gap-1.5 items-center"><svg width="6" height="6" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" strokeWidth="3"><path d="M20 6L9 17l-5-5"/></svg><span className="text-[6px] text-[var(--text-3)]">10 Projects</span></div>
               </div>
             </div>
-            <div className="flex-1 bg-[var(--bg)] border border-[#faeaea] rounded-[6px] p-3 flex flex-col items-center relative shadow-md ring-1 ring-[#810100]/10">
+            <div className="flex-1 bg-[var(--bg)] border border-[var(--border)] rounded-[6px] p-3 flex flex-col items-center relative shadow-md ring-1 ring-black/[0.08]">
               <div className="absolute -top-2 bg-[var(--accent)] text-white text-[7px] font-bold px-2 py-0.5 rounded shadow-sm">Popular</div>
               <span className="text-[9px] font-medium mb-0.5 text-[var(--text)] mt-1">Pro</span>
               <span className="text-[18px] font-bold mb-3 text-[var(--accent)]">$49</span>
@@ -195,7 +195,7 @@ function AIUnderstandsDesign() {
           </motion.div>
           
           <motion.div 
-            className="absolute -right-6 -top-10 w-20 h-20 bg-[var(--accent)] rounded-[6px] shadow-[0_20px_40px_rgba(129,1,0,0.4)] flex flex-col items-center justify-center border border-white/20" 
+            className="absolute -right-6 -top-10 w-20 h-20 bg-[var(--accent)] rounded-[6px] shadow-[0_20px_40px_rgba(0,0,0,0.25)] flex flex-col items-center justify-center border border-white/20" 
             animate={{ translateZ: [40, 60, 40], rotateZ: [0, 5, 0] }}
             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
           >
@@ -239,8 +239,8 @@ function FullyEditable() {
           className="absolute -top-4 right-2 w-16 h-16 border z-10 flex items-center justify-center overflow-hidden"
           animate={{ 
             borderRadius: ['4px', '24px', '24px', '24px', '4px'],
-            backgroundColor: ['var(--bg)', 'var(--bg)', '#f0f9ff', '#f0f9ff', 'var(--bg)'],
-            borderColor: ['#e5e7eb', '#e5e7eb', '#bae6fd', '#bae6fd', '#e5e7eb'],
+            backgroundColor: ['var(--bg)', 'var(--bg)', '#F5F5F5', '#F5F5F5', 'var(--bg)'],
+            borderColor: ['#E5E5E5', '#E5E5E5', '#D4D4D4', '#D4D4D4', '#E5E5E5'],
             boxShadow: [
               '0 4px 6px rgba(0,0,0,0.05)', 
               '0 4px 6px rgba(0,0,0,0.05)', 
@@ -255,13 +255,13 @@ function FullyEditable() {
             className="w-10 h-10 flex flex-col items-center justify-center"
             animate={{ 
               borderRadius: ['2px', '16px', '16px', '16px', '2px'],
-              backgroundColor: ['rgba(129,1,0,0.1)', 'rgba(129,1,0,0.1)', 'rgba(14,165,233,0.15)', 'rgba(14,165,233,0.15)', 'rgba(129,1,0,0.1)']
+              backgroundColor: ['rgba(0,0,0,0.08)', 'rgba(0,0,0,0.08)', 'rgba(0,0,0,0.06)', 'rgba(0,0,0,0.06)', 'rgba(0,0,0,0.08)']
             }}
             transition={{ duration, repeat: Infinity, times, ease }}
           >
             <motion.span 
               className="text-[6px] font-semibold mt-1"
-              animate={{ color: ['var(--accent)', 'var(--accent)', '#0ea5e9', '#0ea5e9', 'var(--accent)'] }}
+              animate={{ color: ['var(--accent)', 'var(--accent)', '#737373', '#737373', 'var(--accent)'] }}
               transition={{ duration, repeat: Infinity, times, ease }}
             >
               Radius
@@ -282,7 +282,7 @@ function FullyEditable() {
               animate={{ 
                 scale: [1, 1, 0.85, 0.85, 1],
                 opacity: [1, 1, 0.5, 0.5, 1],
-                boxShadow: ['0 4px 6px rgba(129,1,0,0.3)', '0 4px 6px rgba(129,1,0,0.3)', 'none', 'none', '0 4px 6px rgba(129,1,0,0.3)']
+                boxShadow: ['0 4px 6px rgba(0,0,0,0.22)', '0 4px 6px rgba(0,0,0,0.22)', 'none', 'none', '0 4px 6px rgba(0,0,0,0.22)']
               }}
               transition={{ duration, repeat: Infinity, times, ease }}
             >
@@ -302,16 +302,16 @@ function FullyEditable() {
 
             {/* Blue Button (Unselected -> Selected) */}
             <motion.div 
-              className="w-6 h-6 rounded bg-[#0ea5e9] flex items-center justify-center relative overflow-hidden"
+              className="w-6 h-6 rounded bg-[#737373] flex items-center justify-center relative overflow-hidden"
               animate={{ 
                 scale: [0.85, 0.85, 1, 1, 0.85],
                 opacity: [0.5, 0.5, 1, 1, 0.5],
-                boxShadow: ['none', 'none', '0 4px 6px rgba(14,165,233,0.3)', '0 4px 6px rgba(14,165,233,0.3)', 'none']
+                boxShadow: ['none', 'none', '0 4px 6px rgba(0,0,0,0.18)', '0 4px 6px rgba(0,0,0,0.18)', 'none']
               }}
               transition={{ duration, repeat: Infinity, times, ease }}
             >
               <motion.div 
-                className="absolute inset-0 rounded border-2 border-[#0ea5e9]/30 pointer-events-none"
+                className="absolute inset-0 rounded border-2 border-[#737373]/30 pointer-events-none"
                 animate={{ opacity: [0, 0, 1, 1, 0] }}
                 transition={{ duration, repeat: Infinity, times, ease }}
               />
@@ -363,11 +363,11 @@ function FullyEditable() {
    ═══════════════════════════════════════════ */
 function CodeReady() {
   const codeLines = [
-    { html: `<span style="color:#c678dd">export function</span> <span style="color:#dcdcaa">Card</span>() {` },
-    { html: `  <span style="color:#c678dd">return</span> (` },
-    { html: `    <span style="color:#808080">&lt;</span><span style="color:#569cd6">div</span> <span style="color:#9cdcfe">className</span><span style="color:#d4d4d4">=</span><span style="color:#ce9178">"p-4 bg-[var(--bg)]"</span><span style="color:#808080">&gt;</span>` },
-    { html: `      <span style="color:#808080">&lt;</span><span style="color:#569cd6">h3</span><span style="color:#808080">&gt;</span><span style="color:#d4d4d4">Premium</span><span style="color:#808080">&lt;/</span><span style="color:#569cd6">h3</span><span style="color:#808080">&gt;</span>` },
-    { html: `    <span style="color:#808080">&lt;/</span><span style="color:#569cd6">div</span><span style="color:#808080">&gt;</span>` },
+    { html: `<span style="color:#FFFFFF;font-weight:600">export function</span> <span style="color:rgba(255,255,255,0.85)">Card</span>() {` },
+    { html: `  <span style="color:#FFFFFF;font-weight:600">return</span> (` },
+    { html: `    <span style="color:rgba(255,255,255,0.30)">&lt;</span><span style="color:rgba(255,255,255,0.75)">div</span> <span style="color:rgba(255,255,255,0.60)">className</span><span style="color:rgba(255,255,255,0.55)">=</span><span style="color:rgba(255,255,255,0.45)">"p-4 bg-[var(--bg)]"</span><span style="color:rgba(255,255,255,0.30)">&gt;</span>` },
+    { html: `      <span style="color:rgba(255,255,255,0.30)">&lt;</span><span style="color:rgba(255,255,255,0.75)">h3</span><span style="color:rgba(255,255,255,0.30)">&gt;</span><span style="color:rgba(255,255,255,0.55)">Premium</span><span style="color:rgba(255,255,255,0.30)">&lt;/</span><span style="color:rgba(255,255,255,0.75)">h3</span><span style="color:rgba(255,255,255,0.30)">&gt;</span>` },
+    { html: `    <span style="color:rgba(255,255,255,0.30)">&lt;/</span><span style="color:rgba(255,255,255,0.75)">div</span><span style="color:rgba(255,255,255,0.30)">&gt;</span>` },
     { html: `  )` },
     { html: `}` },
   ];
@@ -391,20 +391,20 @@ function CodeReady() {
 
       <div className="flex-1 relative flex items-center justify-center mt-4">
         <motion.div 
-          className="w-full bg-[var(--noir)] rounded-[6px] shadow-[0_25px_50px_rgba(0,0,0,0.25)] overflow-hidden border border-[#333] relative z-20"
+          className="w-full bg-[#171717] rounded-[6px] shadow-[0_25px_50px_rgba(0,0,0,0.25)] overflow-hidden border border-[#333] relative z-20"
           animate={{ y: [0, 5, 0] }}
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
         >
           <div className="flex items-center justify-between px-3 py-2 bg-[#2d2d2d] border-b border-[#404040]">
             <div className="flex gap-1.5">
-              <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></div>
-              <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></div>
-              <div className="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-white/25"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-white/[0.18]"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-white/[0.11]"></div>
             </div>
             <span className="text-[#999] text-[9px] font-mono">Component.tsx</span>
           </div>
           
-          <div className="p-4 font-mono text-[10px] leading-[1.8] relative bg-[var(--noir)]">
+          <div className="p-4 font-mono text-[10px] leading-[1.8] relative bg-[#171717]">
             {codeLines.map((line, i) => (
               <motion.div 
                 key={i}
@@ -475,7 +475,7 @@ function LivePreview() {
           
           <div className="p-5 bg-[var(--bg)] relative overflow-hidden flex flex-col items-center">
             <div className="flex items-center gap-3 w-full mb-4">
-              <div className="w-10 h-10 rounded-full bg-[#fde9e9] shadow-sm flex items-center justify-center text-[18px]">
+              <div className="w-10 h-10 rounded-full bg-[var(--sunken)] shadow-sm flex items-center justify-center text-[18px]">
                 
               </div>
               <div className="flex flex-col justify-center">
@@ -485,8 +485,8 @@ function LivePreview() {
             </div>
             
             <motion.div 
-              className="w-full py-2 bg-[#f5e6e6] text-[#b39999] text-[10px] font-semibold text-center rounded cursor-pointer border border-[#f0dada] shadow-sm"
-              animate={{ backgroundColor: ['#f5e6e6', 'var(--accent)', '#f5e6e6'], color: ['#b39999', '#ffffff', '#b39999'], borderColor: ['#f0dada', 'var(--accent)', '#f0dada'], boxShadow: ['0 1px 2px rgba(0,0,0,0.05)', '0 4px 10px rgba(129,1,0,0.3)', '0 1px 2px rgba(0,0,0,0.05)'] }}
+              className="w-full py-2 bg-[#F5F5F5] text-[#737373] text-[10px] font-semibold text-center rounded cursor-pointer border border-[#E5E5E5] shadow-sm"
+              animate={{ backgroundColor: ['#F5F5F5', 'var(--accent)', '#F5F5F5'], color: ['#737373', '#ffffff', '#737373'], borderColor: ['#E5E5E5', 'var(--accent)', '#E5E5E5'], boxShadow: ['0 1px 2px rgba(0,0,0,0.05)', '0 4px 10px rgba(0,0,0,0.22)', '0 1px 2px rgba(0,0,0,0.05)'] }}
               transition={{ duration: 6, repeat: Infinity, times: [0, 0.4, 1], ease: "easeInOut" }}
             >
               <motion.span

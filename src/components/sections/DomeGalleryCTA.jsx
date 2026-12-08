@@ -2,7 +2,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 
-const CHERRY = "#D2042D";
+/* Both faces of the flip card are a fixed light surface, so the accent ink
+   is taken from the grey ramp (src/Agent.md) rather than the theme tokens. */
+const ON_LIGHT = "#0A0A0A";
 
 /* ── Googly Eye ─────────────────────────────────────────────────── */
 function Eye() {
@@ -57,9 +59,9 @@ function FlipCard() {
           style={{ backfaceVisibility: 'hidden' }}
         >
           <div className="flex items-center gap-2 mb-5 pb-3 border-b border-black/[0.06]">
-            <div className="w-5 h-5 rounded-full flex items-center justify-center text-[8px] font-bold text-white" style={{ background: `linear-gradient(135deg, ${CHERRY}, #ff1e46)` }}>C</div>
+            <div className="w-5 h-5 rounded-full flex items-center justify-center text-[8px] font-semibold text-white" style={{ backgroundColor: ON_LIGHT }}>C</div>
             <span className="text-[10px] text-gray-500 font-mono font-semibold">rewamp-agent</span>
-            <span className="ml-auto text-[8px] px-1.5 py-0.5 rounded bg-green-500/20 text-green-700 font-mono">ready</span>
+            <span className="ml-auto text-[8px] px-1.5 py-0.5 rounded bg-black/[0.06] text-neutral-600 font-mono">ready</span>
           </div>
 
           <div className="flex-1 flex flex-col justify-center">
@@ -69,7 +71,7 @@ function FlipCard() {
               </p>
             </div>
             <div className="flex items-center gap-2 text-[9px] text-gray-400 font-mono">
-              <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: CHERRY }} />
+              <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: ON_LIGHT }} />
               Generating component...
             </div>
           </div>
@@ -86,9 +88,9 @@ function FlipCard() {
           style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
         >
           <div className="flex items-center gap-2 mb-5 pb-3 border-b border-black/[0.06]">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#28c840" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={ON_LIGHT} strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
             <span className="text-[10px] text-gray-500 font-mono font-semibold">Result</span>
-            <span className="ml-auto text-[8px] px-1.5 py-0.5 rounded font-mono font-semibold text-white" style={{ backgroundColor: CHERRY }}>ready</span>
+            <span className="ml-auto text-[8px] px-1.5 py-0.5 rounded font-mono font-semibold text-white" style={{ backgroundColor: ON_LIGHT }}>ready</span>
           </div>
 
           {/* Live Googly Eyes Button */}
@@ -121,7 +123,7 @@ export function DomeGalleryCTA() {
   const navigate = useNavigate();
 
   return (
-    <section className="relative w-full min-h-[80vh] flex items-center overflow-hidden bg-white py-16" style={{ boxShadow: 'inset 0 20px 40px -10px rgba(139, 0, 0, 0.08)' }}>
+    <section className="relative w-full min-h-[80vh] flex items-center overflow-hidden bg-white py-16" style={{ boxShadow: 'inset 0 20px 40px -10px rgba(0, 0, 0, 0.06)' }}>
 
       {/* ── Left: Text ── */}
       <div className="flex-1 flex flex-col justify-center px-8 md:px-16 lg:px-20 relative z-10">

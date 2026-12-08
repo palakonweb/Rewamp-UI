@@ -65,13 +65,13 @@ function CardFluidWaveNavbar() {
   ];
 
   return (
-    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121118]">
-      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A8A8A8]">
+    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121212]">
+      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A3A3A3]">
         <span className="font-mono uppercase tracking-wider text-[11px] font-semibold">Active: <span className="text-[#171717] dark:text-white">{items[active].label}</span></span>
-        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[#D4CBE5]/30 text-[#6B5B87] dark:text-[#D4CBE5] font-medium">Spring Physics</span>
+        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[#E5E5E5]/30 text-[#404040] dark:text-[#E5E5E5] font-medium">Spring Physics</span>
       </div>
       <div className="relative my-auto py-2 flex items-center justify-center">
-        <div className="relative w-full max-w-[340px] h-14 bg-[#F5F5F5] dark:bg-[#1A1824] rounded-full border border-[#E5E5E5] dark:border-white/10 flex items-center justify-around px-3 shadow-inner">
+        <div className="relative w-full max-w-[340px] h-14 bg-[#F5F5F5] dark:bg-[#1A1A1A] rounded-full border border-[#E5E5E5] dark:border-white/10 flex items-center justify-around px-3 shadow-inner">
           <motion.div
             animate={{
               left: `${(active + 0.5) * (100 / items.length)}%`,
@@ -81,7 +81,7 @@ function CardFluidWaveNavbar() {
             className="absolute bottom-0 w-12 h-3.5 pointer-events-none flex flex-col items-center justify-end"
           >
             <div className="w-1.5 h-1.5 rounded-full bg-[#171717] dark:bg-white mb-0.5" />
-            <div className="w-10 h-2 rounded-t-full bg-white dark:bg-[#121118] border-t border-[#D4D4D4] dark:border-white/20 shadow-xs" />
+            <div className="w-10 h-2 rounded-t-full bg-white dark:bg-[#121212] border-t border-[#D4D4D4] dark:border-white/20 shadow-xs" />
           </motion.div>
           {items.map((item, idx) => {
             const Icon = item.icon;
@@ -104,7 +104,7 @@ function CardFluidWaveNavbar() {
           })}
         </div>
       </div>
-      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A8A8A8] text-center">
+      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A3A3A3] text-center">
         Click tabs to trigger fluid wave scoop
       </div>
     </div>
@@ -116,10 +116,10 @@ function CardDayNightToggle() {
   const [isNight, setIsNight] = useState(false);
 
   return (
-    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121118]">
-      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A8A8A8]">
+    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121212]">
+      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A3A3A3]">
         <span className="font-mono uppercase tracking-wider text-[11px] font-semibold">Mode: <span className="text-[#171717] dark:text-white">{isNight ? 'Midnight Sky' : 'Sunny Horizon'}</span></span>
-        <span className="text-[10px] font-mono text-[#9C8EB8]">Interactive</span>
+        <span className="text-[10px] font-mono text-[#737373]">Interactive</span>
       </div>
       <div className="flex items-center justify-center my-auto">
         <button
@@ -129,14 +129,14 @@ function CardDayNightToggle() {
           }}
           className={cn(
             "relative w-44 h-20 rounded-full p-2 transition-colors duration-500 cursor-pointer shadow-inner overflow-hidden border border-black/5 dark:border-white/10",
-            isNight ? "bg-[#0F172A]" : "bg-[#60A5FA]"
+            isNight ? "bg-[#0A0A0A]" : "bg-[#D4D4D4]"
           )}
         >
           {/* Stars & Clouds */}
           {isNight ? (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 pointer-events-none">
               <div className="absolute top-3 left-4 w-1 h-1 rounded-full bg-white animate-ping" />
-              <div className="absolute bottom-4 left-8 w-1.5 h-1.5 rounded-full bg-[#D4CBE5]" />
+              <div className="absolute bottom-4 left-8 w-1.5 h-1.5 rounded-full bg-[#E5E5E5]" />
               <div className="absolute top-5 right-6 w-1 h-1 rounded-full bg-white opacity-60" />
             </motion.div>
           ) : (
@@ -151,14 +151,14 @@ function CardDayNightToggle() {
             transition={{ type: 'spring', stiffness: 350, damping: 25 }}
             className={cn(
               "w-16 h-16 rounded-full flex items-center justify-center shadow-lg transition-transform",
-              isNight ? "bg-[#F3E8FF] text-[#4C1D95]" : "bg-[#FBBF24] text-[#B45309]"
+              isNight ? "bg-[#FAFAFA] text-[#404040]" : "bg-[#FFFFFF] text-[#404040]"
             )}
           >
-            {isNight ? <Moon size={26} className="text-[#312E81]" /> : <Sun size={28} className="text-[#D97706]" />}
+            {isNight ? <Moon size={26} className="text-[#262626]" /> : <Sun size={28} className="text-[#404040]" />}
           </motion.div>
         </button>
       </div>
-      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A8A8A8] text-center">
+      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A3A3A3] text-center">
         Click to toggle celestial illumination
       </div>
     </div>
@@ -184,11 +184,11 @@ function CardGooglyEyes() {
     <div
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121118] select-none"
+      className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121212] select-none"
     >
-      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A8A8A8]">
+      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A3A3A3]">
         <span className="font-mono uppercase tracking-wider text-[11px] font-semibold">Eye Tracker</span>
-        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[#9C8EB8]/20 text-[#6B5B87] dark:text-[#D4CBE5]">Spring Eyes</span>
+        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[#737373]/20 text-[#404040] dark:text-[#E5E5E5]">Spring Eyes</span>
       </div>
       <div className="flex items-center justify-center my-auto">
         <button
@@ -214,7 +214,7 @@ function CardGooglyEyes() {
           </div>
         </button>
       </div>
-      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A8A8A8] text-center">
+      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A3A3A3] text-center">
         Pupils follow cursor across the canvas
       </div>
     </div>
@@ -234,13 +234,13 @@ function CardKineticReel() {
   }, [words.length]);
 
   return (
-    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121118]">
-      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A8A8A8]">
+    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121212]">
+      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A3A3A3]">
         <span className="font-mono uppercase tracking-wider text-[11px] font-semibold">Kinetic Words</span>
-        <span className="text-[10px] font-mono text-[#9C8EB8]">Slot Reel</span>
+        <span className="text-[10px] font-mono text-[#737373]">Slot Reel</span>
       </div>
       <div className="flex flex-col items-center justify-center my-auto text-center">
-        <span className="text-xs uppercase tracking-widest text-[#737373] dark:text-[#A8A8A8] font-mono font-semibold mb-1">
+        <span className="text-xs uppercase tracking-widest text-[#737373] dark:text-[#A3A3A3] font-mono font-semibold mb-1">
           Ship exceptional
         </span>
         <div className="relative h-10 overflow-hidden flex items-center justify-center">
@@ -250,13 +250,13 @@ function CardKineticReel() {
             animate={{ y: 0, opacity: 1, rotateX: 0 }}
             exit={{ y: -24, opacity: 0, rotateX: -45 }}
             transition={{ type: 'spring', stiffness: 360, damping: 26 }}
-            className="text-2xl font-black tracking-tight text-[#171717] dark:text-white bg-gradient-to-r from-[#9C8EB8] via-[#C1B4D8] to-[#171717] dark:to-white bg-clip-text text-transparent"
+            className="text-2xl font-black tracking-tight text-[#171717] dark:text-white bg-gradient-to-r from-[#737373] via-[#D4D4D4] to-[#171717] dark:to-white bg-clip-text text-transparent"
           >
             {words[index]}
           </motion.div>
         </div>
       </div>
-      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A8A8A8] text-center">
+      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A3A3A3] text-center">
         Continuous vertical reel transition
       </div>
     </div>
@@ -281,26 +281,26 @@ function CardThinkingCapsule() {
   }, [steps.length]);
 
   return (
-    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121118]">
-      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A8A8A8]">
+    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121212]">
+      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A3A3A3]">
         <span className="font-mono uppercase tracking-wider text-[11px] font-semibold">Reasoning Core</span>
-        <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
+        <span className="w-2 h-2 rounded-full bg-neutral-900 dark:bg-neutral-100 animate-pulse" />
       </div>
       <div className="flex flex-col items-center justify-center my-auto gap-3">
-        <div className="flex items-center gap-3 px-4 py-2.5 bg-[#FAFAFA] dark:bg-[#1A1824] rounded-2xl border border-[#E5E5E5] dark:border-white/10 shadow-xs max-w-full">
+        <div className="flex items-center gap-3 px-4 py-2.5 bg-[#FAFAFA] dark:bg-[#1A1A1A] rounded-2xl border border-[#E5E5E5] dark:border-white/10 shadow-xs max-w-full">
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
-            className="w-5 h-5 rounded-full bg-gradient-to-tr from-[#9C8EB8] via-[#D4CBE5] to-[#C1B4D8] p-0.5 shrink-0"
+            className="w-5 h-5 rounded-full bg-gradient-to-tr from-[#737373] via-[#E5E5E5] to-[#D4D4D4] p-0.5 shrink-0"
           >
-            <div className="w-full h-full rounded-full bg-white dark:bg-[#1A1824]" />
+            <div className="w-full h-full rounded-full bg-white dark:bg-[#1A1A1A]" />
           </motion.div>
           <span className="text-xs font-mono font-semibold text-[#171717] dark:text-white truncate">
             {steps[stepIdx]}
           </span>
         </div>
       </div>
-      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A8A8A8] text-center">
+      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A3A3A3] text-center">
         Live reasoning status capsule
       </div>
     </div>
@@ -313,8 +313,8 @@ function CardWalletReveal() {
   const [balance, setBalance] = useState('$84,290.40');
 
   return (
-    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121118]">
-      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A8A8A8]">
+    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121212]">
+      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A3A3A3]">
         <span className="font-mono uppercase tracking-wider text-[11px] font-semibold">Vault Security</span>
         <button
           onClick={(e) => {
@@ -330,11 +330,11 @@ function CardWalletReveal() {
       <div className="relative my-auto flex flex-col items-center">
         <motion.div
           animate={{ y: revealed ? -6 : 0 }}
-          className="w-full max-w-[280px] p-4 rounded-2xl bg-gradient-to-br from-[#171717] via-[#242130] to-[#171717] text-white shadow-xl border border-white/10 relative overflow-hidden"
+          className="w-full max-w-[280px] p-4 rounded-2xl bg-gradient-to-br from-[#171717] via-[#242424] to-[#171717] text-white shadow-xl border border-white/10 relative overflow-hidden"
         >
           <div className="flex items-center justify-between mb-3">
-            <CreditCard size={18} className="text-[#C1B4D8]" />
-            <span className="text-[10px] font-mono tracking-widest text-[#D4CBE5]">PLATINUM</span>
+            <CreditCard size={18} className="text-[#D4D4D4]" />
+            <span className="text-[10px] font-mono tracking-widest text-[#E5E5E5]">PLATINUM</span>
           </div>
           <div className="text-lg font-mono font-bold tracking-tight">
             {revealed ? balance : '•••• •••• •••• 9410'}
@@ -346,7 +346,7 @@ function CardWalletReveal() {
         </motion.div>
       </div>
 
-      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A8A8A8] text-center">
+      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A3A3A3] text-center">
         Click eye icon to reveal balance & tactile layer
       </div>
     </div>
@@ -359,14 +359,14 @@ function CardMorphSearch() {
   const tags = ['Buttons', 'Toggles', 'Navbars', 'Carousels', 'Cards'];
 
   return (
-    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121118]">
-      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A8A8A8]">
+    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121212]">
+      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A3A3A3]">
         <span className="font-mono uppercase tracking-wider text-[11px] font-semibold">Command Palette</span>
-        <span className="text-[10px] font-mono text-[#9C8EB8]">⌘ + K</span>
+        <span className="text-[10px] font-mono text-[#737373]">⌘ + K</span>
       </div>
 
       <div className="my-auto flex flex-col gap-2.5">
-        <div className="relative flex items-center bg-[#FAFAFA] dark:bg-[#1A1824] rounded-xl border border-[#E5E5E5] dark:border-white/10 px-3 py-2">
+        <div className="relative flex items-center bg-[#FAFAFA] dark:bg-[#1A1A1A] rounded-xl border border-[#E5E5E5] dark:border-white/10 px-3 py-2">
           <Search size={15} className="text-[#737373] mr-2" />
           <input
             type="text"
@@ -393,7 +393,7 @@ function CardMorphSearch() {
         </div>
       </div>
 
-      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A8A8A8] text-center">
+      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A3A3A3] text-center">
         Instant fuzzy filter morph capsule
       </div>
     </div>
@@ -404,16 +404,16 @@ function CardMorphSearch() {
 function CardArchCarousel() {
   const [activeCard, setActiveCard] = useState(1);
   const cards = [
-    { title: 'Alpha', color: 'from-[#9C8EB8] to-[#6B5B87]' },
-    { title: 'Beta', color: 'from-[#C1B4D8] to-[#9C8EB8]' },
-    { title: 'Gamma', color: 'from-[#D4CBE5] to-[#B3A4CC]' },
+    { title: 'Alpha', color: 'from-[#737373] to-[#404040]' },
+    { title: 'Beta', color: 'from-[#D4D4D4] to-[#737373]' },
+    { title: 'Gamma', color: 'from-[#E5E5E5] to-[#A3A3A3]' },
   ];
 
   return (
-    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121118]">
-      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A8A8A8]">
+    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121212]">
+      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A3A3A3]">
         <span className="font-mono uppercase tracking-wider text-[11px] font-semibold">Arch Carousel</span>
-        <span className="text-[10px] font-mono text-[#9C8EB8]">3D Orbit</span>
+        <span className="text-[10px] font-mono text-[#737373]">3D Orbit</span>
       </div>
 
       <div className="relative my-auto h-28 flex items-center justify-center perspective-[600px]">
@@ -446,7 +446,7 @@ function CardArchCarousel() {
         })}
       </div>
 
-      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A8A8A8] text-center">
+      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A3A3A3] text-center">
         Click cards to rotate orbital arc
       </div>
     </div>
@@ -459,10 +459,10 @@ function CardFolderTab() {
   const tabs = ['Design', 'Code', 'Tokens'];
 
   return (
-    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121118]">
-      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A8A8A8]">
+    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121212]">
+      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A3A3A3]">
         <span className="font-mono uppercase tracking-wider text-[11px] font-semibold">Folder Tabs</span>
-        <Folder size={14} className="text-[#9C8EB8]" />
+        <Folder size={14} className="text-[#737373]" />
       </div>
 
       <div className="my-auto w-full max-w-[280px] mx-auto">
@@ -477,7 +477,7 @@ function CardFolderTab() {
               className={cn(
                 "px-3 py-1 text-[11px] font-mono font-semibold rounded-t-lg transition-colors cursor-pointer border-t border-x",
                 activeTab === idx
-                  ? "bg-[#FAFAFA] dark:bg-[#1A1824] border-[#E5E5E5] dark:border-white/10 text-[#171717] dark:text-white"
+                  ? "bg-[#FAFAFA] dark:bg-[#1A1A1A] border-[#E5E5E5] dark:border-white/10 text-[#171717] dark:text-white"
                   : "bg-transparent border-transparent text-[#737373] hover:text-[#171717] dark:hover:text-white"
               )}
             >
@@ -485,14 +485,14 @@ function CardFolderTab() {
             </button>
           ))}
         </div>
-        <div className="p-3 bg-[#FAFAFA] dark:bg-[#1A1824] rounded-xl rounded-tl-none border border-[#E5E5E5] dark:border-white/10 text-xs font-mono text-[#737373] dark:text-[#A8A8A8] shadow-inner">
+        <div className="p-3 bg-[#FAFAFA] dark:bg-[#1A1A1A] rounded-xl rounded-tl-none border border-[#E5E5E5] dark:border-white/10 text-xs font-mono text-[#737373] dark:text-[#A3A3A3] shadow-inner">
           {activeTab === 0 && <p className="text-[#171717] dark:text-white">→ 8px Grid · Lilac Accent · SF Pro</p>}
           {activeTab === 1 && <p className="text-[#171717] dark:text-white">→ Framer Motion + Tailwind v4</p>}
-          {activeTab === 2 && <p className="text-[#171717] dark:text-white">→ #D4CBE5, #C1B4D8, #171717</p>}
+          {activeTab === 2 && <p className="text-[#171717] dark:text-white">→ #E5E5E5, #D4D4D4, #171717</p>}
         </div>
       </div>
 
-      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A8A8A8] text-center">
+      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A3A3A3] text-center">
         Overlapping folder tabs with active state
       </div>
     </div>
@@ -502,10 +502,10 @@ function CardFolderTab() {
 // 10. Ambient Liquid Cursor Glow
 function CardLiquidGlow() {
   return (
-    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121118]">
-      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A8A8A8]">
+    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121212]">
+      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A3A3A3]">
         <span className="font-mono uppercase tracking-wider text-[11px] font-semibold">Liquid Cursor</span>
-        <span className="text-[10px] font-mono text-[#9C8EB8]">Shader Mesh</span>
+        <span className="text-[10px] font-mono text-[#737373]">Shader Mesh</span>
       </div>
 
       <div className="relative my-auto h-24 rounded-2xl bg-[#0A0910] overflow-hidden flex items-center justify-center border border-white/5">
@@ -516,7 +516,7 @@ function CardLiquidGlow() {
             y: [-12, 12, -6, -12],
           }}
           transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-16 h-16 rounded-full bg-[#9C8EB8] blur-xl opacity-80"
+          className="w-16 h-16 rounded-full bg-[#737373] blur-xl opacity-80"
         />
         <motion.div
           animate={{
@@ -525,14 +525,14 @@ function CardLiquidGlow() {
             y: [8, -16, 12, 8],
           }}
           transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-14 h-14 rounded-full bg-[#D4CBE5] blur-lg opacity-70"
+          className="w-14 h-14 rounded-full bg-[#E5E5E5] blur-lg opacity-70"
         />
         <span className="relative z-10 text-xs font-mono font-semibold text-white/90">
           Fluid Gradient Light
         </span>
       </div>
 
-      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A8A8A8] text-center">
+      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A3A3A3] text-center">
         Multi-point dynamic mesh refraction
       </div>
     </div>
@@ -544,16 +544,16 @@ function CardSlideToConfirm() {
   const [confirmed, setConfirmed] = useState(false);
 
   return (
-    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121118]">
-      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A8A8A8]">
+    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121212]">
+      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A3A3A3]">
         <span className="font-mono uppercase tracking-wider text-[11px] font-semibold">Slide Action</span>
-        <span className={cn("text-[10px] font-mono font-semibold", confirmed ? "text-[#10B981]" : "text-[#737373]")}>
+        <span className={cn("text-[10px] font-mono font-semibold", confirmed ? "text-neutral-900 dark:text-neutral-100" : "text-[#737373]")}>
           {confirmed ? 'CONFIRMED ✓' : 'LOCKED'}
         </span>
       </div>
 
       <div className="my-auto flex items-center justify-center">
-        <div className="relative w-full max-w-[260px] h-12 rounded-full bg-[#F5F5F5] dark:bg-[#1A1824] border border-[#E5E5E5] dark:border-white/10 p-1 flex items-center shadow-inner overflow-hidden">
+        <div className="relative w-full max-w-[260px] h-12 rounded-full bg-[#F5F5F5] dark:bg-[#1A1A1A] border border-[#E5E5E5] dark:border-white/10 p-1 flex items-center shadow-inner overflow-hidden">
           <span className="absolute inset-0 flex items-center justify-center text-[11px] font-mono font-semibold text-[#737373] select-none pl-6">
             {confirmed ? 'Action Complete' : 'Drag to confirm →'}
           </span>
@@ -573,7 +573,7 @@ function CardSlideToConfirm() {
         </div>
       </div>
 
-      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A8A8A8] text-center">
+      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A3A3A3] text-center">
         Tactile swipe slider with spring snap
       </div>
     </div>
@@ -585,10 +585,10 @@ function CardPerspectiveFlip() {
   const [flipped, setFlipped] = useState(false);
 
   return (
-    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121118]">
-      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A8A8A8]">
+    <div className="flex flex-col h-full justify-between p-4 bg-white dark:bg-[#121212]">
+      <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#A3A3A3]">
         <span className="font-mono uppercase tracking-wider text-[11px] font-semibold">Flip Deck</span>
-        <RotateCw size={13} className="text-[#9C8EB8]" />
+        <RotateCw size={13} className="text-[#737373]" />
       </div>
 
       <div className="relative my-auto h-28 flex items-center justify-center perspective-[800px]">
@@ -605,11 +605,11 @@ function CardPerspectiveFlip() {
           {/* Front */}
           <div
             style={{ backfaceVisibility: 'hidden' }}
-            className="absolute inset-0 rounded-2xl p-3 bg-gradient-to-tr from-[#171717] to-[#2E2B38] text-white border border-white/10 flex flex-col justify-between"
+            className="absolute inset-0 rounded-2xl p-3 bg-gradient-to-tr from-[#171717] to-[#2E2E2E] text-white border border-white/10 flex flex-col justify-between"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono text-[#C1B4D8]">FRONT SIDE</span>
-              <Sparkles size={14} className="text-[#D4CBE5]" />
+              <span className="text-[10px] font-mono text-[#D4D4D4]">FRONT SIDE</span>
+              <Sparkles size={14} className="text-[#E5E5E5]" />
             </div>
             <span className="text-xs font-bold">Tap to flip 180°</span>
           </div>
@@ -617,18 +617,18 @@ function CardPerspectiveFlip() {
           {/* Back */}
           <div
             style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-            className="absolute inset-0 rounded-2xl p-3 bg-gradient-to-tr from-[#9C8EB8] to-[#C1B4D8] text-[#171717] border border-white/20 flex flex-col justify-between"
+            className="absolute inset-0 rounded-2xl p-3 bg-gradient-to-tr from-[#737373] to-[#D4D4D4] text-[#171717] border border-white/20 flex flex-col justify-between"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono font-bold text-[#4A3E60]">REVERSE SIDE</span>
-              <Check size={14} className="text-[#4A3E60]" />
+              <span className="text-[10px] font-mono font-bold text-[#262626]">REVERSE SIDE</span>
+              <Check size={14} className="text-[#262626]" />
             </div>
             <span className="text-xs font-bold">3D Card Transform</span>
           </div>
         </motion.div>
       </div>
 
-      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A8A8A8] text-center">
+      <div className="text-[11px] font-mono text-[#737373] dark:text-[#A3A3A3] text-center">
         Click to flip between front and reverse
       </div>
     </div>
@@ -694,18 +694,18 @@ const clamp = (min, value, max) => Math.min(max, Math.max(min, value));
 
 function CardShell({ title, children }) {
   return (
-    <div className="flex h-full w-full flex-col rounded-[14px] bg-[#F3F2F6] dark:bg-[#1A1824] p-1 border border-[#E5E5E5] dark:border-white/10 shadow-sm transition-all">
+    <div className="flex h-full w-full flex-col rounded-[14px] bg-[#F3F2F6] dark:bg-[#1A1A1A] p-1 border border-[#E5E5E5] dark:border-white/10 shadow-sm transition-all">
       <div className="flex h-7 shrink-0 items-center justify-between px-2.5">
-        <span className="text-[#737373] dark:text-[#A8A8A8] flex items-center gap-1.5 font-mono text-[11px]">
-          <FileCode size={13} className="text-[#9C8EB8]" />
+        <span className="text-[#737373] dark:text-[#A3A3A3] flex items-center gap-1.5 font-mono text-[11px]">
+          <FileCode size={13} className="text-[#737373]" />
           <span className="line-clamp-1 font-semibold">{title}</span>
         </span>
         <div className="flex items-center gap-1">
-          <div className="w-1.5 h-1.5 rounded-full bg-[#D4CBE5]" />
-          <div className="w-1.5 h-1.5 rounded-full bg-[#C1B4D8]" />
+          <div className="w-1.5 h-1.5 rounded-full bg-[#E5E5E5]" />
+          <div className="w-1.5 h-1.5 rounded-full bg-[#D4D4D4]" />
         </div>
       </div>
-      <div className="bg-white dark:bg-[#121118] min-h-0 flex-1 overflow-hidden rounded-[10px] border border-[#E5E5E5]/80 dark:border-white/5">
+      <div className="bg-white dark:bg-[#121212] min-h-0 flex-1 overflow-hidden rounded-[10px] border border-[#E5E5E5]/80 dark:border-white/5">
         {children}
       </div>
     </div>
@@ -836,7 +836,7 @@ export function ComponentStage({ className }) {
           {/* Dot Grid Background */}
           <div
             aria-hidden
-            className="absolute -inset-[1600px] bg-[radial-gradient(circle,#9C8EB8_1.2px,transparent_1.2px)] bg-[size:28px_28px] opacity-25 dark:opacity-20 will-change-transform"
+            className="absolute -inset-[1600px] bg-[radial-gradient(circle,#737373_1.2px,transparent_1.2px)] bg-[size:28px_28px] opacity-25 dark:opacity-20 will-change-transform"
           />
 
           {CARDS.map((card, index) => {
@@ -854,7 +854,7 @@ export function ComponentStage({ className }) {
                 className={cn(
                   "absolute rounded-[14px] transition-shadow duration-500 cursor-pointer",
                   isFocused
-                    ? "shadow-[0_24px_60px_rgba(193,180,216,0.35),0_12px_24px_rgba(0,0,0,0.08)] ring-2 ring-[#C1B4D8]/80 dark:ring-[#D4CBE5]/50"
+                    ? "shadow-[0_24px_60px_rgba(212,212,212,0.35),0_12px_24px_rgba(0,0,0,0.08)] ring-2 ring-[#D4D4D4]/80 dark:ring-[#E5E5E5]/50"
                     : "shadow-md hover:shadow-xl"
                 )}
                 style={{

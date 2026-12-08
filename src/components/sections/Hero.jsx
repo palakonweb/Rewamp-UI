@@ -69,15 +69,17 @@ export function Hero() {
               <GradientText>feel alive.</GradientText>
             </h1>
 
-            {/* Pill CTAs */}
+            {/* Pill CTAs. Hierarchy is carried by fill vs hairline, not hue:
+                primary is solid ink, secondary is a bordered surface. Both
+                share the same 44px outer height and 32px glyph disc so their
+                baselines and cap-heights line up exactly. */}
             <div className="flex flex-wrap items-center gap-3">
               <button
                 onClick={() => navigate('/components')}
-                className="group inline-flex items-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-sm font-semibold text-white transition-transform active:scale-95 cursor-pointer shadow-sm hover:opacity-95"
-                style={{ background: '#1D56CF' }}
+                className="group inline-flex h-11 items-center gap-3 rounded-full bg-[var(--accent)] py-1.5 pl-6 pr-1.5 text-sm font-semibold text-[var(--accent-contrast)] shadow-sm transition-[transform,opacity] duration-200 hover:opacity-90 active:scale-[0.98] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
                 Browse Components
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white transition-transform group-hover:translate-x-0.5" style={{ color: '#1D56CF' }}>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent-contrast)] text-[var(--accent)] transition-transform duration-200 group-hover:translate-x-0.5">
                   <ArrowRight size={15} />
                 </span>
               </button>
@@ -86,10 +88,10 @@ export function Hero() {
                 href="https://github.com/palakonweb/Rewamp-UI"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 rounded-full bg-[var(--text-primary)] py-1.5 pl-6 pr-1.5 text-sm font-semibold text-[var(--bg)] transition-transform active:scale-95 cursor-pointer shadow-sm hover:opacity-95"
+                className="group inline-flex h-11 items-center gap-3 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] py-1.5 pl-6 pr-1.5 text-sm font-semibold text-[var(--text-primary)] transition-[transform,border-color] duration-200 hover:border-[var(--accent)] active:scale-[0.98] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
                 Star on GitHub
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white transition-transform group-hover:translate-x-0.5" style={{ background: '#1D56CF' }}>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] transition-transform duration-200 group-hover:translate-x-0.5">
                   <GithubIcon />
                 </span>
               </a>

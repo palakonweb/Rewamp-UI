@@ -2,15 +2,18 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Copy, Check } from 'lucide-react';
 
-const promptContent = `Gradient reveal text animation where large heading text uses an animated gradient as fill color, shifting through soft violet, cyan, and rose hues, smooth continuous loop, dark background, premium typography`;
+const promptContent = `Gradient reveal text animation where large heading text uses an animated greyscale gradient as its fill, sweeping from ink through mid-grey and back to ink in a smooth continuous loop. No hue - the movement reads purely as light travelling across the letterforms. Premium typography, tight tracking.`;
 
 export function GradientText({ children, className }) {
   return (
     <motion.span
       className={className}
       style={{
+        // Ink -> mid-grey -> ink. The mid stop has to be a genuinely lighter
+        // grey (not --accent, which equals the ink ends) or the sweep is
+        // invisible.
         backgroundImage:
-          'linear-gradient(90deg, var(--text-primary), var(--brand-strong), var(--text-primary))',
+          'linear-gradient(90deg, var(--text-primary), var(--neutral-400), var(--text-primary))',
         backgroundSize: '300% 100%',
         WebkitBackgroundClip: 'text',
         WebkitTextFillColor: 'transparent',

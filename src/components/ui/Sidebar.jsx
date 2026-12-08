@@ -14,7 +14,7 @@ function AnimatedDashboardIcon({ isHovered, isActive }) {
         <motion.div
           key={i}
           className={`rounded-[2px] transition-colors duration-200 ${
-            isActive ? 'bg-[#171717] dark:bg-[#D4CBE5]' : 'bg-neutral-700 dark:bg-neutral-300'
+            isActive ? 'bg-[#171717] dark:bg-[#E5E5E5]' : 'bg-neutral-700 dark:bg-neutral-300'
           }`}
           animate={
             isHovered
@@ -50,7 +50,7 @@ function AnimatedAnalyticsIcon({ isHovered, isActive }) {
         <motion.div
           key={idx}
           className={`w-1 rounded-full transition-colors duration-200 ${
-            isActive ? 'bg-[#171717] dark:bg-[#D4CBE5]' : 'bg-neutral-700 dark:bg-neutral-300'
+            isActive ? 'bg-[#171717] dark:bg-[#E5E5E5]' : 'bg-neutral-700 dark:bg-neutral-300'
           }`}
           style={{ height: bar.base }}
           animate={
@@ -83,7 +83,7 @@ function AnimatedSettingsIcon({ isHovered, isActive }) {
         size={20}
         strokeWidth={1.9}
         className={`transition-colors duration-200 ${
-          isActive ? 'text-[#171717] dark:text-[#D4CBE5]' : 'text-neutral-700 dark:text-neutral-300'
+          isActive ? 'text-[#171717] dark:text-[#E5E5E5]' : 'text-neutral-700 dark:text-neutral-300'
         }`}
       />
     </motion.div>
@@ -98,14 +98,14 @@ function AnimatedProfileIcon({ isHovered, isActive }) {
         animate={isHovered ? { y: -2, scale: 1.15 } : { y: 0, scale: 1 }}
         transition={{ type: 'spring', stiffness: 350, damping: 20 }}
         className={`w-2.5 h-2.5 rounded-full border-[1.8px] transition-colors duration-200 ${
-          isActive ? 'border-[#171717] dark:border-[#D4CBE5]' : 'border-neutral-700 dark:border-neutral-300'
+          isActive ? 'border-[#171717] dark:border-[#E5E5E5]' : 'border-neutral-700 dark:border-neutral-300'
         }`}
       />
       <motion.div
         animate={isHovered ? { scaleX: 1.18, y: -0.5 } : { scaleX: 1, y: 0 }}
         transition={{ type: 'spring', stiffness: 320, damping: 22 }}
         className={`w-4 h-2 mt-0.5 rounded-t-full border-[1.8px] border-b-0 transition-colors duration-200 ${
-          isActive ? 'border-[#171717] dark:border-[#D4CBE5]' : 'border-neutral-700 dark:border-neutral-300'
+          isActive ? 'border-[#171717] dark:border-[#E5E5E5]' : 'border-neutral-700 dark:border-neutral-300'
         }`}
       />
     </div>
@@ -118,14 +118,14 @@ function AnimatedDocumentsIcon({ isHovered, isActive }) {
     <div className="relative w-5 h-5 flex items-center justify-center">
       <div
         className={`w-[17px] h-[19px] rounded-[3px] border-[1.8px] relative flex flex-col justify-center px-1 gap-[2.5px] transition-colors duration-200 ${
-          isActive ? 'border-[#171717] dark:border-[#D4CBE5]' : 'border-neutral-700 dark:border-neutral-300'
+          isActive ? 'border-[#171717] dark:border-[#E5E5E5]' : 'border-neutral-700 dark:border-neutral-300'
         }`}
       >
         {[0, 1, 2].map((line) => (
           <motion.div
             key={line}
             className={`h-[1.5px] rounded-full transition-colors duration-200 ${
-              isActive ? 'bg-[#171717] dark:bg-[#D4CBE5]' : 'bg-neutral-700 dark:bg-neutral-300'
+              isActive ? 'bg-[#171717] dark:bg-[#E5E5E5]' : 'bg-neutral-700 dark:bg-neutral-300'
             }`}
             style={{ width: line === 2 ? '55%' : '80%' }}
             animate={
@@ -167,13 +167,13 @@ function AnimatedCalendarIcon({ isHovered, isActive }) {
         size={20}
         strokeWidth={1.9}
         className={`transition-colors duration-200 ${
-          isActive ? 'text-[#171717] dark:text-[#D4CBE5]' : 'text-neutral-700 dark:text-neutral-300'
+          isActive ? 'text-[#171717] dark:text-[#E5E5E5]' : 'text-neutral-700 dark:text-neutral-300'
         }`}
       />
       <motion.span
         animate={isHovered ? { scale: [1, 1.6, 1], opacity: [0.8, 1, 0.8] } : { scale: 1, opacity: 0.9 }}
         transition={{ duration: 0.6, repeat: isHovered ? Infinity : 0 }}
-        className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[#9C8EB8] dark:bg-[#D4CBE5]"
+        className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[#737373] dark:bg-[#E5E5E5]"
       />
     </motion.div>
   );
@@ -198,7 +198,7 @@ function AnimatedSearchIcon({ isHovered, isActive }) {
         size={20}
         strokeWidth={1.9}
         className={`transition-colors duration-200 ${
-          isActive ? 'text-[#171717] dark:text-[#D4CBE5]' : 'text-neutral-700 dark:text-neutral-300'
+          isActive ? 'text-[#171717] dark:text-[#E5E5E5]' : 'text-neutral-700 dark:text-neutral-300'
         }`}
       />
     </motion.div>
@@ -245,14 +245,14 @@ function IconCell({ item, activeItem, setActiveItem, hovered, setHovered }) {
       <button
         type="button"
         onClick={() => setActiveItem(item.id)}
-        className="relative w-11 h-11 flex items-center justify-center rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#D4CBE5] cursor-pointer"
+        className="relative w-11 h-11 flex items-center justify-center rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#E5E5E5] cursor-pointer"
         aria-label={item.label}
       >
         {/* Active Pill Background */}
         {isActive && (
           <motion.div
             layoutId="sidebar-active-pill"
-            className="absolute inset-0 rounded-xl bg-[#D4CBE5]/30 dark:bg-[#D4CBE5]/20 border border-[#D4CBE5]/50 dark:border-[#D4CBE5]/30 shadow-xs"
+            className="absolute inset-0 rounded-xl bg-[#E5E5E5]/30 dark:bg-[#E5E5E5]/20 border border-[#E5E5E5]/50 dark:border-[#E5E5E5]/30 shadow-xs"
             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
           />
         )}
@@ -270,7 +270,7 @@ function IconCell({ item, activeItem, setActiveItem, hovered, setHovered }) {
         {isActive && (
           <motion.div
             layoutId="sidebar-active-pip"
-            className="absolute -left-1 w-1 h-4 rounded-r-full bg-[#171717] dark:bg-[#D4CBE5]"
+            className="absolute -left-1 w-1 h-4 rounded-r-full bg-[#171717] dark:bg-[#E5E5E5]"
             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
           />
         )}
@@ -329,9 +329,9 @@ export default function Sidebar({ onWindowAction }) {
           {/* Window Chrome Controls */}
           <div className="flex items-center gap-1.5 px-4 pt-4 pb-2.5">
             {[
-              { color: '#FB5D57', label: 'close' },
-              { color: '#FDBC40', label: 'minimize' },
-              { color: '#33C748', label: 'zoom' },
+              { color: '#A3A3A3', label: 'close' },
+              { color: '#BDBDBD', label: 'minimize' },
+              { color: '#D4D4D4', label: 'zoom' },
             ].map((dot) => (
               <button
                 key={dot.label}
@@ -346,21 +346,21 @@ export default function Sidebar({ onWindowAction }) {
 
           {/* Brand Flower Nav Mark */}
           <div className="flex items-center justify-center pb-2.5 border-b border-neutral-100 dark:border-neutral-800/80">
-            <div className="w-9 h-9 rounded-xl bg-neutral-100/80 dark:bg-white/5 flex items-center justify-center hover:bg-[#D4CBE5]/25 dark:hover:bg-[#D4CBE5]/20 transition-all cursor-pointer shadow-xs">
+            <div className="w-9 h-9 rounded-xl bg-neutral-100/80 dark:bg-white/5 flex items-center justify-center hover:bg-[#E5E5E5]/25 dark:hover:bg-[#E5E5E5]/20 transition-all cursor-pointer shadow-xs">
               <svg 
                 viewBox="0 0 24 24" 
-                className="w-4 h-4 drop-shadow-[0_2px_6px_rgba(212,203,229,0.7)]" 
+                className="w-4 h-4 drop-shadow-[0_2px_6px_rgba(229,229,229,0.7)]" 
                 fill="none" 
                 xmlns="http://www.w3.org/2000/svg"
               >
-                <circle cx="12" cy="5.8" r="3.6" fill="#D4CBE5" stroke="#C1B4D8" strokeWidth="0.8" />
-                <circle cx="17.4" cy="8.9" r="3.6" fill="#D4CBE5" stroke="#C1B4D8" strokeWidth="0.8" />
-                <circle cx="17.4" cy="15.1" r="3.6" fill="#D4CBE5" stroke="#C1B4D8" strokeWidth="0.8" />
-                <circle cx="12" cy="18.2" r="3.6" fill="#D4CBE5" stroke="#C1B4D8" strokeWidth="0.8" />
-                <circle cx="6.6" cy="15.1" r="3.6" fill="#D4CBE5" stroke="#C1B4D8" strokeWidth="0.8" />
-                <circle cx="6.6" cy="8.9" r="3.6" fill="#D4CBE5" stroke="#C1B4D8" strokeWidth="0.8" />
+                <circle cx="12" cy="5.8" r="3.6" fill="#E5E5E5" stroke="#D4D4D4" strokeWidth="0.8" />
+                <circle cx="17.4" cy="8.9" r="3.6" fill="#E5E5E5" stroke="#D4D4D4" strokeWidth="0.8" />
+                <circle cx="17.4" cy="15.1" r="3.6" fill="#E5E5E5" stroke="#D4D4D4" strokeWidth="0.8" />
+                <circle cx="12" cy="18.2" r="3.6" fill="#E5E5E5" stroke="#D4D4D4" strokeWidth="0.8" />
+                <circle cx="6.6" cy="15.1" r="3.6" fill="#E5E5E5" stroke="#D4D4D4" strokeWidth="0.8" />
+                <circle cx="6.6" cy="8.9" r="3.6" fill="#E5E5E5" stroke="#D4D4D4" strokeWidth="0.8" />
                 <circle cx="12" cy="12" r="3.4" fill="#262626" stroke="#FAFAFA" strokeWidth="0.8" />
-                <circle cx="12" cy="12" r="1.3" fill="#D4CBE5" />
+                <circle cx="12" cy="12" r="1.3" fill="#E5E5E5" />
               </svg>
             </div>
           </div>
@@ -408,7 +408,7 @@ export default function Sidebar({ onWindowAction }) {
                 onClick={() => setActiveItem('search')}
                 className={`w-full h-11 flex items-center justify-center rounded-xl border transition-all duration-150 cursor-pointer ${
                   activeItem === 'search'
-                    ? 'border-[#D4CBE5] bg-[#D4CBE5]/25 dark:bg-[#D4CBE5]/20 shadow-xs'
+                    ? 'border-[#E5E5E5] bg-[#E5E5E5]/25 dark:bg-[#E5E5E5]/20 shadow-xs'
                     : 'border-neutral-200/80 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700 bg-transparent'
                 }`}
                 aria-label="Search"
