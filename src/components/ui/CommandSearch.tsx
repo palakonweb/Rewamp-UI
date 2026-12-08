@@ -56,27 +56,28 @@ export type CommandSearchProps = {
 /* ---------- Defaults (replace with your data) ---------- */
 
 const DEFAULT_GOTO: GotoItem[] = [
-  { label: "Surprise me" }, { label: "Home" }, { label: "Search" }, { label: "Websites" },
-  { label: "Launch Videos" }, { label: "Tools" }, { label: "Trending" }, { label: "Feed" },
+  { label: "Surprise me" }, { label: "Browse components" }, { label: "Documentation" },
+  { label: "Getting started" }, { label: "Install the CLI" }, { label: "Categories" },
+  { label: "What's new" }, { label: "GitHub" },
 ];
 
 // Tool marks step down the dark end of the ramp. Every step still clears 4.5:1
 // against the white initial sitting on it.
 const DEFAULT_TOOLS: Tool[] = [
-  { name: "Rewind", category: "Productivity", color: "#0A0A0A" },
-  { name: "React Kit", category: "UI Libraries", color: "#171717" },
-  { name: "Relay", category: "Automation", color: "#262626" },
-  { name: "Palette Lab", category: "Color", color: "#404040" },
-  { name: "Iconset", category: "Icons", color: "#525252" },
-  { name: "Motionly", category: "Animation", color: "#6B6B6B" },
+  { name: "Plexus Engine", category: "Backgrounds", color: "#0A0A0A" },
+  { name: "Expanding Nav", category: "Navbars", color: "#171717" },
+  { name: "Shimmer Button", category: "Buttons", color: "#262626" },
+  { name: "Marbled Fluid Orb", category: "UI for AI", color: "#404040" },
+  { name: "Receipt Printer", category: "Cards", color: "#525252" },
+  { name: "Dither Status", category: "UI for AI", color: "#6B6B6B" },
 ];
 
-// Project thumbnails stand in for artwork, so they sit at the light end.
+// Stand-ins for async results - a saved page, a section, a layout.
 const SAMPLE_PROJECTS: Project[] = [
-  { id: "1", name: "Mobile banking interface", color: "#E5E5E5" },
-  { id: "2", name: "Recipe app onboarding", color: "#D4D4D4" },
-  { id: "3", name: "SaaS pricing page", color: "#EDEDED" },
-  { id: "4", name: "Music player redesign", color: "#DBDBDB" },
+  { id: "1", name: "Landing page hero", color: "#E5E5E5" },
+  { id: "2", name: "Docs sidebar layout", color: "#D4D4D4" },
+  { id: "3", name: "Pricing section", color: "#EDEDED" },
+  { id: "4", name: "Dashboard shell", color: "#DBDBDB" },
 ];
 
 const words = (q: string) => q.toLowerCase().split(/\s+/).filter((w) => w.length > 1);
@@ -123,7 +124,7 @@ export default function CommandSearch({
   tools = DEFAULT_TOOLS,
   fetchProjects = sampleFetch,
   onSelect,
-  placeholder = "e.g. interface, mobile",
+  placeholder = "e.g. navbar, orb, button",
   debounceMs = 250,
   maxProjects = 3,
   maxTools = 4,

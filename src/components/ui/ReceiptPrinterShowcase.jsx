@@ -13,8 +13,10 @@ export default function ReceiptPrinterShowcase() {
         // frame keeps the printer in view and lets the receipt scroll into
         // sight as it prints.
         <div className="w-full h-full flex items-start justify-center overflow-y-auto no-scrollbar p-6 sm:p-10">
-            <div className="w-full max-w-[380px] shrink-0">
-                <ReceiptPrinter />
+            <div className="w-full max-w-[300px] shrink-0">
+                {/* Narrower paper than the 300px default so the whole
+                    printer + receipt reads at preview scale. */}
+                <ReceiptPrinter paperWidth={232} />
             </div>
         </div>
     );

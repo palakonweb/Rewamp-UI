@@ -29,18 +29,31 @@ function useSiteStatusTheme() {
   return theme === 'dark' ? 'dark' : 'light';
 }
 
-export function StatusDemoFrame({ states, render }) {
+/** Split `states` into `n` lists of as-even length as possible, in order. */
+function split(states, n) {
+  if (n <= 1) return [states];
+  const per = Math.ceil(states.length / n);
+  return Array.from({ length: n }, (_, i) => states.slice(i * per, (i + 1) * per))
+    .filter((col) => col.length > 0);
+}
+
+export function StatusDemoFrame({ states, render, columns = 1, gap = 'gap-4' }) {
   const theme = useSiteStatusTheme();
+  const lists = split(states, columns);
 
   return (
     <div className="w-full h-full flex items-center justify-center px-6 py-8">
-      <ul className="flex flex-col gap-4 list-none m-0 p-0">
-        {states.map((s) => (
-          <li key={s} className="flex items-center">
-            {render(s, theme)}
-          </li>
+      <div className="flex flex-wrap items-start justify-center gap-x-14 gap-y-4">
+        {lists.map((col, i) => (
+          <ul key={i} className={`flex flex-col ${gap} list-none m-0 p-0`}>
+            {col.map((s) => (
+              <li key={s} className="flex items-center">
+                {render(s, theme)}
+              </li>
+            ))}
+          </ul>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }

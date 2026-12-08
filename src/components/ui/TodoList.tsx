@@ -155,34 +155,47 @@ export default function TodoList({
 const CSS = `
 .td-list{
   --td-accent:#747474;
-  list-style:none; margin:0; padding:0; display:flex; flex-direction:column; align-items:flex-start; gap:8px;
-  font-family:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  -webkit-font-smoothing:antialiased;
+  list-style:none; margin:0; padding:0; display:flex; flex-direction:column; align-items:flex-start; gap:10px;
+  font-family:'SF Pro',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
 }
 .td-row{position:relative; z-index:2; transform-origin:left center; will-change:transform;
-  transition:transform .35s cubic-bezier(.3,.7,.2,1)}
-.td-row.is-done{transform:scale(.97)}
+  transition:transform .55s cubic-bezier(.32,.72,0,1)}
+.td-row.is-done{transform:scale(.975)}
 .td-row.is-sinking{z-index:1}
 
 .td-pill{
   all:unset; box-sizing:border-box; cursor:pointer;
   display:inline-flex; align-items:center; gap:12px;
-  height:44px; padding:0 18px 0 12px; border-radius:13px;
-  background:#fff; color:#1c1c1c; font-size:15px; letter-spacing:-.01em;
-  box-shadow:0 0 0 1px rgba(0,0,0,.035), 0 1px 2px rgba(0,0,0,.03), 0 4px 14px rgba(0,0,0,.035);
-  transition:box-shadow .2s ease, transform .15s ease;
+  height:46px; padding:0 22px 0 13px; border-radius:999px;
+  background:#fff; color:#1c1c1c; font-size:15px; letter-spacing:-.015em;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    0 0 0 .5px rgba(0,0,0,.04),
+    0 1px 1px rgba(0,0,0,.02),
+    0 6px 18px -6px rgba(0,0,0,.10),
+    0 14px 40px -18px rgba(0,0,0,.12);
+  transition:box-shadow .45s cubic-bezier(.32,.72,0,1), transform .45s cubic-bezier(.32,.72,0,1);
 }
-.td-pill:hover{box-shadow:0 0 0 1px rgba(0,0,0,.05), 0 2px 4px rgba(0,0,0,.04), 0 8px 20px rgba(0,0,0,.05)}
-.td-pill:active{transform:scale(.985)}
-.td-pill:focus-visible{outline:2px solid var(--td-accent); outline-offset:2px}
+.td-pill:hover{
+  transform:translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    0 0 0 .5px rgba(0,0,0,.05),
+    0 2px 3px rgba(0,0,0,.03),
+    0 10px 26px -8px rgba(0,0,0,.13),
+    0 22px 56px -24px rgba(0,0,0,.16);
+}
+.td-pill:active{transform:scale(.978); transition-duration:.14s}
+.td-pill:focus-visible{outline:2px solid var(--td-accent); outline-offset:3px}
 
 /* checkbox */
 .td-box{position:relative; width:22px; height:22px; flex:none; border-radius:50%;
-  box-shadow:0 0 0 1.5px #e6e6e6 inset; display:grid; place-items:center;
-  transition:box-shadow .2s ease}
-.td-pill:hover .td-box{box-shadow:0 0 0 1.5px #d2d2d2 inset}
+  box-shadow:0 0 0 1.5px #ebebeb inset; display:grid; place-items:center;
+  transition:box-shadow .35s cubic-bezier(.32,.72,0,1)}
+.td-pill:hover .td-box{box-shadow:0 0 0 1.5px #dcdcdc inset}
 .td-box::before{content:""; position:absolute; inset:0; border-radius:50%; background:var(--td-accent);
-  transform:scale(0); transition:transform .32s cubic-bezier(.3,1.6,.5,1)}
+  transform:scale(0); transition:transform .42s cubic-bezier(.3,1.25,.4,1)}
 .is-done .td-box::before{transform:scale(1)}
 .td-halo{position:absolute; inset:-7px; border-radius:50%;
   background:radial-gradient(circle, color-mix(in srgb, var(--td-accent) 30%, transparent) 0%, transparent 70%);
@@ -197,9 +210,9 @@ const CSS = `
 /* label + strikethrough */
 .td-text{position:relative; white-space:nowrap; transition:color .45s ease .1s}
 .is-done .td-text{color:#a3a3a3}
-.td-strike{position:absolute; left:0; right:0; top:52%; height:1.5px; border-radius:2px; background:#a3a3a3;
+.td-strike{position:absolute; left:-1px; right:-1px; top:52%; height:1.25px; border-radius:999px; background:#b0b0b0;
   transform:scaleX(0); transform-origin:left center;
-  transition:transform .45s cubic-bezier(.5,0,.2,1)}
+  transition:transform .5s cubic-bezier(.32,.72,0,1)}
 .is-done .td-strike{transform:scaleX(1); transition-delay:.12s}
 /* un-checking wipes the line back out to the right */
 .td-row:not(.is-done) .td-strike{transform-origin:right center; transition-duration:.3s}
