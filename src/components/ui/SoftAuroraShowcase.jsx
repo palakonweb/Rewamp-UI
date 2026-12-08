@@ -29,10 +29,10 @@ const fragmentShaderSource = `
     float wave3 = sin((p.x + p.y) * 2.0 + t + wave2 * 2.0) * 0.5 + 0.5;
     
     // Soft Aurora Palette (brand lilac tones, dark background)
-    vec3 bg = vec3(0.01, 0.02, 0.04);
-    vec3 auroraMain = vec3(0.894, 0.867, 0.941); // Lilac 400 #7697DD
-    vec3 auroraSec = vec3(0.831, 0.796, 0.898); // Lilac 500 #1D56CF (primary brand)
-    vec3 auroraAccent = vec3(0.612, 0.557, 0.722); // Lilac 700 #0F2E73
+    vec3 bg = vec3(0.019, 0.019, 0.019);
+    vec3 auroraMain = vec3(0.878, 0.878, 0.878); // Lilac 400 #959595
+    vec3 auroraSec = vec3(0.811, 0.811, 0.811); // Lilac 500 #535353 (primary brand)
+    vec3 auroraAccent = vec3(0.581, 0.581, 0.581); // Lilac 700 #2C2C2C
     
     vec3 currentLayer = mix(auroraMain, auroraSec, wave1);
     currentLayer = mix(currentLayer, auroraAccent, wave2);

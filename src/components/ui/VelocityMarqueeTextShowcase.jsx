@@ -89,7 +89,7 @@ export default function VelocityMarqueeTextShowcase() {
                     <div className="text-neutral-900 dark:text-[#E0E0E0]">
                         <ParallaxText baseVelocity={-2} isDragging={isDragging} dragDelta={dragDelta}>Creative Velocity</ParallaxText>
                     </div>
-                    <div className="text-[#7A6B94] dark:text-[#B9B9B9]">
+                    <div className="text-[#717171] dark:text-[#B9B9B9]">
                         <ParallaxText baseVelocity={2} isDragging={isDragging} dragDelta={dragDelta}>Limitless Momentum</ParallaxText>
                     </div>
                 </div>

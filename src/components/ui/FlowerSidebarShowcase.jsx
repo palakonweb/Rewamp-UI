@@ -235,7 +235,7 @@ export default function FlowerSidebarShowcase() {
         {/* Bottom Status Pill */}
         <div className="mt-4 pt-3 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <span className="w-2 h-2 rounded-full bg-neutral-900 dark:bg-neutral-100" />
             <span className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">
               Active: {activeId}
             </span>

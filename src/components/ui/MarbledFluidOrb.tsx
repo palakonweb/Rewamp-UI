@@ -36,7 +36,7 @@ vec4 permute(vec4 x){return mod(((x*34.0)+1.0)*x, 289.0);}
 vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314 * r;}
 float snoise(vec3 v){
   const vec2  C = vec2(1.0/6.0, 1.0/3.0);
-  const vec4  D = vec4(0.0, 0.5, 1.0, 2.0);
+  const vec4  D = vec4(0.430, 0.430, 0.430, 2.0);
   vec3 i  = floor(v + dot(v, C.yyy));
   vec3 x0 = v - i + dot(i, C.xxx);
   vec3 g = step(x0.yzx, x0.xyz);
@@ -96,7 +96,7 @@ void main() {
 
   // Time & smooth tumbling rotation
   float t = uTime * 0.35;
-  vec3 axis = normalize(vec3(0.35, 1.0, 0.25));
+  vec3 axis = normalize(vec3(0.808, 0.808, 0.808));
   mat3 rot = rotateAxis(axis, t * 0.50);
 
   // Smooth rotated coordinates
@@ -114,16 +114,16 @@ void main() {
 
   // Colors sampled from reference video:
   // - Pure alabaster milk white (#FDFDFD)
-  // - Warm pastel apricot peach (#FFAF88)
-  // - Soft glowing coral rose (#FF4B6E)
-  // - Vibrant candy ruby (#FF2654)
-  // - Muted soft lilac violet (#B965D8)
+  // - Warm pastel apricot peach (#BDBDBD)
+  // - Soft glowing coral rose (#747474)
+  // - Vibrant candy ruby (#575757)
+  // - Muted soft lilac violet (#7F7F7F)
   vec3 colMilk = vec3(0.99, 0.985, 0.98);
-  vec3 colPeach = vec3(1.0, 0.70, 0.54);
-  vec3 colPink = vec3(1.0, 0.36, 0.52);
-  vec3 colCoral = vec3(1.0, 0.15, 0.33);
-  vec3 colViolet = vec3(0.74, 0.28, 0.88);
-  vec3 colLilac = vec3(0.92, 0.74, 0.96);
+  vec3 colPeach = vec3(0.752, 0.752, 0.752);
+  vec3 colPink = vec3(0.508, 0.508, 0.508);
+  vec3 colCoral = vec3(0.344, 0.344, 0.344);
+  vec3 colViolet = vec3(0.421, 0.421, 0.421);
+  vec3 colLilac = vec3(0.794, 0.794, 0.794);
 
   // Buttery continuous gradient blending (wide smoothstep transitions)
   float blendPeach = smoothstep(-0.8, 0.4, marbleFold);
@@ -140,7 +140,7 @@ void main() {
 
   // Soft satin / matte lighting (diffuse wrap, zero specular sparkles)
   float NdotV = max(dot(N, V), 0.0);
-  vec3 lightDir = normalize(vec3(0.5, 0.8, 1.0));
+  vec3 lightDir = normalize(vec3(0.751, 0.751, 0.751));
   float diffuse = max((dot(N, lightDir) + 0.4) / 1.4, 0.0);
   vec3 finalColor = marbleColor * (0.88 + 0.12 * diffuse);
 

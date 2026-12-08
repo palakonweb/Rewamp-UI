@@ -31,12 +31,12 @@ export default function GlowButtonShowcase() {
                         }}
                         initial={{ opacity: 0.7, scale: 1, filter: 'blur(20px)' }}
                         transition={{ duration: 0.4 }}
-                        className="absolute inset-0 bg-gradient-to-r from-[#e78c71] to-[#dd7660] rounded-full z-0"
+                        className="absolute inset-0 bg-gradient-to-r from-[#9D9D9D] to-[#8A8A8A] rounded-full z-0"
                     />
                     
                     {/* The Button */}
                     <motion.button 
-                        className="relative z-10 flex items-center gap-3 bg-gradient-to-b from-[#e78c71] to-[#ba5f4b] border border-[#f0ab97] px-8 py-4 rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),_0_2px_10px_rgba(0,0,0,0.5)]"
+                        className="relative z-10 flex items-center gap-3 bg-gradient-to-b from-[#9D9D9D] to-[#717171] border border-[#B8B8B8] px-8 py-4 rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),_0_2px_10px_rgba(0,0,0,0.5)]"
                     >
                         <Sparkles className="w-5 h-5 text-[#222222]" fill="currentColor" />
                         <span className="text-[#222222] text-[18px] font-bold tracking-wide">Generate</span>

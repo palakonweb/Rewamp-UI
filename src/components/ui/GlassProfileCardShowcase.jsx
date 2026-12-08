@@ -10,9 +10,9 @@ import { Copy, Check, MessageCircle, UserPlus, Link2, MapPin, Star, Users, Folde
 const promptContent = `glassmorphism profile card - frosted glass with backdrop-blur floating above soft blurred aurora blob background, circular avatar, stats row with hover lift, pill action buttons, ambient grain texture`;
 
 const VARIANTS = {
-  dark:   { label: 'Dark',   bg: '#070707', b1: '#1e0a5ecc', b2: '#0a2a6ecc', b3: '#1a0e60cc', card: 'rgba(255,255,255,0.05)', border: 'rgba(255,255,255,0.10)', shadow: '0 32px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08)', tp: '#fff', ts: 'rgba(255,255,255,0.42)', statBg: 'rgba(255,255,255,0.06)', statBorder: 'rgba(255,255,255,0.08)', btn: 'rgba(255,255,255,0.07)', btnB: 'rgba(255,255,255,0.10)', btnT: 'rgba(255,255,255,0.72)', accent: '#a78bfa', avatarRing: 'rgba(255,255,255,0.14)' },
-  light:  { label: 'Light',  bg: '#EDEDED', b1: '#e8d5f5cc', b2: '#d5e5ffcc', b3: '#f5d5e8cc', card: 'rgba(255,255,255,0.75)', border: 'rgba(255,255,255,0.95)', shadow: '0 24px 60px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.9)', tp: '#0f0f14', ts: 'rgba(15,15,20,0.55)', statBg: 'rgba(255,255,255,0.85)', statBorder: 'rgba(0,0,0,0.06)', btn: 'rgba(0,0,0,0.05)', btnB: 'rgba(0,0,0,0.08)', btnT: 'rgba(0,0,0,0.75)', accent: '#7c3aed', avatarRing: 'rgba(255,255,255,0.9)' },
-  accent: { label: 'Accent', bg: '#090909', b1: '#0c2a6ecc', b2: '#1a0060cc', b3: '#0a3a8ecc', card: 'rgba(14,30,80,0.45)', border: 'rgba(100,140,255,0.18)', shadow: '0 32px 80px rgba(10,20,60,0.7), inset 0 1px 0 rgba(100,140,255,0.12)', tp: '#EFEFEF', ts: 'rgba(180,200,255,0.48)', statBg: 'rgba(80,120,255,0.10)', statBorder: 'rgba(80,120,255,0.15)', btn: 'rgba(80,120,255,0.10)', btnB: 'rgba(80,120,255,0.18)', btnT: 'rgba(180,200,255,0.78)', accent: '#60a5fa', avatarRing: 'rgba(100,160,255,0.3)' },
+  dark:   { label: 'Dark',   bg: '#070707', b1: '#141414cc', b2: '#282828cc', b3: '#161616cc', card: 'rgba(255,255,255,0.05)', border: 'rgba(255,255,255,0.10)', shadow: '0 32px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08)', tp: '#fff', ts: 'rgba(255,255,255,0.42)', statBg: 'rgba(255,255,255,0.06)', statBorder: 'rgba(255,255,255,0.08)', btn: 'rgba(255,255,255,0.07)', btnB: 'rgba(255,255,255,0.10)', btnT: 'rgba(255,255,255,0.72)', accent: '#999999', avatarRing: 'rgba(255,255,255,0.14)' },
+  light:  { label: 'Light',  bg: '#EDEDED', b1: '#DBDBDBcc', b2: '#E3E3E3cc', b3: '#DDDDDDcc', card: 'rgba(255,255,255,0.75)', border: 'rgba(255,255,255,0.95)', shadow: '0 24px 60px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.9)', tp: '#0f0f14', ts: 'rgba(15,15,20,0.55)', statBg: 'rgba(255,255,255,0.85)', statBorder: 'rgba(0,0,0,0.06)', btn: 'rgba(0,0,0,0.05)', btnB: 'rgba(0,0,0,0.08)', btnT: 'rgba(0,0,0,0.75)', accent: '#555555', avatarRing: 'rgba(255,255,255,0.9)' },
+  accent: { label: 'Accent', bg: '#090909', b1: '#292929cc', b2: '#0C0C0Ccc', b3: '#363636cc', card: 'rgba(30, 30, 30,0.45)', border: 'rgba(140, 140, 140,0.18)', shadow: '0 32px 80px rgba(21, 21, 21,0.7), inset 0 1px 0 rgba(140, 140, 140,0.12)', tp: '#EFEFEF', ts: 'rgba(200, 200, 200,0.48)', statBg: 'rgba(121, 121, 121,0.10)', statBorder: 'rgba(121, 121, 121,0.15)', btn: 'rgba(121, 121, 121,0.10)', btnB: 'rgba(121, 121, 121,0.18)', btnT: 'rgba(200, 200, 200,0.78)', accent: '#9C9C9C', avatarRing: 'rgba(154, 154, 154,0.3)' },
 };
 
 function StatChip({ label, value, icon: Icon, v }) {
@@ -76,7 +76,7 @@ export default function GlassProfileCardShowcase() {
             <div className="relative">
               <div className="w-18 h-18 rounded-full flex items-center justify-center font-black text-2xl"
                 style={{ width: 72, height: 72, background: `linear-gradient(135deg, ${v.accent}55, ${v.accent}22)`, border: `2.5px solid ${v.avatarRing}`, boxShadow: `0 8px 28px ${v.accent}33`, color: v.accent }}>A</div>
-              <div className="absolute bottom-1 right-0.5 w-3 h-3 rounded-full border-2" style={{ background: '#22c55e', borderColor: v.bg }} />
+              <div className="absolute bottom-1 right-0.5 w-3 h-3 rounded-full border-2" style={{ background: '#9B9B9B', borderColor: v.bg }} />
             </div>
 
             <div className="text-center">

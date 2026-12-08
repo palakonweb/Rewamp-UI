@@ -40,7 +40,7 @@ export default function OrbitingPlanetsNavbarShowcase() {
                     <motion.div 
                         animate={{ scale: isHovered ? 0.82 : 1, x: isHovered ? -150 : 0 }}
                         transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                        className="absolute w-16 h-16 rounded-full bg-gradient-to-tr from-[#9C8EB8] to-[#CFCFCF] shadow-[0_0_20px_rgba(193,180,216,0.4)] flex items-center justify-center z-30 cursor-pointer"
+                        className="absolute w-16 h-16 rounded-full bg-gradient-to-tr from-[#949494] to-[#CFCFCF] shadow-[0_0_20px_rgba(193,180,216,0.4)] flex items-center justify-center z-30 cursor-pointer"
                     >
                         <Sun size={28} className="text-white" />
                     </motion.div>
@@ -83,7 +83,7 @@ export default function OrbitingPlanetsNavbarShowcase() {
                                     className="absolute w-13 h-13 rounded-full bg-white dark:bg-[#1D1D1D] shadow-[0_4px_16px_rgba(0,0,0,0.1)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.6)] border border-black/[0.08] dark:border-white/12 flex items-center justify-center pointer-events-auto z-20 cursor-pointer"
                                     style={{ width: 50, height: 50 }}
                                 >
-                                    <Icon size={20} strokeWidth={2.2} className="text-[#5B4B7A] dark:text-[#CFCFCF]" />
+                                    <Icon size={20} strokeWidth={2.2} className="text-[#525252] dark:text-[#CFCFCF]" />
                                 </motion.button>
                             );
                         })}

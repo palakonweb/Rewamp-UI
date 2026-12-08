@@ -33,7 +33,7 @@ export function VisitorCounter({ theme = 'light', className = '' }) {
     <div
       className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-medium shadow-md backdrop-blur-md ${className}`}
       style={{
-        background: theme === 'light' ? 'rgba(255,255,255,0.85)' : 'rgba(30,27,36,0.85)',
+        background: theme === 'light' ? 'rgba(255,255,255,0.85)' : 'rgba(28, 28, 28,0.85)',
         borderColor: 'var(--border)',
         color: theme === 'light' ? '#525252' : '#D2D2D2',
       }}

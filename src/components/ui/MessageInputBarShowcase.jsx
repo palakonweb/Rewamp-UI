@@ -193,7 +193,7 @@ export default function MessageInputBarShowcase() {
                         style={{
                             backgroundImage: `linear-gradient(120deg, var(--lilac-300), var(--lilac-600), var(--lilac-400), var(--lilac-600), var(--lilac-300))`,
                             backgroundSize: '400% 400%',
-                            boxShadow: '0 6px 18px -4px rgba(193, 180, 216, 0.55)',
+                            boxShadow: '0 6px 18px -4px rgba(185, 185, 185, 0.55)',
                         }}
                     >
                         <motion.div

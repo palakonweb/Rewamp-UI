@@ -31,11 +31,11 @@ const DEFAULT_WORDS = [
 ];
 
 const DEFAULT_COLORS = [
-  '#2563EB', '#A824A4', '#D6F52A', '#C8B6FF', '#3B52E2',
-  '#F5D230', '#B80075', '#06B6D4', '#4C1D95',
+  '#606060', '#494949', '#E0E0E0', '#BFBFBF', '#585858',
+  '#CECECE', '#303030', '#939393', '#303030',
 ];
 
-const LIGHT_COLORS = new Set(['#D6F52A', '#C8B6FF', '#F5D230', '#CCFF00', '#FACC15', '#DADADA']);
+const LIGHT_COLORS = new Set(['#E0E0E0', '#BFBFBF', '#CECECE', '#E2E2E2', '#C9C9C9', '#DADADA']);
 
 interface NodePos {
   x: number;

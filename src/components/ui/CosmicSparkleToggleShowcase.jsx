@@ -69,7 +69,7 @@ export default function CosmicSparkleToggleShowcase() {
                                     }}
                                     exit={{ opacity: 0 }}
                                     transition={{ duration: p.duration, ease: [0.16, 1, 0.3, 1] }}
-                                    className="absolute w-2 h-2 bg-yellow-300 rounded-full shadow-[0_0_8px_yellow]"
+                                    className="absolute w-2 h-2 bg-white rounded-full shadow-[0_0_8px_rgba(255,255,255,0.9)]"
                                 />
                             ))}
                         </AnimatePresence>
@@ -89,8 +89,8 @@ export default function CosmicSparkleToggleShowcase() {
                         initial={false}
                         animate={{ 
                             x: isOn ? 160 : 0,
-                            background: isOn ? 'radial-gradient(circle, #ffffff 0%, #d4e7ff 100%)' : 'radial-gradient(circle, #444444 0%, #222222 100%)',
-                            boxShadow: isOn ? '0 0 20px rgba(200,230,255,0.6)' : '0 2px 8px rgba(0,0,0,0.5)',
+                            background: isOn ? 'radial-gradient(circle, #ffffff 0%, #E5E5E5 100%)' : 'radial-gradient(circle, #444444 0%, #222222 100%)',
+                            boxShadow: isOn ? '0 0 20px rgba(225, 225, 225,0.6)' : '0 2px 8px rgba(0,0,0,0.5)',
                         }}
                         transition={{ type: "spring", stiffness: 280, damping: 24 }}
                         className="relative z-20 w-[64px] h-[64px] rounded-full flex items-center justify-center p-2"
@@ -108,7 +108,7 @@ export default function CosmicSparkleToggleShowcase() {
                                     }}
                                 >
                                     {/* SVG Star */}
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2b59ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B5B5B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                                     </svg>
                                 </motion.div>

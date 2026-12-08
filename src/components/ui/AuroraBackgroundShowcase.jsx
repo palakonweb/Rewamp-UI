@@ -46,7 +46,7 @@ export default function AuroraBackgroundShowcase() {
                             scale: [1, 1.2, 0.9, 1],
                         }}
                         transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
-                        className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-indigo-500 rounded-[100%] blur-[120px] opacity-20 mix-blend-screen"
+                        className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-neutral-400 rounded-[100%] blur-[120px] opacity-20 mix-blend-screen"
                     />
 
                     <motion.div
@@ -55,7 +55,7 @@ export default function AuroraBackgroundShowcase() {
                             scale: [1, 0.9, 1.1, 1],
                         }}
                         transition={{ duration: 30, repeat: Infinity, ease: "easeInOut" }}
-                        className="absolute top-[20%] left-[30%] w-[50%] h-[50%] bg-emerald-500/30 rounded-[100%] blur-[100px] opacity-20 mix-blend-screen"
+                        className="absolute top-[20%] left-[30%] w-[50%] h-[50%] bg-neutral-300/30 rounded-[100%] blur-[100px] opacity-20 mix-blend-screen"
                     />
                 </div>
 

@@ -52,7 +52,7 @@ export default function LiquidCursorGradientShowcase() {
                 }}
                 transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
                 className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] rounded-full mix-blend-screen opacity-80"
-                style={{ backgroundColor: '#9C8EB8' }}
+                style={{ backgroundColor: '#949494' }}
             />
             <motion.div
                 animate={{

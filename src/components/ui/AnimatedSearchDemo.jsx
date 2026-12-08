@@ -100,10 +100,10 @@ export default function AnimatedSearchDemo({
           style={{
             boxShadow: isDark
               ? isExpanded
-                ? "0 20px 44px -12px rgba(0, 0, 0, 0.7), 0 0 0 1.5px rgba(212, 203, 229, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.15)"
+                ? "0 20px 44px -12px rgba(0, 0, 0, 0.7), 0 0 0 1.5px rgba(207, 207, 207, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.15)"
                 : "0 12px 28px -8px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.12)"
               : isExpanded
-                ? "0 20px 40px -12px rgba(0, 0, 0, 0.12), 0 0 0 1.5px rgba(193, 180, 216, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.9)"
+                ? "0 20px 40px -12px rgba(0, 0, 0, 0.12), 0 0 0 1.5px rgba(185, 185, 185, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.9)"
                 : "0 10px 25px -8px rgba(0, 0, 0, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9)",
           }}
         >
@@ -117,7 +117,7 @@ export default function AnimatedSearchDemo({
                     ? "#CFCFCF"
                     : "#868686"
                   : isExpanded
-                    ? "#7C3AED"
+                    ? "#555555"
                     : "#727272",
               }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}

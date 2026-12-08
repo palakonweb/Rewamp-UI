@@ -44,7 +44,7 @@ export default function AuroraToggleShowcase() {
                     <motion.div 
                         animate={{ opacity: isOn ? 1 : 0, filter: isOn ? 'blur(30px)' : 'blur(0px)' }}
                         transition={{ duration: 0.4, ease: 'easeInOut' }}
-                        className="absolute right-0 w-[50%] h-[150%] bg-gradient-to-l from-cyan-400/30 via-fuchsia-400/30 to-transparent rounded-full z-0 pointer-events-none"
+                        className="absolute right-0 w-[50%] h-[150%] bg-gradient-to-l from-white/30 via-neutral-400/30 to-transparent rounded-full z-0 pointer-events-none"
                     />
 
                     {/* Text Label */}
@@ -58,7 +58,7 @@ export default function AuroraToggleShowcase() {
                         animate={{ 
                             x: isOn ? 160 : 0,
                             boxShadow: isOn 
-                                ? '0 0 20px rgba(100,200,255,0.4), inset 0 2px 4px rgba(255,255,255,0.5)' 
+                                ? '0 0 20px rgba(183, 183, 183,0.4), inset 0 2px 4px rgba(255,255,255,0.5)' 
                                 : '0 2px 10px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,255,255,0.1)'
                         }}
                         transition={{ type: "spring", stiffness: 260, damping: 24 }}
@@ -71,7 +71,7 @@ export default function AuroraToggleShowcase() {
                         <motion.div
                             animate={{ opacity: isOn ? 1 : 0 }}
                             transition={{ duration: 0.3, ease: 'easeInOut' }}
-                            className="absolute inset-0 bg-gradient-to-r from-[#d484ff] via-[#aad4ff] to-[#d4ffff] rounded-[100px]"
+                            className="absolute inset-0 bg-gradient-to-r from-[#9E9E9E] via-[#CECECE] to-[#F6F6F6] rounded-[100px]"
                         />
 
                         {/* Icon: Arrow Right (On) */}

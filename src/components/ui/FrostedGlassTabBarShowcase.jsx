@@ -80,7 +80,7 @@ export default function FrostedGlassTabBarShowcase() {
                 className="absolute inset-0"
                 style={{
                     background:
-                        'radial-gradient(120% 110% at 88% 8%, #1aa0bd 0%, #0d6179 22%, #073846 45%, #171717 70%, #080808 100%)',
+                        'radial-gradient(120% 110% at 88% 8%, #868686 0%, #515151 22%, #2F2F2F 45%, #171717 70%, #080808 100%)',
                 }}
             />
             <div
@@ -144,7 +144,7 @@ export default function FrostedGlassTabBarShowcase() {
                                         // Smoked-glass slug: darker than the pane
                                         // it sits in, with its own faint top lip.
                                         background:
-                                            'linear-gradient(160deg, rgba(10,22,27,0.82) 0%, rgba(6,14,18,0.9) 100%)',
+                                            'linear-gradient(160deg, rgba(20, 20, 20,0.82) 0%, rgba(13, 13, 13,0.9) 100%)',
                                         boxShadow:
                                             'inset 0 1px 0 rgba(255,255,255,0.14), 0 6px 16px -8px rgba(0,0,0,0.9)',
                                     }}

@@ -324,8 +324,8 @@ function FullyEditable() {
               </motion.svg>
             </motion.div>
 
-            <div className="w-5 h-5 rounded bg-emerald-500 shadow-sm opacity-50"></div>
-            <div className="w-5 h-5 rounded bg-purple-500 shadow-sm opacity-50"></div>
+            <div className="w-5 h-5 rounded bg-neutral-500 shadow-sm opacity-50"></div>
+            <div className="w-5 h-5 rounded bg-neutral-300 shadow-sm opacity-50"></div>
           </div>
 
           <div className="space-y-5">

@@ -210,7 +210,7 @@ export const categories = [
             { ...makeLazy('Dither Status', 'dither-status', () => import('./ui/DitherStatusShowcase'), 'DitherStatusShowcase'), isNew: true },
             { ...makeLazy('Pixel Status', 'pixel-status', () => import('./ui/PixelStatusShowcase'), 'PixelStatusShowcase'), isNew: true },
             { ...makeLazy('Noise Status', 'noise-status', () => import('./ui/NoiseStatusShowcase'), 'NoiseStatusShowcase'), isNew: true },
-            { ...makeLazy('Cat Status', 'cat-status', () => import('./ui/CatStatusShowcase'), 'CatStatusShowcase'), isNew: true },
+            { ...makeLazy('Cat Badge', 'cat-badge', () => import('./ui/CatBadgeShowcase'), 'CatBadgeShowcase'), isNew: true },
         ],
     },
 ];

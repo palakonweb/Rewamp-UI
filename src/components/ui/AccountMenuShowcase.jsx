@@ -27,7 +27,7 @@ const PILL_SPRING = { type: 'spring', stiffness: 420, damping: 38, mass: 0.7 };
 function UserAvatarMark({ className }) {
     return (
         <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-            <circle cx="12" cy="12" r="12" fill="#8E7CC3" />
+            <circle cx="12" cy="12" r="12" fill="#858585" />
             <circle cx="12" cy="9.6" r="3.6" fill="#FFFFFF" />
             <path
                 d="M4.6 19.4c1.2-3.4 4-5.2 7.4-5.2s6.2 1.8 7.4 5.2c-2 1.7-4.6 2.6-7.4 2.6s-5.4-0.9-7.4-2.6Z"

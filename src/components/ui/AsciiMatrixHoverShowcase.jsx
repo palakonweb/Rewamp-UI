@@ -101,8 +101,8 @@ export default function AsciiMatrixHoverShowcase() {
             style={{
                 WebkitMaskImage: maskImage,
                 maskImage: maskImage,
-                color: '#1D56CF', // Brand lilac
-                textShadow: '0 0 10px rgba(29, 86, 207, 0.85), 0 0 20px rgba(29, 86, 207, 0.45)'
+                color: '#535353', // Brand lilac
+                textShadow: '0 0 10px rgba(83, 83, 83, 0.85), 0 0 20px rgba(83, 83, 83, 0.45)'
             }}
         >
            {grid.map((char, i) => <span key={`highlight-${i}`}>{char}</span>)}

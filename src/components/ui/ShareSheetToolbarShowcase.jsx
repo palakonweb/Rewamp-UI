@@ -90,8 +90,8 @@ function PanelRow({ row }) {
         setTimeout(() => setDone(false), 1100);
     };
 
-    const textColor = row.danger ? 'text-red-600' : 'text-neutral-700';
-    const hoverBg = row.danger ? 'hover:bg-red-50' : 'hover:bg-neutral-100';
+    const textColor = row.danger ? 'text-neutral-900 font-semibold' : 'text-neutral-700';
+    const hoverBg = row.danger ? 'hover:bg-neutral-200' : 'hover:bg-neutral-100';
 
     return (
         <motion.button
@@ -115,7 +115,7 @@ function PanelRow({ row }) {
                             animate={{ scale: 1 }}
                             transition={{ type: 'spring', stiffness: 500, damping: 18 }}
                         >
-                            <Check size={15} strokeWidth={2.5} className={row.danger ? 'text-red-600' : 'text-emerald-600'} />
+                            <Check size={15} strokeWidth={2.5} className={row.danger ? 'text-neutral-900' : 'text-neutral-700'} />
                         </motion.span>
                         <span>{row.doneLabel}</span>
                     </motion.span>
@@ -128,7 +128,7 @@ function PanelRow({ row }) {
                         transition={{ duration: 0.14 }}
                         className="flex items-center gap-2.5"
                     >
-                        <RowIcon size={15} strokeWidth={2} className={row.danger ? 'text-red-400' : 'text-neutral-400'} />
+                        <RowIcon size={15} strokeWidth={2} className={row.danger ? 'text-neutral-600' : 'text-neutral-400'} />
                         <span>{row.label}</span>
                     </motion.span>
                 )}
@@ -141,7 +141,7 @@ function ToolbarButton({ item, isHighlighted, isOpen, onEnter, onLeave, onClick 
     const Icon = item.icon;
     // Delete is destructive, so it stays red instead of following the
     // normal neutral highlighted/unhighlighted coloring.
-    const color = item.id === 'delete' ? (isHighlighted ? '#DC2626' : '#E79A9A') : isHighlighted ? '#171717' : '#9A9A9A';
+    const color = item.id === 'delete' ? (isHighlighted ? '#4D4D4D' : '#AAAAAA') : isHighlighted ? '#171717' : '#9A9A9A';
     return (
         <div className="relative" onMouseEnter={onEnter} onMouseLeave={onLeave}>
             <AnimatePresence>

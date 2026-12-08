@@ -63,12 +63,12 @@ export default function DurationBookCallButtonShowcase() {
                     whileTap={{ scale: 0.97 }}
                     transition={{ type: 'spring', stiffness: 420, damping: 28 }}
                     className="relative h-14 px-8 rounded-[20px] overflow-hidden cursor-pointer"
-                    style={{ boxShadow: '0 10px 24px -8px rgba(90,70,200,0.35)' }}
+                    style={{ boxShadow: '0 10px 24px -8px rgba(84, 84, 84,0.35)' }}
                 >
                     <motion.div
                         className="absolute inset-0"
                         style={{
-                            background: 'linear-gradient(135deg, #FDBA74 0%, #FB7185 35%, #8B5CF6 70%, #4338CA 100%)',
+                            background: 'linear-gradient(135deg, #C3C3C3 0%, #909090 35%, #717171 70%, #454545 100%)',
                             backgroundSize: '220% 220%',
                         }}
                         animate={{ backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }}

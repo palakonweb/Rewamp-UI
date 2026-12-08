@@ -63,7 +63,7 @@ export default function SpotlightGridShowcase() {
         >
             {/* Soft inner glow following the cursor */}
             <motion.div 
-                className="absolute inset-0 bg-indigo-500/10 pointer-events-none"
+                className="absolute inset-0 bg-white/[0.06] pointer-events-none"
                 style={{
                     WebkitMaskImage: maskImage,
                     maskImage: maskImage,

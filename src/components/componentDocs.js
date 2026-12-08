@@ -230,20 +230,6 @@ export const componentDocs = {
     ],
   },
 
-  'cat-status': {
-    description: 'A pixel cat mascot that acts out each loading state on a 16x16 sprite grid: notched left ear, white belly, white-tipped tail. Twelve states - purring, sniffing, watching, kneading, stalking, pouncing, napping, grooming, hunting, blinking, content, hissing - are built from composable pose parts (eyes, ears, tail shape, paw lift, crouch, head drop, particle extras) rather than from frame-by-frame art, so the cat genuinely animates: it wiggles before a pounce, puffs its tail when hissing, breathes sleep dots when napping, and raises a paw to groom. One sprite, three renderers: flat LED pixels with gaps, Bayer-dithered fur at 2x sub-resolution, or boiling film grain at 3x.',
-    interaction: 'Passive - drive it by changing the `state` prop. `content` and `hissing` are terminal: the label stops shimmering and a content cat holds still. Respects prefers-reduced-motion by drawing one static pose.',
-    props: [
-      { name: 'state', type: 'CatState', description: 'One of purring, sniffing, watching, kneading, stalking, pouncing, napping, grooming, hunting, blinking, content, hissing.' },
-      { name: 'variant', type: "'pixel' | 'dither' | 'noise'", description: 'How the sprite is rasterised: flat LED cells (10fps), Bayer-shaded fur at 2x (30fps), or film grain at 3x (24fps).' },
-      { name: 'label', type: 'string', description: 'Overrides the default label text for the state.' },
-      { name: 'theme', type: "'dark' | 'light'", description: 'Which ink set to use. Defaults to dark.' },
-      { name: 'accent', type: 'string', description: 'Overrides the fur ink. Accepts a CSS color or a var(--token), resolved before painting.' },
-      { name: 'iconSize', type: 'number', description: 'Rendered sprite size in px. Defaults to 22 - the cat needs a little more room than the abstract glyphs.' },
-      { name: 'className', type: 'string', description: 'Extra classes merged onto the root element.' },
-      { name: 'style', type: 'CSSProperties', description: 'Inline styles merged onto the root element.' },
-    ],
-  },
   'command-search': {
     description: 'A 50px search pill that expands into a full command palette. Empty, it offers a "Go to" list; once you type it shows a literal "Search for ..." row, then debounced async project results (with skeleton rows while the request is in flight) and matching tools. The panel animates its own height via a ResizeObserver, and the container animates between a 25px pill radius and a 14px card radius as it opens.',
     interaction: 'Click or focus the pill to expand, or press "/" anywhere on the page to jump into it. Arrow Up/Down move the highlight with wraparound, Enter selects, Escape clears the query and a second Escape closes. Hovering a row moves the highlight to it. Clicking outside closes the panel. Selection is reported through onSelect as a tagged union, so you can tell a free-text search from a project, tool or go-to hit.',
@@ -281,6 +267,21 @@ export const componentDocs = {
       { name: 'label', type: 'string', description: 'Button text. Also mirrored into a data-text attribute, which is what the sheen layer paints.' },
       { name: 'onClick', type: '() => void', description: 'Click handler.' },
       { name: 'className', type: 'string', description: 'Extra classes merged onto the button.' },
+    ],
+  },
+
+  'cat-badge': {
+    description: 'A soft pill status badge with an animated pixel-cat face. The sprite is an 18x14 grid drawn as one flat silhouette with no outline: the eyes, nose and mouth are cut out of it, so the pill colour shows through them and the face always matches its badge. Nineteen status presets (pending, submitted, success, failed, expired, loading, draft, queued, in progress, syncing, in review, approved, live, new, scheduled, paused, warning, rejected, offline) each pair a tone with one of nineteen moods, and the moods really act: the queued cat waits with its eyes up and blinks, the syncing cat has pupils spinning around a ring, the in-review cat wears cut-out reading glasses whose pupils scan across, the offline cat glitches a scanline down its face, the warning cat goes wide-eyed with an exclamation mark. Eleven tones, each with its own light and dark treatment.',
+    interaction: 'Passive - set `status` for a preset, or mix `tone`, `mood` and `label` yourself. The face animates at 8fps on an integer-pixel canvas so edges stay crisp at any device pixel ratio, and prefers-reduced-motion renders the pose at t=0 without a loop. Colour is this component\'s one exception to the library\'s monochrome palette, since a status badge is where hue genuinely carries meaning; use tone="gray" where a badge should stay neutral.',
+    props: [
+      { name: 'status', type: 'CatBadgeStatus', description: 'Preset that sets tone, mood and label in one go. Defaults to pending.' },
+      { name: 'tone', type: 'CatTone', description: 'Overrides the preset tone: amber, orange, red, pink, purple, blue, cyan, teal, green, slate or gray.' },
+      { name: 'mood', type: 'CatMood', description: 'Overrides the preset expression - 19 available, from watching and sleepy to dizzy, glasses and glitch.' },
+      { name: 'label', type: 'string', description: 'Overrides the preset label text.' },
+      { name: 'theme', type: "'light' | 'dark'", description: 'Which tone treatment to use: solid tinted fills on light, translucent fills on dark.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", description: 'Scales font, padding and the sprite together (1x, 1.5x, 2x per sprite pixel).' },
+      { name: 'className', type: 'string', description: 'Extra classes merged onto the badge.' },
+      { name: 'style', type: 'CSSProperties', description: 'Inline styles merged onto the badge.' },
     ],
   },
 };

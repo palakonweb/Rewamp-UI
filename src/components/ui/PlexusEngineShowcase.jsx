@@ -97,7 +97,7 @@ export default function PlexusEngineShowcase() {
                     const dist = Math.sqrt(dx*dx + dy*dy);
                     if (dist < 150) {
                         ctx.beginPath();
-                        ctx.strokeStyle = `rgba(212, 203, 229, ${1 - dist/150})`;
+                        ctx.strokeStyle = `rgba(207, 207, 207, ${1 - dist/150})`;
                         ctx.lineWidth = 1.2;
                         ctx.moveTo(particles[i].x, particles[i].y);
                         ctx.lineTo(mouse.x, mouse.y);

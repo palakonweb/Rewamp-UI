@@ -32,7 +32,7 @@ export default function GlassOrbToggleShowcase() {
             >
                 {/* Status indicator badge with high-contrast light/dark support */}
                 <div className="absolute top-6 left-6 z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/10 backdrop-blur-md border border-black/10 dark:border-white/10 text-neutral-800 dark:text-neutral-200 text-[12px] font-semibold font-sans shadow-xs">
-                    <span className={`w-2 h-2 rounded-full ${isLight ? 'bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.6)]' : 'bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.6)]'} animate-pulse`} />
+                    <span className={`w-2 h-2 rounded-full ${isLight ? 'bg-neutral-900 shadow-[0_0_8px_rgba(0,0,0,0.45)]' : 'bg-neutral-100 shadow-[0_0_8px_rgba(255,255,255,0.5)]'} animate-pulse`} />
                     <span>Mode: {mode}</span>
                 </div>
 

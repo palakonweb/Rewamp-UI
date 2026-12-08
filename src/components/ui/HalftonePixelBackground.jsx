@@ -6,7 +6,7 @@ import React, { useEffect, useRef } from 'react';
  * E:\Conjure-UI\public\Recording 2026-09-16 211818.mp4
  * 
  * Works seamlessly in both Light and Dark modes:
- * - Light Mode: Canvas #EAEAEA, with lavender dots (#9C8EB8, #B9B9B9) morphing into luminous white clouds.
+ * - Light Mode: Canvas #EAEAEA, with lavender dots (#949494, #B9B9B9) morphing into luminous white clouds.
  * - Dark Mode: Canvas #141218, with deep purple-slate dots morphing into radiant brand lavender (#CFCFCF, #EDEDED) clouds.
  */
 export default function HalftonePixelBackground({ theme = 'dark', className = '' }) {
@@ -97,7 +97,7 @@ export default function HalftonePixelBackground({ theme = 'dark', className = ''
           if (field < 0.22) {
             // Draw faint ambient base pinprick
             const tinyRadius = isDark ? 1.0 : 1.1;
-            ctx.fillStyle = isDark ? 'rgba(212, 203, 229, 0.08)' : 'rgba(156, 142, 184, 0.12)';
+            ctx.fillStyle = isDark ? 'rgba(207, 207, 207, 0.08)' : 'rgba(148, 148, 148, 0.12)';
             ctx.beginPath();
             ctx.arc(x, y, tinyRadius, 0, Math.PI * 2);
             ctx.fill();
@@ -114,21 +114,21 @@ export default function HalftonePixelBackground({ theme = 'dark', className = ''
           if (isDark) {
             if (t < 0.45) {
               // Deep lavender mist
-              ctx.fillStyle = `rgba(156, 142, 184, ${0.2 + t * 0.6})`;
+              ctx.fillStyle = `rgba(148, 148, 148, ${0.2 + t * 0.6})`;
             } else if (t < 0.8) {
               // Brand lavender #CFCFCF
-              ctx.fillStyle = `rgba(212, 203, 229, ${0.5 + (t - 0.45) * 1.2})`;
+              ctx.fillStyle = `rgba(207, 207, 207, ${0.5 + (t - 0.45) * 1.2})`;
             } else {
               // Radiant core highlight #F3F3F3
-              ctx.fillStyle = `rgba(245, 241, 252, ${0.85 + (t - 0.8) * 0.75})`;
+              ctx.fillStyle = `rgba(243, 243, 243, ${0.85 + (t - 0.8) * 0.75})`;
             }
           } else {
             if (t < 0.45) {
               // Lavender-slate dot
-              ctx.fillStyle = `rgba(156, 142, 184, ${0.35 + t * 0.8})`;
+              ctx.fillStyle = `rgba(148, 148, 148, ${0.35 + t * 0.8})`;
             } else if (t < 0.78) {
               // Soft lavender dot
-              ctx.fillStyle = `rgba(184, 168, 214, ${0.65 + (t - 0.45) * 0.9})`;
+              ctx.fillStyle = `rgba(175, 175, 175, ${0.65 + (t - 0.45) * 0.9})`;
             } else {
               // Glowing crisp white cloud center (like the reference video!)
               ctx.fillStyle = `rgba(255, 255, 255, ${0.88 + (t - 0.78) * 0.55})`;

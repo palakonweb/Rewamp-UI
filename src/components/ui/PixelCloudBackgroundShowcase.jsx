@@ -19,12 +19,12 @@ export default function PixelCloudBackgroundShowcase() {
     return (
         <div className="w-full h-full flex flex-col gap-6 max-w-4xl mx-auto">
             {/* PREVIEW SECTION - live PixelCloud (three.js / WebGL) */}
-            <div className="relative w-full flex-1 min-h-0 rounded-[24px] overflow-hidden border border-black/5 dark:border-white/10 bg-[#3876ba] shadow-2xl">
+            <div className="relative w-full flex-1 min-h-0 rounded-[24px] overflow-hidden border border-black/5 dark:border-white/10 bg-[#6E6E6E] shadow-2xl">
                 <div className="absolute inset-0 z-0">
                     <PixelCloud
                         cloudColor="#F8F8F8"
-                        skyTopColor="#3876ba"
-                        skyBottomColor="#8cbfe8"
+                        skyTopColor="#6E6E6E"
+                        skyBottomColor="#B7B7B7"
                         speed={1}
                         count={6}
                         pixelSize={6}

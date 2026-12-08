@@ -5,8 +5,8 @@ export const pixelCloudUsage = `import PixelCloud from './PixelCloud';
 <div style={{ width: '100%', height: '600px', position: 'relative' }}>
   <PixelCloud
     cloudColor="#F8F8F8"
-    skyTopColor="#3876ba"
-    skyBottomColor="#8cbfe8"
+    skyTopColor="#6E6E6E"
+    skyBottomColor="#B7B7B7"
     speed={1}
     count={6}
     pixelSize={6}

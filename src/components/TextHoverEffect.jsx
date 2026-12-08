@@ -56,11 +56,11 @@ export function TextHoverEffect({ text, duration }) {
     >
       <defs>
         <linearGradient id="textGradient" gradientUnits="userSpaceOnUse" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#D2042D" />
-          <stop offset="25%" stopColor="#ff1e46" />
-          <stop offset="50%" stopColor="#8B0000" />
-          <stop offset="75%" stopColor="#D2042D" />
-          <stop offset="100%" stopColor="#ff1e46" />
+          <stop offset="0%" stopColor="#333333" />
+          <stop offset="25%" stopColor="#515151" />
+          <stop offset="50%" stopColor="#1E1E1E" />
+          <stop offset="75%" stopColor="#333333" />
+          <stop offset="100%" stopColor="#515151" />
         </linearGradient>
 
         <motion.radialGradient

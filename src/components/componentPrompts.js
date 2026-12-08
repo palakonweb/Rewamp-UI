@@ -582,14 +582,6 @@ export const componentPrompts = {
 - Tech Stack: React 19, TypeScript, Canvas 2D with Path2D. No npm dependencies.`,
 
 
-  "cat-status": `Create an original pixel-cat loading mascot in React + TypeScript:
-- Visual Identity: A 16x16 sprite cat with three signature details that make it recognisably its own character - a notched left ear, a white belly, and a white-tipped tail. Strictly monochrome: fur in a mid-grey ink, belly/paws/whiskers/tail-tip in the highlight ink, pupils and mouth punched out as holes. Sits beside a monospace label on one row.
-- Sprite model: Do not draw twelve separate sprites. Build one parametric cat from composable pose parts - eyes (open, big, happy, closed, angry), ears (up, flat, twitch-left, twitch-right), tail (six shapes including an up-flick, a puffed tail and a curl), per-paw lift, a crouch that compresses the body by a row, a head-drop offset, a whole-body x/y offset, and an optional particle pass drawn in absolute coordinates. Each state is then a function of time returning a pose.
-- Twelve states that genuinely act: purring (happy eyes, w-mouth, pulsing whisker ticks), sniffing (head bobs left and right, nose blinking), watching (eyes track side to side, tail flicks through four shapes), kneading (paws alternate off the floor, head bobs with them), stalking (crouched, ears flat, angry eyes, with a rear-end wiggle that bursts and settles), pouncing (a real three-beat cycle: crouch and wiggle, leap up two rows with both paws out, land), napping (eyes closed, head down, curled tail, three sleep dots drifting up and fading), grooming (paw raised to the face on a four-beat loop), hunting (ear twitches, eyes widening intermittently), blinking (slow natural blink), content (terminal: happy, curled, still), hissing (terminal-ish: arched with raised back fur, puffed tail, open mouth, violent side jitter).
-- Three renderers over the same sprite: "pixel" draws flat LED cells with a 12% gap and leaves the empty cells faintly lit at 7% so the matrix reads as hardware; "dither" supersamples 2x and shades the fur with a 4x4 Bayer matrix plus a top-lit gradient; "noise" supersamples 3x and dithers stochastically so the fur boils. Frame rates differ per variant (10 / 30 / 24 fps) and each frame is composed as two or three Path2D batches, so there are only a couple of fills per frame.
-- Label: shimmer sweep clipped to the text plus a fixed-width stepped dots element, so the row never reflows. Terminal states render solid at weight 600.
-- Accessibility: role="status", aria-live="polite", canvas aria-hidden, and prefers-reduced-motion draws a single pose.
-- Tech Stack: React 19, TypeScript, Canvas 2D with Path2D. No npm dependencies.`,
 
   "command-search": `Create an expanding command-palette search component in React + TypeScript:
 - Collapsed State: A 50px circular pill holding only a search glyph, with a hairline border and a soft two-layer shadow.
@@ -626,6 +618,17 @@ export const componentPrompts = {
 - Visual Identity: Strictly monochrome (src/Agent.md) - every highlight, band, rim light and glow is a grey at the same perceptual luminance its colored equivalent would have had. Specular light carries the effect; it needs no hue. An SVG feTurbulence fractal-noise grain, inlined as a data URI, keeps the glass from looking flat.
 - Accessibility: a real button element, aria-hidden on all decorative layers, a visible focus-visible outline with offset, and a prefers-reduced-motion block that sets every transition to .01s and disables every animation.
 - Tech Stack: React 19, TypeScript, plain CSS in a single injected style tag. No animation library and no npm dependencies.`,
+
+
+  "cat-badge": `Create a status badge with an animated pixel-cat face in React + TypeScript:
+- Badge: A soft rounded pill (999px radius) with a 1px border, a tinted fill, an inset top highlight and a hairline contact shadow, holding the cat sprite and a label. Three sizes scale font, padding and sprite together (1x / 1.5x / 2x per sprite pixel), with slightly tighter left padding than right so the sprite reads as optically centred.
+- Sprite: An 18x14 grid drawn as ONE flat silhouette - no outline, no shading, no texture. The eyes, nose and mouth are cut OUT of the silhouette rather than drawn on top, so the pill's own fill shows through them and the face can never clash with its badge. The head is 12x9 with the chin corners rounded off; ears, whiskers and expression extras (sleep z's, thinking dots, a question mark, a heart, broadcast arcs, a sweat drop, an exclamation) are composed around it, with the extras living in the right-hand margin of the grid.
+- Fourteen eye shapes (open, happy, closed, x, up, half, wink, heart, big, flat with angled brows, spinning pupils, determined brows, cut-out reading glasses, tiny dots) and four ear positions compose into nineteen moods, each a function of time: the queued cat holds its eyes up and blinks on a slow natural cycle, the syncing cat's pupils travel a four-position ring, the in-review cat's glasses pupils scan across while its head nods, the paused cat yawns occasionally, the offline cat glitches a scanline progressively down its face and jitters sideways, the warning cat goes wide-eyed with an O mouth and a flashing exclamation.
+- Nineteen status presets map a tone + mood + label (pending/amber/watching, success/green/happy, failed/red/upset, expired/gray/sleepy, syncing/cyan/dizzy, offline/gray/glitch, and so on), and all three parts stay individually overridable.
+- Eleven tones, each defined once as [light fill, light border, light text, dark rgb, dark text], so light mode gets solid tinted fills and dark mode derives translucent fills and borders from the same base. The sprite inherits the badge's text colour, so one value drives both.
+- Rendering: a canvas sized to an integer number of device pixels per sprite pixel, so edges stay perfectly crisp at any DPR with no smoothing. Animation steps at 8fps via a frame-index check rather than redrawing every frame, and prefers-reduced-motion renders the pose at t=0 with no loop.
+- Accessibility: role="status" on the pill with the label as real text, and the canvas aria-hidden.
+- Tech Stack: React 19, TypeScript, Canvas 2D. No npm dependencies.`,
 
 };
 

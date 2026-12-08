@@ -82,9 +82,9 @@ const attachOptions = [
 // Slack and Figma use lucide's own brand icons directly. VS Code has no
 // lucide brand icon, so Code2 (a generic code-editor glyph) stands in.
 const CONNECTORS = [
-    { id: 'slack', icon: Slack, label: 'Slack', color: '#6B3FA0' },
-    { id: 'figma', icon: Figma, label: 'Figma', color: '#A259FF' },
-    { id: 'vscode', icon: Code2, label: 'VS Code', color: '#2680C2' },
+    { id: 'slack', icon: Slack, label: 'Slack', color: '#4F4F4F' },
+    { id: 'figma', icon: Figma, label: 'Figma', color: '#757575' },
+    { id: 'vscode', icon: Code2, label: 'VS Code', color: '#727272' },
 ];
 
 function ConnectorIcon({ connector, status, onClick }) {
@@ -200,7 +200,7 @@ function EffortSlider({ level, onChange }) {
         <div
             ref={trackRef}
             className="relative h-9 rounded-full overflow-hidden select-none"
-            style={{ background: 'linear-gradient(135deg, #FDFCFF 0%, #E0E0E0 55%, #C7AFF2 100%)' }}
+            style={{ background: 'linear-gradient(135deg, #FDFCFF 0%, #E0E0E0 55%, #B9B9B9 100%)' }}
         >
             <span className="absolute left-2.5 top-1/2 -translate-y-1/2 h-1 w-1 rounded-full bg-black/10" />
             <span className="absolute right-2.5 top-1/2 -translate-y-1/2 h-1 w-1 rounded-full bg-black/10" />
@@ -210,7 +210,7 @@ function EffortSlider({ level, onChange }) {
             <motion.div className="absolute inset-y-0 left-0 overflow-hidden pointer-events-none" style={{ width: fillWidth }}>
                 <motion.div
                     className="absolute inset-0"
-                    style={{ background: 'linear-gradient(90deg, rgba(255,255,255,0.1), rgba(168,130,245,0.75))' }}
+                    style={{ background: 'linear-gradient(90deg, rgba(255,255,255,0.1), rgba(146, 146, 146,0.75))' }}
                     animate={{ opacity: [0.75, 1, 0.75] }}
                     transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
                 />

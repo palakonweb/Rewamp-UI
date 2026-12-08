@@ -12,7 +12,7 @@ class ConfettiParticle {
         this.vx = (Math.random() - 0.5) * 15;
         this.vy = (Math.random() - 1) * 15 - 5;
         this.size = Math.random() * 8 + 4;
-        this.color = ['#ff3b3b', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'][Math.floor(Math.random() * 5)];
+        this.color = ['#656565', '#7B7B7B', '#919191', '#A6A6A6', '#717171'][Math.floor(Math.random() * 5)];
         this.rotation = Math.random() * 360;
         this.rotationSpeed = (Math.random() - 0.5) * 20;
         this.gravity = 0.5;

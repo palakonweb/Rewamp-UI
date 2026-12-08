@@ -34,9 +34,9 @@ export default function MacOSSidebarShowcase() {
                         
                         {/* Traffic Lights */}
                         <div className="flex items-center gap-2 px-5 mb-6">
-                            <div className="w-3 h-3 rounded-full bg-[#ff5f56] border border-black/10 shadow-sm"></div>
-                            <div className="w-3 h-3 rounded-full bg-[#ffbd2e] border border-black/10 shadow-sm"></div>
-                            <div className="w-3 h-3 rounded-full bg-[#27c93f] border border-black/10 shadow-sm"></div>
+                            <div className="w-3 h-3 rounded-full bg-[#808080] border border-black/10 shadow-sm"></div>
+                            <div className="w-3 h-3 rounded-full bg-[#C1C1C1] border border-black/10 shadow-sm"></div>
+                            <div className="w-3 h-3 rounded-full bg-[#9D9D9D] border border-black/10 shadow-sm"></div>
                         </div>
 
                         {/* Navigation List */}
@@ -55,8 +55,8 @@ export default function MacOSSidebarShowcase() {
                                                     : 'text-black/70 dark:text-white/70 hover:bg-black/5 dark:hover:bg-white/10'
                                             }`}
                                         >
-                                            <div className={`${isActive ? 'text-blue-500 dark:text-blue-400' : 'text-blue-500'}`}>
-                                                <item.icon size={16} strokeWidth={2} className="fill-blue-500/20" />
+                                            <div className={`${isActive ? 'text-neutral-900 dark:text-neutral-100' : 'text-neutral-500 dark:text-neutral-400'}`}>
+                                                <item.icon size={16} strokeWidth={2} className="fill-current/20" />
                                             </div>
                                             <span className="text-[13px]">{item.label}</span>
                                         </button>

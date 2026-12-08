@@ -169,7 +169,7 @@ export function KineticReelText({
                       isCenter
                         ? isDark
                           ? 'text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-[#CFCFCF]'
-                          : 'text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-[#6D5896]'
+                          : 'text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-[#616161]'
                         : isDark
                         ? 'text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-medium text-neutral-400'
                         : 'text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-medium text-neutral-500'

@@ -56,8 +56,8 @@ function Eye({ smirk = false, side = 'left' }) {
                     y: smirk ? 2 : 0,
                     scaleX: smirk ? 0.5 : 1,
                     scaleY: smirk ? 1.6 : 1,
-                    backgroundColor: smirk ? '#7A0000' : '#000000',
-                    boxShadow: smirk ? '0 0 6px 1px rgba(255,0,0,0.65)' : 'none',
+                    backgroundColor: smirk ? '#1A1A1A' : '#000000',
+                    boxShadow: smirk ? '0 0 6px 1px rgba(54, 54, 54,0.65)' : 'none',
                 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 20 }}
                 className="w-[14px] h-[14px] rounded-full absolute"

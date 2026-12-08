@@ -31,7 +31,7 @@ function TypewriterEffect({ text, speed = 50, className, style }) {
   return (
     <span className={className} style={style}>
       {displayed}
-      <span className="text-[#9C8EB8] dark:text-[#CFCFCF]" style={{ opacity: showCursor ? 1 : 0, transition: 'opacity 0.1s' }}>|</span>
+      <span className="text-[#949494] dark:text-[#CFCFCF]" style={{ opacity: showCursor ? 1 : 0, transition: 'opacity 0.1s' }}>|</span>
     </span>
   );
 }

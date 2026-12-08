@@ -8,24 +8,24 @@ const notifications = [
         icon: MessageCircle,
         title: 'New comment',
         body: 'Ava: “Love this shot!”',
-        iconColor: '#2F6FE0',
-        badgeBg: 'linear-gradient(160deg, #E9E9E9, #B7D4FA)',
+        iconColor: '#6A6A6A',
+        badgeBg: 'linear-gradient(160deg, #E9E9E9, #D1D1D1)',
     },
     {
         id: 'reminder',
         icon: AlarmClock,
         title: 'Reminder',
         body: 'Standup in 15 min',
-        iconColor: '#D9641E',
-        badgeBg: 'linear-gradient(160deg, #FDE3CF, #F8C49C)',
+        iconColor: '#787878',
+        badgeBg: 'linear-gradient(160deg, #E7E7E7, #CCCCCC)',
     },
     {
         id: 'build',
         icon: Settings,
         title: 'Build Complete',
         body: 'v1.4.3 deployed',
-        iconColor: '#8B3FD9',
-        badgeBg: 'linear-gradient(160deg, #E5E5E5, #D9BFF4)',
+        iconColor: '#5A5A5A',
+        badgeBg: 'linear-gradient(160deg, #E5E5E5, #C8C8C8)',
     },
     {
         id: 'mention',
@@ -36,8 +36,8 @@ const notifications = [
                 <span className="font-semibold">@you</span> in #design
             </>
         ),
-        iconColor: '#B8860B',
-        badgeBg: 'linear-gradient(160deg, #FBF0C9, #F3DA8E)',
+        iconColor: '#888888',
+        badgeBg: 'linear-gradient(160deg, #F0F0F0, #DADADA)',
     },
 ];
 
@@ -116,7 +116,7 @@ export default function NotificationBellStackShowcase() {
                     <Bell size={24} strokeWidth={2} style={{ color: 'var(--text-primary)' }} />
                     <span
                         className="absolute -top-1 -right-1 h-6 w-6 rounded-full flex items-center justify-center text-[12px] font-bold text-white"
-                        style={{ background: 'linear-gradient(160deg, #F2495C, #D3233A)', boxShadow: '0 4px 10px -2px rgba(211,35,58,0.6)' }}
+                        style={{ background: 'linear-gradient(160deg, #6E6E6E, #4A4A4A)', boxShadow: '0 4px 10px -2px rgba(74, 74, 74,0.6)' }}
                     >
                         8
                     </span>

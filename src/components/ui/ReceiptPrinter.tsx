@@ -364,7 +364,7 @@ const FRAG = /* glsl */ `
     vec3 L = normalize(vec3(-0.35, 0.55, 0.85));
     float diff = max(dot(n, L), 0.0);
     float shade = 0.74 + 0.30 * diff;
-    float spec = pow(max(dot(reflect(-L, n), vec3(0.0,0.0,1.0)), 0.0), 28.0) * 0.07;
+    float spec = pow(max(dot(reflect(-L, n), vec3(0.072, 0.072, 0.072)), 0.0), 28.0) * 0.07;
     float e = abs(vUv.x - 0.5) * 2.0;
     shade *= 1.0 - 0.07 * smoothstep(0.78, 1.0, e);
     if (uTorn < 0.5) shade *= 1.0 - 0.22 * exp(-(uSlotY - vPos.y) / 22.0);
@@ -410,7 +410,7 @@ function makeCloth(W: number, H: number, cols: number, rows: number, topY: numbe
 /*  3b. Confetti                                                       */
 /* ================================================================== */
 
-const CONFETTI_COLORS = ["#33c24d", "#232323", "#f5b93a", "#1D56CF", "#5b8def", "#4A77D6", "#F1F1F1"];
+const CONFETTI_COLORS = ["#9B9B9B", "#232323", "#BDBDBD", "#535353", "#898989", "#747474", "#F1F1F1"];
 
 function burstConfetti(canvas: HTMLCanvasElement, originY: number) {
   const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -1070,9 +1070,9 @@ const CSS = `
   background:linear-gradient(180deg,#3a3a3c 0%,#262628 55%,#1d1d1f 100%);
   box-shadow:0 1px 0 rgba(255,255,255,.12) inset, 0 -1px 0 rgba(0,0,0,.6) inset, 0 12px 26px rgba(0,0,0,.25)}
 .rp-printer.is-printing{animation:rp-hum .09s linear infinite}
-.rp-led{position:absolute; right:16px; top:12px; width:6px; height:6px; border-radius:50%; background:#5a1a1a}
-.rp-led--printing{background:#ff3b30; box-shadow:0 0 8px #ff3b30; animation:rp-blink .5s steps(2) infinite}
-.rp-led--done{background:#32d74b; box-shadow:0 0 8px #32d74b}
+.rp-led{position:absolute; right:16px; top:12px; width:6px; height:6px; border-radius:50%; background:#282828}
+.rp-led--printing{background:#646464; box-shadow:0 0 8px #646464; animation:rp-blink .5s steps(2) infinite}
+.rp-led--done{background:#AAAAAA; box-shadow:0 0 8px #AAAAAA}
 .rp-feed{all:unset; cursor:pointer; position:absolute; left:16px; top:9px; font:600 8px/1 ui-monospace,Menlo,monospace;
   letter-spacing:.12em; color:#8e8e93; padding:3px 6px; border-radius:4px; background:#1a1a1c; box-shadow:0 1px 0 rgba(255,255,255,.08) inset}
 .rp-feed:hover{color:#d1d1d6}
@@ -1084,11 +1084,11 @@ const CSS = `
 .rp-start.is-gone{opacity:0; transform:translateY(12px); pointer-events:none}
 .rp-start-btn{all:unset; box-sizing:border-box; cursor:pointer; display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 22px;
   border-radius:999px; font:500 15px/1 "Inter",ui-sans-serif,system-ui,sans-serif; color:#fff;
-  background:linear-gradient(180deg,#4A77D6,#1D56CF); box-shadow:0 8px 20px rgba(29,86,207,.28), 0 1px 0 rgba(255,255,255,.15) inset;
+  background:linear-gradient(180deg,#747474,#535353); box-shadow:0 8px 20px rgba(83, 83, 83,.28), 0 1px 0 rgba(255,255,255,.15) inset;
   transition:transform .15s ease, box-shadow .2s ease}
-.rp-start-btn:hover{box-shadow:0 10px 26px rgba(29,86,207,.36), 0 1px 0 rgba(255,255,255,.15) inset}
+.rp-start-btn:hover{box-shadow:0 10px 26px rgba(83, 83, 83,.36), 0 1px 0 rgba(255,255,255,.15) inset}
 .rp-start-btn:active{transform:scale(.97)}
-.rp-start-btn:focus-visible{outline:2px solid #7697DD; outline-offset:3px}
+.rp-start-btn:focus-visible{outline:2px solid #959595; outline-offset:3px}
 .rp-start-hint{font:400 12.5px/1 "Inter",ui-sans-serif,system-ui,sans-serif; color:#9a9a9a}
 .rp-hint{position:absolute; left:0; right:0; z-index:1; display:flex; justify-content:center; align-items:center; gap:5px;
   font:500 11.5px/1 "Inter",ui-sans-serif,system-ui,sans-serif; color:#9a9a9a; opacity:0; transform:translateY(-4px);
@@ -1111,14 +1111,14 @@ const CSS = `
 .ps-ghost{all:unset; cursor:pointer; height:34px; padding:0 16px; border-radius:999px; font-size:13px; font-weight:500; color:#111;
   background:#fff; box-shadow:0 0 0 1px #e4e4e4 inset, 0 2px 8px rgba(0,0,0,.05); transition:transform .15s ease}
 .ps-ghost:active{transform:scale(.97)}
-.ps-dark{background:#1D56CF; color:#fff; box-shadow:0 4px 12px rgba(29,86,207,.25)}
+.ps-dark{background:#535353; color:#fff; box-shadow:0 4px 12px rgba(83, 83, 83,.25)}
 .ps-method{display:flex; justify-content:space-between; align-items:center; padding:0 18px; font-size:13.5px; color:#8a8a8a}
 .ps-card{display:inline-flex; align-items:center; gap:8px}
 .ps-card i{width:30px; height:18px; border-radius:3px; background:linear-gradient(135deg,#111,#2b2b2b)}
 .ps-pay{all:unset; box-sizing:border-box; cursor:pointer; display:block; width:calc(100% - 80px); margin:24px auto 0; height:48px;
   border-radius:8px; text-align:center; line-height:48px; font-size:17px; font-weight:500; color:#fff;
-  background:linear-gradient(180deg,#4A77D6,#1D56CF); box-shadow:0 8px 20px rgba(29,86,207,.28); transition:transform .15s ease, box-shadow .2s ease}
-.ps-pay:hover{box-shadow:0 10px 26px rgba(29,86,207,.36)}
+  background:linear-gradient(180deg,#747474,#535353); box-shadow:0 8px 20px rgba(83, 83, 83,.28); transition:transform .15s ease, box-shadow .2s ease}
+.ps-pay:hover{box-shadow:0 10px 26px rgba(83, 83, 83,.36)}
 .ps-pay:active{transform:scale(.98)}
 .ps-toast{position:fixed; left:50%; bottom:28px; transform:translate(-50%,10px); opacity:0; pointer-events:none; z-index:20;
   background:#232323; color:#fff; font-size:12.5px; padding:8px 14px; border-radius:999px; transition:all .25s ease}

@@ -126,8 +126,8 @@ export default function PixelSnow({
         width * 0.5, height * 0.25, 10,
         width * 0.5, height * 0.25, width * 0.65
       );
-      glowGrad.addColorStop(0, 'rgba(212, 203, 229, 0.09)');
-      glowGrad.addColorStop(0.55, 'rgba(156, 142, 184, 0.03)');
+      glowGrad.addColorStop(0, 'rgba(207, 207, 207, 0.09)');
+      glowGrad.addColorStop(0.55, 'rgba(148, 148, 148, 0.03)');
       glowGrad.addColorStop(1, 'transparent');
       ctx.fillStyle = glowGrad;
       ctx.fillRect(0, 0, width, height);

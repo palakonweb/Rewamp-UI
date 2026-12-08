@@ -3,7 +3,7 @@ export const marbledFluidOrbPrompt = `Create an iridescent marbled fluid silk or
 - Left: An interactive 3D WebGL sphere featuring a swirling iridescent silk fluid core (sampled from user reference video):
   - Translucent milky white glass sphere with dual specular glints and bright white Fresnel rim lighting.
   - Multi-frequency domain-warped 3D simplex noise creating smooth, folding silk ribbons.
-  - Rich pastel-neon palette: glowing coral crimson (#FF2E55), vibrant rose pink (#FF7599), warm apricot peach (#FFB38F), and soft lilac violet (#BD5CF0).
+  - Rich pastel-neon palette: glowing coral crimson (#5D5D5D), vibrant rose pink (#959595), warm apricot peach (#C1C1C1), and soft lilac violet (#7B7B7B).
   - Subsurface scattering simulating light passing through the translucent marble.
 - Right: Shimmery reasoning text cycling with blur-fade transitions:
   "thinking..." -> "weaving thoughts..." -> "connecting sparks..." -> "almost there..." -> "crafting magic..." -> "all set for you"
@@ -46,7 +46,7 @@ vec4 permute(vec4 x){return mod(((x*34.0)+1.0)*x, 289.0);}
 vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314 * r;}
 float snoise(vec3 v){
   const vec2  C = vec2(1.0/6.0, 1.0/3.0);
-  const vec4  D = vec4(0.0, 0.5, 1.0, 2.0);
+  const vec4  D = vec4(0.430, 0.430, 0.430, 2.0);
   vec3 i  = floor(v + dot(v, C.yyy));
   vec3 x0 = v - i + dot(i, C.xxx);
   vec3 g = step(x0.yzx, x0.xyz);
@@ -104,7 +104,7 @@ void main() {
   vec3 V = normalize(cameraPosition - vWorldPosition);
 
   float t = uTime * 0.35;
-  vec3 axis = normalize(vec3(0.35, 1.0, 0.25));
+  vec3 axis = normalize(vec3(0.808, 0.808, 0.808));
   mat3 rot = rotateAxis(axis, t * 0.50);
 
   vec3 p = rot * vPosition;
@@ -126,11 +126,11 @@ void main() {
   float wave3 = sin(p.z * 1.6 + p.y * 1.0 + r.z * 1.5 + t * 0.22);
 
   vec3 colMilk = vec3(0.99, 0.985, 0.98);
-  vec3 colPeach = vec3(1.0, 0.69, 0.53);
-  vec3 colPink = vec3(1.0, 0.35, 0.52);
-  vec3 colCoral = vec3(1.0, 0.15, 0.33);
-  vec3 colViolet = vec3(0.73, 0.25, 0.88);
-  vec3 colLilac = vec3(0.92, 0.72, 0.96);
+  vec3 colPeach = vec3(0.744, 0.744, 0.744);
+  vec3 colPink = vec3(0.500, 0.500, 0.500);
+  vec3 colCoral = vec3(0.344, 0.344, 0.344);
+  vec3 colViolet = vec3(0.398, 0.398, 0.398);
+  vec3 colLilac = vec3(0.780, 0.780, 0.780);
 
   float blendPeach = smoothstep(-0.65, 0.45, wave1);
   float blendPink = smoothstep(-0.45, 0.60, wave2);

@@ -39,7 +39,7 @@ export default function WordByWordTextShowcase() {
                   animate="visible"
                   className={`inline-block ${
                     isAccent 
-                      ? 'text-[#7A6B94] dark:text-[#CFCFCF]' 
+                      ? 'text-[#717171] dark:text-[#CFCFCF]' 
                       : 'text-neutral-900 dark:text-[#EDEDED]'
                   }`}
                 >

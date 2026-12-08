@@ -18,7 +18,7 @@ vec4 permute(vec4 x){return mod(((x*34.0)+1.0)*x, 289.0);}
 vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314 * r;}
 float snoise(vec3 v){
   const vec2  C = vec2(1.0/6.0, 1.0/3.0);
-  const vec4  D = vec4(0.0, 0.5, 1.0, 2.0);
+  const vec4  D = vec4(0.430, 0.430, 0.430, 2.0);
   vec3 i  = floor(v + dot(v, C.yyy));
   vec3 x0 = v - i + dot(i, C.xxx);
   vec3 g = step(x0.yzx, x0.xyz);
@@ -114,7 +114,7 @@ void main() {
   float brightness = 0.15 + vFresnel * 0.85;
   float alpha = shape * brightness * vAlpha * 0.75;
   
-  gl_FragColor = vec4(vec3(0.96, 0.98, 1.0), alpha);
+  gl_FragColor = vec4(vec3(0.977, 0.977, 0.977), alpha);
 }
 `;
 

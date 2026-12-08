@@ -67,7 +67,7 @@ export default function GlassActionDockShowcase() {
 
                             <Icon size={18} strokeWidth={2} className="relative text-white/85" />
                             {item.badge && (
-                                <span className="absolute top-1.5 right-1.5 h-[7px] w-[7px] rounded-full bg-[#3B82F6] ring-2 ring-[#0c0c0f]" />
+                                <span className="absolute top-1.5 right-1.5 h-[7px] w-[7px] rounded-full bg-[#7B7B7B] ring-2 ring-[#0c0c0f]" />
                             )}
                         </button>
                     );

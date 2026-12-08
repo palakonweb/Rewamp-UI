@@ -351,7 +351,7 @@ const CSS = `
 }
 .tc-root *{box-sizing:border-box}
 :where(.tc-root) :where(button){font:inherit; color:inherit; background:none; border:0; padding:0; margin:0; cursor:pointer}
-.tc-root button:focus-visible{outline:2px solid #7aa7ff; outline-offset:2px; border-radius:8px}
+.tc-root button:focus-visible{outline:2px solid #A4A4A4; outline-offset:2px; border-radius:8px}
 
 .tc-dark{
   --tray:#1a1a1a; --card:#1f1f1f; --line:#2c2c2c; --text:#f2f2f2; --muted:#8d8d8d; --faint:#575757;
@@ -385,14 +385,14 @@ const CSS = `
 .tc-pill:hover{filter:brightness(.97)}
 .tc-pill:active{transform:scale(.96)}
 .tc-pill-label{display:inline-block; animation:tc-fade-up .25s ease}
-.tc-s-todo{background:#EEEEEE; color:#5d55d8}
-.tc-s-progress{background:#EEEEEE; color:#b0560a}
-.tc-s-review{background:#EDEDED; color:#2e66d6}
-.tc-s-done{background:#F0F0F0; color:#1e8a3b}
-.tc-dark .tc-s-todo{background:#252525; color:#a49dff}
-.tc-dark .tc-s-progress{background:#2C2C2C; color:#f0a95a}
-.tc-dark .tc-s-review{background:#292929; color:#7fa8ff}
-.tc-dark .tc-s-done{background:#2C2C2C; color:#5fd17f}
+.tc-s-todo{background:#EEEEEE; color:#606060}
+.tc-s-progress{background:#EEEEEE; color:#646464}
+.tc-s-review{background:#EDEDED; color:#626262}
+.tc-s-done{background:#F0F0F0; color:#6D6D6D}
+.tc-dark .tc-s-todo{background:#252525; color:#A6A6A6}
+.tc-dark .tc-s-progress{background:#2C2C2C; color:#B2B2B2}
+.tc-dark .tc-s-review{background:#292929; color:#A6A6A6}
+.tc-dark .tc-s-done{background:#2C2C2C; color:#B3B3B3}
 
 .tc-picker{display:flex; flex-wrap:wrap; gap:6px; padding-top:10px}
 .tc-picker .tc-pill{height:26px; padding:0 9px; opacity:0; transform:translateY(-4px)}
@@ -402,16 +402,16 @@ const CSS = `
 /* avatars */
 .tc-av{display:inline-grid; place-items:center; border-radius:50%; font-size:10.5px; font-weight:600; flex:none;
   box-shadow:0 0 0 2px var(--card)}
-.tc-tone-green{background:#EAEAEA; color:#2c7a3c}
-.tc-tone-violet{background:#E0E0E0; color:#5a3db3}
-.tc-tone-indigo{background:#E0E0E0; color:#3a49b2}
-.tc-tone-amber{background:#fbe8c8; color:#9a5b05}
-.tc-tone-pink{background:#E3E3E3; color:#ad2f6c}
-.tc-dark .tc-tone-green{background:#404040; color:#9be0a8}
-.tc-dark .tc-tone-violet{background:#352c55; color:#c4b4ff}
-.tc-dark .tc-tone-indigo{background:#2a3157; color:#aeb9ff}
-.tc-dark .tc-tone-amber{background:#4a3612; color:#f5c777}
-.tc-dark .tc-tone-pink{background:#4d2338; color:#ffaed3}
+.tc-tone-green{background:#EAEAEA; color:#656565}
+.tc-tone-violet{background:#E0E0E0; color:#4C4C4C}
+.tc-tone-indigo{background:#E0E0E0; color:#4D4D4D}
+.tc-tone-amber{background:#EAEAEA; color:#626262}
+.tc-tone-pink{background:#E3E3E3; color:#4E4E4E}
+.tc-dark .tc-tone-green{background:#404040; color:#CDCDCD}
+.tc-dark .tc-tone-violet{background:#313131; color:#BDBDBD}
+.tc-dark .tc-tone-indigo{background:#323232; color:#BCBCBC}
+.tc-dark .tc-tone-amber{background:#383838; color:#CBCBCB}
+.tc-dark .tc-tone-pink{background:#2D2D2D; color:#C2C2C2}
 
 .tc-stack{display:flex; align-self:flex-start; margin-top:4px; padding-left:6px}
 .tc-stack-item{margin-left:-6px; position:relative; transition:transform .2s cubic-bezier(.3,1.4,.5,1), opacity .2s, margin .2s}

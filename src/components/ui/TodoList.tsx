@@ -14,7 +14,7 @@ export type Todo = { id: string; label: string; done?: boolean };
 
 type TodoListProps = {
   items?: Todo[];
-  /** check colour (default #f2581b) */
+  /** check colour (default #747474) */
   accent?: string;
   /** ms to wait after the strike before the row moves (default 650) */
   settleDelay?: number;
@@ -37,7 +37,7 @@ const sortRows = (rows: Row[]) =>
 
 export default function TodoList({
   items = DEFAULT_ITEMS,
-  accent = "#f2581b",
+  accent = "#747474",
   settleDelay = 650,
   onChange,
   className = "",
@@ -154,7 +154,7 @@ export default function TodoList({
 
 const CSS = `
 .td-list{
-  --td-accent:#f2581b;
+  --td-accent:#747474;
   list-style:none; margin:0; padding:0; display:flex; flex-direction:column; align-items:flex-start; gap:8px;
   font-family:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   -webkit-font-smoothing:antialiased;

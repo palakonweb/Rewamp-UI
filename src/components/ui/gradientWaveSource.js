@@ -6,8 +6,8 @@ export const gradientWaveCode = `import GradientWaveBackground from './backgroun
   <GradientWaveBackground
     deepColor="#090909"
     midColor="#171717"
-    lineColor="#E11D74"
-    edgeColor="#7C3AED"
+    lineColor="#4D4D4D"
+    edgeColor="#555555"
     speed={0.40}
     scale={1.0}
     refract={0.045}

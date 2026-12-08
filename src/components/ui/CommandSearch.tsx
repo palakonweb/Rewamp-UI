@@ -106,6 +106,16 @@ const ArrowIcon = () => (
   </svg>
 );
 
+/* ---------- Presentational pieces (module scope, so rows never remount) ---------- */
+
+const Label = ({ children }: { children: ReactNode }) => (
+  <div className="px-2.5 pb-1 pt-1.5 text-[12.5px] font-medium text-neutral-500 dark:text-neutral-400">{children}</div>
+);
+
+const Section = ({ children }: { children: ReactNode }) => (
+  <div className="pt-1.5 motion-safe:animate-[cmdIn_.18s_ease-out]">{children}</div>
+);
+
 /* ---------- Component ---------- */
 
 export default function CommandSearch({
@@ -223,52 +233,48 @@ export default function CommandSearch({
     else if (e.key === "Enter") { e.preventDefault(); choose(active); }
   };
 
-  // Shared row renderer
-  let idx = -1;
-  const Row = ({ children }: { children: ReactNode }) => {
-    const i = ++idx;
+  /* Rows take their index explicitly. The previous version derived it from a
+     render-order counter inside a component declared in the render body,
+     which remounted every row on each keystroke and let the index drift out
+     of step with `items` - that was the hover flicker. */
+  const rowProps = (i: number) => {
     const on = i === active;
-    return (
-      <div
-        id={`${listboxId}-${i}`}
-        role="option"
-        aria-selected={on}
-        onMouseMove={() => !on && setActive(i)}
-        onMouseDown={(e) => e.preventDefault()}
-        onClick={() => choose(i)}
-        className={`flex min-h-[33px] cursor-pointer select-none items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[15px] text-neutral-900 dark:text-neutral-100 ${
-          on ? "bg-neutral-100 dark:bg-neutral-800" : ""
-        }`}
-      >
-        {children}
-      </div>
-    );
+    return {
+      id: `${listboxId}-${i}`,
+      role: "option" as const,
+      "aria-selected": on,
+      onMouseEnter: () => setActive(i),
+      onMouseDown: (e: React.MouseEvent) => e.preventDefault(),
+      onClick: () => choose(i),
+      className: `flex min-h-[33px] cursor-pointer select-none items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[15px] text-neutral-900 dark:text-neutral-100 ${
+        on ? "bg-neutral-100 dark:bg-neutral-800" : ""
+      }`,
+    };
   };
-  const Label = ({ children }: { children: ReactNode }) => (
-    <div className="px-2.5 pb-1 pt-1.5 text-[12.5px] font-medium text-neutral-500 dark:text-neutral-400">{children}</div>
-  );
-  const Section = ({ children }: { children: ReactNode }) => (
-    <div className="pt-1.5 motion-safe:animate-[cmdIn_.18s_ease-out]">{children}</div>
-  );
+
+  // Index offsets into `items`, mirroring the order it is built in above.
+  const searchRow = 0;
+  const projectsFrom = 1;
+  const toolsFrom = projectsFrom + shownProjects.length;
 
   return (
     <div
       ref={rootRef}
-      style={{ width: open ? `min(${width}px, 100%)` : 50 }}
-      className={`border border-neutral-200 bg-white p-1.5 shadow-[0_1px_2px_rgba(0,0,0,.04),0_8px_24px_-12px_rgba(0,0,0,.12)] transition-[width,border-radius] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] dark:border-neutral-800 dark:bg-neutral-900 ${
-        open ? "rounded-[14px]" : "rounded-[25px]"
+      style={{ width: `min(${width}px, 100%)` }}
+      className={`border border-neutral-200 bg-white p-1.5 shadow-[0_1px_2px_rgba(0,0,0,.04),0_8px_24px_-12px_rgba(0,0,0,.12)] transition-[border-radius] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] dark:border-neutral-800 dark:bg-neutral-900 ${
+        open ? "rounded-[14px]" : "rounded-[22px]"
       } ${className}`}
     >
       <style>{`@keyframes cmdIn{from{opacity:0;transform:translateY(-2px)}}`}</style>
 
       {/* Input */}
       <label
-        aria-label="Open search"
-        className={`flex h-9 items-center gap-2 overflow-hidden rounded-[9px] px-2.5 transition-colors ${
-          open ? "bg-neutral-100 dark:bg-neutral-800" : "cursor-pointer bg-transparent"
+        aria-label="Search"
+        className={`flex h-9 cursor-text items-center gap-2 overflow-hidden rounded-[14px] px-2.5 transition-colors ${
+          open ? "bg-neutral-100 dark:bg-neutral-800" : "bg-transparent"
         }`}
       >
-        <SearchIcon className={`shrink-0 ${open ? "text-neutral-400" : "text-neutral-800 dark:text-neutral-200"}`} />
+        <SearchIcon className="shrink-0 text-neutral-400" />
         <input
           ref={inputRef}
           value={query}
@@ -283,7 +289,7 @@ export default function CommandSearch({
           aria-activedescendant={open ? `${listboxId}-${active}` : undefined}
           autoComplete="off"
           spellCheck={false}
-          className={`h-full flex-1 bg-transparent transition-opacity delay-100 duration-200 ${open ? "opacity-100" : "pointer-events-none opacity-0"} text-base text-neutral-900 outline-none placeholder:text-neutral-400 dark:text-neutral-100`}
+          className="h-full flex-1 bg-transparent text-base text-neutral-900 outline-none placeholder:text-neutral-400 dark:text-neutral-100"
         />
         {open && query && (
           <button
@@ -302,17 +308,19 @@ export default function CommandSearch({
           {!q ? (
             <Section>
               <Label>Go to</Label>
-              {gotoItems.map((g) => <Row key={g.label}>{g.label}</Row>)}
+              {gotoItems.map((g, i) => (
+                <div key={g.label} {...rowProps(i)}>{g.label}</div>
+              ))}
             </Section>
           ) : (
             <>
               <Section>
                 <Label>Search</Label>
-                <Row>
+                <div {...rowProps(searchRow)}>
                   <SearchIcon />
                   <span className="truncate">Search for “{q}”</span>
                   <span className="ml-auto text-neutral-500"><EnterIcon /></span>
-                </Row>
+                </div>
               </Section>
 
               {loading && (
@@ -330,8 +338,8 @@ export default function CommandSearch({
               {shownProjects.length > 0 && (
                 <Section>
                   <Label>Projects</Label>
-                  {shownProjects.map((p) => (
-                    <Row key={p.id}>
+                  {shownProjects.map((p, i) => (
+                    <div key={p.id} {...rowProps(projectsFrom + i)}>
                       {p.thumb ? (
                         <img src={p.thumb} alt="" className="h-5 w-5 shrink-0 rounded-[5px] object-cover" />
                       ) : (
@@ -341,7 +349,7 @@ export default function CommandSearch({
                         />
                       )}
                       <span className="truncate">{p.name}</span>
-                    </Row>
+                    </div>
                   ))}
                 </Section>
               )}
@@ -349,8 +357,8 @@ export default function CommandSearch({
               {showTools && (
                 <Section>
                   <Label>Tools</Label>
-                  {matchedTools.map((t) => (
-                    <Row key={t.name}>
+                  {matchedTools.map((t, i) => (
+                    <div key={t.name} {...rowProps(toolsFrom + i)}>
                       {t.icon ?? (
                         <span
                           className="grid h-5 w-5 shrink-0 place-items-center rounded-[5px] text-[11px] font-semibold text-white"
@@ -363,7 +371,7 @@ export default function CommandSearch({
                         {t.name} <span className="text-neutral-500">· {t.category}</span>
                       </span>
                       <span className="ml-auto text-neutral-500"><ArrowIcon /></span>
-                    </Row>
+                    </div>
                   ))}
                 </Section>
               )}

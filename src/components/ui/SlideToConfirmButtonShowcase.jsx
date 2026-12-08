@@ -64,7 +64,7 @@ export default function SlideToConfirmButtonShowcase() {
                     {phase === 'sliding' && (
                         <div
                             className="absolute top-1/2 -translate-y-1/2 w-6 h-6 rounded-md flex items-center justify-center"
-                            style={{ left: 30, background: '#d4a95c', opacity: packageOpacity }}
+                            style={{ left: 30, background: '#ADADAD', opacity: packageOpacity }}
                         >
                             <Package size={13} className="text-[#1A1A1A]" />
                         </div>
@@ -89,7 +89,7 @@ export default function SlideToConfirmButtonShowcase() {
                         >
                             <div className="relative flex items-center">
                                 <div className="w-9 h-6 bg-white rounded-[4px]" />
-                                <div className="relative w-6 h-5 rounded-r-[4px]" style={{ background: '#2f5bd7' }}>
+                                <div className="relative w-6 h-5 rounded-r-[4px]" style={{ background: '#5B5B5B' }}>
                                     <div className="absolute left-1 top-0.5 w-2.5 h-2 bg-white/70" style={{ clipPath: 'polygon(0 0, 100% 30%, 100% 100%, 0% 100%)' }} />
                                 </div>
                                 {headlightOpacity > 0 && (
@@ -97,7 +97,7 @@ export default function SlideToConfirmButtonShowcase() {
                                         className="absolute -right-4 top-1/2 -translate-y-1/2 w-4 h-3"
                                         style={{
                                             opacity: headlightOpacity,
-                                            background: 'linear-gradient(90deg, rgba(255,241,190,0.8), transparent)',
+                                            background: 'linear-gradient(90deg, rgba(240, 240, 240,0.8), transparent)',
                                             clipPath: 'polygon(0 20%, 100% 0, 100% 100%, 0 80%)',
                                         }}
                                     />
@@ -116,7 +116,7 @@ export default function SlideToConfirmButtonShowcase() {
                             )}
                             {phase === 'done' && (
                                 <motion.span key="done" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, delay: 0.05 }} className="flex items-center gap-2 text-white text-[16px] font-bold">
-                                    <Check size={17} className="text-emerald-400" />
+                                    <Check size={17} className="text-white" />
                                     Order Placed
                                 </motion.span>
                             )}

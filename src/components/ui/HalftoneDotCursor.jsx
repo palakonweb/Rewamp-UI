@@ -17,8 +17,8 @@ export default function HalftoneDotCursor({
   influenceRadius = 58,
   trailLifetime = 1100, // ms
   color = null, // custom override
-  darkColor = '#9C8EB8', // Brand lavender darker for dark mode
-  lightColor = '#B8A7D6', // Brand lavender lighter for light mode
+  darkColor = '#949494', // Brand lavender darker for dark mode
+  lightColor = '#AEAEAE', // Brand lavender lighter for light mode
   backgroundColor = 'transparent',
   className = '',
   style = {},

@@ -55,12 +55,12 @@ export default function DayNightSkyToggleShowcase() {
                 >
                     {/* Sky Background: Night Layer */}
                     <div 
-                        className="absolute inset-0 bg-gradient-to-b from-[#131313] to-[#131c42]"
+                        className="absolute inset-0 bg-gradient-to-b from-[#131313] to-[#1D1D1D]"
                     />
 
                     {/* Sky Background: Day Layer (Crossfades smoothly over night layer) */}
                     <motion.div
-                        className="absolute inset-0 bg-gradient-to-b from-[#6fa3d8] to-[#a9c9e8]"
+                        className="absolute inset-0 bg-gradient-to-b from-[#9C9C9C] to-[#C4C4C4]"
                         animate={{ opacity: isDay ? 1 : 0 }}
                         transition={{ duration: 0.7, ease: 'easeInOut' }}
                     />
@@ -109,7 +109,7 @@ export default function DayNightSkyToggleShowcase() {
                         }}
                         transition={{ duration: 0.6, ease: 'easeInOut' }}
                     >
-                        <div className="w-5 h-5 rounded-full bg-[#ffd35c] shadow-[0_0_14px_4px_rgba(255,211,92,0.7)]" />
+                        <div className="w-5 h-5 rounded-full bg-[#D4D4D4] shadow-[0_0_14px_4px_rgba(255,211,92,0.7)]" />
                     </motion.div>
 
                     {/* Right Icon: Crescent Moon (Night Mode on Right - matching default website ThemeToggle) */}
@@ -157,7 +157,7 @@ export default function DayNightSkyToggleShowcase() {
                             x: isDay ? 14 : 204,
                             boxShadow: isDay
                                 ? '0 0 24px 8px rgba(255,255,255,0.65), inset 0 2px 4px rgba(255,255,255,0.8)'
-                                : '0 0 28px 10px rgba(180,205,255,0.5), inset 0 2px 4px rgba(255,255,255,0.6)',
+                                : '0 0 28px 10px rgba(203, 203, 203,0.5), inset 0 2px 4px rgba(255,255,255,0.6)',
                         }}
                         transition={{ type: 'spring', stiffness: 220, damping: 22, mass: 0.8 }}
                         style={{

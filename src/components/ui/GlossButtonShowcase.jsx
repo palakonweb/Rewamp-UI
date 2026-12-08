@@ -20,7 +20,7 @@ export default function GlossButtonShowcase() {
                     <motion.div
                         className="absolute inset-0"
                         style={{
-                            background: 'linear-gradient(115deg, #CACACA 0%, #ADADAD 22%, #e8d2b8 40%, #AFAFAF 58%, #A0A0A0 76%, #C9C9C9 100%)',
+                            background: 'linear-gradient(115deg, #CACACA 0%, #ADADAD 22%, #D5D5D5 40%, #AFAFAF 58%, #A0A0A0 76%, #C9C9C9 100%)',
                             backgroundSize: '220% 220%',
                         }}
                         animate={{ backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }}

@@ -21,6 +21,22 @@ const SRC = join(ROOT, 'src');
 const EXTS = new Set(['.js', '.jsx', '.ts', '.tsx', '.css']);
 const TOLERANCE = 6;
 
+/**
+ * Files exempt from the monochrome rule, with the reason. Keep this list as
+ * short as the owner's decisions require - an entry here is a documented
+ * exception, not a parking space for colour that has not been dealt with.
+ */
+const ALLOWLIST = new Map([
+  [
+    'src/components/ui/CatBadge.tsx',
+    "status badge tones kept by the owner's decision: hue carries meaning here",
+  ],
+  [
+    'src/components/componentPrompts.js',
+    'prose describing components, not rendered colour',
+  ],
+]);
+
 /** Tailwind's hued color families. Greys (gray/neutral/zinc/slate/stone) are
  *  allowed: Tailwind's own neutral ramp is pure, and slate/zinc/stone are
  *  near-neutral enough that flagging them would drown the real findings. */
@@ -101,6 +117,8 @@ let total = 0;
 const perFile = [];
 
 for (const file of files) {
+  const rel = relative(ROOT, file);
+  if (ALLOWLIST.has(rel)) continue;
   const findings = scan(readFileSync(file, 'utf8'));
   if (!findings.length) continue;
   total += findings.length;
@@ -123,6 +141,7 @@ for (const [file, findings] of perFile) {
 console.log(
   `\n${total} hued value${total === 1 ? '' : 's'} in ${perFile.length} file${
     perFile.length === 1 ? '' : 's'
-  } (of ${files.length} scanned)`
+  } (of ${files.length - ALLOWLIST.size} scanned, ${ALLOWLIST.size} allowlisted)`
 );
+for (const [file, why] of ALLOWLIST) console.log(`  allowlisted: ${file} - ${why}`);
 process.exit(total === 0 ? 0 : 1);

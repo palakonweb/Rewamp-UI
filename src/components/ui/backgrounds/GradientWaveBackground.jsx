@@ -66,13 +66,13 @@ void main() {
   float coreC = exp(-distC * distC * 32.0);
   float haloC = exp(-distC * distC * 8.0);
 
-  vec3 colBg = mix(vec3(0.04, 0.03, 0.07), vec3(0.09, 0.08, 0.13), clamp(p.y * 0.8 + 0.5, 0.0, 1.0));
+  vec3 colBg = mix(vec3(0.035, 0.035, 0.035), vec3(0.086, 0.086, 0.086), clamp(p.y * 0.8 + 0.5, 0.0, 1.0));
 
   // Rewamp Brand Lilac & Lavender Palette
-  vec3 colDeepLilac = vec3(0.48, 0.42, 0.62); // #7A6B94
-  vec3 colAccentLilac = vec3(0.61, 0.56, 0.72); // #9C8EB8
-  vec3 colStrongLilac = vec3(0.76, 0.71, 0.85); // #B9B9B9
-  vec3 colSoftLavender = vec3(0.90, 0.87, 0.95); // #E0E0E0
+  vec3 colDeepLilac = vec3(0.447, 0.447, 0.447); // #717171
+  vec3 colAccentLilac = vec3(0.582, 0.582, 0.582); // #949494
+  vec3 colStrongLilac = vec3(0.731, 0.731, 0.731); // #B9B9B9
+  vec3 colSoftLavender = vec3(0.882, 0.882, 0.882); // #E0E0E0
   vec3 colPureWhite = vec3(1.8, 1.85, 2.0);
 
   float edgeMask = smoothstep(1.3, 0.2, length(p * vec2(0.85, 1.2)));
@@ -178,8 +178,8 @@ function makeRenderTarget(w, h) {
 export default function GradientWaveBackground({
   deepColor = '#090909',
   midColor = '#171717',
-  lineColor = '#E11D74',
-  edgeColor = '#7C3AED',
+  lineColor = '#4D4D4D',
+  edgeColor = '#555555',
   speed = 0.40,
   scale = 1.0,
   refract = 0.045,

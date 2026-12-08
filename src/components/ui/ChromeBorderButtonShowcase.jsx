@@ -25,7 +25,7 @@ export default function ChromeBorderButtonShowcase() {
                         className="absolute -inset-[45%] blur-[2px]"
                         style={{
                             background:
-                                'conic-gradient(from 0deg, #0a0a0a, #ffffff, #8a8a8a, #ffffff, #1c1c1c, #dcdcdc, #e11d2e, #dcdcdc, #1c1c1c, #ffffff, #8a8a8a, #ffffff, #0a0a0a)',
+                                'conic-gradient(from 0deg, #0a0a0a, #ffffff, #8a8a8a, #ffffff, #1c1c1c, #dcdcdc, #484848, #dcdcdc, #1c1c1c, #ffffff, #8a8a8a, #ffffff, #0a0a0a)',
                         }}
                         animate={{ rotate: 360 }}
                         transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}

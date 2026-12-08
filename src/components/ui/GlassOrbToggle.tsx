@@ -52,7 +52,7 @@ export default function GlassOrbToggle({
         className="absolute w-[320px] h-[180px] rounded-full filter blur-[50px] pointer-events-none"
         style={{
           background: isLight
-            ? 'radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, rgba(180, 180, 200, 0.25) 50%, transparent 80%)'
+            ? 'radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, rgba(181, 181, 181, 0.25) 50%, transparent 80%)'
             : 'radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%)',
         }}
       />

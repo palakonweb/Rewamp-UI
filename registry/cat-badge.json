@@ -1,0 +1,12 @@
+{
+  "name": "cat-badge",
+  "category": "ai-ui",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/CatBadge.tsx",
+      "target": "CatBadge.tsx"
+    }
+  ]
+}

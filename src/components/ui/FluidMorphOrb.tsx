@@ -18,7 +18,7 @@ vec4 permute(vec4 x){return mod(((x*34.0)+1.0)*x, 289.0);}
 vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314 * r;}
 float snoise(vec3 v){
   const vec2  C = vec2(1.0/6.0, 1.0/3.0);
-  const vec4  D = vec4(0.0, 0.5, 1.0, 2.0);
+  const vec4  D = vec4(0.430, 0.430, 0.430, 2.0);
   vec3 i  = floor(v + dot(v, C.yyy));
   vec3 x0 = v - i + dot(i, C.xxx);
   vec3 g = step(x0.yzx, x0.xyz);
@@ -95,7 +95,7 @@ vec4 permute(vec4 x){return mod(((x*34.0)+1.0)*x, 289.0);}
 vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314 * r;}
 float snoise(vec3 v){
   const vec2  C = vec2(1.0/6.0, 1.0/3.0);
-  const vec4  D = vec4(0.0, 0.5, 1.0, 2.0);
+  const vec4  D = vec4(0.430, 0.430, 0.430, 2.0);
   vec3 i  = floor(v + dot(v, C.yyy));
   vec3 x0 = v - i + dot(i, C.xxx);
   vec3 g = step(x0.yzx, x0.xyz);
@@ -143,7 +143,7 @@ varying float vDisplacement;
 
 float getDisplacement(vec3 p, float t) {
   vec3 np = normalize(p);
-  vec3 waveAxis = normalize(vec3(0.28, 0.94, 0.18));
+  vec3 waveAxis = normalize(vec3(0.745, 0.745, 0.745));
   float h = dot(np, waveAxis);
   float ribbons = sin(h * 7.5 - t * 2.2) * 0.042;
   float n = snoise(np * 1.5 + vec3(0.0, t * 0.4, 0.0)) * 0.022;
@@ -155,7 +155,7 @@ void main() {
   vDisplacement = disp;
   vec3 displacedPosition = position + normal * disp;
   
-  vec3 v1 = abs(normal.y) < 0.92 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+  vec3 v1 = abs(normal.y) < 0.92 ? vec3(0.715, 0.715, 0.715) : vec3(0.213, 0.213, 0.213);
   vec3 tangent = normalize(cross(normal, v1));
   vec3 bitangent = cross(normal, tangent);
   
@@ -209,7 +209,7 @@ void main() {
   
   vec3 diffuse = surfaceColor * (NdotL1 * 0.75 + NdotL2 + 0.52);
   vec3 rim = uColorFresnel * fresnel * 0.45;
-  vec3 specular = vec3(0.88, 0.94, 1.0) * spec;
+  vec3 specular = vec3(0.932, 0.932, 0.932) * spec;
   
   gl_FragColor = vec4(diffuse + rim + specular, 1.0);
 }
@@ -305,10 +305,10 @@ export default function FluidMorphOrb({
         fragmentShader: fluidFragmentShader,
         uniforms: {
           uTime: { value: 0 },
-          uColorBase: { value: new THREE.Color('#3864F6') },
-          uColorHighlight: { value: new THREE.Color('#789EF9') },
-          uColorDeep: { value: new THREE.Color('#2040C0') },
-          uColorFresnel: { value: new THREE.Color('#9AB8FF') },
+          uColorBase: { value: new THREE.Color('#656565') },
+          uColorHighlight: { value: new THREE.Color('#9C9C9C') },
+          uColorDeep: { value: new THREE.Color('#424242') },
+          uColorFresnel: { value: new THREE.Color('#B7B7B7') },
         },
       });
 

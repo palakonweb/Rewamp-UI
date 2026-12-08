@@ -4,7 +4,7 @@
   position: relative;
   overflow: hidden;
   contain: layout style paint;
-  background: #3876ba;
+  background: #6E6E6E;
 }
 
 .pixel-cloud-container canvas {

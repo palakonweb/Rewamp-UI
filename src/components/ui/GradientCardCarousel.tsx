@@ -216,7 +216,7 @@ const ConversionCard = () => (
       <div className="gcc-sub gcc-sub--top">Conversion Rate</div>
       <div className="gcc-big">
         250%
-        <ArrowUpRight color="#7fd3ff" />
+        <ArrowUpRight color="#C4C4C4" />
       </div>
     </div>
     <div className="gcc-conv-box">
@@ -573,18 +573,18 @@ const CSS = `
 .gcc-glass--l{left:0;
   background:
     linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,.1) 55%,transparent),
-    radial-gradient(120% 60% at 0% 50%,rgba(200,230,255,.18),transparent 70%);
+    radial-gradient(120% 60% at 0% 50%,rgba(225, 225, 225,.18),transparent 70%);
   -webkit-mask:linear-gradient(90deg,#000 0%,#000 40%,transparent 100%);
           mask:linear-gradient(90deg,#000 0%,#000 40%,transparent 100%)}
 .gcc-glass--r{right:0;
   background:
     linear-gradient(270deg,rgba(255,255,255,.5),rgba(255,255,255,.1) 55%,transparent),
-    radial-gradient(120% 60% at 100% 50%,rgba(255,215,245,.18),transparent 70%);
+    radial-gradient(120% 60% at 100% 50%,rgba(226, 226, 226,.18),transparent 70%);
   -webkit-mask:linear-gradient(270deg,#000 0%,#000 40%,transparent 100%);
           mask:linear-gradient(270deg,#000 0%,#000 40%,transparent 100%)}
 .gcc-ambient{position:absolute; left:50%; width:60%; height:120px; transform:translateX(-50%);
   filter:blur(40px); opacity:.35; pointer-events:none}
-.gcc-ambient--top{top:-70px; background:radial-gradient(closest-side,#bfeaff,#e4c7ff 60%,transparent)}
+.gcc-ambient--top{top:-70px; background:radial-gradient(closest-side,#E2E2E2,#D1D1D1 60%,transparent)}
 .gcc-ambient--bottom{bottom:-80px; background:radial-gradient(closest-side,#E3E3E3,#E6E6E6 60%,transparent)}
 
 .gcc-slot{
@@ -598,13 +598,13 @@ const CSS = `
   position:relative; width:100%; height:100%; border-radius:16px; overflow:hidden;
   padding:18px 18px 16px; box-sizing:border-box;
   display:flex; flex-direction:column;
-  box-shadow:0 1px 0 rgba(255,255,255,.4) inset, 0 20px 50px -20px rgba(70,80,120,.25);
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset, 0 20px 50px -20px rgba(81, 81, 81,.25);
   color:#fff;
 }
 /* photo backing, in place of the old per-card gradient + SVG illustration */
 .gcc-bg-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0}
 .gcc-scrim{position:absolute; inset:0; z-index:1;
-  background:linear-gradient(180deg,rgba(10,10,20,.15) 0%,rgba(10,10,20,.05) 40%,rgba(10,10,20,.55) 100%)}
+  background:linear-gradient(180deg,rgba(11, 11, 11,.15) 0%,rgba(11, 11, 11,.05) 40%,rgba(11, 11, 11,.55) 100%)}
 
 .gcc-head{display:flex; align-items:center; justify-content:space-between; position:relative; z-index:2}
 .gcc-title{font-size:12px; font-weight:500; letter-spacing:-.01em}
@@ -612,7 +612,7 @@ const CSS = `
 
 .gcc-pill{display:inline-flex; align-items:center; gap:5px; height:22px; padding:0 10px;
   border-radius:999px; background:#fff; color:#232323; font-size:10px; font-weight:500;
-  box-shadow:0 2px 8px rgba(30,30,60,.08)}
+  box-shadow:0 2px 8px rgba(32, 32, 32,.08)}
 .gcc-pill--glass{background:rgba(255,255,255,.22); color:#fff; box-shadow:none;
   backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.3)}
 .gcc-ghost{display:inline-flex; align-items:center; gap:6px; font-size:10px; color:rgba(255,255,255,.95); text-shadow:0 1px 4px rgba(0,0,0,.35)}
@@ -633,7 +633,7 @@ const CSS = `
 .gcc-dots span.is-active{background:#fff; width:18px}
 
 .gcc-panel{margin:auto -18px 0; padding:22px 18px 4px; background:#fff;
-  border-radius:16px 16px 0 0; box-shadow:0 -6px 20px rgba(30,30,60,.1); position:relative; z-index:2}
+  border-radius:16px 16px 0 0; box-shadow:0 -6px 20px rgba(32, 32, 32,.1); position:relative; z-index:2}
 .gcc-panel p{margin:0; font-size:10px; line-height:1.5; color:#2B2B2B; text-align:center}
 
 .gcc-center{display:flex; justify-content:center; margin-top:4px; position:relative; z-index:2}
@@ -645,6 +645,6 @@ const CSS = `
 
 .gcc-conv-box{margin:auto 0 0; background:#fff; border-radius:28px; padding:18px 20px;
   display:flex; align-items:center; justify-content:space-between; font-size:10px; line-height:1.45; color:#232323;
-  box-shadow:0 8px 24px rgba(30,30,60,.1); position:relative; z-index:2}
-.gcc-conv-plus{color:#8a4dff}
+  box-shadow:0 8px 24px rgba(32, 32, 32,.1); position:relative; z-index:2}
+.gcc-conv-plus{color:#676767}
 `;
