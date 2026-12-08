@@ -26,37 +26,39 @@ Rules:
 
 ---
 
-## Brand Colors - Rewamp Color Palette v3.0 (FINAL)
+## Color - Monochrome v4.0 (FINAL)
 
-**Primary (Blue)** - replaces every earlier palette (Lilac/purple/lavender, then the interim hot-pink/baby-pink pink ramp) everywhere on the site. This is the final brand palette; do not swap it again without explicit instruction.
+**There is no brand color.** The entire product - landing page, docs shell, and every one of the library's components, demos and backgrounds - is black, white and pure grey. This replaces every earlier palette (lilac/purple, the interim pink ramp, and the Monday Blues `#1D56CF` blue ramp). Do not reintroduce a hue without explicit instruction.
+
+**The grey ramp** (every step is a pure neutral: R = G = B, so nothing can carry a tint)
 | Token | Hex | Usage |
 |---|---|---|
-| pink-600 | `#1D56CF` (Monday Blues) | **primary brand color** - the one hex to reach for when in doubt |
-| pink-500 | `#4A77D6` | everyday default accent (calmer than pink-600) |
-| pink-400 | `#7697DD` | secondary accent, dark-mode brand |
-| pink-300 | `#A3B8E4` | soft tint / glow |
-| pink-200 | `#D0D8EB` | very light tint |
-| pink-100 | `#FDF9F2` (Oat Milk) | near-white tint |
+| neutral-1000 | `#000000` | pure black - accent-strong, deliberate maximum contrast |
+| neutral-950 | `#0A0A0A` | primary text, accent, dark-mode page background |
+| neutral-900 | `#171717` | headings on light, dark-mode raised surface |
+| neutral-800 | `#262626` | icons, dark-mode borders |
+| neutral-700 | `#404040` | strong secondary text |
+| neutral-600 | `#525252` | secondary text |
+| neutral-500 | `#737373` | subtle text, placeholders |
+| neutral-400 | `#A3A3A3` | disabled text, strong borders on dark |
+| neutral-300 | `#D4D4D4` | interactive / focus borders |
+| neutral-200 | `#E5E5E5` | hairline borders, dividers |
+| neutral-100 | `#F5F5F5` | sunken surface, track fills |
+| neutral-50 | `#FAFAFA` | elevated surface |
+| neutral-0 | `#FFFFFF` | page and card surface |
 
-Named anchors: **Monday Blues `#1D56CF`** (primary) and **Oat Milk `#FDF9F2`** (lightest tint) - the other ramp steps are interpolated between these two, not invented independently. Never use purple, lavender, violet, lilac, magenta, or pink anywhere on the site going forward - this blue ramp is the brand now. (The CSS variable names still say `--pink-*` for historical/code-continuity reasons - don't rename them without instruction, just don't read anything "pink" into the actual color values.)
+**Semantic tokens** (defined in `src/index.css`; these are what component code should actually use)
 
-**Neutrals**
-| Token | Hex | Usage |
-|---|---|---|
-| neutral-900 | `#171717` | Primary Text |
-| neutral-800 | `#262626` | Text / Icons |
-| neutral-700 | `#404040` | Secondary Text |
-| neutral-600 | `#525252` | Subtle Text |
-| neutral-400 | `#A8A8A8` | Borders |
-| neutral-300 | `#D4D4D4` | Dividers |
-| neutral-200 | `#E5E5E5` | Surfaces |
-| neutral-100 | `#F5F5F5` | Background |
-| neutral-50  | `#FAFAFA` | Elevated BG |
+`--bg` `--surface` `--elevated` `--sunken` · `--border` `--border-strong` · `--text-primary` `--text-secondary` `--text-subtle` `--text-inverse` · `--accent` `--accent-strong` `--accent-soft` `--accent-contrast`
 
 Rules:
-- Source every color from these tokens via CSS variables - never hardcode a hex value directly in component code. (Canvas/WebGL contexts that can't read CSS vars at runtime are the one exception - hardcode the matching pink hex there instead, and say so in a comment.)
-- Brand (blue) is used sparingly as accent/highlight (focus rings, active states, glows, hover accents) - never as a full-bleed background that overwhelms the neutral base.
-- Light/dark mode both derive from this same palette (blue shifts lighter in dark mode: use pink-400/300 instead of pink-600/500 for brand elements on dark backgrounds) - see the theme CSS variables already established for the shell (`--bg`, `--surface`, `--elevated`, `--border`, `--text-primary`, `--text-secondary`, `--brand`, `--brand-strong`).
+- Source every color from these tokens via CSS variables - never hardcode a hex value in component code. (Canvas/WebGL/shader contexts that cannot read CSS vars at runtime are the one exception: hardcode the matching grey from the ramp above, and say so in a comment.)
+- **Zero saturation anywhere.** Any hex, `rgb()`, `hsl()` or shader vec3 where the channels are not equal is a bug - including gradients, glows, confetti, charts, avatars, status dots and demo data. Greyscale gradients and opacity are the only ways to create depth.
+- The accent is ink, not a color: `--accent` is near-black in light mode and near-white in dark mode, with `--accent-contrast` for anything sitting on top of it. Use it for active states, focus rings and primary actions.
+- Hierarchy comes from **contrast, weight, size and space** - not hue. If two things need to be told apart, change their grey step or their type weight.
+- Light and dark mode read the same ramp from opposite ends; never branch to a different palette per theme.
+- Status (success/warning/error) is communicated with icon, label and weight - not with green/amber/red.
+- Shadows and glows are black (or white on dark) at low alpha only - never a tinted halo.
 
 ---
 
