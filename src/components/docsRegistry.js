@@ -184,7 +184,6 @@ export const categories = [
         size: 'md',
         description: 'Layered, interactive, and tactile card components with physical animations. Not original work - inspired by the goats of the internet, made with love by Palak aka palakonweb (GitHub: palakonweb · X: @palakonweb).',
         components: [
-            makeLazy('Arch Card Carousel', 'arch-card-carousel', () => import('./ui/ArchCardCarouselShowcase'), 'ArchCardCarouselShowcase'),
             { ...makeLazy('Gradient Card Carousel', 'gradient-card-carousel', () => import('./ui/GradientCardCarouselShowcase'), 'GradientCardCarouselShowcase'), isNew: true },
             { ...makeLazy('Smooth FAQ Accordion', 'smooth-faq-accordion', () => import('./ui/SmoothFaqAccordionShowcase'), 'SmoothFaqAccordionShowcase'), isNew: true },
             { ...makeLazy('Notification Bell Stack', 'notification-bell-stack', () => import('./ui/NotificationBellStackShowcase'), 'NotificationBellStackShowcase'), isNew: true },

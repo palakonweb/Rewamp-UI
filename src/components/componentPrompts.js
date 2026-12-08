@@ -359,10 +359,6 @@ export const componentPrompts = {
   // 9. CARDS (cards)
   // ──────────────────────────────────────────────────────────────────────────
 
-  "arch-card-carousel": `Create an animated Curved Arch Card Carousel with Pendulum Gliding in React:
-- Visual Identity: Borderless rounded portrait cards riding along a circular convex wheel trajectory with continuous harmonic pendulum oscillation and inertia scrubbing.
-- Tech Stack: React, TypeScript, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
 
   "matte-folder-card": `Create a tactile Matte Folder Card with Living Aurora Mesh Gradient in React:
 - Visual Identity: Inverted-fillet folder tab geometry on dark matte obsidian surface with continuous animated aurora mesh gradient drifting beneath.

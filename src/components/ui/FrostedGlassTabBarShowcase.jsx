@@ -125,13 +125,25 @@ export default function FrostedGlassTabBarShowcase() {
                             aria-current={isActive ? 'page' : undefined}
                             className="relative h-12 w-16 sm:h-14 sm:w-[86px] shrink-0 flex items-center justify-center rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
                         >
-                            {/* Hover wash for the inactive tabs - stays under the
-                                active pill so the two never stack on one tab. */}
+                            {/* Hover preview for the inactive tabs: the same
+                                smoked slug as the active pill, just weaker. It
+                                used to be a white wash, which brightened the
+                                tab on hover and then darkened it on click -
+                                the two states pulled in opposite directions.
+                                Now hover previews where the pill will land.
+                                Kept under the active pill so the two never
+                                stack on one tab. */}
                             {isHovered && !isActive && (
                                 <motion.span
                                     layoutId="glass-tab-hover"
                                     transition={PILL_SPRING}
-                                    className="absolute inset-0 rounded-full bg-white/[0.07]"
+                                    className="absolute inset-0 rounded-full"
+                                    style={{
+                                        background:
+                                            'linear-gradient(160deg, rgba(20, 20, 20,0.34) 0%, rgba(13, 13, 13,0.4) 100%)',
+                                        boxShadow:
+                                            'inset 0 1px 0 rgba(255,255,255,0.07)',
+                                    }}
                                 />
                             )}
 
@@ -158,7 +170,7 @@ export default function FrostedGlassTabBarShowcase() {
                                     isActive
                                         ? 'text-white'
                                         : isHovered
-                                          ? 'text-white/90'
+                                          ? 'text-white/85'
                                           : 'text-white/65'
                                 }`}
                             />
