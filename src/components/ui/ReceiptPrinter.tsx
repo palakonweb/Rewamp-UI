@@ -55,18 +55,18 @@ type ReceiptPrinterProps = {
 };
 
 export const DEMO_INVOICE: Invoice = {
-  merchant: "REWAMP UI",
-  tagline: "COMPONENT LIBRARY",
-  address: "SAN FRANCISCO · REMOTE",
-  invoiceNo: "RU-0626",
+  merchant: "WANDERSPLIT",
+  tagline: "GROUP TRAVEL CO.",
+  address: "SHIBUYA, TOKYO · NEW DELHI",
+  invoiceNo: "JS-0626",
   date: "01.12.2026  19:50",
-  trip: "PRO LICENSE 2026",
+  trip: "JAPAN SUMMER 2026",
   items: [
-    { label: "GLASS ACTION DOCK", note: "NAVBAR COMPONENT", amount: 49 },
-    { label: "AI PROMPT STATUS INPUT", note: "AI UI COMPONENT", amount: 69 },
-    { label: "TASK CARD", note: "CARD COMPONENT", amount: 39 },
-    { label: "GRADIENT CARD CAROUSEL", note: "CARD COMPONENT", amount: 59 },
-    { label: "PRO LICENSE", note: "ANNUAL ACCESS", amount: 199 },
+    { label: "FLIGHTS DEL-NRT", note: "6 x RETURN ECONOMY", amount: 12600 },
+    { label: "HOTEL GRACERY", note: "7 NIGHTS · 3 ROOMS", amount: 9800 },
+    { label: "JR RAIL PASS", note: "6 x 7-DAY", amount: 3240 },
+    { label: "FOOD & ACTIVITIES", amount: 3560 },
+    { label: "TRAVEL INSURANCE", amount: 800 },
   ],
   serviceFee: 0,
   members: [
@@ -410,7 +410,7 @@ function makeCloth(W: number, H: number, cols: number, rows: number, topY: numbe
 /*  3b. Confetti                                                       */
 /* ================================================================== */
 
-const CONFETTI_COLORS = ["#33c24d", "#1e2333", "#f5b93a", "#FF008C", "#5b8def", "#C53771", "#f4f1e9"];
+const CONFETTI_COLORS = ["#33c24d", "#1e2333", "#f5b93a", "#1D56CF", "#5b8def", "#4A77D6", "#f4f1e9"];
 
 function burstConfetti(canvas: HTMLCanvasElement, originY: number) {
   const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -947,7 +947,7 @@ export function ReceiptPrinter({
       <canvas ref={canvasRef} className="rp-canvas" aria-label="Receipt — drag to bend, pull down to tear off" />
       <div className="rp-slot" style={{ top: SLOT_Y - 12, width: W + 22 }} />
 
-      <div className={`rp-start ${started ? "is-gone" : ""}`} style={{ top: SLOT_Y + 60 }}>
+      <div className={`rp-start ${started ? "is-gone" : ""}`} style={{ top: "50%", transform: "translateY(-50%)" }}>
         <button
           type="button"
           className="rp-start-btn"
@@ -1084,11 +1084,11 @@ const CSS = `
 .rp-start.is-gone{opacity:0; transform:translateY(12px); pointer-events:none}
 .rp-start-btn{all:unset; box-sizing:border-box; cursor:pointer; display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 22px;
   border-radius:999px; font:500 15px/1 "Inter",ui-sans-serif,system-ui,sans-serif; color:#fff;
-  background:linear-gradient(180deg,#FF4DA8,#FF008C); box-shadow:0 8px 20px rgba(255,0,140,.28), 0 1px 0 rgba(255,255,255,.15) inset;
+  background:linear-gradient(180deg,#4A77D6,#1D56CF); box-shadow:0 8px 20px rgba(29,86,207,.28), 0 1px 0 rgba(255,255,255,.15) inset;
   transition:transform .15s ease, box-shadow .2s ease}
-.rp-start-btn:hover{box-shadow:0 10px 26px rgba(255,0,140,.36), 0 1px 0 rgba(255,255,255,.15) inset}
+.rp-start-btn:hover{box-shadow:0 10px 26px rgba(29,86,207,.36), 0 1px 0 rgba(255,255,255,.15) inset}
 .rp-start-btn:active{transform:scale(.97)}
-.rp-start-btn:focus-visible{outline:2px solid #FF6FAE; outline-offset:3px}
+.rp-start-btn:focus-visible{outline:2px solid #7697DD; outline-offset:3px}
 .rp-start-hint{font:400 12.5px/1 "Inter",ui-sans-serif,system-ui,sans-serif; color:#9a9a9a}
 .rp-hint{position:absolute; left:0; right:0; z-index:1; display:flex; justify-content:center; align-items:center; gap:5px;
   font:500 11.5px/1 "Inter",ui-sans-serif,system-ui,sans-serif; color:#9a9a9a; opacity:0; transform:translateY(-4px);
@@ -1111,14 +1111,14 @@ const CSS = `
 .ps-ghost{all:unset; cursor:pointer; height:34px; padding:0 16px; border-radius:999px; font-size:13px; font-weight:500; color:#111;
   background:#fff; box-shadow:0 0 0 1px #e4e4e4 inset, 0 2px 8px rgba(0,0,0,.05); transition:transform .15s ease}
 .ps-ghost:active{transform:scale(.97)}
-.ps-dark{background:#FF008C; color:#fff; box-shadow:0 4px 12px rgba(255,0,140,.25)}
+.ps-dark{background:#1D56CF; color:#fff; box-shadow:0 4px 12px rgba(29,86,207,.25)}
 .ps-method{display:flex; justify-content:space-between; align-items:center; padding:0 18px; font-size:13.5px; color:#8a8a8a}
 .ps-card{display:inline-flex; align-items:center; gap:8px}
 .ps-card i{width:30px; height:18px; border-radius:3px; background:linear-gradient(135deg,#111,#2b2b2b)}
 .ps-pay{all:unset; box-sizing:border-box; cursor:pointer; display:block; width:calc(100% - 80px); margin:24px auto 0; height:48px;
   border-radius:8px; text-align:center; line-height:48px; font-size:17px; font-weight:500; color:#fff;
-  background:linear-gradient(180deg,#FF4DA8,#FF008C); box-shadow:0 8px 20px rgba(255,0,140,.28); transition:transform .15s ease, box-shadow .2s ease}
-.ps-pay:hover{box-shadow:0 10px 26px rgba(255,0,140,.36)}
+  background:linear-gradient(180deg,#4A77D6,#1D56CF); box-shadow:0 8px 20px rgba(29,86,207,.28); transition:transform .15s ease, box-shadow .2s ease}
+.ps-pay:hover{box-shadow:0 10px 26px rgba(29,86,207,.36)}
 .ps-pay:active{transform:scale(.98)}
 .ps-toast{position:fixed; left:50%; bottom:28px; transform:translate(-50%,10px); opacity:0; pointer-events:none; z-index:20;
   background:#1e2333; color:#fff; font-size:12.5px; padding:8px 14px; border-radius:999px; transition:all .25s ease}
