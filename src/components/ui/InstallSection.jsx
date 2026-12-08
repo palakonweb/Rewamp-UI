@@ -48,9 +48,9 @@ export function CopyButton({ text, theme, highlighted = false }) {
         onClick={onCopy}
         title="Copy"
         className="flex items-center gap-1.5 pl-3 pr-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors text-white"
-        style={{ background: '#9B7FC7' }}
-        onMouseEnter={(e) => (e.currentTarget.style.background = '#8A6BB8')}
-        onMouseLeave={(e) => (e.currentTarget.style.background = '#9B7FC7')}
+        style={{ background: 'var(--accent)' }}
+        onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--accent-strong)')}
+        onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--accent)')}
       >
         <AnimatePresence mode="wait" initial={false}>
           {copied ? (
@@ -93,15 +93,10 @@ export function CopyButton({ text, theme, highlighted = false }) {
 }
 
 /** Pill-shaped switch with a spring-animated sliding active background, matching ThemeToggle's physics. */
-function SlidingPillTabs({ options, value, onChange, theme, size = 'md', accent = 'default' }) {
+function SlidingPillTabs({ options, value, onChange, theme, size = 'md' }) {
   const padding = size === 'sm' ? 'px-2.5 py-1 text-[11px]' : 'px-3.5 py-1.5 text-xs';
-  const isPurple = accent === 'purple';
   return (
-    <div
-      className={`relative inline-flex items-center rounded-full p-1 gap-0.5 ${
-        theme === 'light' ? 'bg-neutral-100' : 'bg-[#1c1922]'
-      }`}
-    >
+    <div className="relative inline-flex items-center rounded-full p-1 gap-0.5 bg-[var(--sunken)]">
       {options.map((opt) => {
         const active = opt.id === value;
         return (
@@ -110,19 +105,18 @@ function SlidingPillTabs({ options, value, onChange, theme, size = 'md', accent 
             onClick={() => onChange(opt.id)}
             className={`relative z-10 rounded-full font-medium cursor-pointer transition-colors ${padding} ${
               active
-                ? 'text-white'
-                : (theme === 'light' ? 'text-neutral-500 hover:text-neutral-700' : 'text-neutral-400 hover:text-neutral-200')
+                ? 'text-[var(--accent-contrast)]'
+                : 'text-[var(--text-subtle)] hover:text-[var(--text-primary)]'
             }`}
           >
             {active && (
               <motion.span
                 layoutId={`pill-${theme}-${options.map((o) => o.id).join('-')}`}
                 transition={SPRING}
-                className="absolute inset-0 rounded-full"
-                style={{ background: isPurple ? '#9B7FC7' : (theme === 'light' ? '#171717' : '#ffffff') }}
+                className="absolute inset-0 rounded-full bg-[var(--accent)]"
               />
             )}
-            <span className="relative" style={active && !isPurple && theme !== 'light' ? { color: '#171717' } : undefined}>{opt.label}</span>
+            <span className="relative">{opt.label}</span>
           </button>
         );
       })}
@@ -205,7 +199,6 @@ export default function InstallSection({
                 value={pm}
                 onChange={setPm}
                 theme={theme}
-                accent="purple"
                 size="sm"
               />
             </div>
@@ -242,7 +235,7 @@ export default function InstallSection({
                     <code
                       key={dep}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-mono border ${
-                        theme === 'light' ? 'bg-neutral-50 text-neutral-700 border-neutral-200' : 'bg-[#1c1922] text-neutral-300 border-white/10'
+                        theme === 'light' ? 'bg-neutral-50 text-neutral-700 border-neutral-200' : 'bg-[var(--elevated)] text-neutral-300 border-white/10'
                       }`}
                     >
                       {dep}

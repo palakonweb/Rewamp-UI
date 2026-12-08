@@ -158,7 +158,7 @@ export function cn(...inputs) {
                   className={`px-2 py-0.5 rounded text-[10px] font-mono transition-colors ${
                     cliPm === p.id ? 'text-white' : 'text-neutral-500 hover:text-neutral-700'
                   }`}
-                  style={cliPm === p.id ? { background: '#9B7FC7' } : undefined}
+                  style={cliPm === p.id ? { background: 'var(--accent)' } : undefined}
                 >
                   {p.label}
                 </button>

@@ -105,14 +105,14 @@ export const ThemeToggle = memo(function ThemeToggle({
       whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
       animate={{
         backgroundColor: isDark ? '#262626' : '#E5E5E5',
-        borderColor: isDark ? 'rgba(212, 203, 229, 0.25)' : '#D4D4D4',
+        borderColor: isDark ? 'rgba(255, 255, 255, 0.16)' : '#D4D4D4',
       }}
       transition={crossfadeTransition}
       className={`relative inline-flex items-center select-none cursor-pointer rounded-full border ${
         isDark
-          ? 'shadow-[inset_0_0_12px_rgba(212,203,229,0.15)]'
+          ? 'shadow-[inset_0_0_12px_rgba(255,255,255,0.10)]'
           : 'shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)]'
-      } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4DDF0] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#141218] ${
+      } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] ${
         config.track
       } ${className}`}
     >
@@ -124,7 +124,7 @@ export const ThemeToggle = memo(function ThemeToggle({
           scale: isDark ? 0.85 : 1,
         }}
         transition={crossfadeTransition}
-        className={`absolute ${config.staticLeft} top-1/2 -translate-y-1/2 pointer-events-none flex items-center justify-center text-[#736685] dark:text-[#A8A8A8]`}
+        className={`absolute ${config.staticLeft} top-1/2 -translate-y-1/2 pointer-events-none flex items-center justify-center text-[#525252] dark:text-[#A3A3A3]`}
       >
         <Sun className={config.trackIcon} strokeWidth={2} />
       </motion.div>
@@ -136,7 +136,7 @@ export const ThemeToggle = memo(function ThemeToggle({
           scale: isDark ? 1 : 0.85,
         }}
         transition={crossfadeTransition}
-        className={`absolute ${config.staticRight} top-1/2 -translate-y-1/2 pointer-events-none flex items-center justify-center text-[#736685] dark:text-[#C1B4D8]`}
+        className={`absolute ${config.staticRight} top-1/2 -translate-y-1/2 pointer-events-none flex items-center justify-center text-[#525252] dark:text-[#D4D4D4]`}
       >
         <Moon className={config.trackIcon} strokeWidth={2} fill="currentColor" />
       </motion.div>
@@ -145,10 +145,10 @@ export const ThemeToggle = memo(function ThemeToggle({
       <motion.div
         animate={{
           x: isDark ? config.travel : 0,
-          backgroundColor: isDark ? '#EEEAF7' : '#FFFFFF',
+          backgroundColor: isDark ? '#FAFAFA' : '#FFFFFF',
           boxShadow: isDark
-            ? '0 0 12px rgba(212, 203, 229, 0.45), 0 2px 6px rgba(0, 0, 0, 0.35)'
-            : '0 2px 5px rgba(0, 0, 0, 0.12), 0 0 8px rgba(212, 203, 229, 0.25)',
+            ? '0 0 12px rgba(255, 255, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.45)'
+            : '0 2px 5px rgba(0, 0, 0, 0.12), 0 0 8px rgba(0, 0, 0, 0.06)',
         }}
         transition={springTransition}
         style={{
@@ -157,7 +157,7 @@ export const ThemeToggle = memo(function ThemeToggle({
           top: config.padding,
         }}
         className={`z-10 rounded-full flex items-center justify-center shrink-0 border ${
-          isDark ? 'border-[#D4CBE5]/40' : 'border-black/5'
+          isDark ? 'border-white/25' : 'border-black/5'
         } ${config.knob}`}
       >
         {/* Animated Icon Swap Inside Knob (Simultaneous smooth crossfade) */}
@@ -181,7 +181,7 @@ export const ThemeToggle = memo(function ThemeToggle({
               scale: isDark ? 0.4 : 1,
             }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="absolute inset-0 flex items-center justify-center text-[#5E4F75] pointer-events-none"
+            className="absolute inset-0 flex items-center justify-center text-[#404040] pointer-events-none"
           >
             <Sun className={config.knobIcon} strokeWidth={2.2} />
           </motion.div>

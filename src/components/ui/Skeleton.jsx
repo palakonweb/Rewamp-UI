@@ -1,10 +1,11 @@
-// perf: shared on-brand lilac shimmer primitive and zero-CLS per-component skeletons
+// perf: shared shimmer primitive and zero-CLS per-component skeletons
 import React from 'react';
 
 /**
  * Shared Skeleton primitive
- * Pulsing block styled with brand tokens and subtle lilac shimmer sweep:
- * linear-gradient(90deg, transparent, rgba(29, 86, 207,0.15), transparent) ~1.5s ease-in-out infinite.
+ * Pulsing block styled with the theme tokens and a neutral shimmer sweep
+ * (~1.5s ease-in-out infinite). The sweep is ink-on-light / light-on-ink via
+ * currentColor-style alpha, never a tinted highlight.
  */
 export function Skeleton({ className = '', style = {}, children, ...props }) {
   return (
@@ -15,12 +16,12 @@ export function Skeleton({ className = '', style = {}, children, ...props }) {
       }}
       {...props}
     >
-      {/* Brand Lilac Shimmer Sweep */}
+      {/* Neutral shimmer sweep */}
       <div
         className="pointer-events-none absolute inset-0 -translate-x-full animate-shimmer"
         style={{
           background:
-            'linear-gradient(90deg, transparent 0%, rgba(29, 86, 207, 0.18) 50%, transparent 100%)',
+            'linear-gradient(90deg, transparent 0%, var(--border) 50%, transparent 100%)',
         }}
       />
       {children}

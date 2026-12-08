@@ -36,11 +36,11 @@ export class ErrorBoundary extends Component {
 
       return (
         <div
-          className={`flex flex-col items-center justify-center p-6 text-center rounded-2xl border border-red-500/20 bg-red-500/5 text-neutral-800 dark:text-neutral-200 select-none ${
+          className={`flex flex-col items-center justify-center p-6 text-center rounded-2xl border border-[var(--border)] bg-[var(--elevated)] text-neutral-800 dark:text-neutral-200 select-none ${
             this.props.className || 'w-full max-w-md min-h-[220px]'
           }`}
         >
-          <div className="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center text-red-500 mb-3 shadow-sm">
+          <div className="w-10 h-10 rounded-full bg-[var(--sunken)] flex items-center justify-center text-[var(--text-secondary)] mb-3 shadow-sm">
             <AlertCircle className="w-5 h-5" />
           </div>
           <h4 className="text-sm font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">

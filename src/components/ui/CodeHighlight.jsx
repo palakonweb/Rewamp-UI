@@ -1,8 +1,9 @@
 import React from 'react';
 
-// Lightweight, dependency-free JS/JSX/CSS syntax highlighter. Colors use the
-// app's own brand blue ramp (different shades/weights) instead of the usual
-// vscode blue/orange/green palette, so code blocks stay on-brand.
+// Lightweight, dependency-free JS/JSX/CSS syntax highlighter. The theme is
+// monochrome (src/Agent.md): tokens are told apart by grey step, weight and
+// italics rather than by hue, which keeps code blocks legible without
+// introducing the only color on the page.
 const KEYWORDS = new Set([
   'import', 'export', 'default', 'from', 'const', 'let', 'var', 'function',
   'return', 'if', 'else', 'for', 'while', 'switch', 'case', 'break', 'continue',
@@ -11,29 +12,28 @@ const KEYWORDS = new Set([
   'get', 'set', 'true', 'false', 'null', 'undefined', 'void', 'delete',
 ]);
 
-// Token colors — every hue stays inside the brand's blue
-// family (varying lightness/saturation to tell tokens apart), the way a
-// vscode theme differentiates tokens by shade rather than switching hue.
-const COLORS = {
+// Each token is [color, fontWeight, fontStyle]. Keywords and JSX tags carry
+// the most contrast and weight; comments and punctuation recede.
+const THEMES = {
   dark: {
-    keyword: '#6A94E0',   // bright blue
-    string: '#A9C3EC',    // soft sky blue
-    comment: '#8691A6',   // muted gray-blue
-    tag: '#3D6AD4',       // vivid blue (JSX tags)
-    attr: '#7FA0E2',      // mid blue (JSX attributes)
-    number: '#2E5FC9',    // deep royal blue
-    punct: '#DCE4F3',     // near-white blue-tinted
-    plain: '#EDF1FA',
+    plain:   { color: '#D4D4D4' },
+    keyword: { color: '#FFFFFF', fontWeight: 600 },
+    tag:     { color: '#FAFAFA', fontWeight: 500 },
+    number:  { color: '#E5E5E5' },
+    attr:    { color: '#BDBDBD' },
+    string:  { color: '#A3A3A3' },
+    punct:   { color: '#8A8A8A' },
+    comment: { color: '#737373', fontStyle: 'italic' },
   },
   light: {
-    keyword: '#15399E',   // deep navy
-    string: '#1E4AB8',    // muted mid blue
-    comment: '#8691A6',   // muted gray-blue
-    tag: '#0F2E73',       // deep navy
-    attr: '#1E4AB8',      // mid deep blue
-    number: '#4A77D6',    // Monday Blues
-    punct: '#1C2742',     // near-black blue-tinted
-    plain: '#14182A',
+    plain:   { color: '#262626' },
+    keyword: { color: '#000000', fontWeight: 600 },
+    tag:     { color: '#0A0A0A', fontWeight: 500 },
+    number:  { color: '#171717' },
+    attr:    { color: '#404040' },
+    string:  { color: '#525252' },
+    punct:   { color: '#737373' },
+    comment: { color: '#A3A3A3', fontStyle: 'italic' },
   },
 };
 
@@ -41,7 +41,7 @@ const TOKEN_RE = /(\/\/[^\n]*)|(\/\*[\s\S]*?\*\/)|(`(?:\\.|[^`\\])*`|"(?:\\.|[^"
 
 export function highlightCode(code, theme = 'dark') {
   if (!code) return null;
-  const c = COLORS[theme] || COLORS.dark;
+  const t = THEMES[theme] || THEMES.dark;
   const nodes = [];
   let lastIndex = 0;
   let m;
@@ -50,34 +50,23 @@ export function highlightCode(code, theme = 'dark') {
   TOKEN_RE.lastIndex = 0;
   while ((m = TOKEN_RE.exec(code)) !== null) {
     if (m.index > lastIndex) {
-      nodes.push(<span key={key++} style={{ color: c.plain }}>{code.slice(lastIndex, m.index)}</span>);
+      nodes.push(<span key={key++} style={t.plain}>{code.slice(lastIndex, m.index)}</span>);
     }
     const [full, comment1, comment2, string, tag, attr, number, word, punct] = m;
-    let color = c.plain;
-    let style;
-    if (comment1 || comment2) {
-      color = c.comment;
-      style = 'italic';
-    } else if (string) {
-      color = c.string;
-    } else if (tag) {
-      color = c.tag;
-    } else if (attr) {
-      color = c.attr;
-    } else if (number) {
-      color = c.number;
-    } else if (word) {
-      color = KEYWORDS.has(word) ? c.keyword : c.plain;
-    } else if (punct) {
-      color = c.punct;
-    }
-    nodes.push(
-      <span key={key++} style={{ color, fontStyle: style }}>{full}</span>
-    );
+    let token = t.plain;
+    if (comment1 || comment2) token = t.comment;
+    else if (string) token = t.string;
+    else if (tag) token = t.tag;
+    else if (attr) token = t.attr;
+    else if (number) token = t.number;
+    else if (word) token = KEYWORDS.has(word) ? t.keyword : t.plain;
+    else if (punct) token = t.punct;
+
+    nodes.push(<span key={key++} style={token}>{full}</span>);
     lastIndex = TOKEN_RE.lastIndex;
   }
   if (lastIndex < code.length) {
-    nodes.push(<span key={key++} style={{ color: c.plain }}>{code.slice(lastIndex)}</span>);
+    nodes.push(<span key={key++} style={t.plain}>{code.slice(lastIndex)}</span>);
   }
   return nodes;
 }
