@@ -1,0 +1,16 @@
+{
+  "name": "cat-status",
+  "category": "ai-ui",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/CatStatus.tsx",
+      "target": "CatStatus.tsx"
+    },
+    {
+      "source": "src/components/ui/status-core.ts",
+      "target": "status-core.ts"
+    }
+  ]
+}

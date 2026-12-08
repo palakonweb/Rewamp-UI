@@ -229,6 +229,39 @@ export const componentDocs = {
       { name: 'style', type: 'CSSProperties', description: 'Inline styles merged onto the root element.' },
     ],
   },
+
+  'cat-status': {
+    description: 'A pixel cat mascot that acts out each loading state on a 16x16 sprite grid: notched left ear, white belly, white-tipped tail. Twelve states - purring, sniffing, watching, kneading, stalking, pouncing, napping, grooming, hunting, blinking, content, hissing - are built from composable pose parts (eyes, ears, tail shape, paw lift, crouch, head drop, particle extras) rather than from frame-by-frame art, so the cat genuinely animates: it wiggles before a pounce, puffs its tail when hissing, breathes sleep dots when napping, and raises a paw to groom. One sprite, three renderers: flat LED pixels with gaps, Bayer-dithered fur at 2x sub-resolution, or boiling film grain at 3x.',
+    interaction: 'Passive - drive it by changing the `state` prop. `content` and `hissing` are terminal: the label stops shimmering and a content cat holds still. Respects prefers-reduced-motion by drawing one static pose.',
+    props: [
+      { name: 'state', type: 'CatState', description: 'One of purring, sniffing, watching, kneading, stalking, pouncing, napping, grooming, hunting, blinking, content, hissing.' },
+      { name: 'variant', type: "'pixel' | 'dither' | 'noise'", description: 'How the sprite is rasterised: flat LED cells (10fps), Bayer-shaded fur at 2x (30fps), or film grain at 3x (24fps).' },
+      { name: 'label', type: 'string', description: 'Overrides the default label text for the state.' },
+      { name: 'theme', type: "'dark' | 'light'", description: 'Which ink set to use. Defaults to dark.' },
+      { name: 'accent', type: 'string', description: 'Overrides the fur ink. Accepts a CSS color or a var(--token), resolved before painting.' },
+      { name: 'iconSize', type: 'number', description: 'Rendered sprite size in px. Defaults to 22 - the cat needs a little more room than the abstract glyphs.' },
+      { name: 'className', type: 'string', description: 'Extra classes merged onto the root element.' },
+      { name: 'style', type: 'CSSProperties', description: 'Inline styles merged onto the root element.' },
+    ],
+  },
+  'command-search': {
+    description: 'A 50px search pill that expands into a full command palette. Empty, it offers a "Go to" list; once you type it shows a literal "Search for ..." row, then debounced async project results (with skeleton rows while the request is in flight) and matching tools. The panel animates its own height via a ResizeObserver, and the container animates between a 25px pill radius and a 14px card radius as it opens.',
+    interaction: 'Click or focus the pill to expand, or press "/" anywhere on the page to jump into it. Arrow Up/Down move the highlight with wraparound, Enter selects, Escape clears the query and a second Escape closes. Hovering a row moves the highlight to it. Clicking outside closes the panel. Selection is reported through onSelect as a tagged union, so you can tell a free-text search from a project, tool or go-to hit.',
+    props: [
+      { name: 'gotoItems', type: 'GotoItem[]', description: 'Rows shown when the query is empty.' },
+      { name: 'tools', type: 'Tool[]', description: 'Tools to match against; each has a name, category, optional icon and swatch tone.' },
+      { name: 'fetchProjects', type: '(query, signal) => Promise<Project[]>', description: 'Async project lookup. Called debounced and with an AbortSignal, so superseded requests are cancelled rather than racing.' },
+      { name: 'onSelect', type: '(s: Selection) => void', description: 'Fired on Enter or click with a tagged union: search, goto, tool or project.' },
+      { name: 'placeholder', type: 'string', description: 'Input placeholder text.' },
+      { name: 'debounceMs', type: 'number', description: 'Delay before fetchProjects runs. Defaults to 250.' },
+      { name: 'maxProjects', type: 'number', description: 'Maximum project rows shown. Defaults to 3.' },
+      { name: 'maxTools', type: 'number', description: 'Maximum tool rows shown. Defaults to 4.' },
+      { name: 'defaultActive', type: 'number', description: 'Which "Go to" row is highlighted when the query is empty.' },
+      { name: 'autoFocus', type: 'boolean', description: 'Focus the input on mount.' },
+      { name: 'width', type: 'number', description: 'Expanded width in px, capped at 100% of the container. Defaults to 420.' },
+      { name: 'className', type: 'string', description: 'Extra classes merged onto the root element.' },
+    ],
+  },
 };
 
 export function getComponentDoc(slug) {

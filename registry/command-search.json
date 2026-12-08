@@ -1,0 +1,12 @@
+{
+  "name": "command-search",
+  "category": "search-bars",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/CommandSearch.tsx",
+      "target": "CommandSearch.tsx"
+    }
+  ]
+}

@@ -159,9 +159,10 @@ export const categories = [
         name: 'Search Bars',
         icon: SearchIcon,
         size: 'sm',
-        description: 'Search inputs with self-animating states, morphing icons, and expanding capsules. Includes a capsule search bar that morphs between an icon-only pill and a full expanded input with animated placeholder text, and an animated search demo showing live-typing suggestion states. Built with Framer Motion springs for the expand/collapse transition and Tailwind for layout. None of these designs are original - inspired by the goats of the internet, made with love by Palak aka palakonweb (GitHub: palakonweb · X: @palakonweb).',
+        description: 'Search inputs that animate between states: an animated search demo showing live-typing suggestion states, and a command palette that starts as a 50px pill and expands into a full keyboard-driven list with debounced async results. None of these designs are original - inspired by the goats of the internet, made with love by Palak aka palakonweb (GitHub: palakonweb · X: @palakonweb).',
         components: [
             makeLazy('Animated Search Demo', 'animated-search-demo', () => import('./ui/AnimatedSearchDemo'), 'AnimatedSearchDemo'),
+            { ...makeLazy('Command Search', 'command-search', () => import('./ui/CommandSearchShowcase'), 'CommandSearchShowcase'), isNew: true },
         ],
     },
     {
@@ -207,6 +208,7 @@ export const categories = [
             { ...makeLazy('Dither Status', 'dither-status', () => import('./ui/DitherStatusShowcase'), 'DitherStatusShowcase'), isNew: true },
             { ...makeLazy('Pixel Status', 'pixel-status', () => import('./ui/PixelStatusShowcase'), 'PixelStatusShowcase'), isNew: true },
             { ...makeLazy('Noise Status', 'noise-status', () => import('./ui/NoiseStatusShowcase'), 'NoiseStatusShowcase'), isNew: true },
+            { ...makeLazy('Cat Status', 'cat-status', () => import('./ui/CatStatusShowcase'), 'CatStatusShowcase'), isNew: true },
         ],
     },
 ];

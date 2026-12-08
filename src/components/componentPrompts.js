@@ -581,6 +581,27 @@ export const componentPrompts = {
 - Accessibility: role="status" with aria-live="polite" and an aria-label carrying the plain text, since the per-letter spans are aria-hidden. prefers-reduced-motion stops both the grain and the flicker.
 - Tech Stack: React 19, TypeScript, Canvas 2D with Path2D. No npm dependencies.`,
 
+
+  "cat-status": `Create an original pixel-cat loading mascot in React + TypeScript:
+- Visual Identity: A 16x16 sprite cat with three signature details that make it recognisably its own character - a notched left ear, a white belly, and a white-tipped tail. Strictly monochrome: fur in a mid-grey ink, belly/paws/whiskers/tail-tip in the highlight ink, pupils and mouth punched out as holes. Sits beside a monospace label on one row.
+- Sprite model: Do not draw twelve separate sprites. Build one parametric cat from composable pose parts - eyes (open, big, happy, closed, angry), ears (up, flat, twitch-left, twitch-right), tail (six shapes including an up-flick, a puffed tail and a curl), per-paw lift, a crouch that compresses the body by a row, a head-drop offset, a whole-body x/y offset, and an optional particle pass drawn in absolute coordinates. Each state is then a function of time returning a pose.
+- Twelve states that genuinely act: purring (happy eyes, w-mouth, pulsing whisker ticks), sniffing (head bobs left and right, nose blinking), watching (eyes track side to side, tail flicks through four shapes), kneading (paws alternate off the floor, head bobs with them), stalking (crouched, ears flat, angry eyes, with a rear-end wiggle that bursts and settles), pouncing (a real three-beat cycle: crouch and wiggle, leap up two rows with both paws out, land), napping (eyes closed, head down, curled tail, three sleep dots drifting up and fading), grooming (paw raised to the face on a four-beat loop), hunting (ear twitches, eyes widening intermittently), blinking (slow natural blink), content (terminal: happy, curled, still), hissing (terminal-ish: arched with raised back fur, puffed tail, open mouth, violent side jitter).
+- Three renderers over the same sprite: "pixel" draws flat LED cells with a 12% gap and leaves the empty cells faintly lit at 7% so the matrix reads as hardware; "dither" supersamples 2x and shades the fur with a 4x4 Bayer matrix plus a top-lit gradient; "noise" supersamples 3x and dithers stochastically so the fur boils. Frame rates differ per variant (10 / 30 / 24 fps) and each frame is composed as two or three Path2D batches, so there are only a couple of fills per frame.
+- Label: shimmer sweep clipped to the text plus a fixed-width stepped dots element, so the row never reflows. Terminal states render solid at weight 600.
+- Accessibility: role="status", aria-live="polite", canvas aria-hidden, and prefers-reduced-motion draws a single pose.
+- Tech Stack: React 19, TypeScript, Canvas 2D with Path2D. No npm dependencies.`,
+
+  "command-search": `Create an expanding command-palette search component in React + TypeScript:
+- Collapsed State: A 50px circular pill holding only a search glyph, with a hairline border and a soft two-layer shadow.
+- Expanded State: Animates to min(420px, 100%) and from a 25px radius to a 14px card radius over 300ms on a cubic-bezier(.2,.8,.2,1) curve. The input fades in on a 100ms delay so the width transition leads and the text follows.
+- Panel: Height is animated rather than jumped - a ResizeObserver measures the inner content's scrollHeight and the wrapper transitions to it, so sections appearing and disappearing never cause a snap. Each section fades and slides up 2px on entry via motion-safe keyframes.
+- Content: with an empty query, a "Go to" list of destinations. Once typing: a literal "Search for '<query>'" row with an Enter glyph; then "Projects" - debounced, abortable async results, with three shimmering skeleton rows of staggered widths while in flight; then "Tools" with a lettered swatch, name, category and an open-in glyph. Tools hide once a long query resolves to no projects.
+- Monochrome (no hue anywhere): tool swatches step down the dark end of the grey ramp with white initials, every step clearing 4.5:1 contrast; project thumbnails sit at the light end with a hairline ring so they stay visible on white. Full light and dark treatment.
+- Keyboard: "/" focuses the input from anywhere on the page unless an input or textarea already has focus. Arrow Up/Down move the highlight with wraparound, Enter selects, the first Escape clears the query and a second closes and blurs. Hover moves the highlight. Mousedown is prevented on rows so focus never leaves the input.
+- Correctness details: the fetch is debounced and given an AbortSignal, with AbortError swallowed so a superseded request cannot clear fresh results; the active index resets on query change and is clamped when the list shrinks; a click-outside listener is only attached while open.
+- Accessibility: input is role="combobox" with aria-expanded, aria-controls and aria-activedescendant; the panel is role="listbox" with role="option" and aria-selected rows; the collapsed panel is aria-hidden.
+- Tech Stack: React 19, TypeScript, Tailwind CSS. No animation library and no npm dependencies.`,
+
 };
 
 export function getPromptForSlug(slug, title) {
