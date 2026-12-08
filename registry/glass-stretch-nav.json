@@ -1,0 +1,15 @@
+{
+  "name": "glass-stretch-nav",
+  "category": "navbars",
+  "npmDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/GlassStretchNavShowcase.jsx",
+      "target": "GlassStretchNavShowcase.jsx"
+    }
+  ]
+}

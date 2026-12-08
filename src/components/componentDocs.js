@@ -52,24 +52,9 @@ export const componentDocs = {
     interaction: 'Fully ambient - stars continuously spawn near the center and fly outward with no cursor or click interaction.',
     props: [],
   },
-  'sine-ribbons': {
-    description: 'Overlapping translucent ribbons rendered on canvas, each following its own sine wave and color, blended together into a soft multi-layer gradient.',
-    interaction: 'Move the cursor across the panel to nudge the wave motion; ribbons keep animating on their own even without pointer input.',
-    props: [],
-  },
-  'ambient-glow-orbs': {
-    description: 'A handful of huge, heavily blurred color orbs that drift and slowly overlap each other, giving a soft ambient SaaS-style glow with no hard edges.',
-    interaction: 'Fully ambient - the orbs drift on a continuous loop with no cursor or click interaction.',
-    props: [],
-  },
   'refracted-beams': {
     description: 'Brand-lilac meteor streaks that fall across a dark canvas, each a bright head trailing a tapered, fading luminous tail.',
     interaction: 'Fully ambient - beams spawn and fall on their own timer with no cursor or click interaction.',
-    props: [],
-  },
-  'cosmic-dust': {
-    description: 'A field of tiny, dim particles drifting extremely slowly across a dark canvas, scattering light for a minimal ambient dust effect.',
-    interaction: 'Fully ambient - particles drift continuously with no cursor or click interaction.',
     props: [],
   },
   'pixel-snow-background': {
@@ -82,25 +67,6 @@ export const componentDocs = {
       { name: 'wind', type: 'number', description: 'Strength of the constant horizontal drift applied to flakes.' },
       { name: 'interactive', type: 'boolean', description: 'Whether moving the cursor stirs nearby flakes.' },
       { name: 'className', type: 'string', description: 'Extra classes merged onto the root canvas wrapper.' },
-    ],
-  },
-  'water-caustics-background': {
-    description: 'A WebGL shader background simulating the rippling light patterns seen on a pool floor, with a soft bloom pass over the brightest highlights.',
-    interaction: 'Fully ambient - the caustic ripple animates continuously with no cursor or click interaction.',
-    props: [
-      { name: 'deepColor', type: 'string', description: 'Color of the deepest, darkest water areas.' },
-      { name: 'midColor', type: 'string', description: 'Mid-tone water color between the deep and highlight areas.' },
-      { name: 'lineColor', type: 'string', description: 'Color of the bright caustic ripple lines.' },
-      { name: 'edgeColor', type: 'string', description: 'Color used at the sharpest edges of the ripple highlights.' },
-      { name: 'speed', type: 'number', description: 'Playback speed of the ripple animation.' },
-      { name: 'scale', type: 'number', description: 'Zoom level of the caustic pattern.' },
-      { name: 'refract', type: 'number', description: 'Strength of the light-refraction distortion.' },
-      { name: 'ripple', type: 'number', description: 'Amplitude of the surface ripple displacement.' },
-      { name: 'bloomStrength', type: 'number', description: 'Intensity of the glow applied to bright highlights.' },
-      { name: 'threshold', type: 'number', description: 'Brightness level above which the bloom pass kicks in.' },
-      { name: 'exposure', type: 'number', description: 'Overall tonemapping exposure of the final image.' },
-      { name: 'className', type: 'string', description: 'Extra classes merged onto the root canvas wrapper.' },
-      { name: 'style', type: 'React.CSSProperties', description: 'Inline styles merged onto the root canvas wrapper.' },
     ],
   },
   'gradient-wave-background': {
@@ -136,21 +102,6 @@ export const componentDocs = {
       { name: 'style', type: 'React.CSSProperties', description: 'Inline styles merged onto the root canvas wrapper.' },
     ],
   },
-  'silk-waves-background': {
-    description: 'A WebGL shader background of voluptuous, folded silk drapery with anisotropic satin highlights and a soft ambient glow, lit like studio fabric photography.',
-    interaction: 'Fully ambient - the fold animation runs continuously with no cursor or click interaction.',
-    props: [
-      { name: 'speed', type: 'number', description: 'Playback speed of the fold animation.' },
-      { name: 'scale', type: 'number', description: 'Zoom level of the fold pattern.' },
-      { name: 'intensity', type: 'number', description: 'Overall brightness/contrast of the final tonemap.' },
-      { name: 'shadowColor', type: 'string', description: 'Color of the deepest fold shadows.' },
-      { name: 'violetColor', type: 'string', description: 'Primary mid-tone fold color.' },
-      { name: 'highlightColor', type: 'string', description: 'Color of the satin specular highlights.' },
-      { name: 'ambientColor', type: 'string', description: 'Color of the ambient wash in the lower corner.' },
-      { name: 'className', type: 'string', description: 'Extra classes merged onto the root canvas wrapper.' },
-      { name: 'style', type: 'React.CSSProperties', description: 'Inline styles merged onto the root canvas wrapper.' },
-    ],
-  },
   'singularity-flare-background': {
     description: 'A WebGL shader background of a glowing accretion-disk-like flare with flowing plasma streaks and sparkle particles, pinched toward a bright core.',
     interaction: 'Fully ambient - the flare animates continuously with no cursor or click interaction.',
@@ -171,17 +122,6 @@ export const componentDocs = {
       { name: 'style', type: 'React.CSSProperties', description: 'Inline styles merged onto the root canvas wrapper.' },
     ],
   },
-  'layered-paper-waves-background': {
-    description: 'A WebGL shader background of soft, layered wave shapes with a paper-like matte shading, gently rolling in overlapping bands.',
-    interaction: 'Fully ambient - the wave animation runs continuously with no cursor or click interaction.',
-    props: [
-      { name: 'speed', type: 'number', description: 'Playback speed of the wave animation.' },
-      { name: 'scale', type: 'number', description: 'Zoom level of the wave pattern.' },
-      { name: 'amplitude', type: 'number', description: 'Height of the wave displacement.' },
-      { name: 'className', type: 'string', description: 'Extra classes merged onto the root canvas wrapper.' },
-      { name: 'style', type: 'React.CSSProperties', description: 'Inline styles merged onto the root canvas wrapper.' },
-    ],
-  },
   'googly-eyes-button': {
     description: 'A button with two cartoon eyes that track the cursor around the screen; the eyes go smirky and the label swaps text when clicked.',
     interaction: 'Move the cursor anywhere near the button to make both pupils follow it. Click the button to trigger the smirk expression and swap the label text.',
@@ -195,11 +135,6 @@ export const componentDocs = {
   'neumorphic-download-button': {
     description: 'A soft neumorphic circular download button with a progress ring that fills as a simulated download runs, finishing with a checkmark confirmation.',
     interaction: 'Click to start the simulated download; the ring fills in over a few seconds and swaps to a checkmark on completion before resetting.',
-    props: [],
-  },
-  'rainbow-button': {
-    description: 'A near-white rounded pill button with a thin iridescent pastel-spectrum border that continuously animates around the edge.',
-    interaction: 'Purely visual - the border loops on its own; hover adds a small scale lift and click a slight press-down.',
     props: [],
   },
   'slide-to-confirm-button': {

@@ -1,0 +1,14 @@
+{
+  "name": "day-stretch-slider",
+  "category": "toggles",
+  "npmDependencies": [
+    "framer-motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/DayStretchSliderShowcase.jsx",
+      "target": "DayStretchSliderShowcase.jsx"
+    }
+  ]
+}

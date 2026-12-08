@@ -1,0 +1,15 @@
+{
+  "name": "message-input-bar",
+  "category": "ai-ui",
+  "npmDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/MessageInputBarShowcase.jsx",
+      "target": "MessageInputBarShowcase.jsx"
+    }
+  ]
+}

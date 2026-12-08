@@ -1,0 +1,15 @@
+{
+  "name": "frosted-glass-tab-bar",
+  "category": "navbars",
+  "npmDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/FrostedGlassTabBarShowcase.jsx",
+      "target": "FrostedGlassTabBarShowcase.jsx"
+    }
+  ]
+}

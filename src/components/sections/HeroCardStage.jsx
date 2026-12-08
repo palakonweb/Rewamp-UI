@@ -10,23 +10,17 @@ import { FileCode2 } from 'lucide-react';
    ═══════════════════════════════════════════════════════════ */
 
 const PREVIEW_COMPONENTS = {
-  'water-caustics-background': lazy(() => import('../ui/WaterCausticsBackgroundShowcase')),
   'aurora-background': lazy(() => import('../ui/AuroraBackgroundShowcase')),
   'gradient-wave-background': lazy(() => import('../ui/GradientWaveBackgroundShowcase')),
-  'silk-waves-background': lazy(() => import('../ui/SilkWavesBackgroundShowcase')),
   'pixel-cloud-background': lazy(() => import('../ui/PixelCloudBackgroundShowcase')),
   'pixel-snow-background': lazy(() => import('../ui/PixelSnowBackgroundShowcase')),
-  'layered-paper-waves-background': lazy(() => import('../ui/LayeredPaperWavesBackgroundShowcase')),
   'googly-eyes-button': lazy(() => import('../ui/GooglyEyesButtonShowcase')),
   'kinetic-reel-text': lazy(() => import('../ui/KineticReelTextShowcase')),
-  'kinetic-lens-sidebar': lazy(() => import('../ui/KineticLensSidebarShowcase')),
   'flower-sidebar': lazy(() => import('../ui/FlowerSidebarShowcase')),
-  'morph-search-capsule': lazy(() => import('../ui/MorphSearchCapsuleShowcase')),
   'animated-search-demo': lazy(() => import('../ui/AnimatedSearchDemo')),
   'day-night-sky-toggle': lazy(() => import('../ui/DayNightSkyToggleShowcase')),
   'cosmic-sparkle-toggle': lazy(() => import('../ui/CosmicSparkleToggleShowcase')),
   'glass-orb-toggle': lazy(() => import('../ui/GlassOrbToggleShowcase')),
-  'landscape-orb-toggle': lazy(() => import('../ui/LandscapeOrbToggleShowcase')),
   'gradient-reveal-text': lazy(() => import('../ui/GradientRevealTextShowcase')),
 };
 
@@ -77,32 +71,25 @@ function CardPreview({ id }) {
 
 const COL_W = 520;
 const ROW_H = 310;
-const CANVAS_W = 60 + 5 * COL_W;
-const CANVAS_H = 40 + 4 * ROW_H;
+const CANVAS_W = 60 + 4 * COL_W;
+const CANVAS_H = 40 + 3 * ROW_H;
 
 const RAW_CARDS = [
-  { id: 'water-caustics-background', col: 0, row: 0 },
-  { id: 'aurora-background', col: 0, row: 1 },
-  { id: 'gradient-wave-background', col: 0, row: 2 },
-  { id: 'silk-waves-background', col: 0, row: 3 },
+  { id: 'aurora-background', col: 0, row: 0 },
+  { id: 'gradient-wave-background', col: 0, row: 1 },
+  { id: 'pixel-cloud-background', col: 0, row: 2 },
 
-  { id: 'pixel-cloud-background', col: 1, row: 0 },
-  { id: 'pixel-snow-background', col: 1, row: 1 },
-  { id: 'layered-paper-waves-background', col: 1, row: 2 },
-  { id: 'googly-eyes-button', col: 1, row: 3 },
+  { id: 'pixel-snow-background', col: 1, row: 0 },
+  { id: 'googly-eyes-button', col: 1, row: 1 },
+  { id: 'kinetic-reel-text', col: 1, row: 2 },
 
-  { id: 'kinetic-reel-text', col: 2, row: 0 },
-  { id: 'kinetic-lens-sidebar', col: 2, row: 1 },
-  { id: 'flower-sidebar', col: 2, row: 2 },
+  { id: 'flower-sidebar', col: 2, row: 0 },
+  { id: 'animated-search-demo', col: 2, row: 1 },
+  { id: 'day-night-sky-toggle', col: 2, row: 2 },
 
-  { id: 'morph-search-capsule', col: 3, row: 0 },
-  { id: 'animated-search-demo', col: 3, row: 1 },
-  { id: 'day-night-sky-toggle', col: 3, row: 2 },
-
-  { id: 'cosmic-sparkle-toggle', col: 4, row: 0 },
-  { id: 'glass-orb-toggle', col: 4, row: 1 },
-  { id: 'landscape-orb-toggle', col: 4, row: 2 },
-  { id: 'gradient-reveal-text', col: 4, row: 3 },
+  { id: 'cosmic-sparkle-toggle', col: 3, row: 0 },
+  { id: 'glass-orb-toggle', col: 3, row: 1 },
+  { id: 'gradient-reveal-text', col: 3, row: 2 },
 ];
 
 const CARDS = RAW_CARDS.map((c) => ({

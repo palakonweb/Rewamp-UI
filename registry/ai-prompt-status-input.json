@@ -1,0 +1,15 @@
+{
+  "name": "ai-prompt-status-input",
+  "category": "ai-ui",
+  "npmDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/AIPromptStatusInputShowcase.jsx",
+      "target": "AIPromptStatusInputShowcase.jsx"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "glass-action-dock",
+  "category": "navbars",
+  "npmDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/GlassActionDockShowcase.jsx",
+      "target": "GlassActionDockShowcase.jsx"
+    }
+  ]
+}

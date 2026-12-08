@@ -1,0 +1,15 @@
+{
+  "name": "create-new-button",
+  "category": "buttons",
+  "npmDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/CreateNewButtonShowcase.jsx",
+      "target": "CreateNewButtonShowcase.jsx"
+    }
+  ]
+}

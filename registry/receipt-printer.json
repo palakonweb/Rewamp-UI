@@ -1,0 +1,14 @@
+{
+  "name": "receipt-printer",
+  "category": "cards",
+  "npmDependencies": [
+    "three"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/ReceiptPrinter.tsx",
+      "target": "ReceiptPrinter.tsx"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "todo-list",
+  "category": "cards",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/TodoList.tsx",
+      "target": "TodoList.tsx"
+    }
+  ]
+}

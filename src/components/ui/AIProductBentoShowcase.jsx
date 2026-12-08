@@ -3,11 +3,14 @@ import { motion, useInView } from 'framer-motion';
 import { Copy, Check, ArrowUpRight, Sparkles, Zap, BarChart3 } from 'lucide-react';
 
 /*
- * AI Copilot Bento - Dark violet neural network grid
- * Palette: slate #111111, soft violet #8b7ec8, warm white #EDEDED
+ * AI Copilot Bento - dark neural network grid
+ * Palette: ink #111111 / #171717 tiles, paper #FAFAFA accents, #EDEDED text.
+ * Monochrome (src/Agent.md): the two accents that used to be violet and mint
+ * are now the same paper white - they sit in separate tiles, so they never
+ * needed to be told apart by hue.
  */
 
-const promptContent = `Dark themed AI product bento grid with animated SVG neural network, soft violet accents, interconnected nodes pulsing gently, prompt engine tile with typewriter cursor, latency stat with progress bar, muted palette, buttery smooth animations, premium SaaS UI`;
+const promptContent = `Dark themed AI product bento grid with an animated SVG neural network, interconnected nodes pulsing gently, a prompt engine tile with a typewriter cursor and a latency stat with a progress bar. Strictly monochrome: ink tiles, hairline white strokes, paper-white accents and no hue anywhere. Buttery smooth animations, premium SaaS UI.`;
 
 // ── Neural Network SVG ──
 function NeuralNetwork() {
@@ -39,7 +42,7 @@ function NeuralNetwork() {
           key={i}
           x1={nodes[c.from].x} y1={nodes[c.from].y}
           x2={nodes[c.to].x} y2={nodes[c.to].y}
-          stroke="#8b7ec8"
+          stroke="#FAFAFA"
           strokeWidth="0.3"
           initial={{ pathLength: 0, opacity: 0 }}
           whileInView={{ pathLength: 1, opacity: 0.2 }}
@@ -52,7 +55,7 @@ function NeuralNetwork() {
         <motion.circle
           key={i} cx={n.x} cy={n.y} r="2.5"
           fill="#111111"
-          stroke="#8b7ec8"
+          stroke="#FAFAFA"
           strokeWidth="0.8"
           initial={{ scale: 0, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
@@ -64,7 +67,7 @@ function NeuralNetwork() {
       {[3, 7, 10].map((ni) => (
         <motion.circle
           key={`glow-${ni}`} cx={nodes[ni].x} cy={nodes[ni].y} r="5"
-          fill="none" stroke="#8b7ec8" strokeWidth="0.5"
+          fill="none" stroke="#FAFAFA" strokeWidth="0.5"
           animate={{ r: [5, 10, 5], opacity: [0.3, 0, 0.3] }}
           transition={{ duration: 4, repeat: Infinity, delay: ni * 0.5, ease: 'easeInOut' }}
         />
@@ -115,7 +118,7 @@ function Tile({ children, className, custom = 0, bg }) {
       className={`relative overflow-hidden rounded-[16px] p-5 flex flex-col ${className}`}
       style={{
         background: bg || '#171717',
-        border: '1px solid rgba(139,126,200,0.08)',
+        border: '1px solid rgba(250,250,250,0.08)',
         boxShadow: '0 4px 24px rgba(0,0,0,0.3)',
       }}
     >
@@ -135,7 +138,7 @@ export default function AIProductBentoShowcase() {
 
         {/* Ambient glow */}
         <div className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse at 30% 50%, rgba(139,126,200,0.08) 0%, transparent 60%)' }} />
+          style={{ background: 'radial-gradient(ellipse at 30% 50%, rgba(250,250,250,0.08) 0%, transparent 60%)' }} />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 relative z-10 auto-rows-auto sm:auto-rows-[200px]">
 
@@ -146,13 +149,13 @@ export default function AIProductBentoShowcase() {
             <div className="flex items-start justify-between mb-2">
               <div>
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[9px] font-semibold uppercase tracking-widest mb-4"
-                  style={{ background: 'rgba(139,126,200,0.12)', color: '#b8a9d4', border: '1px solid rgba(139,126,200,0.2)' }}>
+                  style={{ background: 'rgba(250,250,250,0.12)', color: '#D4D4D4', border: '1px solid rgba(250,250,250,0.2)' }}>
                   <Sparkles size={9} /> AI-Powered
                 </div>
                 <h2 className="text-[26px] sm:text-[30px] font-bold leading-[1.1] tracking-tight" style={{ color: '#EDEDED' }}>
                   Build smarter<br />products, faster.
                 </h2>
-                <p className="text-[12px] mt-3 leading-relaxed max-w-[280px]" style={{ color: 'rgba(240,237,232,0.35)' }}>
+                <p className="text-[12px] mt-3 leading-relaxed max-w-[280px]" style={{ color: 'rgba(237,237,237,0.35)' }}>
                   From prompt to production in seconds with our AI-first workflow engine.
                 </p>
               </div>
@@ -160,9 +163,9 @@ export default function AIProductBentoShowcase() {
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.4 }}
                 className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 mt-1"
-                style={{ background: 'rgba(139,126,200,0.15)', border: '1px solid rgba(139,126,200,0.25)' }}
+                style={{ background: 'rgba(250,250,250,0.15)', border: '1px solid rgba(250,250,250,0.25)' }}
               >
-                <ArrowUpRight size={15} style={{ color: '#b8a9d4' }} />
+                <ArrowUpRight size={15} style={{ color: '#D4D4D4' }} />
               </motion.button>
             </div>
 
@@ -177,7 +180,7 @@ export default function AIProductBentoShowcase() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="flex items-center justify-center gap-2 py-2.5 rounded-2xl text-[12px] font-medium mt-3"
-              style={{ background: 'rgba(139,126,200,0.2)', color: '#b8a9d4', border: '1px solid rgba(139,126,200,0.25)' }}
+              style={{ background: 'rgba(250,250,250,0.2)', color: '#D4D4D4', border: '1px solid rgba(250,250,250,0.25)' }}
             >
               Start Building <ArrowUpRight size={12} />
             </motion.button>
@@ -187,10 +190,10 @@ export default function AIProductBentoShowcase() {
           <Tile className="gap-3" custom={1}>
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-xl flex items-center justify-center"
-                style={{ background: 'rgba(139,126,200,0.12)', border: '1px solid rgba(139,126,200,0.2)' }}>
-                <Zap size={12} style={{ color: '#8b7ec8' }} />
+                style={{ background: 'rgba(250,250,250,0.12)', border: '1px solid rgba(250,250,250,0.2)' }}>
+                <Zap size={12} style={{ color: '#FAFAFA' }} />
               </div>
-              <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: 'rgba(240,237,232,0.35)' }}>
+              <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: 'rgba(237,237,237,0.35)' }}>
                 Prompt Engine
               </span>
             </div>
@@ -205,7 +208,7 @@ export default function AIProductBentoShowcase() {
                   transition={{ delay: 0.6 + i * 0.12, duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
                   viewport={{ once: true }}
                   className="px-2.5 py-1.5 rounded-xl text-[10px] font-mono"
-                  style={{ background: 'rgba(255,255,255,0.03)', color: 'rgba(240,237,232,0.4)', border: '1px solid rgba(255,255,255,0.04)' }}
+                  style={{ background: 'rgba(255,255,255,0.03)', color: 'rgba(237,237,237,0.4)', border: '1px solid rgba(255,255,255,0.04)' }}
                 >
                   "{p}"
                   {i === 2 && (
@@ -213,7 +216,7 @@ export default function AIProductBentoShowcase() {
                       animate={{ opacity: [1, 0, 1] }}
                       transition={{ duration: 1.2, repeat: Infinity }}
                       className="inline-block w-[1px] h-3 ml-1 align-middle"
-                      style={{ background: '#8b7ec8' }}
+                      style={{ background: '#FAFAFA' }}
                     />
                   )}
                 </motion.div>
@@ -225,10 +228,10 @@ export default function AIProductBentoShowcase() {
           <Tile className="gap-2" custom={2}>
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-xl flex items-center justify-center"
-                style={{ background: 'rgba(139,126,200,0.12)', border: '1px solid rgba(139,126,200,0.2)' }}>
-                <BarChart3 size={12} style={{ color: '#8b7ec8' }} />
+                style={{ background: 'rgba(250,250,250,0.12)', border: '1px solid rgba(250,250,250,0.2)' }}>
+                <BarChart3 size={12} style={{ color: '#FAFAFA' }} />
               </div>
-              <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: 'rgba(240,237,232,0.35)' }}>
+              <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: 'rgba(237,237,237,0.35)' }}>
                 Analytics
               </span>
             </div>
@@ -237,7 +240,7 @@ export default function AIProductBentoShowcase() {
                 <p className="font-bold text-[28px] leading-none" style={{ color: '#EDEDED' }}>
                   <AnimatedCounter value="98.4" suffix="%" />
                 </p>
-                <p className="text-[10px] mt-1" style={{ color: 'rgba(240,237,232,0.3)' }}>Accuracy rate</p>
+                <p className="text-[10px] mt-1" style={{ color: 'rgba(237,237,237,0.3)' }}>Accuracy rate</p>
               </div>
               <div className="flex items-end gap-[3px] h-10 flex-1">
                 {[40, 65, 52, 78, 60, 88, 72, 95].map((h, i) => (
@@ -248,7 +251,7 @@ export default function AIProductBentoShowcase() {
                     viewport={{ once: true }}
                     style={{
                       flex: 1, height: `${h}%`, borderRadius: 3,
-                      background: i === 7 ? '#8b7ec8' : 'rgba(139,126,200,0.2)',
+                      background: i === 7 ? '#FAFAFA' : 'rgba(250,250,250,0.2)',
                       transformOrigin: 'bottom'
                     }}
                   />
@@ -264,9 +267,9 @@ export default function AIProductBentoShowcase() {
                 animate={{ opacity: [0.5, 1, 0.5] }}
                 transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
                 className="w-2 h-2 rounded-full"
-                style={{ background: '#7ec8a4' }}
+                style={{ background: '#FAFAFA' }}
               />
-              <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: 'rgba(240,237,232,0.35)' }}>
+              <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: 'rgba(237,237,237,0.35)' }}>
                 Latency
               </span>
             </div>
@@ -274,17 +277,17 @@ export default function AIProductBentoShowcase() {
               <p className="font-bold text-[32px] leading-none tracking-tight" style={{ color: '#EDEDED' }}>
                 &lt;8ms
               </p>
-              <p className="text-[10px] mt-1" style={{ color: 'rgba(126,200,164,0.6)' }}>
+              <p className="text-[10px] mt-1" style={{ color: 'rgba(250,250,250,0.6)' }}>
                 Global P99 edge latency
               </p>
             </div>
-            <div className="h-1 rounded-full overflow-hidden" style={{ background: 'rgba(126,200,164,0.08)' }}>
+            <div className="h-1 rounded-full overflow-hidden" style={{ background: 'rgba(250,250,250,0.08)' }}>
               <motion.div className="h-full rounded-full"
                 initial={{ width: 0 }}
                 whileInView={{ width: '94%' }}
                 transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
                 viewport={{ once: true }}
-                style={{ background: 'rgba(126,200,164,0.5)' }}
+                style={{ background: 'rgba(250,250,250,0.5)' }}
               />
             </div>
           </Tile>
@@ -292,11 +295,11 @@ export default function AIProductBentoShowcase() {
           {/* ── Integrations ── */}
           <Tile className="gap-2" custom={4}>
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: 'rgba(240,237,232,0.35)' }}>
+              <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: 'rgba(237,237,237,0.35)' }}>
                 Integrations
               </span>
               <span className="text-[9px] font-semibold px-2 py-0.5 rounded-full"
-                style={{ background: 'rgba(139,126,200,0.1)', color: '#b8a9d4' }}>
+                style={{ background: 'rgba(250,250,250,0.1)', color: '#D4D4D4' }}>
                 200+ apps
               </span>
             </div>
@@ -309,7 +312,7 @@ export default function AIProductBentoShowcase() {
                   viewport={{ once: true }}
                   whileHover={{ y: -2, transition: { duration: 0.4 } }}
                   className="aspect-square rounded-xl flex items-center justify-center text-[9px] font-bold"
-                  style={{ background: 'rgba(139,126,200,0.06)', color: 'rgba(240,237,232,0.4)', border: '1px solid rgba(139,126,200,0.08)' }}
+                  style={{ background: 'rgba(250,250,250,0.06)', color: 'rgba(237,237,237,0.4)', border: '1px solid rgba(250,250,250,0.08)' }}
                 >
                   {l}
                 </motion.div>
@@ -320,20 +323,20 @@ export default function AIProductBentoShowcase() {
           {/* ── Speed ── */}
           <Tile className="gap-2 justify-between" custom={5}>
             <div className="flex items-center gap-2">
-              <Zap size={10} style={{ color: 'rgba(126,200,164,0.6)' }} />
-              <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: 'rgba(240,237,232,0.35)' }}>
+              <Zap size={10} style={{ color: 'rgba(250,250,250,0.6)' }} />
+              <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: 'rgba(237,237,237,0.35)' }}>
                 Throughput
               </span>
             </div>
             <p className="font-bold text-[26px] leading-none tracking-tight" style={{ color: '#EDEDED' }}>
-              4.2M<span className="text-[14px] font-normal" style={{ color: 'rgba(240,237,232,0.3)' }}>/min</span>
+              4.2M<span className="text-[14px] font-normal" style={{ color: 'rgba(237,237,237,0.3)' }}>/min</span>
             </p>
             {/* Mini sparkline */}
             <svg width="100%" height="30" viewBox="0 0 120 30" className="mt-auto">
               <defs>
                 <linearGradient id="aiSparkFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#7ec8a4" stopOpacity="0.15" />
-                  <stop offset="100%" stopColor="#7ec8a4" stopOpacity="0" />
+                  <stop offset="0%" stopColor="#FAFAFA" stopOpacity="0.15" />
+                  <stop offset="100%" stopColor="#FAFAFA" stopOpacity="0" />
                 </linearGradient>
               </defs>
               <motion.path
@@ -344,7 +347,7 @@ export default function AIProductBentoShowcase() {
               />
               <motion.path
                 d="M0,25 Q15,18 30,20 T60,12 T90,8 T120,14"
-                fill="none" stroke="#7ec8a4" strokeWidth="1.2" strokeLinecap="round"
+                fill="none" stroke="#FAFAFA" strokeWidth="1.2" strokeLinecap="round"
                 initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }}
                 transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }} viewport={{ once: true }}
               />

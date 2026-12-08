@@ -1,0 +1,17 @@
+{
+  "name": "skeleton-nav-reveal",
+  "category": "navbars",
+  "npmDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "skeleton"
+  ],
+  "files": [
+    {
+      "source": "src/components/ui/SkeletonNavRevealShowcase.jsx",
+      "target": "SkeletonNavRevealShowcase.jsx"
+    }
+  ]
+}

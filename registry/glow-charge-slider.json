@@ -1,0 +1,15 @@
+{
+  "name": "glow-charge-slider",
+  "category": "toggles",
+  "npmDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/GlowChargeSliderShowcase.jsx",
+      "target": "GlowChargeSliderShowcase.jsx"
+    }
+  ]
+}

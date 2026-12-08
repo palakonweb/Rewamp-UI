@@ -1,0 +1,15 @@
+{
+  "name": "notification-bell-stack",
+  "category": "cards",
+  "npmDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/NotificationBellStackShowcase.jsx",
+      "target": "NotificationBellStackShowcase.jsx"
+    }
+  ]
+}
