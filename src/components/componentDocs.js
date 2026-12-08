@@ -273,6 +273,16 @@ export const componentDocs = {
       { name: 'className', type: 'string', description: 'Extra classes merged onto the nav element.' },
     ],
   },
+
+  'pill-hover': {
+    description: 'A tall dark glass pill whose entire lighting model animates on hover. Five stacked layers do the work: a glow that sweeps in from the right behind a gradient mask, blurred refraction bands that drift continuously while hovered, a single blurred specular streak that crosses right to left, an SVG turbulence grain on overlay blend, and a two-part rim - a static inner bevel plus a travelling edge light that runs along the border and lands on the right cap. The label carries its own sheen via a duplicated ::after clipped to the text, and the arrow swaps out-for-in rather than just sliding. Monochrome: the original steel-blue specular system is mapped to greys at matched perceptual luminance, so brightness is identical and only the hue is gone.',
+    interaction: 'Hover or keyboard-focus the pill and the whole sequence runs: glow sweep, streak, label sheen, rim light, arrow swap, with a 1px lift and a softened outer shadow. On leave everything eases back out to the right. Pressing it drops the lift and scales to 0.98 on a faster 150ms transition. focus-visible gets a real offset outline, and prefers-reduced-motion collapses every transition and cancels every animation.',
+    props: [
+      { name: 'label', type: 'string', description: 'Button text. Also mirrored into a data-text attribute, which is what the sheen layer paints.' },
+      { name: 'onClick', type: '() => void', description: 'Click handler.' },
+      { name: 'className', type: 'string', description: 'Extra classes merged onto the button.' },
+    ],
+  },
 };
 
 export function getComponentDoc(slug) {

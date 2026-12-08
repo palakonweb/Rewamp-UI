@@ -1,0 +1,12 @@
+{
+  "name": "pill-hover",
+  "category": "buttons",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/PillHover.tsx",
+      "target": "PillHover.tsx"
+    }
+  ]
+}

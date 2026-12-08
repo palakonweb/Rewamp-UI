@@ -612,6 +612,21 @@ export const componentPrompts = {
 - Tech Stack: React 19, TypeScript, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install framer-motion lucide-react`,
 
+
+  "pill-hover": `Create a glass pill button with a full specular hover sequence in React + TypeScript:
+- Resting State: An 84px-tall dark pill (999px radius, no border) with a layered background - two soft radial washes over a vertical #2a2a2d to #1c1c1f gradient - and a four-part shadow: a 1px white inset top lip, a black inset bottom lip, a tight contact shadow and a wide 50px drop. A 22px semibold label sits at 34px left padding, with a 60px circular icon disc holding a right-arrow at the trailing edge.
+- Hover / focus-visible sequence, all right-to-left so the motion reads as one pass of light:
+  1. A glow layer sweeps in from translateX(75%) to 0 over 0.9s on a [.22,1,.36,1] ease, behind a horizontal gradient mask so its leading edge dissolves rather than ending in a hard line.
+  2. Blurred refraction bands (alternating light and black stops, 10px blur) fade in and then keep drifting continuously via a paused-until-hover 8s linear animation.
+  3. A single 70px specular streak, skewed -18deg and 4px blurred, crosses from +520px to -140px in 1.1s, fading in at 15% and out at the end.
+  4. The label's own sheen: a ::after carrying attr(data-text) in transparent text with a background-clip:text gradient that sweeps from -100% to 200%, 120ms behind the streak.
+  5. The rim resolves from a plain 1px inset ring into a four-part bevel, and a separate 1.5px padding-box ring with an xor mask runs a bright spot along the edge over 1.2s, landing on the right cap.
+  6. The arrow swaps: the resting arrow translates +28px and fades out while a second arrow comes in from -28px with an 80ms delay.
+- Also on hover: the pill lifts 1px on a slight-overshoot spring, the grain overlay strengthens from .12 to .2, and the outer shadow offsets sideways to suggest the light source.
+- Visual Identity: Strictly monochrome (src/Agent.md) - every highlight, band, rim light and glow is a grey at the same perceptual luminance its colored equivalent would have had. Specular light carries the effect; it needs no hue. An SVG feTurbulence fractal-noise grain, inlined as a data URI, keeps the glass from looking flat.
+- Accessibility: a real button element, aria-hidden on all decorative layers, a visible focus-visible outline with offset, and a prefers-reduced-motion block that sets every transition to .01s and disables every animation.
+- Tech Stack: React 19, TypeScript, plain CSS in a single injected style tag. No animation library and no npm dependencies.`,
+
 };
 
 export function getPromptForSlug(slug, title) {

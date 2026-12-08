@@ -90,6 +90,7 @@ export const categories = [
             { ...makeLazy('Copy Code Button', 'copy-code-button', () => import('./ui/CopyCodeButtonShowcase'), 'CopyCodeButtonShowcase'), isNew: true },
             { ...makeLazy('Create New Button', 'create-new-button', () => import('./ui/CreateNewButtonShowcase'), 'CreateNewButtonShowcase'), isNew: true },
             { ...makeLazy('Duration Book Call Button', 'duration-book-call-button', () => import('./ui/DurationBookCallButtonShowcase'), 'DurationBookCallButtonShowcase'), isNew: true },
+            { ...makeLazy('Pill Hover', 'pill-hover', () => import('./ui/PillHoverShowcase'), 'PillHoverShowcase'), isNew: true },
         ],
     },
     {
