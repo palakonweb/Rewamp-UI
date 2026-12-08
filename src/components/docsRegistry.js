@@ -129,6 +129,8 @@ export const categories = [
             makeLazy('Day Night Sky Toggle', 'day-night-sky-toggle', () => import('./ui/DayNightSkyToggleShowcase'), 'DayNightSkyToggleShowcase'),
             makeLazy('Landscape Orb Toggle', 'landscape-orb-toggle', () => import('./ui/LandscapeOrbToggleShowcase'), 'LandscapeOrbToggleShowcase'),
             makeLazy('Glass Orb Toggle', 'glass-orb-toggle', () => import('./ui/GlassOrbToggleShowcase'), 'GlassOrbToggleShowcase'),
+            { ...makeLazy('Glow Charge Slider', 'glow-charge-slider', () => import('./ui/GlowChargeSliderShowcase'), 'GlowChargeSliderShowcase'), isNew: true },
+            { ...makeLazy('Day Stretch Slider', 'day-stretch-slider', () => import('./ui/DayStretchSliderShowcase'), 'DayStretchSliderShowcase'), isNew: true },
         ],
     },
     {
@@ -168,6 +170,7 @@ export const categories = [
             { ...makeLazy('Connected Bubble Navbar', 'connected-bubble-navbar', () => import('./ui/ConnectedBubbleNavbarShowcase'), 'ConnectedBubbleNavbarShowcase'), isNew: true },
             { ...makeLazy('Glass Stretch Nav', 'glass-stretch-nav', () => import('./ui/GlassStretchNavShowcase'), 'GlassStretchNavShowcase'), isNew: true },
             { ...makeLazy('Share Sheet Toolbar', 'share-sheet-toolbar', () => import('./ui/ShareSheetToolbarShowcase'), 'ShareSheetToolbarShowcase'), isNew: true },
+            { ...makeLazy('Frosted Glass Tab Bar', 'frosted-glass-tab-bar', () => import('./ui/FrostedGlassTabBarShowcase'), 'FrostedGlassTabBarShowcase'), isNew: true },
         ],
     },
     {

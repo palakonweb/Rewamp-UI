@@ -55,8 +55,8 @@ type ReceiptPrinterProps = {
 };
 
 export const DEMO_INVOICE: Invoice = {
-  merchant: "WANDERSPLIT",
-  tagline: "GROUP TRAVEL CO.",
+  merchant: "REWAMP UI",
+  tagline: "COMPONENT LIBRARY",
   address: "SHIBUYA, TOKYO · NEW DELHI",
   invoiceNo: "JS-0626",
   date: "01.12.2026  19:50",
@@ -70,12 +70,12 @@ export const DEMO_INVOICE: Invoice = {
   ],
   serviceFee: 0,
   members: [
-    { name: "You", paid: true },
-    { name: "Harsh", paid: true },
-    { name: "Ram", paid: true },
-    { name: "Saksham", paid: false },
-    { name: "Samay", paid: true },
-    { name: "Sarthak", paid: false },
+    { name: "Task Card", paid: true },
+    { name: "Todo List", paid: true },
+    { name: "Glass Dock", paid: true },
+    { name: "AI Input", paid: false },
+    { name: "Account Menu", paid: true },
+    { name: "Process Steps", paid: false },
   ],
   card: "VISA **** 2122",
   auth: "7F21A0",

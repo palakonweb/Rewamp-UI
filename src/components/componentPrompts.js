@@ -697,6 +697,30 @@ export const componentPrompts = {
 - Tech Stack: React, Framer Motion, Tailwind CSS.
 - Dependencies: npm install framer-motion clsx tailwind-merge`,
 
+  "day-stretch-slider": `Create a Day Stretch Slider in React:
+- Layout: A single rounded-pill track with no separate thumb - a dark fill starting at the left carries the live value ("2 days") and a small white grip bar at its leading edge, while the maximum ("7 days") sits in muted text at the right end, revealed as the fill retreats.
+- Mechanics: The whole control is the drag surface (pointer capture, grab/grabbing cursors). Dragging sets the fill width straight from the pointer with a grab offset so the grip stays under the finger; a motion-value listener snaps the displayed number to whatever step that width reaches, and on release the fill springs to the exact snapped width. The fill scales up ~1.5% and the grip stretches vertically while dragging.
+- Number roll: The digit lives in a fixed-width overflow-hidden well and swaps via AnimatePresence popLayout with a direction-aware variant - the outgoing digit blurs and slides opposite to the incoming one, so the unit label beside it never shifts.
+- Accessibility: A real role="slider" with aria-valuemin/max/now/valuetext plus arrow, Home and End keys. Controlled or uncontrolled via value/defaultValue/onChange, with configurable width, height and unit formatter.
+- Notes: Colors come from the theme tokens (--surface rail, --text-primary fill, --bg label/grip) so it flips with light and dark mode, and the font is inherited rather than set per-component.
+- Tech Stack: React, Framer Motion, Tailwind CSS.
+- Dependencies: npm install framer-motion clsx tailwind-merge`,
+
+  "glow-charge-slider": `Create a Glow Charge Slider in React:
+- Layout: A soft white rounded slab holding a pure-black capsule panel. Collapsed, the capsule is a short status pill with a red lightning bolt on the left and the current value on the right; expanded, it is a taller panel containing a slider track and a red "~15m" ETA label at its right end.
+- Visual Identity: The filled part of the 6px track is pure red (#ff2d20) against a near-black unfilled rail; the thumb is a red capsule carrying the bolt and the live value rather than a plain dot, with a large soft red bloom behind it clipped by the panel's rounded edge.
+- Mechanics: Hover, focus or drag expands the capsule into the panel via a Framer Motion layout spring and collapses it on leave (a drag in progress keeps it open). The thumb is dragged with pointer events bound to the window so tracking survives leaving the panel, clicking anywhere on the track jumps to that value, and arrow/Home/End keys step it (Shift for a bigger step) on a proper role="slider" with aria-valuenow/valuetext. The ETA recomputes from the value and the thumb's glow radius and opacity scale with it.
+- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
+- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
+
+  "frosted-glass-tab-bar": `Create a Frosted Glass Tab Bar in React:
+- Layout: A wide fully-rounded frosted-glass pill holding four icon-only tabs (solid house, check-in-circle, calendar with date dots, and a target pierced by a dart), floating over a dark teal scene lit by a cyan source off the top-right corner that falls off to near-black at the bottom-left.
+- Visual Identity: The bar is a milky white gradient at 5-14% opacity with backdrop-blur and saturation, plus inset hairline rims (bright along the top lip, dimmer along the bottom) that give the pane thickness; the selected tab sits in a smoked near-black capsule with its own faint top highlight, its glyph solid white while the unselected glyphs stay hairline outlines at 65% white.
+- Mechanics: Clicking a tab slides the smoked capsule across via a Framer Motion layoutId spring (the same spring as the kit's other sliding pills); hovering an unselected tab glides a separate faint white wash under the cursor and lifts its glyph to 90% white.
+- Notes: The house and target glyphs are inline SVGs on lucide's 24-box geometry - the house knocks its arched doorway out with fill-rule evenodd, and the target's rings are left open where the dart passes through.
+- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons, inline SVG.
+- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
+
   "message-input-bar": `Create a Message Input Bar in React:
 - Layout: A rounded chat composer card with a plain text input ("Follow palakonweb"), a divider, and a bottom row of four attachment icon buttons (attach, image, document, video) beside a circular gradient send button with an up-arrow.
 - Mechanics: Hovering an attachment icon floats a shared-layoutId tooltip with its label; clicking one opens its own dropdown submenu of related actions (e.g. Attach -> Upload from computer / Add from Drive / Recent files), click-outside and Escape to close. The send button's background is an animated lilac gradient (oversized background-size tweening background-position in an infinite loop) plus a diagonal light-sweep overlay layered on top so the motion reads clearly. Theme-aware via the site's data-theme attribute and CSS custom properties, matching light/dark automatically.
