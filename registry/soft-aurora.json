@@ -10,6 +10,10 @@
     {
       "source": "src/components/ui/SoftAuroraShowcase.jsx",
       "target": "SoftAuroraShowcase.jsx"
+    },
+    {
+      "source": "src/components/ui/BackgroundHeroOverlay.jsx",
+      "target": "BackgroundHeroOverlay.jsx"
     }
   ]
 }

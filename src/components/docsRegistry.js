@@ -204,6 +204,9 @@ export const categories = [
             makeLazy('Particle Morph Orb', 'particle-morph-orb', () => import('./ui/ParticleMorphOrbShowcase'), 'ParticleMorphOrbShowcase'),
             { ...makeLazy('Message Input Bar', 'message-input-bar', () => import('./ui/MessageInputBarShowcase'), 'MessageInputBarShowcase'), isNew: true },
             { ...makeLazy('AI Prompt Status Input', 'ai-prompt-status-input', () => import('./ui/AIPromptStatusInputShowcase'), 'AIPromptStatusInputShowcase'), isNew: true },
+            { ...makeLazy('Dither Status', 'dither-status', () => import('./ui/DitherStatusShowcase'), 'DitherStatusShowcase'), isNew: true },
+            { ...makeLazy('Pixel Status', 'pixel-status', () => import('./ui/PixelStatusShowcase'), 'PixelStatusShowcase'), isNew: true },
+            { ...makeLazy('Noise Status', 'noise-status', () => import('./ui/NoiseStatusShowcase'), 'NoiseStatusShowcase'), isNew: true },
         ],
     },
 ];

@@ -30,20 +30,34 @@ function findFile(baseName) {
 function extractDependencies(source) {
   const deps = new Set();
   const registryDeps = new Set();
+  // Local helper modules the implementation imports (e.g. status-core). They
+  // are not components of their own, so they ship as extra files alongside it
+  // rather than as a registry dependency - without this, installing a
+  // component that imports one would land a broken file.
+  const localFiles = new Set();
   const importRegex = /(?:^|\n)\s*import[^'"]*from\s+['"]([^'"]+)['"]/g;
   let m;
   while ((m = importRegex.exec(source)) !== null) {
     const spec = m[1];
     if (spec.startsWith('.')) {
       const base = path.basename(spec).replace(/\.(tsx|jsx|ts|js)$/, '');
-      if (SHARED_FILE_TO_SLUG[base]) registryDeps.add(SHARED_FILE_TO_SLUG[base]);
+      if (SHARED_FILE_TO_SLUG[base]) {
+        registryDeps.add(SHARED_FILE_TO_SLUG[base]);
+      } else {
+        const resolved = findFile(base);
+        if (resolved) localFiles.add(path.basename(resolved));
+      }
       continue;
     }
     if (spec === 'react' || spec === 'react-dom') continue;
     const root = spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0];
     deps.add(root);
   }
-  return { npmDependencies: [...deps], registryDependencies: [...registryDeps] };
+  return {
+    npmDependencies: [...deps],
+    registryDependencies: [...registryDeps],
+    localFiles: [...localFiles],
+  };
 }
 
 function parseMakeLazyCalls(text) {
@@ -86,8 +100,8 @@ function main() {
     }
 
     const source = fs.readFileSync(sourceFile, 'utf8');
-    const { npmDependencies, registryDependencies } = extractDependencies(source);
-    const ext = path.extname(sourceFile);
+    const { npmDependencies, registryDependencies, localFiles } =
+      extractDependencies(source);
     const targetName = path.basename(sourceFile);
 
     const manifest = {
@@ -100,6 +114,9 @@ function main() {
           source: `src/components/ui/${targetName}`,
           target: targetName,
         },
+        ...localFiles
+          .filter((f) => f !== targetName)
+          .map((f) => ({ source: `src/components/ui/${f}`, target: f })),
       ],
     };
 

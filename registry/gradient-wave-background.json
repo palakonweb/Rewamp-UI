@@ -7,6 +7,10 @@
     {
       "source": "src/components/ui/GradientWaveBackgroundShowcase.jsx",
       "target": "GradientWaveBackgroundShowcase.jsx"
+    },
+    {
+      "source": "src/components/ui/BackgroundHeroOverlay.jsx",
+      "target": "BackgroundHeroOverlay.jsx"
     }
   ]
 }

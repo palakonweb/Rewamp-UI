@@ -1,0 +1,16 @@
+{
+  "name": "pixel-status",
+  "category": "ai-ui",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/PixelStatus.tsx",
+      "target": "PixelStatus.tsx"
+    },
+    {
+      "source": "src/components/ui/status-core.ts",
+      "target": "status-core.ts"
+    }
+  ]
+}

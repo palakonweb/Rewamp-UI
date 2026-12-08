@@ -9,6 +9,10 @@
     {
       "source": "src/components/ui/ElasticLineGridShowcase.jsx",
       "target": "ElasticLineGridShowcase.jsx"
+    },
+    {
+      "source": "src/components/ui/BackgroundHeroOverlay.jsx",
+      "target": "BackgroundHeroOverlay.jsx"
     }
   ]
 }

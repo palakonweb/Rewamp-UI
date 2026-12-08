@@ -549,6 +549,38 @@ export const componentPrompts = {
 - Mechanics: Hovering an attachment icon floats a shared-layoutId tooltip with its label; clicking one opens its own dropdown submenu of related actions (e.g. Attach -> Upload from computer / Add from Drive / Recent files), click-outside and Escape to close. The send button's background is an animated lilac gradient (oversized background-size tweening background-position in an infinite loop) plus a diagonal light-sweep overlay layered on top so the motion reads clearly. Theme-aware via the site's data-theme attribute and CSS custom properties, matching light/dark automatically.
 - Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
+
+  // ──────────────────────────────────────────────────────────────────────────
+  // Dithered agent status indicators (shared intensity-field engine)
+  // ──────────────────────────────────────────────────────────────────────────
+  "dither-status": `Create a dithered agent status indicator in React + TypeScript:
+- Visual Identity: A small square canvas glyph (18px, rendered at device pixel ratio) sitting beside a monospace label, inline on one row with a 12px gap. Strictly monochrome - two inks only: a bright highlight ink and a mid-grey for lower tones. No hue anywhere.
+- Engine: Every state is an "intensity field": a pure function of (x, y, t) returning 0..1, where x and y sweep -1..1 across the glyph and y points down. The renderer walks a 14x14 cell grid, samples the field per cell, and lights the cell when the value clears the matching threshold of a 4x4 ordered Bayer matrix. Cells at or above an accentSplit tone (default 0.72) are batched into a highlight Path2D, the rest into a mid-tone Path2D, so each frame is exactly two fills.
+- Alternate mode: "halftone" quantises each cell's tone into four steps and draws a disc whose radius is sqrt(tone), instead of a hard Bayer cell.
+- Twelve states, each with its own animated shape: thinking (three blobs orbiting), searching (a shaded globe spinning with a bright limb), reading (five text lines with a highlight running down them and a ragged right edge), streaming (a signal crest travelling with a trailing falloff), planning (four nodes being wired into a route, one edge at a time), executing (four columns stacking in discrete steps), waiting (a square breathing in and out), syncing (two streams converging into one with a travelling pulse), indexing (rows sliding into order), verifying (a check mark drawing itself leg by leg, on a loop), done (the finished check mark, held still), error (an X with an occasional torn scan row).
+- Label: a shimmer sweep clipped to the text (background-clip: text, 300% background-size, 2.4s linear loop) running dim -> mid -> bright -> mid -> dim, followed by a 2ch-wide dots element that steps through "", ".", ".." so the row never reflows. Terminal states (done, error) drop the shimmer and render solid at weight 600.
+- Theming: light and dark ink sets, both greyscale. An accent override accepts a CSS color or a var(--token), resolved against the live canvas before painting since canvas cannot read CSS variables.
+- Accessibility: role="status" with aria-live="polite" on the row, aria-hidden on the canvas, and prefers-reduced-motion draws a single static frame instead of animating.
+- Tech Stack: React 19, TypeScript, Canvas 2D with Path2D. No animation library and no npm dependencies.`,
+
+  "pixel-status": `Create a chunky LED-matrix agent status indicator in React + TypeScript:
+- Visual Identity: An 8x8 pixel matrix glyph (18px canvas, device-pixel-ratio aware) beside a monospace label. Deliberately low resolution with visible gaps - each cell is inset by 22% of a cell - so it reads as a hardware readout rather than an icon. Strictly monochrome, three brightness steps: unlit cells kept faintly glowing at 10% opacity, mid cells in a grey ink, bright cells in the highlight ink.
+- Engine: Shares the intensity-field engine described for the dithered variant - the same twelve animated shapes sampled as (x, y, t) -> 0..1 - but thresholds the tone into off (<0.3), mid (<0.7) and bright, and batches each bucket into its own Path2D for three fills per frame.
+- Retro timing: the animation is stepped at a fixed 10fps rather than per-frame. The draw loop computes a frame index and only re-renders when that index changes, which both sells the retro feel and avoids redundant work.
+- Machine-flavoured state names: Booting, Scanning, Parsing, Downloading, Mapping, Running, Idling, Swapping, Sorting, Testing, Cleared, Crashed.
+- Label: types itself on one character at a time at 45ms per character, then holds a blinking block cursor (0.6em x 1em, 1s steps(1) blink) in the mid ink. Terminal states (cleared, crashed) drop the cursor and render the label solid at weight 600.
+- Accessibility: role="status" with aria-live="polite" and an aria-label carrying the complete label so assistive tech never announces a half-typed word; the typed span and the canvas are aria-hidden. prefers-reduced-motion shows the full label immediately and stops the matrix.
+- Tech Stack: React 19, TypeScript, Canvas 2D with Path2D. No npm dependencies.`,
+
+  "noise-status": `Create a film-grain agent status indicator in React + TypeScript:
+- Visual Identity: A fine 24x24 grain field (18px canvas, device-pixel-ratio aware) beside a monospace label. Strictly monochrome: the brightest grains print in the highlight ink, the rest in a mid-grey.
+- Engine: Shares the intensity-field engine described for the dithered variant, but dithers stochastically instead of with an ordered matrix. Each cell's threshold is a blend of a fixed per-cell hash and a per-frame hash, mixed by a grain parameter (0 = stable blue-noise-ish, 1 = fully re-rolled each frame, default 0.85), so the shape visibly boils rather than animating cleanly. Whether a lit grain prints bright is itself a hash compared against (tone - 0.45) * 1.6, so brighter areas statistically print brighter.
+- Timing: grain refreshes at 24fps via a frame-index check rather than every animation frame. The terminal "settled" state slows its seed to every sixth frame so it keeps a calm drift instead of freezing dead.
+- Atmospheric state names: Dreaming, Tuning, Absorbing, Flowing, Charting, Weaving, Breathing, Aligning, Shuffling, Confirming, Settled, Static.
+- Label: each letter is its own span flickering on an independent, deterministic timing (2.4s steps(1) loop, per-letter delay and duration derived from a hash of the index) so the word reads like a weak signal, with a trailing ellipsis fading on its own 1.4s cycle. Terminal states (settled, static) render the label solid at weight 600.
+- Accessibility: role="status" with aria-live="polite" and an aria-label carrying the plain text, since the per-letter spans are aria-hidden. prefers-reduced-motion stops both the grain and the flicker.
+- Tech Stack: React 19, TypeScript, Canvas 2D with Path2D. No npm dependencies.`,
+
 };
 
 export function getPromptForSlug(slug, title) {

@@ -10,6 +10,14 @@
     {
       "source": "src/components/ui/PixelCloudBackgroundShowcase.jsx",
       "target": "PixelCloudBackgroundShowcase.jsx"
+    },
+    {
+      "source": "src/components/ui/BackgroundHeroOverlay.jsx",
+      "target": "BackgroundHeroOverlay.jsx"
+    },
+    {
+      "source": "src/components/ui/pixelCloudSource.js",
+      "target": "pixelCloudSource.js"
     }
   ]
 }

@@ -187,6 +187,48 @@ export const componentDocs = {
     interaction: 'Plays automatically on mount; re-triggering (if wired to a button or hover in your usage) restarts the scramble-to-reveal sequence.',
     props: [],
   },
+
+  'dither-status': {
+    description: 'An agent status line: a 14x14 ordered-dither canvas glyph next to a label whose text carries a shimmer sweep and animated dots. Twelve states (thinking, searching, reading, streaming, planning, executing, waiting, syncing, indexing, verifying, done, error) each have their own animated shape - orbiting blobs, a spinning globe, text lines being scanned, a signal crest, a route being wired, stacking columns, a breathing square, converging streams, rows sorting, a check mark drawing itself, a finished check, and a glitching X. Two inks only: bright cells for highlights, mid-grey for the lower tones.',
+    interaction: 'Passive - it reports state rather than accepting input. Drive it by changing the `state` prop as your own work progresses. `done` and `error` are terminal: the label stops shimmering and the glyph holds still. Respects prefers-reduced-motion by drawing a single static frame.',
+    props: [
+      { name: 'state', type: 'DitherState', description: 'Which status to show. One of thinking, searching, reading, streaming, planning, executing, waiting, syncing, indexing, verifying, done, error.' },
+      { name: 'label', type: 'string', description: 'Overrides the default label text for the state.' },
+      { name: 'theme', type: "'dark' | 'light'", description: 'Which ink set to use. Defaults to dark.' },
+      { name: 'accent', type: 'string', description: 'Overrides the mid-tone ink. Accepts a CSS color or a var(--token), which is resolved before painting.' },
+      { name: 'mode', type: "'bayer' | 'halftone'", description: 'Ordered 4x4 Bayer cells, or quantised halftone dots.' },
+      { name: 'iconSize', type: 'number', description: 'Rendered glyph size in px. Defaults to 18.' },
+      { name: 'className', type: 'string', description: 'Extra classes merged onto the root element.' },
+      { name: 'style', type: 'CSSProperties', description: 'Inline styles merged onto the root element, e.g. to change font size.' },
+    ],
+  },
+  'pixel-status': {
+    description: 'The same twelve status animations rendered as a chunky 8x8 LED matrix: visible gaps between cells, unlit cells left faintly glowing, three brightness steps, and the animation stepped at 10fps for a deliberately retro feel. The label types itself on character by character and ends in a blinking block cursor. State names are machine-flavoured - Booting, Scanning, Parsing, Downloading, Mapping, Running, Idling, Swapping, Sorting, Testing, Cleared, Crashed.',
+    interaction: 'Passive. Changing `state` retypes the label from scratch. `cleared` and `crashed` are terminal: the cursor disappears and the matrix freezes. With prefers-reduced-motion the label appears in full immediately and the glyph draws one frame.',
+    props: [
+      { name: 'state', type: 'PixelState', description: 'One of booting, scanning, parsing, downloading, mapping, running, idling, swapping, sorting, testing, cleared, crashed.' },
+      { name: 'label', type: 'string', description: 'Overrides the default label text for the state.' },
+      { name: 'theme', type: "'dark' | 'light'", description: 'Which ink set to use. Defaults to dark.' },
+      { name: 'accent', type: 'string', description: 'Overrides the mid-brightness ink and the cursor fill.' },
+      { name: 'resolution', type: 'number', description: 'Cells per side. Keep it low - 8 is the intended chunky look.' },
+      { name: 'iconSize', type: 'number', description: 'Rendered glyph size in px. Defaults to 18.' },
+      { name: 'className', type: 'string', description: 'Extra classes merged onto the root element.' },
+      { name: 'style', type: 'CSSProperties', description: 'Inline styles merged onto the root element.' },
+    ],
+  },
+  'noise-status': {
+    description: 'The same twelve status animations rendered as film grain: a fine 24x24 field whose thresholds are re-rolled every frame, so the shape boils rather than animating cleanly. The brightest grains print in the highlight ink and the rest in mid-grey. Each label letter flickers on its own timing like a weak signal, trailing an ellipsis. State names are atmospheric - Dreaming, Tuning, Absorbing, Flowing, Charting, Weaving, Breathing, Aligning, Shuffling, Confirming, Settled, Static.',
+    interaction: 'Passive. `settled` and `static` are terminal: the label stops flickering and renders solid, though a settled glyph keeps a slow calm grain instead of freezing outright. With prefers-reduced-motion both the grain and the letter flicker stop.',
+    props: [
+      { name: 'state', type: 'NoiseState', description: 'One of dreaming, tuning, absorbing, flowing, charting, weaving, breathing, aligning, shuffling, confirming, settled, static.' },
+      { name: 'label', type: 'string', description: 'Overrides the default label text for the state.' },
+      { name: 'theme', type: "'dark' | 'light'", description: 'Which ink set to use. Defaults to dark.' },
+      { name: 'accent', type: 'string', description: 'Overrides the mid-tone ink and the trailing ellipsis.' },
+      { name: 'iconSize', type: 'number', description: 'Rendered glyph size in px. Defaults to 18.' },
+      { name: 'className', type: 'string', description: 'Extra classes merged onto the root element.' },
+      { name: 'style', type: 'CSSProperties', description: 'Inline styles merged onto the root element.' },
+    ],
+  },
 };
 
 export function getComponentDoc(slug) {

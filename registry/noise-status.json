@@ -1,0 +1,16 @@
+{
+  "name": "noise-status",
+  "category": "ai-ui",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/NoiseStatus.tsx",
+      "target": "NoiseStatus.tsx"
+    },
+    {
+      "source": "src/components/ui/status-core.ts",
+      "target": "status-core.ts"
+    }
+  ]
+}
