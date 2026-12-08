@@ -602,6 +602,16 @@ export const componentPrompts = {
 - Accessibility: input is role="combobox" with aria-expanded, aria-controls and aria-activedescendant; the panel is role="listbox" with role="option" and aria-selected rows; the collapsed panel is aria-hidden.
 - Tech Stack: React 19, TypeScript, Tailwind CSS. No animation library and no npm dependencies.`,
 
+
+  "expanding-nav": `Create an expanding icon-pill navbar in React + TypeScript:
+- Layout: A horizontal row of four rounded pills (14px radius, 40px tall, 12px gap), each holding a single 18px line icon at 1.75 stroke weight. Only the active pill also shows its text label, so the row's total width changes as the selection moves.
+- Motion: Put Framer Motion's layout animation on each pill with a no-overshoot spring (type: "spring", duration: 0.7, bounce: 0) so the growing pill pushes its neighbours aside smoothly instead of snapping. The icon itself uses layout="position" on the same spring so it glides rather than stretching. The label is wrapped in AnimatePresence with mode="popLayout" and initial={false}: entering it goes from opacity 0, blur(6px), x -6 and scale 0.96 to clear, over 550ms on a [0.22, 1, 0.36, 1] ease with an 80ms delay; exiting it reverses in 300ms. The delay is what sells it - the pill opens first and the text arrives into the space that just appeared.
+- Visual Identity: Strictly monochrome (no hue anywhere). Inactive pills are a light neutral surface with secondary-grey icons that darken on hover; the active pill steps one surface darker with primary-ink icon and label. Hierarchy comes from the revealed label plus tone and weight, never from a colored fill. Full light and dark treatment off the neutral ramp.
+- Accessibility: nav with an aria-label, each pill a real button carrying aria-pressed and an aria-label with the full name so the label being visually collapsed never hides it from assistive tech, plus a visible focus-visible ring.
+- Component API: items (id, label, Lucide icon), defaultActive, onChange, className.
+- Tech Stack: React 19, TypeScript, Framer Motion, Tailwind CSS, Lucide Icons.
+- Dependencies: npm install framer-motion lucide-react`,
+
 };
 
 export function getPromptForSlug(slug, title) {

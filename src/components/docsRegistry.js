@@ -150,6 +150,7 @@ export const categories = [
             { ...makeLazy('Glass Action Dock', 'glass-action-dock', () => import('./ui/GlassActionDockShowcase'), 'GlassActionDockShowcase'), isNew: true },
             { ...makeLazy('Skeleton Nav Reveal', 'skeleton-nav-reveal', () => import('./ui/SkeletonNavRevealShowcase'), 'SkeletonNavRevealShowcase'), isNew: true },
             { ...makeLazy('Glass Stretch Nav', 'glass-stretch-nav', () => import('./ui/GlassStretchNavShowcase'), 'GlassStretchNavShowcase'), isNew: true },
+            { ...makeLazy('Expanding Nav', 'expanding-nav', () => import('./ui/ExpandingNavShowcase'), 'ExpandingNavShowcase'), isNew: true },
             { ...makeLazy('Share Sheet Toolbar', 'share-sheet-toolbar', () => import('./ui/ShareSheetToolbarShowcase'), 'ShareSheetToolbarShowcase'), isNew: true },
             { ...makeLazy('Frosted Glass Tab Bar', 'frosted-glass-tab-bar', () => import('./ui/FrostedGlassTabBarShowcase'), 'FrostedGlassTabBarShowcase'), isNew: true },
         ],

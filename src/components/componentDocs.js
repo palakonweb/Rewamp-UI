@@ -262,6 +262,17 @@ export const componentDocs = {
       { name: 'className', type: 'string', description: 'Extra classes merged onto the root element.' },
     ],
   },
+
+  'expanding-nav': {
+    description: 'A row of icon-only pills where the active one grows sideways to reveal its label. The width change is a no-overshoot spring driven by Framer\'s layout animation, so neighbouring pills slide aside rather than jumping, and the label crossfades in from a 6px blur and a small offset on a short delay - the pill opens first, the text arrives second. Monochrome: the active pill is marked by its revealed label plus a step up in surface and ink, never by a fill color.',
+    interaction: 'Click any pill to make it active; the previously active one collapses back to its icon as the new one expands, both on the same spring so the row never reflows twice. Keyboard focus shows a ring, and each pill reports its state through aria-pressed with an aria-label carrying the full name even while the visible label is collapsed.',
+    props: [
+      { name: 'items', type: 'NavItem[]', description: 'Pills to render; each has an id, a label and a Lucide icon component.' },
+      { name: 'defaultActive', type: 'string', description: 'Which item id starts expanded. Defaults to the second item.' },
+      { name: 'onChange', type: '(id: string) => void', description: 'Fired with the new id whenever the active pill changes.' },
+      { name: 'className', type: 'string', description: 'Extra classes merged onto the nav element.' },
+    ],
+  },
 };
 
 export function getComponentDoc(slug) {
