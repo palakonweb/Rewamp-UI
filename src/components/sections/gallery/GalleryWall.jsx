@@ -1,29 +1,46 @@
-import React, { lazy, Suspense, useRef } from 'react';
+import React, { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { ChevronDown } from 'lucide-react';
 
-import { COMPONENT_COUNT, WALL } from './galleryData';
+import { COMPONENT_COUNT, WALL, WALL_FILTERS } from './galleryData';
 
 /* ═══════════════════════════════════════════════════════════════════
-   The wall - the components gallery, sitting where the browser mock
-   used to sit: directly under the hero statement, rising out of the
-   fold and dissolving back into the page at its bottom edge.
+   The wall - a filtered masonry of live components, directly under
+   the hero.
 
-   There is no filter rail and no caption chrome. Each tile is the
-   real component, mounted lazily as it nears the viewport, bleeding
-   to all four edges of a borderless 16px block. The only affordance
-   is the whole tile: hovering lifts it, clicking opens its page.
+   Rebuilt to the memorabl.es reference: a pill rail of categories
+   across the top with the sort control pushed to the right, and
+   under it a borderless masonry of tiles that bleed to all four
+   edges, with no caption chrome until you hover.
 
-   The bottom of the wall is masked into the page background (see
-   .g-wall-fade in gallery.css) with one quiet action floating over
-   the fade - the same soft dissolve the hero mock had, now carrying
-   the gallery instead of a screenshot.
+   Three departures from the reference, each deliberate:
+
+     · The tiles are live components, not images. That is why the
+       wall is twenty-five and not the whole archive - every tile is
+       a mounted React component and several are WebGL.
+     · It is light. The reference is pure black; this page is its
+       inverse throughout, which is a decision recorded at the top of
+       gallery.css.
+     · The reference's "..." button is not here. It opens options
+       this site does not have, and a control that does nothing is
+       worse than one less control.
+
+   Filtering unmounts the tiles it hides, rather than hiding them
+   with CSS: a hidden canvas still runs. Switching filters is
+   therefore how you get the heavy ones to let go of their contexts.
    ═══════════════════════════════════════════════════════════════════ */
 
 const LAZY = WALL.reduce((acc, work) => {
   acc[work.slug] = lazy(work.load);
   return acc;
 }, {});
+
+const SORTS = [
+  { id: 'featured', label: 'Featured' },
+  { id: 'newest', label: 'Newest' },
+  { id: 'az', label: 'A – Z' },
+];
 
 function Stage() {
   return <div className="h-full w-full bg-[var(--g-bg-3)]" />;
@@ -55,6 +72,21 @@ function WallTile({ work }) {
 }
 
 export function GalleryWall() {
+  const [filter, setFilter] = useState('all');
+  const [sort, setSort] = useState('featured');
+
+  const shown = useMemo(() => {
+    const list = filter === 'all' ? [...WALL] : WALL.filter((w) => w.category === filter);
+
+    if (sort === 'az') return list.sort((a, b) => a.title.localeCompare(b.title));
+    if (sort === 'newest') {
+      /* Newest first, and inside each group the curated order, so the
+         sort is stable and not alphabetical-by-accident. */
+      return list.sort((a, b) => Number(b.isNew) - Number(a.isNew) || a.rank - b.rank);
+    }
+    return list.sort((a, b) => a.rank - b.rank);
+  }, [filter, sort]);
+
   return (
     /* The band carries the hero's surface at its top and the page's
        white at its bottom, so the wall and the sections under it are
@@ -68,21 +100,48 @@ export function GalleryWall() {
       }}
     >
       <div className="g-wall-fade">
-        <div className="mx-auto w-full max-w-[1240px] px-4 pt-16 sm:px-8 md:pt-24">
-          {/* The band's one heading. The wall is the page's proof, and
-              until now it arrived without a word of explanation. */}
-          <div className="g-bn-head mb-12 md:mb-16">
-            <div>
-              <p className="g-eyebrow">The component library</p>
-              <h2 className="g-bn-title">Built to be explored.</h2>
+        <div className="mx-auto w-full max-w-[1240px] px-4 pt-14 sm:px-8 md:pt-20">
+          {/* ── The rail ── */}
+          <div className="g-rail">
+            <div className="g-rail-pills" role="tablist" aria-label="Filter components">
+              {WALL_FILTERS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={filter === tab.id}
+                  data-active={filter === tab.id ? 'true' : 'false'}
+                  className="g-rail-pill"
+                  onClick={() => setFilter(tab.id)}
+                >
+                  {tab.label}
+                  <span className="g-rail-count">{tab.count}</span>
+                </button>
+              ))}
             </div>
-            <p className="g-bn-lede">
-              Every one is running live, not a screenshot. Try it, then copy it.
-            </p>
+
+            {/* A native select, styled: it gets keyboard support, the
+                platform's own menu on touch, and correct behaviour at
+                the edge of the viewport for free. */}
+            <div className="g-rail-sort">
+              <select
+                aria-label="Sort components"
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+              >
+                {SORTS.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown size={15} strokeWidth={2.4} aria-hidden="true" />
+            </div>
           </div>
 
-          <div className="g-wall columns-1 sm:columns-2 lg:columns-3">
-            {WALL.map((work) => (
+          {/* ── The masonry ── */}
+          <div className="g-wall mt-8 columns-1 sm:columns-2 lg:columns-3">
+            {shown.map((work) => (
               <WallTile key={work.slug} work={work} />
             ))}
           </div>

@@ -65,11 +65,19 @@ export const CATEGORY_INDEX = categories.map((c) => ({
    Twelve rather than the whole archive: the wall is an invitation,
    not the catalogue. /components is the catalogue.
 
-   The twelve are chosen for spread and for impact: one from each of
-   the ten categories, with backgrounds taking three, so a visitor
-   scrolling the wall sees the range of the library rather than
-   twelve variations on a theme. Pill Hover is deliberately absent -
-   it is the hero's button, a few hundred pixels above.
+   Twenty-five rather than the whole archive, chosen so that every
+   category has two or three on the wall and no filter lands on an
+   empty page.
+
+   The count is a budget, not a shortfall. Unlike the reference these
+   tiles are not images: each one is a live component, several of
+   them WebGL. Showing all seventy-three at once would mount seventy-
+   three canvases, so the wall stays curated and /components remains
+   the catalogue.
+
+   Pill Hover, Pixel Cloud, Todo List and Cat Badge are deliberately
+   absent - they are the hero's button and the four bento tiles, all
+   within a screen of here.
 
    `aspect` is the tile's footprint on the masonry, chosen per
    component so the demo inside is never clipped at a column width of
@@ -88,19 +96,51 @@ const PICKS = [
   ['day-night-sky-toggle', 'aspect-[16/10]', 'Toggle that turns day into night.'],
   ['halftone-dot-cursor', 'aspect-[4/3]', 'Halftone dot trail that follows the cursor.'],
   ['ascii-matrix-hover', 'aspect-[4/3]', 'Interactive ASCII hover animation.'],
+  ['character-scramble-text', 'aspect-[16/10]', 'Text that scrambles into place.'],
+  ['frosted-glass-tab-bar', 'aspect-[4/3]', 'Frosted tab bar with a travelling pill.'],
+  ['flower-sidebar', 'aspect-[4/5]', 'Sidebar that blooms open on hover.'],
+  ['dither-status', 'aspect-[16/10]', 'Animated status indicators for AI agents.'],
+  ['shimmer-button', 'aspect-[16/9]', 'Button with a travelling shimmer.'],
+  ['velocity-marquee-text', 'aspect-[16/9]', 'Marquee that reacts to scroll velocity.'],
+  ['pill-trail-cursor', 'aspect-[4/3]', 'Pills that trail behind the cursor.'],
+  ['task-card', 'aspect-[4/5]', 'Interactive project and task card.'],
+  ['glow-charge-slider', 'aspect-[16/10]', 'Slider that charges as you drag it.'],
+  ['expanding-nav', 'aspect-[4/3]', 'Navigation that expands on interaction.'],
+  ['ai-prompt-status-input', 'aspect-[4/3]', 'Prompt input with live request state.'],
+  ['slide-to-confirm-button', 'aspect-[16/9]', 'Drag the handle to confirm.'],
+  ['animated-search-demo', 'aspect-[4/3]', 'Search field with animated results.'],
 ];
 
-export const WALL = PICKS.map(([slug, aspect, blurb]) => {
+export const WALL = PICKS.map(([slug, aspect, blurb], i) => {
   const found = findComponentBySlug(slug);
   if (!found) throw new Error(`galleryData: unknown component slug "${slug}"`);
   return {
     slug,
     aspect,
     blurb,
+    /* The curated order, kept so the "Featured" sort can restore it
+       after the list has been sorted another way. */
+    rank: i,
+    category: found.category.id,
+    categoryLabel: SHORT_LABEL[found.category.id] ?? found.category.name,
+    isNew: Boolean(found.entry.isNew),
     title: found.entry.title,
     load: found.entry.importFn,
   };
 });
+
+/* The filter rail's tabs: All, then only the categories the wall
+   actually holds - a pill that filters to nothing is worse than no
+   pill. Counts come from the wall, not the registry, for the same
+   reason. */
+export const WALL_FILTERS = [
+  { id: 'all', label: 'All', count: WALL.length },
+  ...CATEGORY_INDEX.filter((c) => WALL.some((w) => w.category === c.id)).map((c) => ({
+    id: c.id,
+    label: c.label,
+    count: WALL.filter((w) => w.category === c.id).length,
+  })),
+];
 
 /* ── Use cases ───────────────────────────────────────────────────────
    Four jobs people reach for the library to do. Every slug below is a

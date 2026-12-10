@@ -1037,6 +1037,22 @@
    ═══════════════════════════════════════════════════════════════════ */
 .rw-gallery .gp-pill {
   height: 68px;
+  /* No cast shadow. The component drops a large soft one beneath
+     itself (and a second, offset one on hover) for its documentation
+     card, where it floats on a plain surface. On this fold it sits
+     over a ruled grid, and the shadow smudged the rules under it.
+     The inset edges stay - they are what make the glass read as
+     glass, and they cast nothing. */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.rw-gallery .gp-pill:hover,
+.rw-gallery .gp-pill:focus-visible {
+  box-shadow:
+    inset 0 1px 0 rgba(216, 216, 216, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
 }
 
 .rw-gallery .gp-content {
@@ -1264,5 +1280,135 @@
 
   .g-foot-links {
     justify-content: center;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   The wall's filter rail.
+
+   Built to the memorabl.es reference: a row of category pills with
+   the active one filled, the sort control pushed to the far right,
+   and nothing else on the line. The reference's trailing "..." is
+   omitted - it opens options this site does not have.
+
+   The rail scrolls sideways under its own breakpoint rather than
+   wrapping to a second line: a two-line rail pushes the wall below
+   the fold, and the fold is where the wall has to start.
+   ═══════════════════════════════════════════════════════════════════ */
+.g-rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.g-rail-pills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* The row is a scroll container, so a focus ring on the first or
+     last pill would be clipped without a little room to sit in. */
+  padding: 4px;
+  margin: -4px;
+}
+
+.g-rail-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.g-rail-pill {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: var(--g-pill);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--g-ink-2);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.g-rail-pill:hover {
+  background: var(--g-bg-3);
+  color: var(--g-ink);
+}
+
+.g-rail-pill[data-active='true'] {
+  background: var(--g-ink);
+  color: var(--g-ink-inverse);
+}
+
+.g-rail-count {
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--g-ink-4);
+}
+
+.g-rail-pill[data-active='true'] .g-rail-count {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ── The sort control ─────────────────────────────────────────────
+   A real <select>, sized to look like the rail's pills: keyboard
+   support, the platform menu on touch, and sane placement at the
+   edge of the viewport, none of which a div menu gets for free. */
+.g-rail-sort {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 36px;
+  padding: 0 32px 0 15px;
+  border-radius: var(--g-pill);
+  background: var(--g-bg-3);
+  color: var(--g-ink);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.g-rail-sort select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 32px 0 15px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.g-rail-sort svg {
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
+  color: var(--g-ink-3);
+}
+
+@media (max-width: 639px) {
+  .g-rail {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .g-rail-sort {
+    align-self: flex-start;
   }
 }
