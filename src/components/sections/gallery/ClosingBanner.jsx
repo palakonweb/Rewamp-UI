@@ -1,56 +1,58 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
-import { COMPONENT_COUNT, REPO_URL } from './galleryData';
+import { COMPONENT_COUNT } from './galleryData';
 import { Reveal } from './galleryBits';
 
 /* ═══════════════════════════════════════════════════════════════════
-   Closing - the page's one dark block, and the only place that asks
-   for anything. One statement, one line of sub-copy, two actions and
-   the install command.
+   Closing - the page's last ask, built to the supplied reference.
+
+   The dark block that used to be here is gone. The reference keeps
+   the surface light and gets its emphasis from the type instead: the
+   statement is set in a pale grey and only the phrase that matters
+   is inked, so the eye lands on it without a colour change, a box or
+   a rule.
+
+   Under it, one small pill carrying a mark, a label and a second
+   line - a quieter action than a full-width button, and the right
+   weight for the end of a page rather than the top of one.
    ═══════════════════════════════════════════════════════════════════ */
 export function ClosingBanner() {
+  const navigate = useNavigate();
+
   return (
-    <section
-      id="get-started"
-      className="mx-auto w-full max-w-[1240px] px-4 pb-24 sm:px-8 md:pb-32"
-    >
-      <Reveal className="relative overflow-hidden rounded-[28px] bg-[var(--g-ink)] px-6 py-24 text-center md:px-16 md:py-28">
-        {/* A single soft light from above, so the block reads as a
-            surface rather than as a flat swatch. */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 -top-1/2 h-[140%]"
-          style={{
-            background:
-              'radial-gradient(60% 50% at 50% 60%, rgba(255,255,255,0.09), transparent 70%)',
-          }}
-        />
+    <section id="get-started" className="g-end">
+      <div className="mx-auto w-full max-w-[1240px] px-4 sm:px-8">
+        <Reveal>
+          <h2 className="g-end-title">
+            {/* Pale, then inked. One sentence, two weights of
+                attention. */}
+            <span className="g-end-dim">
+              Stop rebuilding the same button from scratch and start with
+            </span>{' '}
+            <span className="g-end-lit">components that already move.</span>
+          </h2>
+        </Reveal>
 
-        <h2 className="relative mx-auto max-w-[18ch] text-[clamp(1.9rem,3.8vw,3rem)] text-white">
-          Your next project deserves better interactions.
-        </h2>
+        <Reveal delay={80}>
+          <div className="g-end-act">
+            <button type="button" className="g-pill-cta" onClick={() => navigate('/components')}>
+              <span className="g-pill-cta-mark" aria-hidden="true">
+                <img src="/logos/logo.svg" alt="" />
+              </span>
 
-        <p className="relative mx-auto mt-5 text-[15px] text-white/55">
-          {COMPONENT_COUNT} components. Free, open source, yours to own.
-        </p>
-
-        <div className="relative mt-10 flex flex-wrap items-center justify-center gap-2.5">
-          <Link to="/components" className="g-btn">
-            Explore components
-            <ArrowRight size={16} strokeWidth={2.5} />
-          </Link>
-          <a
-            href={REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-12 items-center rounded-full border border-white/25 px-6 text-[15px] font-bold text-white transition-colors hover:border-white/60"
-          >
-            Star on GitHub
-          </a>
-        </div>
-      </Reveal>
+              <span className="g-pill-cta-text">
+                <b>
+                  Explore components
+                  <ArrowRight size={14} strokeWidth={2.5} aria-hidden="true" />
+                </b>
+                <i>{COMPONENT_COUNT} components, free and open source</i>
+              </span>
+            </button>
+          </div>
+        </Reveal>
+      </div>
     </section>
   );
 }

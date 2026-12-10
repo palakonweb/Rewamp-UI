@@ -23,7 +23,7 @@ import { Reveal } from './galleryBits';
 
      01 landing pages      Pixel Cloud, raw and full-bleed in the tall
                            tile, which is what a backdrop wants
-     02 product interfaces Frosted Glass Tab Bar
+     02 product interfaces Todo List
      03 AI interfaces      Cat Badge
      04 micro-interactions Pill Hover, in the wide tile
 
@@ -48,16 +48,37 @@ import { Reveal } from './galleryBits';
 
      · PixelCloud raw and full-bleed, at its own default sky and
        cloud colours, with no card around it
-     · the tab bar and the button through their showcases, which are
-       already just a centred component
+     · the todo list and the button through their showcases, which
+       are already just a centred component
      · CatBadge directly, four states rather than nineteen
 
    galleryData still resolves the slug, so the name plate's title and
    link cannot drift from the registry. */
 const PixelCloud = lazy(() => import('../../ui/backgrounds/PixelCloud'));
-const FrostedGlassTabBar = lazy(() => import('../../ui/FrostedGlassTabBarShowcase'));
+const TodoList = lazy(() => import('../../ui/TodoListShowcase'));
 const CatBadge = lazy(() => import('../../ui/CatBadge'));
 const PillHover = lazy(() => import('../../ui/PillHoverShowcase'));
+
+/* PixelCloud's own defaults are greyscale (#6E6E6E to #B7B7B7 sky,
+   #F8F8F8 clouds) - the whole component library went monochrome on
+   purpose, and its docs page still shows it that way.
+
+   This tile opts out, because a grey sky in a grey tile is no sky at
+   all. The values are the landing page's own accent ramp rather than
+   an arbitrary blue: --g-ac-500 at the top of the gradient, --g-ac-200
+   at the horizon, white clouds. So the tile reads as this page's
+   colour, not as a second palette arriving from nowhere - and the
+   component's documented default is left alone. */
+const PIXEL_CLOUD_SKY = {
+  cloudColor: '#ffffff',
+  skyTopColor: '#3d9fe8',
+  skyBottomColor: '#bfe2ff',
+  /* Chunkier than the docs default, because the tile is small and the
+     pixel grid is the point of this component. */
+  pixelSize: 7,
+  count: 6,
+  speed: 0.9,
+};
 
 /* Four of the nineteen presets: enough to read as a set of states,
    few enough to fit the tile without being cropped. */
@@ -67,12 +88,12 @@ function Demo({ index }) {
   if (index === 0) {
     return (
       <div className="g-bn-bleed">
-        <PixelCloud />
+        <PixelCloud {...PIXEL_CLOUD_SKY} />
       </div>
     );
   }
 
-  if (index === 1) return <FrostedGlassTabBar />;
+  if (index === 1) return <TodoList />;
 
   if (index === 2) {
     return (

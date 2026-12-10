@@ -468,18 +468,6 @@
 
 
 
-/* ── Footer watermark ─────────────────────────────────────────────
-   The wordmark set at display size along the footer's bottom edge,
-   clipped by it and faded into the surface. */
-.g-watermark {
-  font-weight: 900;
-  font-size: clamp(5rem, 17vw, 15rem);
-  line-height: 0.8;
-  letter-spacing: -0.05em;
-  color: var(--g-ink);
-  opacity: 0.045;
-}
-
 /* ── Eyebrow ──────────────────────────────────────────────────────
    Section kicker: a short accent bar followed by a small bold label,
    the way the reference marks each band. */
@@ -842,25 +830,6 @@
    own left to quiet. */
 
 
-/* ═══════════════════════════════════════════════════════════════════
-   Hero additions - the keyword line above the statement and the three
-   facts under the actions.
-   ═══════════════════════════════════════════════════════════════════ */
-.g-hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  height: 30px;
-  margin-top: 26px;
-  padding: 0 14px;
-  border-radius: var(--g-pill);
-  background: var(--g-bg);
-  box-shadow: inset 0 0 0 1px var(--g-line-2);
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: -0.005em;
-  color: var(--g-ink-2);
-}
-
 /* The wall's name plate carries a description now, so it is two lines
    and left-aligned rather than a single centred pill. */
 .g-wall-name {
@@ -1048,4 +1017,252 @@
     0 0 0 0 #0b0b0c,
     0 1px 0 1px rgba(10, 10, 10, 0.92),
     0 6px 14px -8px rgba(10, 10, 10, 0.5);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   Pill Hover, as the hero's action.
+
+   The component is sized for its documentation card: an 84px pill
+   with a 22px label set in SF Pro. This page sets Satoshi, which is
+   wider and heavier at the same size, so the label outgrows the
+   space the 60px icon disc was given and the disc ends up crowded
+   against the right cap.
+
+   Rather than edit the component - it is library source, and its own
+   page should keep showing it at its intended size - the hero scopes
+   a smaller set of proportions. The 12px gap between the disc and
+   the pill's edge is kept equal on all four sides, which is what the
+   original geometry is actually built on.
+   ═══════════════════════════════════════════════════════════════════ */
+.rw-gallery .gp-pill {
+  height: 68px;
+}
+
+.rw-gallery .gp-content {
+  gap: 16px;
+  padding: 0 10px 0 28px;
+}
+
+.rw-gallery .gp-label {
+  font-family: var(--g-sans);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.rw-gallery .gp-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.rw-gallery .gp-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Closing - the last ask, built to the supplied reference.
+
+   Light surface, no dark block. The statement is set in a pale grey
+   with only the phrase that matters inked, so the emphasis is made
+   by the type rather than by a box or a rule. Under it, one small
+   pill carrying a mark, a label and a second line.
+   ═══════════════════════════════════════════════════════════════════ */
+.g-end {
+  padding: clamp(60px, 8vw, 120px) 0 clamp(40px, 5vw, 72px);
+  text-align: center;
+}
+
+.g-end-title {
+  margin: 0 auto;
+  max-width: 21ch;
+  font-size: clamp(1.9rem, 4.4vw, 3.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+/* The two weights of attention. The pale grey is light, but it is
+   still a 3.1:1 contrast on this surface and it is never the only
+   place a fact appears - the inked half of the sentence carries the
+   meaning on its own. */
+.g-end-dim {
+  color: #c2c2c2;
+}
+
+.g-end-lit {
+  color: var(--g-ink);
+}
+
+.g-end-act {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(32px, 3.6vw, 48px);
+}
+
+/* ── The pill ─────────────────────────────────────────────────────
+   A mark, a label with an arrow, and a second line under it. Smaller
+   than a hero button on purpose: this is the end of the page, not
+   the top of it. */
+.g-pill-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  height: 58px;
+  padding: 0 22px 0 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #313134 0%, #1b1b1e 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 2px 4px rgba(10, 10, 10, 0.2),
+    0 16px 30px -14px rgba(10, 10, 10, 0.55);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease;
+}
+
+.g-pill-cta:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 4px rgba(10, 10, 10, 0.2),
+    0 22px 38px -14px rgba(10, 10, 10, 0.6);
+}
+
+.g-pill-cta:active {
+  transform: translateY(0);
+}
+
+.g-pill-cta-mark {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #3a3a3d;
+  overflow: hidden;
+}
+
+.g-pill-cta-mark img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.g-pill-cta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.g-pill-cta-text b {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+
+.g-pill-cta-text i {
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   Footer - the wordmark at display size, and one legal row.
+
+   Built to the supplied reference: the mark fills the measure and is
+   filled with a vertical gradient that fades from grey at the cap
+   height to nothing by the baseline, so it dissolves into the page
+   rather than sitting on it. Under it, a single small row.
+   ═══════════════════════════════════════════════════════════════════ */
+.g-foot {
+  padding: clamp(24px, 4vw, 56px) clamp(16px, 2.6vw, 34px) clamp(18px, 2vw, 26px);
+  background: var(--g-bg);
+}
+
+.g-foot-mark {
+  /* The mark is clipped to its own line box: the gradient reaches
+     transparent before the baseline, so descender space below it
+     would read as a gap between the mark and the legal row. */
+  overflow: hidden;
+  line-height: 0.76;
+}
+
+.g-foot-mark span {
+  display: block;
+  font-weight: 900;
+  /* Sized in vw so the mark keeps filling the measure at any width,
+     which is the whole effect. */
+  font-size: clamp(3.4rem, 20.5vw, 17rem);
+  letter-spacing: -0.055em;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+
+  background: linear-gradient(180deg, #c6c6c6 0%, #dedede 42%, #ffffff 94%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* No background-clip: text support - the mark falls back to one flat
+   pale grey rather than to a solid black word across the footer. */
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .g-foot-mark span {
+    background: none;
+    color: #d8d8d8;
+  }
+}
+
+.g-foot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-top: clamp(12px, 1.6vw, 22px);
+}
+
+.g-foot-legal {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--g-ink-3);
+}
+
+.g-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.g-foot-link {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--g-ink-2);
+  transition: color 140ms ease;
+}
+
+.g-foot-link:hover {
+  color: var(--g-ink);
+}
+
+@media (max-width: 599px) {
+  .g-foot-bar {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .g-foot-links {
+    justify-content: center;
+  }
 }

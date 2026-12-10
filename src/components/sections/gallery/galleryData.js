@@ -65,22 +65,28 @@ export const CATEGORY_INDEX = categories.map((c) => ({
    Twelve rather than the whole archive: the wall is an invitation,
    not the catalogue. /components is the catalogue.
 
+   The twelve are chosen for spread and for impact: one from each of
+   the ten categories, with backgrounds taking three, so a visitor
+   scrolling the wall sees the range of the library rather than
+   twelve variations on a theme. Pill Hover is deliberately absent -
+   it is the hero's button, a few hundred pixels above.
+
    `aspect` is the tile's footprint on the masonry, chosen per
    component so the demo inside is never clipped at a column width of
    roughly 330-400px. The order is read down the three columns, so
    tall and short tiles are interleaved rather than clustered. */
 const PICKS = [
+  ['hyperspeed-warp', 'aspect-[16/9]', 'WebGL warp corridor for hero sections.'],
   ['command-search', 'aspect-[4/5]', 'Keyboard-friendly search and command palette.'],
-  ['fluid-morph-orb', 'aspect-[1/1]', 'Animated fluid orb for AI interfaces.'],
-  ['glass-action-dock', 'aspect-[4/3]', 'Floating glass-effect navigation dock.'],
+  ['marbled-fluid-orb', 'aspect-[1/1]', 'Marbled fluid orb for AI interfaces.'],
   ['kinetic-reel-text', 'aspect-[5/4]', 'Animated rolling text transitions.'],
-  ['todo-list', 'aspect-[1/1]', 'Interactive task list with smooth transitions.'],
-  ['pill-hover', 'aspect-[16/9]', 'Fluid pill-shaped hover interactions.'],
-  ['gradient-wave-background', 'aspect-[4/3]', 'Animated gradient background for React.'],
-  ['task-card', 'aspect-[4/5]', 'Interactive project and task management card.'],
-  ['dither-status', 'aspect-[16/10]', 'Animated status indicators for AI agents.'],
-  ['expanding-nav', 'aspect-[4/3]', 'Responsive navigation with expanding interactions.'],
-  ['day-stretch-slider', 'aspect-[16/10]', 'Elastic slider with drag interactions.'],
+  ['receipt-printer', 'aspect-[4/5]', 'Receipt that prints and tears off.'],
+  ['glass-action-dock', 'aspect-[4/3]', 'Floating glass-effect navigation dock.'],
+  ['singularity-flare-background', 'aspect-[1/1]', 'Volumetric light flare background.'],
+  ['googly-eyes-button', 'aspect-[16/10]', 'Button whose eyes follow your cursor.'],
+  ['gradient-card-carousel', 'aspect-[4/3]', 'Draggable carousel of gradient cards.'],
+  ['day-night-sky-toggle', 'aspect-[16/10]', 'Toggle that turns day into night.'],
+  ['halftone-dot-cursor', 'aspect-[4/3]', 'Halftone dot trail that follows the cursor.'],
   ['ascii-matrix-hover', 'aspect-[4/3]', 'Interactive ASCII hover animation.'],
 ];
 
@@ -122,7 +128,7 @@ export const USE_CASES = [
     kicker: 'Product interfaces',
     title: 'Make everyday interactions better.',
     copy: 'Navigation, sidebars and command menus for dashboards and apps.',
-    demo: 'frosted-glass-tab-bar',
+    demo: 'todo-list',
     picks: [
       { slug: 'command-search', title: 'Command Search' },
       { slug: 'glass-action-dock', title: 'Glass Action Dock' },
