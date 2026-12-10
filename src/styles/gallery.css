@@ -184,44 +184,6 @@
   font-size: 14px;
 }
 
-/* ── Filter rail ───────────────────────────────────────────────────
-   Inactive filters are plain text; only the active one gets a pill. */
-.g-filter {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 36px;
-  padding: 0 18px;
-  border-radius: var(--g-pill);
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--g-ink-3);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color 140ms ease, background-color 140ms ease;
-}
-
-.g-filter:hover {
-  color: var(--g-ink);
-}
-
-.g-filter[aria-pressed='true'],
-.g-filter[data-active='true'] {
-  background: var(--g-ac-200);
-  color: var(--g-ac-900);
-  font-weight: 700;
-}
-
-.g-filter-count {
-  font-size: 12.5px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  opacity: 0.55;
-}
-
 /* ── Icon button (search, social) ── */
 .g-icon-btn {
   display: inline-flex;
@@ -239,93 +201,155 @@
   color: var(--g-ac-700);
 }
 
-/* ── Tile ──────────────────────────────────────────────────────────
-   Borderless, 16px radius, the demo bleeding to all four edges. The
-   caption is an overlay that only appears on hover, as in the
-   reference, and never on touch (where there is no hover). */
-.g-tile {
+
+/* ── The wall ──────────────────────────────────────────────────────
+   The components gallery that sits directly under the hero, where a
+   browser mock used to. CSS columns, because a wall of live
+   interfaces at different aspect ratios wants to flow, not to be
+   forced onto a grid.
+
+   Every tile is borderless: a soft field, a 18px radius, the demo
+   bleeding to all four edges. The only hover chrome is the name,
+   which fades up at the bottom-left and is the link to the
+   component's page - the tile itself stays interactive. */
+.g-wall {
+  column-gap: var(--g-gutter);
+}
+
+.g-wall > * {
+  break-inside: avoid;
+  margin-bottom: var(--g-gutter);
+}
+
+.g-wall-tile {
   position: relative;
   display: block;
   width: 100%;
-  border-radius: var(--g-tile-radius);
-  /* A light fill so every tile reads as a block even when the demo
-     inside it is transparent - the reference's tiles are always a
-     solid field of colour edge to edge. */
-  background: var(--g-bg-2);
+  border-radius: 18px;
+  background: var(--g-bg);
+  box-shadow:
+    0 1px 2px rgba(10, 10, 10, 0.04),
+    0 12px 28px -18px rgba(10, 10, 10, 0.3);
   overflow: hidden;
   isolation: isolate;
-}
-
-.g-tile-stage {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-.g-tile-cap {
-  position: absolute;
-  inset: auto 0 0 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px;
-  color: #ffffff;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0));
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 180ms ease, transform 180ms ease;
-  pointer-events: none;
-}
-
-.g-tile-cap > * {
-  pointer-events: auto;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .g-tile:hover .g-tile-cap,
-  .g-tile:focus-within .g-tile-cap {
+  .g-wall-tile:hover,
+  .g-wall-tile:focus-within {
+    transform: translateY(-3px);
+    box-shadow:
+      0 1px 2px rgba(10, 10, 10, 0.05),
+      0 26px 50px -26px rgba(10, 10, 10, 0.38);
+  }
+}
+
+.g-wall-name {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: var(--g-pill);
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.06);
+  color: var(--g-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 240ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .g-wall-tile:hover .g-wall-name,
+  .g-wall-tile:focus-within .g-wall-name {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* Touch devices have no hover, so the caption is simply always shown. */
+/* No hover to reveal it on touch, so the name is simply always there. */
 @media (hover: none) {
-  .g-tile-cap {
+  .g-wall-name {
     opacity: 1;
     transform: none;
   }
 }
 
-.g-tile-open {
+/* The dissolve: the wall's bottom edge melts into the page rather
+   than ending on a hard line - the same soft fade the hero's browser
+   mock had, now carrying the gallery. */
+.g-wall-fade {
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 97%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 97%);
+}
+
+/* ── Scroll reveal ─────────────────────────────────────────────────
+   Sections under the hero arrive with one quiet fade-up. Kept in CSS
+   so it costs no JS per section; the class is toggled by an
+   IntersectionObserver in galleryBits. */
+.g-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.g-reveal[data-shown='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ── Figure caption ────────────────────────────────────────────────
+   A section's marker: a small tabular number and a short label, set
+   on one line above the statement. Quieter than a heading, and it
+   gives each band a name without a second type size. */
+.g-fig {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 30px;
-  padding: 0 13px;
-  border-radius: var(--g-pill);
-  background: #ffffff;
-  color: var(--g-ink);
+  gap: 10px;
   font-size: 12.5px;
   font-weight: 700;
-  transition: background-color 140ms ease;
+  letter-spacing: 0.01em;
+  color: var(--g-ink-4);
 }
 
-.g-tile-open:hover {
-  background: var(--g-ac-200);
+.g-fig::after {
+  content: '';
+  width: 36px;
+  height: 1px;
+  background: var(--g-line-2);
 }
 
-/* ── Masonry ───────────────────────────────────────────────────────
-   CSS columns, the way a gallery wall of varying heights wants to be
-   laid out: items keep their natural aspect ratio and flow down. */
-.g-masonry {
-  column-gap: var(--g-gutter);
+/* ── Hairline row ──────────────────────────────────────────────────
+   The use-case list: a rule between rows, a slow tint on hover, and
+   nothing else. */
+.g-row {
+  border-top: 1px solid var(--g-line);
+  transition: background-color 300ms ease;
 }
 
-.g-masonry > * {
-  break-inside: avoid;
-  margin-bottom: var(--g-gutter);
+.g-row:last-child {
+  border-bottom: 1px solid var(--g-line);
 }
 
 /* ── Focus ── */
@@ -454,97 +478,6 @@
   letter-spacing: -0.05em;
   color: var(--g-ink);
   opacity: 0.045;
-}
-
-/* ── Marquee ───────────────────────────────────────────────────────
-   Two drifting rows of component names. The track holds the list
-   twice, so translating it by exactly -50% loops seamlessly. Edges
-   fade into the page with a mask rather than a gradient overlay, so
-   the fade works on any background.
-
-   Hovering pauses the row, which is the only way to click a chip that
-   is moving. */
-.g-marquee {
-  overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-}
-
-.g-marquee-track {
-  display: flex;
-  width: max-content;
-  gap: 12px;
-  animation: g-marquee 90s linear infinite;
-}
-
-.g-marquee-track-reverse {
-  animation-direction: reverse;
-}
-
-.g-marquee:hover .g-marquee-track,
-.g-marquee:focus-within .g-marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes g-marquee {
-  to {
-    transform: translateX(calc(-50% - 6px));
-  }
-}
-
-/* Reduced motion: the rows hold still and scroll by hand instead. */
-@media (prefers-reduced-motion: reduce) {
-  .g-marquee {
-    overflow-x: auto;
-  }
-
-  .g-marquee-track {
-    animation: none;
-  }
-}
-
-/* ── App icons ─────────────────────────────────────────────────────
-   The glyph tiles floating around the hero are treated as iOS home
-   screen icons: a squircle-ish radius, a top-lit vertical gradient, a
-   hairline of white along the top edge for the glass highlight, and a
-   soft coloured drop shadow. The glyph itself is white.
-
-   These four tones are the only hues on the page besides the accent;
-   they stand for the library's four loudest categories (cursors,
-   toggles, search, UI for AI) rather than for anyone's brand. */
-.g-appicon {
-  border-radius: 23%;
-  background-image: linear-gradient(180deg, var(--ic-1), var(--ic-2));
-  color: #ffffff;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    inset 0 0 0 0.5px rgba(0, 0, 0, 0.08),
-    0 16px 30px -12px var(--ic-shadow),
-    0 4px 10px -4px rgba(0, 0, 0, 0.18);
-}
-
-.g-appicon-pink {
-  --ic-1: #ff8a62;
-  --ic-2: #f2366b;
-  --ic-shadow: rgba(242, 54, 107, 0.55);
-}
-
-.g-appicon-green {
-  --ic-1: #5be06b;
-  --ic-2: #17a33c;
-  --ic-shadow: rgba(23, 163, 60, 0.5);
-}
-
-.g-appicon-blue {
-  --ic-1: #4da2ff;
-  --ic-2: #0a63d6;
-  --ic-shadow: rgba(10, 99, 214, 0.5);
-}
-
-.g-appicon-purple {
-  --ic-1: #c084fc;
-  --ic-2: #6d28d9;
-  --ic-shadow: rgba(109, 40, 217, 0.5);
 }
 
 /* ── Eyebrow ──────────────────────────────────────────────────────

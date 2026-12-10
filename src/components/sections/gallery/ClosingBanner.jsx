@@ -3,41 +3,38 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
 import { COMPONENT_COUNT, REPO_URL } from './galleryData';
-import { CopyLine } from './galleryBits';
+import { CopyLine, Reveal } from './galleryBits';
 
 /* ═══════════════════════════════════════════════════════════════════
-   Closing banner - the page's one dark block, echoing the reference's
-   black canvas, with the hero's centred composition repeated at the
-   bottom of the scroll.
+   Closing - the page's one dark block, and the only place that asks
+   for anything. One statement, one line of sub-copy, two actions and
+   the install command.
    ═══════════════════════════════════════════════════════════════════ */
 export function ClosingBanner() {
   return (
     <section
       id="get-started"
-      className="mx-auto w-full max-w-[1680px] px-4 pb-24 sm:px-8 md:pb-32 xl:px-16"
+      className="mx-auto w-full max-w-[1240px] px-4 pb-24 sm:px-8 md:pb-32"
     >
-      <div className="relative overflow-hidden rounded-[24px] bg-[var(--g-ink)] px-6 py-24 text-center md:px-16 md:py-32">
-        {/* Hairline grid wash: white at low alpha, so it reads as
-            texture rather than as a second colour. */}
+      <Reveal className="relative overflow-hidden rounded-[28px] bg-[var(--g-ink)] px-6 py-24 text-center md:px-16 md:py-28">
+        {/* A single soft light from above, so the block reads as a
+            surface rather than as a flat swatch. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-[0.06]"
+          className="pointer-events-none absolute inset-x-0 -top-1/2 h-[140%]"
           style={{
-            backgroundImage:
-              'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)',
-            backgroundSize: '56px 56px',
+            background:
+              'radial-gradient(60% 50% at 50% 60%, rgba(255,255,255,0.09), transparent 70%)',
           }}
         />
 
-        <div className="relative mx-auto max-w-[760px]">
-          <h2 className="text-[clamp(2rem,4.2vw,3.4rem)] text-white">
-            Find what works. Ship what&apos;s next.
-          </h2>
-        </div>
+        <h2 className="relative mx-auto max-w-[18ch] text-[clamp(1.9rem,3.8vw,3rem)] text-white">
+          Find what works. Ship what&apos;s next.
+        </h2>
 
-        <p className="relative mx-auto mt-6 max-w-[50ch] text-[15.5px] text-white/60">
-          {COMPONENT_COUNT} components, one file each, nothing to install and nothing to upgrade
-          later. Copy it from the browser or pull it with the CLI.
+        <p className="relative mx-auto mt-5 max-w-[46ch] text-[15px] text-white/55">
+          {COMPONENT_COUNT} components, one file each. Nothing to install, nothing to upgrade
+          later.
         </p>
 
         <div className="relative mt-10 flex flex-wrap items-center justify-center gap-2.5">
@@ -55,7 +52,7 @@ export function ClosingBanner() {
           </a>
           <CopyLine command="npx rewampui add --all" dark />
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

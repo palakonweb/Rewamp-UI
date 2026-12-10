@@ -51,46 +51,41 @@ export const CATEGORY_INDEX = categories.map((c) => ({
   })),
 }));
 
-/* ── The wall: 20 components, pulled from the registry ───────────────
-   Only the slug, the tile's footprint and the hover hint are written
-   here; the title, the category name and the lazy import all come from
-   docsRegistry, so a rename there can never leave this page stale.
+/* ── The wall: the gallery that sits under the hero ──────────────────
+   Twelve components, pulled from the registry. Only the slug and the
+   tile's footprint are written here; the title and the lazy import
+   come from docsRegistry, so a rename there can never leave this page
+   stale.
 
-   `aspect` is the tile's footprint on the masonry wall, chosen per
+   Twelve rather than the whole archive: the wall is an invitation,
+   not the catalogue. /components is the catalogue.
+
+   `aspect` is the tile's footprint on the masonry, chosen per
    component so the demo inside is never clipped at a column width of
-   roughly 330-480px. `note` is the hover hint - what to do with it. */
+   roughly 330-400px. The order is read down the three columns, so
+   tall and short tiles are interleaved rather than clustered. */
 const PICKS = [
-  ['gradient-card-carousel', 'aspect-[1/1]', 'Drag it'],
-  ['command-search', 'aspect-[4/5]', 'Type in it'],
-  ['frosted-glass-tab-bar', 'aspect-[4/3]', 'Hover the tabs'],
-  ['kinetic-reel-text', 'aspect-[5/4]', 'Runs on its own'],
-  ['fluid-morph-orb', 'aspect-[1/1]', 'Watch it think'],
-  ['todo-list', 'aspect-[1/1]', 'Check one off'],
-  ['glass-action-dock', 'aspect-[4/3]', 'Hover the dock'],
-  ['pill-hover', 'aspect-[16/9]', 'Hover it'],
-  ['gradient-wave-background', 'aspect-[4/3]', 'Always moving'],
-  ['receipt-printer', 'aspect-[3/4]', 'Prints on demand'],
-  ['dither-status', 'aspect-[16/10]', 'Streaming state'],
-  ['googly-eyes-button', 'aspect-[16/10]', 'It follows you'],
-  ['task-card', 'aspect-[4/5]', 'Open the card'],
-  ['character-scramble-text', 'aspect-[16/10]', 'Hover to scramble'],
-  ['expanding-nav', 'aspect-[4/3]', 'Pick a tab'],
-  ['day-stretch-slider', 'aspect-[16/10]', 'Drag the handle'],
-  ['message-input-bar', 'aspect-[16/10]', 'Write something'],
-  ['ascii-matrix-hover', 'aspect-[4/3]', 'Move the cursor'],
-  ['cat-badge', 'aspect-[16/10]', 'It reacts'],
-  ['glow-charge-slider', 'aspect-[16/10]', 'Charge it up'],
+  ['command-search', 'aspect-[4/5]'],
+  ['fluid-morph-orb', 'aspect-[1/1]'],
+  ['glass-action-dock', 'aspect-[4/3]'],
+  ['kinetic-reel-text', 'aspect-[5/4]'],
+  ['todo-list', 'aspect-[1/1]'],
+  ['pill-hover', 'aspect-[16/9]'],
+  ['gradient-wave-background', 'aspect-[4/3]'],
+  ['task-card', 'aspect-[4/5]'],
+  ['dither-status', 'aspect-[16/10]'],
+  ['expanding-nav', 'aspect-[4/3]'],
+  ['day-stretch-slider', 'aspect-[16/10]'],
+  ['ascii-matrix-hover', 'aspect-[4/3]'],
 ];
 
-export const WORKS = PICKS.map(([slug, aspect, note]) => {
+export const WALL = PICKS.map(([slug, aspect]) => {
   const found = findComponentBySlug(slug);
   if (!found) throw new Error(`galleryData: unknown component slug "${slug}"`);
   return {
     slug,
     aspect,
-    note,
     title: found.entry.title,
-    category: SHORT_LABEL[found.category.id] ?? found.category.name,
     load: found.entry.importFn,
   };
 });

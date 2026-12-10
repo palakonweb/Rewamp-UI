@@ -2,7 +2,7 @@ import React from 'react';
 import { Plus } from 'lucide-react';
 
 import { SPONSOR_URL, STACK } from './galleryData';
-import { SectionHead } from './galleryBits';
+import { Reveal, SectionHead } from './galleryBits';
 
 /* ═══════════════════════════════════════════════════════════════════
    Sponsors - six slots, empty and labelled as empty.
@@ -24,8 +24,8 @@ function Slot({ slot }) {
       rel="noopener noreferrer"
       className={
         filled
-          ? 'flex h-[108px] items-center justify-center rounded-2xl bg-[var(--g-bg-2)] transition-colors hover:bg-[var(--g-ac-100)]'
-          : 'flex h-[108px] items-center justify-center rounded-2xl border border-dashed border-[var(--g-line-2)] transition-colors hover:border-[var(--g-ac-400)] hover:bg-[var(--g-ac-50)]'
+          ? 'flex h-[92px] items-center justify-center rounded-2xl bg-[var(--g-bg-2)] transition-colors hover:bg-[var(--g-ac-100)]'
+          : 'flex h-[92px] items-center justify-center rounded-2xl border border-dashed border-[var(--g-line-2)] transition-colors duration-300 hover:border-[var(--g-ac-400)] hover:bg-[var(--g-ac-50)]'
       }
     >
       {filled ? (
@@ -35,8 +35,8 @@ function Slot({ slot }) {
           <span className="text-[15px] font-bold text-[var(--g-ink)]">{slot.name}</span>
         )
       ) : (
-        <span className="flex items-center gap-1.5 text-[13px] font-medium text-[var(--g-ink-4)]">
-          <Plus size={14} />
+        <span className="flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--g-ink-4)]">
+          <Plus size={13} />
           Open slot
         </span>
       )}
@@ -48,33 +48,40 @@ export function SponsorSlots() {
   return (
     <section
       id="sponsors"
-      className="mx-auto w-full max-w-[1680px] px-4 pb-24 sm:px-8 md:pb-32 xl:px-16"
+      className="mx-auto w-full max-w-[1240px] px-4 pb-24 sm:px-8 md:pb-32"
     >
-      <SectionHead
-        title="Six slots. All open."
-        sub="RewampUI is free, MIT, and maintained by one person. Sponsoring keeps the component count climbing - and puts your mark on the page every visitor lands on."
-        action={
-          <a href={SPONSOR_URL} target="_blank" rel="noopener noreferrer" className="g-btn">
-            Become a sponsor
-          </a>
-        }
-      />
+      <Reveal>
+        <SectionHead
+          fig="02"
+          label="Sponsors"
+          title="Six slots. All open."
+          sub="RewampUI is free, MIT, and maintained by one person. Sponsoring keeps the component count climbing."
+          action={
+            <a href={SPONSOR_URL} target="_blank" rel="noopener noreferrer" className="g-btn">
+              Become a sponsor
+            </a>
+          }
+        />
+      </Reveal>
 
-      <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <Reveal delay={80} className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {SLOTS.map((slot) => (
           <Slot key={slot.id} slot={slot} />
         ))}
-      </div>
+      </Reveal>
 
       {/* The stack, stated as fact rather than as a logo wall. */}
-      <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-2 border-t border-[var(--g-line)] pt-6">
+      <Reveal
+        delay={140}
+        className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-2 border-t border-[var(--g-line)] pt-6"
+      >
         <span className="g-label">Built with</span>
         {STACK.map((item) => (
           <span key={item} className="g-meta">
             {item}
           </span>
         ))}
-      </div>
+      </Reveal>
     </section>
   );
 }

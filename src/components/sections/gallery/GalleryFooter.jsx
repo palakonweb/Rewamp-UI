@@ -19,14 +19,16 @@ const COLUMNS = [
     links: [
       { label: 'All components', to: '/components' },
       { label: 'Documentation', to: '/components/documentation' },
-      { label: 'Works', href: '#works' },
-      { label: 'Index', href: '#index' },
+      { label: 'Gallery', href: '#gallery' },
+      { label: 'Use cases', href: '#use-cases' },
     ],
   },
   {
     title: 'Categories',
-    /* First six categories, so the column stays a column. */
-    links: CATEGORY_INDEX.slice(0, 6).map((c) => ({ label: c.label, href: `#${c.anchor}` })),
+    /* First six categories, so the column stays a column. Each one
+       opens the catalogue rather than an on-page anchor - the landing
+       page no longer carries a category index. */
+    links: CATEGORY_INDEX.slice(0, 6).map((c) => ({ label: c.label, to: '/components' })),
   },
   {
     title: 'Project',

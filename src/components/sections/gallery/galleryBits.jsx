@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -6,23 +6,66 @@ import { Check, Copy } from 'lucide-react';
    on this module - shared data lives in ./galleryData.js.
    ═══════════════════════════════════════════════════════════════════ */
 
-/* A section's heading block: the big line, an optional second line in
-   lighter ink, and an optional action on the right. */
-export function SectionHead({ title, sub, action, align = 'left' }) {
-  const centered = align === 'center';
+/* One quiet fade-up as a band enters the viewport. An observer per
+   band rather than a scroll listener, and it disconnects after the
+   first crossing - nothing is watched once it has arrived. The
+   transition itself lives in gallery.css (.g-reveal). */
+export function Reveal({ children, delay = 0, className = '', ...rest }) {
+  const ref = useRef(null);
+  /* Without IntersectionObserver the band starts shown, rather than
+     being stranded at opacity 0 with nothing to reveal it. */
+  const [shown, setShown] = useState(() => typeof IntersectionObserver === 'undefined');
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.05 }
+    );
+
+    io.observe(node);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <div
-      className={
-        centered
-          ? 'flex flex-col items-center text-center'
-          : 'flex flex-col gap-5 md:flex-row md:items-end md:justify-between'
-      }
+      ref={ref}
+      data-shown={shown ? 'true' : 'false'}
+      style={{ transitionDelay: delay ? `${delay}ms` : undefined }}
+      className={`g-reveal ${className}`}
+      {...rest}
     >
-      <div className={centered ? 'max-w-[24ch]' : 'min-w-0 max-w-[30ch] md:flex-1'}>
-        <h2 className="text-[clamp(1.75rem,3.2vw,2.75rem)] text-[var(--g-ink)]">{title}</h2>
-        {sub ? (
-          <p className="mt-3 max-w-[52ch] text-[15px] text-[var(--g-ink-2)]">{sub}</p>
-        ) : null}
+      {children}
+    </div>
+  );
+}
+
+/* A band's marker: "Fig 01 - Use cases". Small, tabular, quiet. */
+export function Fig({ n, label }) {
+  return (
+    <p className="g-fig">
+      <span className="tabular-nums">{n}</span>
+      {label}
+    </p>
+  );
+}
+
+/* A section's heading block: a marker, the statement, and an optional
+   second line in lighter ink. One size, one weight, lots of air. */
+export function SectionHead({ fig, label, title, sub, action }) {
+  return (
+    <div className="flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
+      <div className="min-w-0 md:max-w-[34ch] md:flex-1">
+        {fig ? <Fig n={fig} label={label} /> : null}
+        <h2 className="mt-5 text-[clamp(1.6rem,2.9vw,2.4rem)] text-[var(--g-ink)]">{title}</h2>
+        {sub ? <p className="mt-4 max-w-[48ch] text-[15px] text-[var(--g-ink-2)]">{sub}</p> : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>
