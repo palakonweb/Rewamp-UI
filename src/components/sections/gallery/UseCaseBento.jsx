@@ -21,8 +21,8 @@ import { Reveal } from './galleryBits';
    its components on its own landing page - and nothing we could draw
    would be as convincing as a Pixel Cloud actually drifting.
 
-     01 landing pages      Pixel Cloud Background, full-bleed in the
-                           tall tile, which is what a backdrop wants
+     01 landing pages      Pixel Cloud, raw and full-bleed in the tall
+                           tile, which is what a backdrop wants
      02 product interfaces Frosted Glass Tab Bar
      03 AI interfaces      Cat Badge
      04 micro-interactions Pill Hover, in the wide tile
@@ -37,21 +37,64 @@ import { Reveal } from './galleryBits';
    words.
    ═══════════════════════════════════════════════════════════════════ */
 
-const LAZY = USE_CASES.reduce((acc, item) => {
-  acc[item.demo] = lazy(item.load);
-  return acc;
-}, {});
+/* The demos are mounted directly rather than through their docs
+   showcases, because a showcase is built for a 4:3 documentation
+   card: it brings a max-width, a bordered preview card and, for the
+   status components, a grid of every state at once. Dropped into a
+   bento tile that produces a letterboxed background and a cropped
+   grid of cats.
+
+   So each tile mounts what it actually wants to show:
+
+     · PixelCloud raw and full-bleed, at its own default sky and
+       cloud colours, with no card around it
+     · the tab bar and the button through their showcases, which are
+       already just a centred component
+     · CatBadge directly, four states rather than nineteen
+
+   galleryData still resolves the slug, so the name plate's title and
+   link cannot drift from the registry. */
+const PixelCloud = lazy(() => import('../../ui/backgrounds/PixelCloud'));
+const FrostedGlassTabBar = lazy(() => import('../../ui/FrostedGlassTabBarShowcase'));
+const CatBadge = lazy(() => import('../../ui/CatBadge'));
+const PillHover = lazy(() => import('../../ui/PillHoverShowcase'));
+
+/* Four of the nineteen presets: enough to read as a set of states,
+   few enough to fit the tile without being cropped. */
+const CAT_STATES = ['live', 'loading', 'success', 'inReview'];
+
+function Demo({ index }) {
+  if (index === 0) {
+    return (
+      <div className="g-bn-bleed">
+        <PixelCloud />
+      </div>
+    );
+  }
+
+  if (index === 1) return <FrostedGlassTabBar />;
+
+  if (index === 2) {
+    return (
+      <div className="g-bn-cats">
+        {CAT_STATES.map((status) => (
+          <CatBadge key={status} status={status} theme="light" />
+        ))}
+      </div>
+    );
+  }
+
+  return <PillHover />;
+}
 
 /* Which cell of the bento each use case takes. */
 const CELLS = ['tall', 'small', 'small', 'wide'];
 
-function Tile({ item, cell }) {
+function Tile({ item, cell, index }) {
   const ref = useRef(null);
   /* Mount a little before the tile arrives, so the first frame of the
      component's animation is not the thing that slides into view. */
   const inView = useInView(ref, { once: true, margin: '400px 0px' });
-  const Demo = LAZY[item.demo];
-
   return (
     <article ref={ref} className={`g-bn-tile g-bn-tile--${cell}`}>
       <div className="g-bn-art">
@@ -60,7 +103,7 @@ function Tile({ item, cell }) {
             prompt-embed hides the showcase's own copy-the-prompt
             footer, which belongs on the docs page, not here. */}
         <div className="g-bn-stage prompt-embed preserve-bg">
-          <Suspense fallback={null}>{inView ? <Demo /> : null}</Suspense>
+          <Suspense fallback={null}>{inView ? <Demo index={index} /> : null}</Suspense>
         </div>
 
         {/* The name of the thing actually running, as a link to it.
@@ -102,7 +145,7 @@ export function UseCaseBento() {
       <Reveal delay={80}>
         <div className="g-bn-grid">
           {USE_CASES.map((item, i) => (
-            <Tile key={item.n} item={item} cell={CELLS[i]} />
+            <Tile key={item.n} item={item} cell={CELLS[i]} index={i} />
           ))}
         </div>
       </Reveal>

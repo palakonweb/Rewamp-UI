@@ -712,16 +712,46 @@
 .g-bn-stage {
   position: absolute;
   inset: 0;
+  /* Stretch, not centre. place-items:center leaves the child at its
+     content height, and a showcase built as `h-full` with a `flex-1`
+     preview inside then collapses to nothing - which is what made the
+     Pixel Cloud tile render as a sliver of sky instead of the sky. */
   display: grid;
-  place-items: center;
+  place-items: stretch;
   overflow: hidden;
 }
 
-/* The showcases set their own width and centring; inside a bento tile
-   they should simply fill it. */
+/* The showcases carry a documentation max-width; in a bento tile they
+   should simply fill it. */
 .g-bn-stage > * {
   width: 100%;
+  height: 100%;
   max-width: none;
+}
+
+/* The tall tile's backdrop: edge to edge, no card, no padding - what
+   a background component is for. */
+.g-bn-bleed {
+  position: absolute;
+  inset: 0;
+}
+
+.g-bn-bleed > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* The cat states: four badges on a two-up grid, centred with room to
+   breathe, so none of them is clipped by the tile. */
+.g-bn-cats {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  align-content: center;
+  justify-content: center;
+  gap: 12px 14px;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
 }
 
 /* The name plate, as on the wall: the tile is not a link, so drags
@@ -858,3 +888,164 @@
   white-space: normal;
 }
 
+
+/* ═══════════════════════════════════════════════════════════════════
+   Sponsors - the centred band.
+
+   Measured off the supplied reference (1716px wide, 1x):
+
+     graph paper   ~400px squares, hairline, running edge to edge
+     statement     ~72px, bold, tight, centred
+     paragraph     ~21px over three lines, about 50ch
+     terms         ~16px, one line, lighter
+     slots         145px squares · 30px radius · dashed · 45px gutter
+     button        90px tall, fully round, visibly extruded
+
+   Scaled to this page's 1240px measure. The band opens straight on
+   the statement: the reference carries no eyebrow above it.
+
+   (This block was lost once already - a trim that cut everything from
+   one section marker to the end of the file took it with it. If you
+   are deleting a run of rules here, check what is below them.)
+   ═══════════════════════════════════════════════════════════════════ */
+.g-sp {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(52px, 6vw, 88px) 0 clamp(80px, 9vw, 128px);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Graph paper: two hairline gradients on a large square, running the
+   full width of the band as they do in the reference. Only the top
+   and bottom edges fade, so the rules do not butt against the bands
+   either side of this one. */
+.g-sp-paper {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, var(--g-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--g-line) 1px, transparent 1px);
+  background-size: clamp(190px, 21vw, 300px) clamp(190px, 21vw, 300px);
+  background-position: center;
+  mask-image: linear-gradient(to bottom, transparent, #000 13%, #000 87%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 13%, #000 87%, transparent);
+}
+
+.g-sp-title {
+  margin: 0 auto;
+  max-width: 20ch;
+  font-size: clamp(2.2rem, 4.9vw, 4.1rem);
+  line-height: 1.04;
+  color: var(--g-ink);
+}
+
+.g-sp-lede {
+  margin: clamp(22px, 2.4vw, 32px) auto 0;
+  max-width: 50ch;
+  font-size: clamp(15.5px, 1.4vw, 19px);
+  line-height: 1.5;
+  color: var(--g-ink-2);
+}
+
+.g-sp-terms {
+  margin: clamp(26px, 2.8vw, 38px) auto 0;
+  font-size: clamp(13.5px, 1.1vw, 15.5px);
+  font-weight: 600;
+  color: var(--g-ink-4);
+}
+
+/* ── The slots ────────────────────────────────────────────────────
+   The dash is an SVG stroke rather than `border-style: dashed`: at a
+   30px radius a dashed border renders its corner dashes unevenly,
+   while a stroked rect keeps dash and gap the same the whole way
+   round, as the reference's do. */
+.g-sp-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(16px, 3.1vw, 42px);
+  margin-top: clamp(50px, 6.2vw, 90px);
+}
+
+.g-sp-slot {
+  display: grid;
+  place-items: center;
+  width: clamp(88px, 10.2vw, 132px);
+  aspect-ratio: 1;
+  border-radius: 30px;
+  color: var(--g-ink-4);
+  /* stroke-width 4 on a rect flush with the viewBox: the outer half
+     is clipped by the painting area, leaving a clean 2px dash with no
+     inset arithmetic - SVG attributes do not take calc(). */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' fill='none'%3E%3Crect width='100%25' height='100%25' rx='30' ry='30' stroke='%23d6d6d6' stroke-width='4' stroke-dasharray='9 7'/%3E%3C/svg%3E");
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.g-sp-slot:hover {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' fill='none'%3E%3Crect width='100%25' height='100%25' rx='30' ry='30' stroke='%236fbcf7' stroke-width='4' stroke-dasharray='9 7'/%3E%3C/svg%3E");
+  background-color: var(--g-ac-50);
+  color: var(--g-ac-700);
+  transform: translateY(-3px);
+}
+
+.g-sp-slot--filled {
+  background-image: none;
+  background-color: var(--g-bg-2);
+}
+
+/* ── The button ───────────────────────────────────────────────────
+   The reference's pill is physically raised: a lit top edge, a solid
+   dark lip under it carrying the thickness, and a soft shadow below
+   that. Pressing it takes the lip away rather than dimming the fill,
+   so the button travels exactly the height of its own edge. */
+.g-sp-act {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(48px, 6vw, 84px);
+}
+
+.g-sp-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(54px, 4.6vw, 64px);
+  padding: 0 clamp(30px, 3vw, 40px);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #3b3b3e 0%, #1a1a1c 52%, #0f0f11 100%);
+  color: #fff;
+  font-size: clamp(15px, 1.35vw, 17.5px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 5px 0 0 #0b0b0c,
+    0 6px 0 1px rgba(10, 10, 10, 0.92),
+    0 18px 30px -12px rgba(10, 10, 10, 0.55);
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms ease;
+}
+
+.g-sp-cta:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 0 0 #0b0b0c,
+    0 7px 0 1px rgba(10, 10, 10, 0.92),
+    0 22px 34px -12px rgba(10, 10, 10, 0.6);
+}
+
+.g-sp-cta:active {
+  transform: translateY(5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 0 #0b0b0c,
+    0 1px 0 1px rgba(10, 10, 10, 0.92),
+    0 6px 14px -8px rgba(10, 10, 10, 0.5);
+}

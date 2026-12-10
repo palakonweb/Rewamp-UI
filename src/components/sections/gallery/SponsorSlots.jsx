@@ -53,21 +53,22 @@ export function SponsorSlots() {
       <span className="g-sp-paper" aria-hidden="true" />
 
       <div className="relative mx-auto w-full max-w-[1240px] px-4 sm:px-8">
+        {/* No eyebrow: the reference opens straight on the statement,
+            and a kicker above it would push the whole band down. */}
         <Reveal>
-          <p className="g-eyebrow justify-center">Support independent open source</p>
           <h2 className="g-sp-title">Help us build more beautiful things.</h2>
         </Reveal>
 
         <Reveal delay={60}>
           <p className="g-sp-lede">
-            RewampUI is free and independently maintained. Sponsorship funds the next
-            components.
+            Partner with RewampUI and put your brand in front of a community of designers,
+            front-end developers and creative builders. Help keep the library free.
           </p>
         </Reveal>
 
         <Reveal delay={100}>
           <p className="g-sp-terms">
-            {OPEN_COUNT} of {SLOTS.length} spots available.
+            {OPEN_COUNT} of {SLOTS.length} slots open, every placement on the site.
           </p>
         </Reveal>
 
@@ -80,7 +81,7 @@ export function SponsorSlots() {
         </Reveal>
 
         <Reveal delay={180}>
-          <div className="mt-12 flex justify-center">
+          <div className="g-sp-act">
             <a
               href={SPONSOR_URL}
               target="_blank"
