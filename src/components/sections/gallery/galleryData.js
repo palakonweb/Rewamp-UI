@@ -148,7 +148,13 @@ export const WALL_FILTERS = [
 
    `demo` is the component the bento tile mounts live - the tile shows
    the real thing running, not a drawing of it. `picks` are the three
-   links underneath. Copy follows the site's positioning: say what you
+   components the tile stands for; they are no longer rendered as
+   links, but the first three still name the tile's own demo set.
+
+   Three, not four. The micro-interactions case was the bento's wide
+   bottom tile and its demo was Pill Hover - which is now the hero's
+   button, a screen above. A fourth row that repeated the fold's one
+   action was the weakest thing on the page. Copy follows the site's positioning: say what you
    build with it, in the words someone searching for it would use. */
 export const USE_CASES = [
   {
@@ -185,18 +191,6 @@ export const USE_CASES = [
       { slug: 'fluid-morph-orb', title: 'Fluid Morph Orb' },
       { slug: 'ai-prompt-status-input', title: 'Prompt Status Input' },
       { slug: 'dither-status', title: 'Dither Status' },
-    ],
-  },
-  {
-    n: '04',
-    kicker: 'Micro-interactions',
-    title: "It's all in the little details.",
-    copy: 'Buttons, sliders and cursors with real press physics.',
-    demo: 'pill-hover',
-    picks: [
-      { slug: 'googly-eyes-button', title: 'Googly Eyes Button' },
-      { slug: 'day-stretch-slider', title: 'Day Stretch Slider' },
-      { slug: 'halftone-dot-cursor', title: 'Halftone Dot Cursor' },
     ],
   },
 ].map((item) => {

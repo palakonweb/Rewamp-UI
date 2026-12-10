@@ -25,7 +25,6 @@ import { Reveal } from './galleryBits';
                            tile, which is what a backdrop wants
      02 product interfaces Todo List
      03 AI interfaces      Cat Badge
-     04 micro-interactions Pill Hover, in the wide tile
 
    Each is lazily imported and only mounted as it nears the viewport,
    the same way the wall above does it, so this band costs nothing
@@ -48,8 +47,8 @@ import { Reveal } from './galleryBits';
 
      · PixelCloud raw and full-bleed, at its own default sky and
        cloud colours, with no card around it
-     · the todo list and the button through their showcases, which
-       are already just a centred component
+     · the todo list through its showcase, which is already just a
+       centred component
      · CatBadge directly, four states rather than nineteen
 
    galleryData still resolves the slug, so the name plate's title and
@@ -57,7 +56,6 @@ import { Reveal } from './galleryBits';
 const PixelCloud = lazy(() => import('../../ui/backgrounds/PixelCloud'));
 const TodoList = lazy(() => import('../../ui/TodoListShowcase'));
 const CatBadge = lazy(() => import('../../ui/CatBadge'));
-const PillHover = lazy(() => import('../../ui/PillHoverShowcase'));
 
 /* PixelCloud's own defaults are greyscale (#6E6E6E to #B7B7B7 sky,
    #F8F8F8 clouds) - the whole component library went monochrome on
@@ -95,21 +93,20 @@ function Demo({ index }) {
 
   if (index === 1) return <TodoList />;
 
-  if (index === 2) {
-    return (
-      <div className="g-bn-cats">
-        {CAT_STATES.map((status) => (
-          <CatBadge key={status} status={status} theme="light" />
-        ))}
-      </div>
-    );
-  }
-
-  return <PillHover />;
+  return (
+    <div className="g-bn-cats">
+      {CAT_STATES.map((status) => (
+        <CatBadge key={status} status={status} theme="light" />
+      ))}
+    </div>
+  );
 }
 
-/* Which cell of the bento each use case takes. */
-const CELLS = ['tall', 'small', 'small', 'wide'];
+/* Which cell of the bento each use case takes: one tall tile down
+   the left, two wide ones stacked beside it. Three tiles cannot hold
+   the reference's 1 + 2 + 1 shape without leaving a hole in the
+   second row. */
+const CELLS = ['tall', 'wide', 'wide'];
 
 function Tile({ item, cell, index }) {
   const ref = useRef(null);
@@ -158,7 +155,7 @@ export function UseCaseBento() {
             <h2 className="g-bn-title">From landing pages to complex interfaces.</h2>
           </div>
           <p className="g-bn-lede">
-            Four jobs, and the components that do them.
+            Three jobs, and the components that do them.
           </p>
         </div>
       </Reveal>
