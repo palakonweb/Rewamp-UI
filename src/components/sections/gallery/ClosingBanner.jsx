@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
 import { COMPONENT_COUNT, REPO_URL } from './galleryData';
-import { CopyLine, Reveal } from './galleryBits';
+import { Reveal } from './galleryBits';
 
 /* ═══════════════════════════════════════════════════════════════════
    Closing - the page's one dark block, and the only place that asks
@@ -29,17 +29,16 @@ export function ClosingBanner() {
         />
 
         <h2 className="relative mx-auto max-w-[18ch] text-[clamp(1.9rem,3.8vw,3rem)] text-white">
-          Find what works. Ship what&apos;s next.
+          Your next project deserves better interactions.
         </h2>
 
-        <p className="relative mx-auto mt-5 max-w-[46ch] text-[15px] text-white/55">
-          {COMPONENT_COUNT} components, one file each. Nothing to install, nothing to upgrade
-          later.
+        <p className="relative mx-auto mt-5 text-[15px] text-white/55">
+          {COMPONENT_COUNT} components. Free, open source, yours to own.
         </p>
 
         <div className="relative mt-10 flex flex-wrap items-center justify-center gap-2.5">
           <Link to="/components" className="g-btn">
-            Browse the archive
+            Explore components
             <ArrowRight size={16} strokeWidth={2.5} />
           </Link>
           <a
@@ -50,7 +49,6 @@ export function ClosingBanner() {
           >
             Star on GitHub
           </a>
-          <CopyLine command="npx rewampui add --all" dark />
         </div>
       </Reveal>
     </section>

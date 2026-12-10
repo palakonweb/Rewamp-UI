@@ -15,8 +15,9 @@ function Sparkle({ size = 26 }) {
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   Hero - badge, two-line statement with one word drawn as a text
-   selection, sub-copy, one dark action. Nothing else: the gallery
+   Hero - badge, keyword chip, two-line statement with one word drawn
+   as a text selection, one line of sub-copy, one dark action.
+   Nothing else: the gallery
    itself (GalleryWall) is what rises out of the fold underneath, so
    the hero hands the page straight to the work.
 
@@ -47,32 +48,38 @@ export function GalleryHero() {
           <Sparkle />
         </div>
 
-        {/* Statement */}
-        <h1 className="mx-auto mt-9 max-w-[16ch] text-[clamp(2.3rem,5.6vw,4.4rem)] leading-[1.08] text-[var(--g-ink)]">
-          The complete React
-          <br className="hidden sm:block" />{' '}
+        {/* The keyword line, above the statement: it is what the page
+            is, in the words someone would search for. */}
+        <p className="g-hero-kicker">Free &amp; open-source React component library</p>
+
+        {/* Statement. "Interactions" carries the selection draw, since
+            it is the word the whole library is about. */}
+        <h1 className="mx-auto mt-5 max-w-[17ch] text-[clamp(2.3rem,5.6vw,4.4rem)] leading-[1.08] text-[var(--g-ink)]">
+          Beautiful{' '}
           <span className="g-select">
             <span aria-hidden className="g-select-band" />
-            <span className="g-select-word">interaction</span>
-          </span>{' '}
-          library
+            <span className="g-select-word">interactions</span>
+          </span>
+          .
+          <br className="hidden sm:block" /> Built for React.
         </h1>
 
-        <p className="mx-auto mt-7 max-w-[54ch] text-[15.5px] leading-relaxed text-[var(--g-ink-2)]">
-          Complexity doesn&apos;t ship products - <strong className="font-bold text-[var(--g-ink)]">motion that works does</strong>.{' '}
-          {COMPONENT_COUNT} physics-accurate components you{' '}
-          <strong className="font-bold text-[var(--g-ink)]">copy into your codebase</strong> and{' '}
-          <strong className="font-bold text-[var(--g-ink)]">own outright</strong>.
+        <p className="mx-auto mt-6 max-w-[42ch] text-[16px] leading-relaxed text-[var(--g-ink-2)]">
+          {COMPONENT_COUNT} animated React components. Copy the code, make it yours.
         </p>
 
+        {/* One action. GitHub is already in the nav, the footer and
+            the closing block; a second button here only splits the
+            one decision the hero is asking for. */}
         <div className="mt-9 flex justify-center">
           <Link
             to="/components"
             className="inline-flex h-[58px] items-center rounded-[16px] bg-[#0b0b0b] px-8 text-[17px] font-medium text-white shadow-[0_18px_40px_-14px_rgba(0,0,0,0.6)] transition-transform duration-200 hover:-translate-y-0.5"
           >
-            Browse the library
+            Explore components
           </Link>
         </div>
+
       </div>
 
     </header>

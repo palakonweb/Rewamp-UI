@@ -552,3 +552,309 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   Use cases - the bento grid.
+
+   Built to the family.co reference. Its measurements, read off the
+   capture: tiles on a warm off-white at a 26px radius with no border
+   and no shadow, ~28px padding, the illustration filling the upper
+   two thirds and running off the tile's edges, then a bold title and
+   two lines of grey prose at the foot.
+
+   The grid is the reference's: one tall tile on the left spanning
+   both rows, two small ones top-right, one wide one beneath them.
+
+   Every loop here obeys two rules. Transform and opacity only, so a
+   tile composites instead of repainting; and roughly four parts rest
+   to one part motion, which is what keeps four self-playing tiles
+   from reading as a screensaver. All of them pause when the grid
+   leaves the viewport.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Header ───────────────────────────────────────────────────────
+   The statement on the left, the supporting line set apart on the
+   right rather than stacked under it. */
+.g-bn-head {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (min-width: 900px) {
+  .g-bn-head {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 48px;
+  }
+
+  .g-bn-head > div {
+    flex: 1 1 auto;
+  }
+
+  .g-bn-lede {
+    flex: 0 0 auto;
+    width: min(36ch, 34%);
+    /* Sits on the statement's first line, not on its cap. */
+    margin-top: 42px;
+  }
+}
+
+.g-bn-title {
+  margin-top: 14px;
+  max-width: 17ch;
+  font-size: clamp(1.9rem, 3.1vw, 2.85rem);
+  color: var(--g-ink);
+}
+
+.g-bn-lede {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--g-ink-2);
+}
+
+/* ── The grid ─────────────────────────────────────────────────────
+   Explicit rows rather than auto, so the tall tile is exactly two
+   rows plus the gutter and the wide tile lines up with the small
+   ones above it. */
+.g-bn-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, clamp(286px, 23vw, 330px));
+  gap: 18px;
+  margin-top: clamp(38px, 4.4vw, 58px);
+}
+
+.g-bn-tile--tall {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.g-bn-tile--small:nth-of-type(2) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.g-bn-tile--small:nth-of-type(3) {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.g-bn-tile--wide {
+  grid-column: 2 / 4;
+  grid-row: 2;
+}
+
+/* ── A tile ───────────────────────────────────────────────────────
+   Warm off-white, no border, no shadow - the reference's tiles are
+   flat, and the only thing lifted off them is the artwork inside. */
+.g-bn-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 26px;
+  border-radius: 26px;
+  background: #f6f6f4;
+  overflow: hidden;
+  /* The artwork is the only thing animating; containment keeps a
+     tile's repaints out of its neighbours. */
+  contain: layout paint;
+}
+
+/* The artwork fills everything above the text and bleeds to the
+   tile's edges, where the tile's own radius clips it. */
+.g-bn-art {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: -26px -26px 20px;
+  /* The tile clips the artwork, but the stage has its own corners to
+     round at the top where it meets the tile's. */
+  border-radius: 26px 26px 0 0;
+  overflow: hidden;
+}
+
+.g-bn-text {
+  flex: 0 0 auto;
+}
+
+.g-bn-kicker {
+  margin-bottom: 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--g-ink-4);
+}
+
+.g-bn-name {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--g-ink);
+}
+
+.g-bn-copy {
+  max-width: 44ch;
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--g-ink-3);
+}
+
+/* ── The live demo ────────────────────────────────────────────────
+   The component itself, bleeding to the tile's edges. It is centred
+   and clipped rather than scaled: a showcase built for a 400px tile
+   stays at its intended size and loses its margins, which is how the
+   reference's artwork sits too - cropped by the tile, not shrunk to
+   fit it. */
+.g-bn-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* The showcases set their own width and centring; inside a bento tile
+   they should simply fill it. */
+.g-bn-stage > * {
+  width: 100%;
+  max-width: none;
+}
+
+/* The name plate, as on the wall: the tile is not a link, so drags
+   and clicks reach the live component inside it. */
+.g-bn-plate {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  height: 29px;
+  padding: 0 12px;
+  border-radius: var(--g-pill);
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.06);
+  color: var(--g-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .g-bn-tile:hover .g-bn-plate,
+  .g-bn-tile:focus-within .g-bn-plate {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* No hover to reveal it on touch, so the plate is simply always
+   there. */
+@media (hover: none) {
+  .g-bn-plate {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Narrow ───────────────────────────────────────────────────────
+   Below 1024px the bento gives up its shape: a tall tile beside two
+   half-height ones needs three columns to make sense. Two columns
+   first, then one. */
+@media (max-width: 1023px) {
+  .g-bn-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+  }
+
+  .g-bn-tile {
+    min-height: 420px;
+  }
+
+  .g-bn-tile--tall,
+  .g-bn-tile--small:nth-of-type(2),
+  .g-bn-tile--small:nth-of-type(3),
+  .g-bn-tile--wide {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 719px) {
+  .g-bn-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .g-bn-tile {
+    min-height: 390px;
+    padding: 22px;
+  }
+
+  .g-bn-art {
+    margin: -22px -22px 18px;
+    border-radius: 22px 22px 0 0;
+  }
+}
+
+/* The tiles mount real components, each of which answers
+   prefers-reduced-motion for itself; there is nothing of this band's
+   own left to quiet. */
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   Hero additions - the keyword line above the statement and the three
+   facts under the actions.
+   ═══════════════════════════════════════════════════════════════════ */
+.g-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  margin-top: 26px;
+  padding: 0 14px;
+  border-radius: var(--g-pill);
+  background: var(--g-bg);
+  box-shadow: inset 0 0 0 1px var(--g-line-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--g-ink-2);
+}
+
+/* The wall's name plate carries a description now, so it is two lines
+   and left-aligned rather than a single centred pill. */
+.g-wall-name {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  height: auto;
+  max-width: calc(100% - 24px);
+  padding: 8px 13px 9px;
+  border-radius: 14px;
+  line-height: 1.25;
+}
+
+.g-wall-name b {
+  font-weight: 700;
+}
+
+.g-wall-name i {
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--g-ink-2);
+  white-space: normal;
+}
+

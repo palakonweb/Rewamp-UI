@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-import { CATEGORY_INDEX, GITHUB_USER_URL, REPO_URL, X_URL } from './galleryData';
+import { CATEGORY_INDEX, GITHUB_USER_URL, REPO_URL, STACK, X_URL } from './galleryData';
 
 const SOCIALS = [
   { label: 'GitHub', href: REPO_URL },
@@ -15,7 +15,7 @@ const SOCIALS = [
 
 const COLUMNS = [
   {
-    title: 'Archive',
+    title: 'Docs',
     links: [
       { label: 'All components', to: '/components' },
       { label: 'Documentation', to: '/components/documentation' },
@@ -24,19 +24,18 @@ const COLUMNS = [
     ],
   },
   {
-    title: 'Categories',
-    /* First six categories, so the column stays a column. Each one
-       opens the catalogue rather than an on-page anchor - the landing
-       page no longer carries a category index. */
-    links: CATEGORY_INDEX.slice(0, 6).map((c) => ({ label: c.label, to: '/components' })),
+    /* Six of the ten categories, each opening the catalogue: the
+       landing page carries no category index of its own. */
+    title: 'Components',
+    links: CATEGORY_INDEX.slice(0, 6).map((c) => ({ label: c.name, to: '/components' })),
   },
   {
     title: 'Project',
     links: [
-      { label: 'GitHub repo', href: REPO_URL },
-      { label: 'Sponsor', href: REPO_URL },
+      { label: 'GitHub repository', href: REPO_URL },
+      { label: 'Sponsor', href: '#sponsors' },
+      { label: 'Request a component', href: `${REPO_URL}/issues/new` },
       { label: 'X / Twitter', href: X_URL },
-      { label: 'palakonweb', href: GITHUB_USER_URL },
     ],
   },
 ];
@@ -74,11 +73,10 @@ export function GalleryFooter() {
               rewampui<sup>©</sup>
             </span>
             <p className="mt-4 max-w-[34ch] text-[14px] text-[var(--g-ink-2)]">
-              A copy-paste archive of interaction-grade React components. Highly interactive,
-              physically accurate, yours to own.
+              A free, open-source library of animated React components.
             </p>
             <Link to="/components" className="g-btn g-btn-sm mt-6">
-              Browse the archive
+              Explore components
             </Link>
           </div>
 
@@ -113,11 +111,17 @@ export function GalleryFooter() {
 
         {/* Legal row */}
         <div className="mt-14 flex flex-col gap-3 border-t border-[var(--g-line)] pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="g-meta">
-            © {new Date().getFullYear()} RewampUI · MIT licensed · Made by Palak
-          </p>
-          <p className="g-meta text-[var(--g-ink-4)]">
-            Designs are not claimed as original work - inspired by the goats of the internet.
+          <div>
+            <p className="g-meta">
+              © {new Date().getFullYear()} RewampUI · MIT licensed · Built by Palak
+            </p>
+            {/* The stack as one line, where the reference puts it -
+                a whole band for six dependency names was too much
+                page for too little information. */}
+            <p className="g-meta mt-1 text-[var(--g-ink-4)]">{STACK.join(' · ')}</p>
+          </div>
+          <p className="g-meta max-w-[46ch] text-[var(--g-ink-4)]">
+            Inspired by the creative work of the front-end community.
           </p>
         </div>
       </div>

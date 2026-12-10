@@ -43,9 +43,12 @@ function WallTile({ work }) {
       </div>
 
       {/* Name plate: the tile itself is not a link, so drags and
-          clicks reach the live component inside it. */}
+          clicks reach the live component inside it. The description
+          rides with the name - it is the only prose about an
+          individual component anywhere on this page. */}
       <Link to={`/components/${work.slug}`} className="g-wall-name">
-        {work.title}
+        <b>{work.title}</b>
+        <i>{work.blurb}</i>
       </Link>
     </article>
   );
@@ -66,6 +69,18 @@ export function GalleryWall() {
     >
       <div className="g-wall-fade">
         <div className="mx-auto w-full max-w-[1240px] px-4 pt-16 sm:px-8 md:pt-24">
+          {/* The band's one heading. The wall is the page's proof, and
+              until now it arrived without a word of explanation. */}
+          <div className="g-bn-head mb-12 md:mb-16">
+            <div>
+              <p className="g-eyebrow">The component library</p>
+              <h2 className="g-bn-title">Built to be explored.</h2>
+            </div>
+            <p className="g-bn-lede">
+              Every one is running live, not a screenshot. Try it, then copy it.
+            </p>
+          </div>
+
           <div className="g-wall columns-1 sm:columns-2 lg:columns-3">
             {WALL.map((work) => (
               <WallTile key={work.slug} work={work} />
@@ -80,9 +95,9 @@ export function GalleryWall() {
           to="/components"
           className="inline-flex h-12 items-center rounded-full border border-[var(--g-line-2)] bg-white px-6 text-[14.5px] font-bold text-[var(--g-ink)] shadow-[0_10px_30px_-14px_rgba(0,0,0,0.35)] transition-colors hover:border-[var(--g-ink)]"
         >
-          All {COMPONENT_COUNT} components
+          Browse all {COMPONENT_COUNT} components
         </Link>
-        <p className="g-meta">Every one runs here, live, before you copy it.</p>
+        <p className="g-meta">Backgrounds, buttons, navigation, text and AI interfaces.</p>
       </div>
     </section>
   );
