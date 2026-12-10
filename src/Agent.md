@@ -60,6 +60,24 @@ Rules:
 - Status (success/warning/error) is communicated with icon, label and weight - not with green/amber/red.
 - Shadows and glows are black (or white on dark) at low alpha only - never a tinted halo.
 
+### Documented exception: the landing page (added 2026-12-10, owner's instruction)
+
+The marketing landing page (`src/pages/LandingPage.jsx` and
+`src/components/sections/gallery/*`) is modelled on memorabl.es and carries a
+**baby-blue accent** plus a **system-font / `SF Mono`** type stack. It is also
+locked to light mode, including when the site theme is dark.
+
+Scope and rules for it:
+- Every one of those tokens lives in `src/styles/gallery.css`, namespaced
+  `--g-*` and scoped to the `.rw-gallery` wrapper class. Nothing leaks: the
+  component library, the docs shell and `/components` keep the monochrome
+  tokens in `src/index.css`.
+- `src/styles/gallery.css` is the only allowlisted hued file outside
+  `CatBadge.tsx` (see `scripts/check-monochrome.mjs`). Do not add hue anywhere
+  else, and do not "fix" this file back to grey.
+- The greys inside that scope are still pure neutrals, and the accent is used
+  for one thing at a time: active state, focus ring, hover rule, one banner.
+
 ---
 
 ## Logo / Wordmark

@@ -1,0 +1,621 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Gallery landing - scoped design tokens.
+
+   Reconstructed from memorabl.es (captured 2026-12-10, 1512px): a
+   centred wordmark bar, one giant centred statement, two pill actions,
+   a pill filter rail, and a borderless masonry of media tiles. Their
+   measurements, read off the capture:
+
+     page gutter 64px · nav 104px · headline 58px/1.06, weight 700
+     buttons 48px tall, fully round · filter pills 36px
+     masonry 4 columns, 24px gutters, 16px tile radius, no borders
+
+   Two deliberate departures from the reference and from src/Agent.md,
+   both at the owner's explicit instruction (2026-12-10):
+
+     1. Light mode. The reference is pure black; this is its inverse,
+        and it stays light even when the site theme is dark.
+     2. A baby-blue accent carries what the reference gives to white.
+
+   Type is the reference's own face, Satoshi, loaded from Fontshare
+   (free) in index.html. Everything is namespaced --g-* and scoped to
+   .rw-gallery, so the component library and docs shell keep the
+   monochrome tokens in src/index.css.
+   ═══════════════════════════════════════════════════════════════════ */
+
+.rw-gallery,
+.rw-gallery[data-theme='dark'],
+[data-theme='dark'] .rw-gallery {
+  color-scheme: light;
+
+  /* ── Surfaces: the reference's black page, inverted ── */
+  --g-bg: #ffffff;
+  --g-bg-2: #f5f5f5;
+  --g-bg-3: #ebebeb;
+
+  /* ── Ink ── */
+  --g-ink: #0a0a0a;
+  --g-ink-2: #5c5c5c;
+  --g-ink-3: #8a8a8a;
+  --g-ink-4: #b5b5b5;
+  --g-ink-inverse: #ffffff;
+
+  --g-line: #e8e8e8;
+  --g-line-2: #d6d6d6;
+
+  /* ── Baby blue ─────────────────────────────────────────────────
+     -200 is the accent proper: light enough that near-black ink sits
+     on it at ~12:1, so the primary button needs no white type.
+     -500 is for focus rings, -700 for accent text on white (4.9:1). */
+  --g-ac-50: #f2f9ff;
+  --g-ac-100: #dceeff;
+  --g-ac-200: #bfe2ff;
+  --g-ac-300: #9ad2ff;
+  --g-ac-400: #6fbcf7;
+  --g-ac-500: #3d9fe8;
+  --g-ac-700: #1c6da8;
+  --g-ac-900: #0b3a5c;
+
+  /* ── Geometry, measured off the reference ── */
+  --g-tile-radius: 16px;
+  --g-gutter: 24px;
+  --g-pill: 999px;
+
+  /* ── Type: the reference's face, with a metric-ish fallback ── */
+  --g-sans: 'Satoshi', system-ui, -apple-system, 'SF Pro', 'Segoe UI', Roboto, sans-serif;
+
+  background: var(--g-bg);
+  color: var(--g-ink);
+  font-family: var(--g-sans);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Satoshi is geometric and sets tight; headings take the bold weight
+   and negative tracking the reference uses, and drop the global
+   display-font override and 1.7 body leading. */
+.rw-gallery h1,
+.rw-gallery h2,
+.rw-gallery h3,
+.rw-gallery h4 {
+  font-family: var(--g-sans);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.06;
+  /* index.css sets every heading uppercase with +0.06em tracking for
+     the monochrome docs shell; the reference is sentence case, so this
+     scope opts out. */
+  text-transform: none;
+}
+
+.rw-gallery p {
+  line-height: 1.5;
+}
+
+/* ── Wordmark ──────────────────────────────────────────────────────
+   Set lowercase and heavy, like the reference's centred mark, with the
+   © lifted as a superscript. */
+.g-wordmark {
+  font-weight: 900;
+  font-size: clamp(26px, 2.6vw, 38px);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-transform: lowercase;
+  color: var(--g-ink);
+}
+
+.g-wordmark sup {
+  font-size: 0.34em;
+  font-weight: 700;
+  top: -0.85em;
+  margin-left: 0.1em;
+}
+
+/* ── Nav links ── */
+.g-navlink {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--g-ink);
+  letter-spacing: -0.01em;
+  transition: color 140ms ease;
+}
+
+.g-navlink:hover {
+  color: var(--g-ac-700);
+}
+
+/* ── Buttons: 48px, fully round ────────────────────────────────────
+   The reference pairs a filled white pill with a dark outlined one.
+   Inverted here: accent fill, then ink fill. */
+.g-btn,
+.g-btn-dark,
+.g-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 26px;
+  border-radius: var(--g-pill);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.g-btn {
+  background: var(--g-ac-200);
+  color: var(--g-ac-900);
+  border: 1px solid transparent;
+}
+
+.g-btn:hover {
+  background: var(--g-ac-300);
+}
+
+.g-btn-dark {
+  background: var(--g-ink);
+  color: var(--g-ink-inverse);
+  border: 1px solid var(--g-ink);
+}
+
+.g-btn-dark:hover {
+  background: #262626;
+}
+
+.g-btn-ghost {
+  background: transparent;
+  color: var(--g-ink);
+  border: 1px solid var(--g-line-2);
+}
+
+.g-btn-ghost:hover {
+  border-color: var(--g-ink);
+}
+
+/* The small variant the top bar uses. */
+.g-btn-sm {
+  height: 38px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+/* ── Filter rail ───────────────────────────────────────────────────
+   Inactive filters are plain text; only the active one gets a pill. */
+.g-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: var(--g-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--g-ink-3);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.g-filter:hover {
+  color: var(--g-ink);
+}
+
+.g-filter[aria-pressed='true'],
+.g-filter[data-active='true'] {
+  background: var(--g-ac-200);
+  color: var(--g-ac-900);
+  font-weight: 700;
+}
+
+.g-filter-count {
+  font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.55;
+}
+
+/* ── Icon button (search, social) ── */
+.g-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--g-pill);
+  color: var(--g-ink);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.g-icon-btn:hover {
+  background: var(--g-bg-2);
+  color: var(--g-ac-700);
+}
+
+/* ── Tile ──────────────────────────────────────────────────────────
+   Borderless, 16px radius, the demo bleeding to all four edges. The
+   caption is an overlay that only appears on hover, as in the
+   reference, and never on touch (where there is no hover). */
+.g-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: var(--g-tile-radius);
+  /* A light fill so every tile reads as a block even when the demo
+     inside it is transparent - the reference's tiles are always a
+     solid field of colour edge to edge. */
+  background: var(--g-bg-2);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.g-tile-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.g-tile-cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  color: #ffffff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0));
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 180ms ease, transform 180ms ease;
+  pointer-events: none;
+}
+
+.g-tile-cap > * {
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .g-tile:hover .g-tile-cap,
+  .g-tile:focus-within .g-tile-cap {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Touch devices have no hover, so the caption is simply always shown. */
+@media (hover: none) {
+  .g-tile-cap {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.g-tile-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: var(--g-pill);
+  background: #ffffff;
+  color: var(--g-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: background-color 140ms ease;
+}
+
+.g-tile-open:hover {
+  background: var(--g-ac-200);
+}
+
+/* ── Masonry ───────────────────────────────────────────────────────
+   CSS columns, the way a gallery wall of varying heights wants to be
+   laid out: items keep their natural aspect ratio and flow down. */
+.g-masonry {
+  column-gap: var(--g-gutter);
+}
+
+.g-masonry > * {
+  break-inside: avoid;
+  margin-bottom: var(--g-gutter);
+}
+
+/* ── Focus ── */
+.rw-gallery :focus-visible {
+  outline: 2px solid var(--g-ac-500);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+
+/* ── Selection box ─────────────────────────────────────────────────
+   The highlighted word in the headline is treated as a drag selection,
+   per the supplied reference: a pale fill, a heavy rule down each
+   side, and two round handles at opposite corners (top-left and
+   bottom-right). No top or bottom rule - the sides and handles carry
+   it, the way a text selection does.
+
+   It animates once on load: the start handle lands, then the band is
+   dragged across the word with the far rule and its handle riding the
+   leading edge. Width is the only thing that moves, so the whole
+   gesture is one cheap layout-free paint on a two-element band.
+
+   Both colour tokens are measured from the reference. The fill stays
+   light enough that the word keeps near-black ink on top of it (about
+   13:1), so the type needs no second colour. Everything is sized in em
+   so it scales with the clamped headline. */
+.rw-gallery {
+  --g-sel-fill: #c7dcf2;
+  --g-sel-line: #2563eb;
+}
+
+.g-select {
+  position: relative;
+  /* Own stacking context, so the two handles can be ordered against
+     the band without reaching outside the headline. */
+  z-index: 0;
+  display: inline-block;
+  padding: 0.04em 0.16em 0.06em;
+  color: var(--g-ink);
+}
+
+/* The band: fill plus the rule down each side. Grows from the left. */
+.g-select-band {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: var(--g-sel-fill);
+  border-left: 0.045em solid var(--g-sel-line);
+  border-right: 0.045em solid var(--g-sel-line);
+  animation: g-select-draw 760ms cubic-bezier(0.22, 1, 0.36, 1) 420ms forwards;
+}
+
+/* Handles. The start one is pinned to the word's top-left corner; the
+   end one hangs off the band's bottom-right, so it travels with the
+   leading edge as the band is drawn. */
+.g-select::before,
+.g-select-band::after {
+  content: '';
+  position: absolute;
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: var(--g-sel-line);
+  pointer-events: none;
+}
+
+.g-select::before {
+  left: -0.172em;
+  top: -0.15em;
+  /* Above the band: the handle straddles the band's left edge, and
+     without this the fill paints over its inner half and the circle
+     reads as a clipped disc. */
+  z-index: 2;
+  transform: scale(0);
+  animation: g-select-handle 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 180ms forwards;
+}
+
+.g-select-band::after {
+  right: -0.172em;
+  bottom: -0.15em;
+}
+
+/* The word rides above the band, under the handles. */
+.g-select-word {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes g-select-draw {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes g-select-handle {
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Reduced motion: the selection is simply already made. */
+@media (prefers-reduced-motion: reduce) {
+  .g-select-band {
+    width: 100%;
+    animation: none;
+  }
+
+  .g-select::before {
+    transform: none;
+    animation: none;
+  }
+}
+
+
+
+/* ── Footer watermark ─────────────────────────────────────────────
+   The wordmark set at display size along the footer's bottom edge,
+   clipped by it and faded into the surface. */
+.g-watermark {
+  font-weight: 900;
+  font-size: clamp(5rem, 17vw, 15rem);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: var(--g-ink);
+  opacity: 0.045;
+}
+
+/* ── Marquee ───────────────────────────────────────────────────────
+   Two drifting rows of component names. The track holds the list
+   twice, so translating it by exactly -50% loops seamlessly. Edges
+   fade into the page with a mask rather than a gradient overlay, so
+   the fade works on any background.
+
+   Hovering pauses the row, which is the only way to click a chip that
+   is moving. */
+.g-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.g-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 12px;
+  animation: g-marquee 90s linear infinite;
+}
+
+.g-marquee-track-reverse {
+  animation-direction: reverse;
+}
+
+.g-marquee:hover .g-marquee-track,
+.g-marquee:focus-within .g-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes g-marquee {
+  to {
+    transform: translateX(calc(-50% - 6px));
+  }
+}
+
+/* Reduced motion: the rows hold still and scroll by hand instead. */
+@media (prefers-reduced-motion: reduce) {
+  .g-marquee {
+    overflow-x: auto;
+  }
+
+  .g-marquee-track {
+    animation: none;
+  }
+}
+
+/* ── App icons ─────────────────────────────────────────────────────
+   The glyph tiles floating around the hero are treated as iOS home
+   screen icons: a squircle-ish radius, a top-lit vertical gradient, a
+   hairline of white along the top edge for the glass highlight, and a
+   soft coloured drop shadow. The glyph itself is white.
+
+   These four tones are the only hues on the page besides the accent;
+   they stand for the library's four loudest categories (cursors,
+   toggles, search, UI for AI) rather than for anyone's brand. */
+.g-appicon {
+  border-radius: 23%;
+  background-image: linear-gradient(180deg, var(--ic-1), var(--ic-2));
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 0 0 0.5px rgba(0, 0, 0, 0.08),
+    0 16px 30px -12px var(--ic-shadow),
+    0 4px 10px -4px rgba(0, 0, 0, 0.18);
+}
+
+.g-appicon-pink {
+  --ic-1: #ff8a62;
+  --ic-2: #f2366b;
+  --ic-shadow: rgba(242, 54, 107, 0.55);
+}
+
+.g-appicon-green {
+  --ic-1: #5be06b;
+  --ic-2: #17a33c;
+  --ic-shadow: rgba(23, 163, 60, 0.5);
+}
+
+.g-appicon-blue {
+  --ic-1: #4da2ff;
+  --ic-2: #0a63d6;
+  --ic-shadow: rgba(10, 99, 214, 0.5);
+}
+
+.g-appicon-purple {
+  --ic-1: #c084fc;
+  --ic-2: #6d28d9;
+  --ic-shadow: rgba(109, 40, 217, 0.5);
+}
+
+/* ── Eyebrow ──────────────────────────────────────────────────────
+   Section kicker: a short accent bar followed by a small bold label,
+   the way the reference marks each band. */
+.g-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--g-ink-2);
+}
+
+.g-eyebrow::before {
+  content: '';
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--g-sel-line);
+}
+
+/* ── Labels ────────────────────────────────────────────────────────
+   The reference annotates nothing in monospace or small caps, so a
+   label here is just Satoshi at a small size in a lighter ink. */
+.g-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--g-ink-3);
+}
+
+.g-meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--g-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Dense index rows ── */
+.g-index-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  color: var(--g-ink-2);
+  font-size: 14px;
+  transition: color 140ms ease;
+}
+
+.g-index-row:hover {
+  color: var(--g-ink);
+}
+
+.g-index-row:hover .g-index-name {
+  text-decoration: underline;
+  text-decoration-color: var(--g-ac-400);
+  text-underline-offset: 3px;
+}
+
+.g-num {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--g-ink-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-gallery *,
+  .rw-gallery *::before,
+  .rw-gallery *::after {
+    transition-duration: 0.001ms !important;
+  }
+}

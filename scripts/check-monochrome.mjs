@@ -35,6 +35,10 @@ const ALLOWLIST = new Map([
     'src/components/componentPrompts.js',
     'prose describing components, not rendered colour',
   ],
+  [
+    'src/styles/gallery.css',
+    "landing page's baby-blue accent ramp, scoped to .rw-gallery by the owner's instruction (2026-12-10) - see src/Agent.md",
+  ],
 ]);
 
 /** Tailwind's hued color families. Greys (gray/neutral/zinc/slate/stone) are
