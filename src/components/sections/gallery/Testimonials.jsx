@@ -75,7 +75,7 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="mx-auto w-full max-w-[1240px] px-4 pb-24 sm:px-8 md:pb-32"
+      className="g-band mx-auto w-full max-w-[1240px] px-4 sm:px-8"
     >
       <Reveal>
         <div className="g-bn-head">

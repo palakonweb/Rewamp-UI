@@ -5,7 +5,7 @@ import '../styles/gallery.css';
 import { GalleryHero } from '../components/sections/gallery/GalleryHero';
 import { ComponentBento } from '../components/sections/gallery/ComponentBento';
 import { Testimonials } from '../components/sections/gallery/Testimonials';
-import { GalleryFooter } from '../components/sections/gallery/GalleryFooter';
+import { DitherFooter } from '../components/sections/gallery/DitherFooter';
 
 /* ═══════════════════════════════════════════════════════════════════
    Landing page - three bands and the footer.
@@ -15,7 +15,8 @@ import { GalleryFooter } from '../components/sections/gallery/GalleryFooter';
      bento        six components running live on one grid, and the
                   way through to the rest
      testimonials an empty wall of open slots, and honest about it
-     footer       the wordmark at display size over one legal row
+     footer       a dithered valley with the wordmark behind its ridge,
+                  over one legal row
 
    There used to be a filtered masonry wall above the bento. Two
    grids on one page were making the same argument twice, and the
@@ -58,7 +59,7 @@ export function LandingPage() {
         <ComponentBento />
         <Testimonials />
       </main>
-      <GalleryFooter />
+      <DitherFooter />
     </div>
   );
 }

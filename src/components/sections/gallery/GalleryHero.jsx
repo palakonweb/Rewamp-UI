@@ -22,7 +22,7 @@ export function GalleryHero() {
   const navigate = useNavigate();
 
   return (
-    <header className="relative isolate overflow-hidden bg-[var(--g-bg-2)] pt-32 md:pt-40">
+    <header className="relative isolate overflow-hidden pt-32 pb-16 md:pt-40 md:pb-24">
       {/* Vertical rule grid + top wash */}
       <div
         aria-hidden

@@ -457,44 +457,46 @@
 
 
 /* ═══════════════════════════════════════════════════════════════════
-   Shared section head - an eyebrow and a statement on the left, the
-   supporting line set apart on the right rather than stacked under
-   it. Used by the bento and the testimonial wall.
+   Band rhythm and the shared section head.
+
+   Every band gets the same generous vertical padding, so the gap
+   between two sections is one value in one place rather than a
+   Tailwind utility repeated per component and drifting.
+
+   The head is centred: eyebrow, statement, supporting line, stacked
+   on the centre line. It used to put the statement left and the
+   supporting line right, which reads well on a wide band but fights
+   a page whose hero, buttons and footer are all centred.
    ═══════════════════════════════════════════════════════════════════ */
+.g-band {
+  padding-top: clamp(68px, 9.5vw, 148px);
+  padding-bottom: clamp(68px, 9.5vw, 148px);
+}
+
 .g-bn-head {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  align-items: center;
+  text-align: center;
 }
 
-@media (min-width: 900px) {
-  .g-bn-head {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 48px;
-  }
-
-  .g-bn-head > div {
-    flex: 1 1 auto;
-  }
-
-  .g-bn-lede {
-    flex: 0 0 auto;
-    width: min(36ch, 34%);
-    /* Sits on the statement's first line, not on its cap. */
-    margin-top: 42px;
-  }
+/* The eyebrow is an inline-flex row with a bar before it, so it
+   centres by its own justification, not by text-align. */
+.g-bn-head .g-eyebrow {
+  justify-content: center;
 }
 
 .g-bn-title {
-  margin-top: 14px;
-  max-width: 17ch;
-  font-size: clamp(1.9rem, 3.1vw, 2.85rem);
+  margin-top: 16px;
+  max-width: 20ch;
+  font-size: clamp(1.9rem, 3.4vw, 3.1rem);
   color: var(--g-ink);
 }
 
 .g-bn-lede {
-  font-size: 14px;
+  margin-top: 16px;
+  max-width: 52ch;
+  font-size: 15px;
   line-height: 1.6;
   color: var(--g-ink-2);
 }
@@ -623,10 +625,10 @@
 
 .g-cb-act {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  gap: 12px 18px;
-  margin-top: clamp(30px, 3.4vw, 44px);
+  gap: 14px;
+  margin-top: clamp(34px, 4vw, 52px);
 }
 
 @media (max-width: 899px) {
@@ -966,6 +968,162 @@
   }
 
   .g-foot-links {
+    justify-content: center;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   Dither footer - the valley scene in DitherFooter.tsx.
+
+   Sixteen inks per hour, read by the shader at mount. The rows line
+   up: ink 5 at dusk is what ink 5 of the day turns into, so a palette
+   can be retuned here without touching the component. Order runs dark
+   to light; 0 is the bed under the legal row, 4 the wordmark's shadow,
+   11/12/14 the butterflies, 15 the highlights.
+   ═══════════════════════════════════════════════════════════════════ */
+.g-dfoot {
+  --g-dither-day:
+    #1f3640 #2f5f55 #565a86 #7a7440 #3f6aa8 #a9873c #5a8bc8 #a3b83f
+    #9a7fb8 #7fabda #dcd95c #f08a4b #e58aa8 #d0b4c4 #f9d7a6 #fff4e4;
+  --g-dither-dusk:
+    #24183a #3f3457 #5c4580 #7d5560 #6a4a93 #b86a4c #a060a2 #b07a54
+    #b56a9e #d9809a #eaa45e #ff7a45 #f2718c #eb9b9b #ffc27d #ffe9c4;
+  --g-dither-night:
+    #070d1f #0f2233 #1b2350 #1d3640 #0f1a45 #34505a #16265c #2c5a62
+    #3a4288 #24397c #4b8583 #6a6bb0 #5a56a8 #4a5aa0 #8c9fd6 #cfdcff;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(560px, 64vw, 1080px);
+  background: var(--g-bg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.g-dfoot-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.g-dfoot-bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 18px clamp(16px, 2.6vw, 34px) max(18px, env(safe-area-inset-bottom));
+  color: var(--g-ink-inverse);
+}
+
+.g-dfoot-legal {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.g-dfoot-end,
+.g-dfoot-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+}
+
+.g-dfoot-link {
+  padding: 8px 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: underline transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 140ms ease;
+}
+
+.g-dfoot-hour {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  /* Wide enough for "Night", so the row holds still as it changes. */
+  min-width: 84px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--g-pill);
+  background: var(--g-bg);
+  color: var(--g-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.g-dfoot-hour:active {
+  transform: scale(0.96);
+}
+
+.g-dfoot-link:focus-visible,
+.g-dfoot-hour:focus-visible {
+  outline: 2px solid var(--g-ac-200);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.g-dfoot-hour:focus-visible {
+  border-radius: var(--g-pill);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .g-dfoot-link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* No WebGL2: the same two layers with the mark between them. */
+.g-dfoot-plain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #1f3640;
+}
+
+.g-dfoot-plain img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(100%, 1000px);
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+.g-dfoot-plain span {
+  position: absolute;
+  inset: max(14vw, 120px) 0 auto;
+  font-size: 16vw;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  text-align: center;
+  color: var(--g-bg);
+}
+
+@media (max-width: 599px) {
+  .g-dfoot-bar {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .g-dfoot-end {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .g-dfoot-links {
     justify-content: center;
   }
 }
