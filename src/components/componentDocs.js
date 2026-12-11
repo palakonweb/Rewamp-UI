@@ -7,6 +7,17 @@
 // Filled in batches as each component is reviewed; components not yet listed
 // here fall back to the older auto-generated prompt text in the drawer.
 export const componentDocs = {
+  'dither-theme-toggle': {
+    description: 'A light/dark switch whose change is dithered: the outgoing theme is held on a canvas over the surface and punched away cell by cell on an ordered Bayer threshold, so the new theme spreads out from the control with a ragged front of square pixels instead of a soft wipe. The sun becomes a moon in place - the rays retract as a bite opens in the disc, with nothing crossfading.',
+    interaction: 'Click or press the switch. The reveal starts at the control itself and travels to the furthest corner of whatever it was pointed at; the new theme is already underneath when it begins, so nothing re-renders mid-transition. With prefers-reduced-motion the theme simply swaps.',
+    props: [
+      { name: 'value', type: 'boolean', description: 'Controlled dark state. Leave it out and the toggle holds its own.' },
+      { name: 'onChange', type: '(dark: boolean) => void', description: 'Called with the new state, as the reveal starts.' },
+      { name: 'target', type: 'RefObject<HTMLElement>', description: 'What gets covered while it changes. Defaults to the whole document.' },
+      { name: 'cell', type: 'number', description: 'Cell size in px for the dither. Bigger is chunkier. Default 7.' },
+      { name: 'duration', type: 'number', description: 'Reveal duration in ms. Default 820.' },
+    ],
+  },
   'glass-stretch-nav': {
     description: 'A moulded dock: a pill of four icons with the active one sitting on a raised white lozenge, and a round button beside it. Pressing the button does not open a popover over the bar - the bar gives way and a three-by-two panel of labelled actions takes its place in the same spot, while the plus turns into a close.',
     interaction: 'Click an icon to move the lozenge to it; the lozenge is one element that travels between icons, so its highlight stays attached. Click the round button to swap the bar for the action panel and back; the panel\u2019s tiles arrive on a short stagger.',

@@ -36,6 +36,10 @@ const ALLOWLIST = new Map([
     'prose describing components, not rendered colour',
   ],
   [
+    'src/components/ui/DitherThemeToggle.tsx',
+    "the colour the theme reveal's leading edge burns with, by the owner's instruction (2026-12-11); it is a prop, and a grey turns it off",
+  ],
+  [
     'src/components/ui/backgrounds/SingularityFlareBackground.jsx',
     "the one component whose subject is chromatic dispersion: cyan, azure, violet and magenta by the owner's instruction (2026-12-11)",
   ],

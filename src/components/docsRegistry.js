@@ -118,6 +118,7 @@ export const categories = [
         size: 'sm',
         description: 'Switches and toggles with elastic, skeuomorphic, and ambient motion. Not original work - inspired by the goats of the internet, made with love by Palak aka palakonweb (GitHub: palakonweb · X: @palakonweb).',
         components: [
+            { ...makeLazy('Dither Theme Toggle', 'dither-theme-toggle', () => import('./ui/DitherThemeToggleShowcase'), 'DitherThemeToggleShowcase'), isNew: true },
             makeLazy('Day Night Sky Toggle', 'day-night-sky-toggle', () => import('./ui/DayNightSkyToggleShowcase'), 'DayNightSkyToggleShowcase'),
             makeLazy('Glass Orb Toggle', 'glass-orb-toggle', () => import('./ui/GlassOrbToggleShowcase'), 'GlassOrbToggleShowcase'),
             { ...makeLazy('Glow Charge Slider', 'glow-charge-slider', () => import('./ui/GlowChargeSliderShowcase'), 'GlowChargeSliderShowcase'), isNew: true },

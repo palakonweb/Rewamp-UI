@@ -1,0 +1,12 @@
+{
+  "name": "dither-theme-toggle",
+  "category": "toggles",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/DitherThemeToggle.tsx",
+      "target": "DitherThemeToggle.tsx"
+    }
+  ]
+}
