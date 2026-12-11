@@ -3,23 +3,24 @@ import React from 'react';
 import '../styles/gallery.css';
 
 import { GalleryHero } from '../components/sections/gallery/GalleryHero';
-import { GalleryWall } from '../components/sections/gallery/GalleryWall';
-import { UseCaseBento } from '../components/sections/gallery/UseCaseBento';
+import { ComponentBento } from '../components/sections/gallery/ComponentBento';
 import { Testimonials } from '../components/sections/gallery/Testimonials';
 import { GalleryFooter } from '../components/sections/gallery/GalleryFooter';
 
 /* ═══════════════════════════════════════════════════════════════════
-   Landing page - four bands and the footer, in the order asked for:
-   hero, components, bento, testimonials, footer.
+   Landing page - three bands and the footer.
 
      hero         pill nav, the statement, one action - Pill Hover,
                   taken from the library itself
-     components   the gallery: a filter rail over a masonry of live
-                  components, dissolving into the page at its foot
-     bento        three jobs, each tile mounting the real component
-                  that does the job
+     bento        six components running live on one grid, and the
+                  way through to the rest
      testimonials an empty wall of open slots, and honest about it
      footer       the wordmark at display size over one legal row
+
+   There used to be a filtered masonry wall above the bento. Two
+   grids on one page were making the same argument twice, and the
+   wall's filter rail was a catalogue growing inside a landing page.
+   The bento is the invitation; /components is the catalogue.
 
    The sponsor band and the dark closing block are not in this order
    and are no longer mounted. Both components still exist untouched -
@@ -54,8 +55,7 @@ export function LandingPage() {
     <div className="rw-gallery min-h-dvh">
       <main>
         <GalleryHero />
-        <GalleryWall />
-        <UseCaseBento />
+        <ComponentBento />
         <Testimonials />
       </main>
       <GalleryFooter />

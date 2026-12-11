@@ -15,13 +15,12 @@ import { REPO_URL, X_URL } from './galleryData';
    reference's footer carries no navigation at all; keeping the
    handful of links in the legal row is the one departure, because a
    page with no exit at the bottom is a worse page, and these are the
-   only four destinations this site actually has.
+   only destinations this site actually has.
    ═══════════════════════════════════════════════════════════════════ */
 
 const LINKS = [
   { label: 'Components', to: '/components' },
   { label: 'Documentation', to: '/components/documentation' },
-  { label: 'Sponsor', href: '#sponsors' },
   { label: 'GitHub', href: REPO_URL },
   { label: 'X', href: X_URL },
 ];
