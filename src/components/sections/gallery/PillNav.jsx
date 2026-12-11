@@ -30,7 +30,7 @@ function PanelLink({ item }) {
       <span className="mt-0.5 block text-[12px] text-[var(--g-ink-3)]">{item.hint}</span>
     </>
   );
-  const cls = 'block rounded-xl px-3 py-2.5 transition-colors hover:bg-[var(--g-bg-2)]';
+  const cls = 'block rounded-xl px-3 py-2.5 transition-colors hover:bg-[var(--g-bg-3)]';
   return item.to ? (
     <Link to={item.to} className={cls}>
       {inner}

@@ -64,7 +64,11 @@
   /* ── Type: the reference's face, with a metric-ish fallback ── */
   --g-sans: 'Satoshi', system-ui, -apple-system, 'SF Pro', 'Segoe UI', Roboto, sans-serif;
 
-  background: var(--g-bg);
+  /* One surface for the whole page. The hero used to be --g-bg-2
+     and everything under it --g-bg, which met on a hard line right
+     under the fold. The page is now that same grey end to end, and
+     the cards are what the white is for. */
+  background: var(--g-bg-2);
   color: var(--g-ink);
   font-family: var(--g-sans);
   font-weight: 500;
@@ -196,8 +200,10 @@
   transition: background-color 140ms ease, color 140ms ease;
 }
 
+/* The nav capsule is white, so its hover tint has to be a step
+   darker than the page now that the page is --g-bg-2. */
 .g-icon-btn:hover {
-  background: var(--g-bg-2);
+  background: var(--g-bg-3);
   color: var(--g-ac-700);
 }
 
@@ -540,7 +546,10 @@
   place-items: stretch;
   aspect-ratio: 4 / 3;
   border-radius: 16px;
-  background: #f6f6f4;
+  /* The page's own grey, so a demo with a transparent background
+     reads as a recess in the white card rather than as a third
+     shade. */
+  background: var(--g-bg-2);
   overflow: hidden;
   isolation: isolate;
   /* Only the demo inside animates; containment keeps a card's
@@ -878,7 +887,6 @@
    ═══════════════════════════════════════════════════════════════════ */
 .g-foot {
   padding: clamp(24px, 4vw, 56px) clamp(16px, 2.6vw, 34px) clamp(18px, 2vw, 26px);
-  background: var(--g-bg);
 }
 
 .g-foot-mark {
@@ -900,7 +908,10 @@
   white-space: nowrap;
   user-select: none;
 
-  background: linear-gradient(180deg, #c6c6c6 0%, #dedede 42%, #ffffff 94%);
+  /* Ends on the page's own grey, not on white: against a grey page
+     a gradient fading to white leaves a pale smear across the
+     bottom of the mark. */
+  background: linear-gradient(180deg, #bcbcbc 0%, #d8d8d8 42%, var(--g-bg-2) 94%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -911,7 +922,7 @@
 @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
   .g-foot-mark span {
     background: none;
-    color: #d8d8d8;
+    color: #d4d4d4;
   }
 }
 
@@ -987,7 +998,7 @@
 }
 
 .g-tm--filled {
-  background: #f6f6f4;
+  background: var(--g-bg);
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
