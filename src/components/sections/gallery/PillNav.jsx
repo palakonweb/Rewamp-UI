@@ -3,9 +3,16 @@ import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
 import { REPO_URL } from './galleryData';
+import { GitHubStars } from './GitHubStars';
 
 /* ═══════════════════════════════════════════════════════════════════
-   Floating pill nav - a single dark capsule centred over the hero.
+   Floating pill nav - a single black capsule centred over the hero.
+
+   It carried the valley's night dither for a while. Black is what it
+   is now: the bar sits directly over the headline and its pill, and
+   two dithered surfaces that close together competed - the one with
+   a word in it should win. The dither still answers the pointer on
+   the capsule's own button.
 
    Flat, four items, no dropdowns: the page is now five bands, and a
    menu that opens a panel to list them would be more navigation than
@@ -46,25 +53,25 @@ export function PillNav() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const itemCls =
-    'rounded-full px-3.5 py-2 text-[13.5px] font-medium text-white/75 transition-colors hover:text-white';
+    'relative z-10 rounded-full px-3.5 py-2 text-[13.5px] font-semibold text-white/85 transition-colors hover:text-white';
 
   return (
     <div className="pointer-events-none absolute inset-x-0 top-5 z-50 flex justify-center px-4 md:top-7">
       <nav
         aria-label="Primary"
-        className="pointer-events-auto flex h-14 max-w-full items-center gap-1 rounded-full bg-[#0b0b0b] px-2 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.45)]"
+        className="g-nav-skin pointer-events-auto flex h-14 max-w-full items-center gap-1 rounded-full px-2"
       >
         {/* Mark */}
         <Link
           to="/"
           aria-label="RewampUI home"
-          className="mr-1 flex h-10 items-center rounded-full bg-white/10 px-3.5 text-[14px] font-black lowercase tracking-[-0.04em] text-white"
+          className="relative z-10 mr-1 flex h-10 items-center rounded-full bg-white/15 px-3.5 text-[14px] font-black lowercase tracking-[-0.04em] text-white"
         >
           rewampui
         </Link>
 
         {/* Desktop items */}
-        <div className="hidden items-center md:flex">
+        <div className="relative z-10 hidden items-center md:flex">
           {LINKS.map((item) =>
             item.to ? (
               <Link key={item.label} to={item.to} className={itemCls}>
@@ -78,18 +85,15 @@ export function PillNav() {
           )}
         </div>
 
-        {/* Actions */}
-        <a
-          href={REPO_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ml-1 hidden h-10 items-center rounded-full px-4 text-[13.5px] font-medium text-white/75 transition-colors hover:text-white sm:flex"
-        >
-          GitHub
-        </a>
+        {/* Actions. The GitHub link is the star pill now: same
+            destination, and it says how the repository is doing
+            rather than just naming it. */}
+        <div className="relative z-10 ml-1 hidden sm:block">
+          <GitHubStars />
+        </div>
         <Link
           to="/components"
-          className="flex h-10 items-center rounded-full bg-white px-4 text-[13.5px] font-bold text-[#0b0b0b] transition-colors hover:bg-[var(--g-ac-200)]"
+          className="g-spark g-spark--dark relative z-10 flex h-10 items-center rounded-full bg-white px-4 text-[13.5px] font-bold text-[var(--g-ink)]"
         >
           Browse free
         </Link>
@@ -100,7 +104,7 @@ export function PillNav() {
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((v) => !v)}
-          className="ml-0.5 flex h-10 w-10 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-white md:hidden"
+          className="relative z-10 ml-0.5 flex h-10 w-10 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/10 hover:text-white md:hidden"
         >
           {mobileOpen ? <X size={17} /> : <Menu size={17} />}
         </button>

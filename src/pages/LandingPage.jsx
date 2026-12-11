@@ -15,6 +15,11 @@ import { DitherFooter } from '../components/sections/gallery/DitherFooter';
      bento        six components running live on one grid, and the
                   way through to the rest
      testimonials an empty wall of open slots, and honest about it
+
+   The bands carry no grey halftone of their own. What ties them to
+   the footer is colour: the valley's inks at a wash in the cards,
+   the actions and the testimonial slots, and the same dither at
+   full strength on the nav capsule and the headline's pill.
      footer       a dithered valley with the wordmark behind its ridge,
                   over one legal row
 

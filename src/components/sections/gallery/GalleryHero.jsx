@@ -3,9 +3,12 @@ import { useNavigate } from 'react-router-dom';
 
 import { COMPONENT_COUNT } from './galleryData';
 import { PillNav } from './PillNav';
+import { DitherSurface } from './DitherSurface';
 
 /* The hero's action is Pill Hover from the library itself. Lazy, so
-   the glass button's stylesheet is not in the first bundle. */
+   the glass button's stylesheet is not in the first bundle. The page
+   keeps its shape and its glass, and swaps its light sweep for the
+   dither every other action carries - see .g-hero-cta. */
 const PillHover = lazy(() => import('../../ui/PillHover'));
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -18,11 +21,16 @@ const PillHover = lazy(() => import('../../ui/PillHover'));
    The fold sits on a faint vertical rule grid that fades out before
    it reaches the content, so the type never fights it.
    ═══════════════════════════════════════════════════════════════════ */
+/* The pill's ramp: the valley by day, from the pines through its
+   deep blue to the sky - the dark half of that palette, so the word
+   stays white on it at 6.4:1 at worst, veil included. */
+const PILL_RAMP = [0, 1, 2, 4, 6, 3];
+
 export function GalleryHero() {
   const navigate = useNavigate();
 
   return (
-    <header className="relative isolate overflow-hidden pt-32 pb-16 md:pt-40 md:pb-24">
+    <header className="g-hero relative isolate overflow-hidden pt-32 md:pt-40">
       {/* Vertical rule grid + top wash */}
       <div
         aria-hidden
@@ -45,9 +53,13 @@ export function GalleryHero() {
             fold now opens on the sentence. */}
         <h1 className="mx-auto max-w-[17ch] text-[clamp(2.3rem,5.6vw,4.4rem)] leading-[1.08] text-[var(--g-ink)]">
           Beautiful{' '}
-          <span className="g-select">
-            <span aria-hidden className="g-select-band" />
-            <span className="g-select-word">interactions</span>
+          {/* The word the library is about, set in white in a pill
+              carrying the valley by day, dithered. It was a drag
+              selection before; the pill says the same thing in the
+              page's own language. */}
+          <span className="g-ink-pill">
+            <DitherSurface palette="day" ramp={PILL_RAMP} cell={3} bias={0.5} speed={0.8} />
+            <span className="g-ink-pill-word">interactions</span>
           </span>
           .
           <br className="hidden sm:block" /> Built for React.
@@ -59,6 +71,9 @@ export function GalleryHero() {
 
         {/* One action, and it is one of the library's own components -
             Pill Hover, the glass button, doing the page's only job.
+            Its own specular sweep is turned off here and the page's
+            dither wipe takes its place, so every action on the page
+            answers the pointer the same way.
 
             PillHover renders a <button>, so the route is pushed with
             useNavigate rather than wrapped in a <Link>: a button
@@ -67,7 +82,11 @@ export function GalleryHero() {
             "Components" link above it can, and does. */}
         <div className="mt-10 flex justify-center">
           <Suspense fallback={<span className="block h-[84px]" />}>
-            <PillHover label="Explore components" onClick={() => navigate('/components')} />
+            <PillHover
+              label="Explore components"
+              className="g-hero-cta g-spark"
+              onClick={() => navigate('/components')}
+            />
           </Suspense>
         </div>
 

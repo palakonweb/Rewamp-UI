@@ -120,7 +120,54 @@ export const STACK = [
 
    `href` should point at the post or message the quote came from, so
    anyone can check it. */
-export const TESTIMONIALS = [];
+/* ═══════════════════════════════════════════════════════════════════
+   The wall, filled from the launch thread (21-22 Sept 2026).
+
+   Every one is a real reply to the launch post, quoted as written
+   and linked to the post it came from, so a reader can check any of
+   them in one click. The only edit is that emoji are dropped: this
+   project does not render them anywhere (src/Agent.md).
+
+   The avatars are the posters' own, reduced to the valley's sixteen
+   inks on a three-pixel grid - the page's dither, applied to a face.
+   ═══════════════════════════════════════════════════════════════════ */
+export const TESTIMONIALS = [
+  {
+    quote: 'Let\u2019s fu*king go. Components selection is lit.',
+    name: 'Kr$na',
+    handle: '@krishdotdev',
+    avatar: '/images/testimonials/avatars/krishdotdev.webp',
+    href: 'https://x.com/krishdotdev/status/2102017721328337390',
+  },
+  {
+    quote: 'Amazing, gonna use it.',
+    name: 'Pratyush',
+    handle: '@dpratyush02',
+    avatar: '/images/testimonials/avatars/dpratyush02.webp',
+    href: 'https://x.com/dpratyush02/status/2102079564084391976',
+  },
+  {
+    quote: 'LETSGOOOOOOO COOKED',
+    name: 'siddharth',
+    handle: '@buildwithsid',
+    avatar: '/images/testimonials/avatars/buildwithsid.webp',
+    href: 'https://x.com/buildwithsid/status/2102032646352285832',
+  },
+  {
+    quote: 'Personally liked this one.',
+    name: 'nikhil',
+    handle: '@nick_realm_01',
+    avatar: '/images/testimonials/avatars/nick_realm_01.webp',
+    href: 'https://x.com/nick_realm_01/status/2102137169934696688',
+  },
+  {
+    quote: 'Too good.',
+    name: 'Suryansh',
+    handle: '@TheSuryanshD',
+    avatar: '/images/testimonials/avatars/TheSuryanshD.webp',
+    href: 'https://x.com/TheSuryanshD/status/2102045936491143451',
+  },
+];
 
 /* How many slots the wall shows while it is empty. */
 export const TESTIMONIAL_SLOTS = 6;

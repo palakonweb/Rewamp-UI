@@ -3,23 +3,46 @@ import { MessageSquarePlus, Quote } from 'lucide-react';
 
 import { REPO_URL, TESTIMONIALS, TESTIMONIAL_SLOTS, X_URL } from './galleryData';
 import { Reveal } from './galleryBits';
+import { TestimonialWall } from './TestimonialWall';
 
 /* ═══════════════════════════════════════════════════════════════════
    Testimonials.
 
-   The wall is empty, and it says so. Nobody has sent one yet, and a
-   made-up quote attributed to a plausible-sounding developer is not
-   a placeholder - it is a fabricated endorsement, and it would be
-   the one dishonest thing on a page whose whole argument is that you
-   can check every claim on it by clicking a component.
+   Real replies to the launch post, set as cards and each linked to
+   the post it came from, so a reader can check any of them in a
+   click. Nothing here is written for the page: a made-up quote
+   attributed to a plausible-sounding developer would be the one
+   dishonest thing on a page whose whole argument is that every
+   claim on it can be checked by clicking a component.
 
-   So this band does what the sponsor band does: it shows the open
-   slots. That is a weaker page today and an honest one, and the
-   moment a real quote exists it drops into galleryData.TESTIMONIALS
-   and takes a slot's place with no change here.
+   Whatever is left over after the real ones is drawn as an open
+   slot, so the wall still says plainly how much of it is filled.
    ═══════════════════════════════════════════════════════════════════ */
 
 function Card({ item }) {
+  /* A captured post, shown as the post. The quote still lives in the
+     data: it is this image's alternative text, so the card says the
+     same thing to a screen reader as it does on screen. */
+  if (item.shot) {
+    return (
+      <a
+        className="g-tm g-tm--filled g-tm--shot"
+        href={item.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src={item.shot}
+          width={item.shotSize?.[0]}
+          height={item.shotSize?.[1]}
+          loading="lazy"
+          decoding="async"
+          alt={`${item.name} (${item.handle}) on X: \u201c${item.quote}\u201d`}
+        />
+      </a>
+    );
+  }
+
   const body = (
     <>
       <Quote className="g-tm-mark" size={17} aria-hidden="true" />
@@ -82,32 +105,38 @@ export function Testimonials() {
           <div>
             <p className="g-eyebrow">Testimonials</p>
             <h2 className="g-bn-title">
-              {empty ? 'Nobody has said anything yet.' : 'What people are building.'}
+              {empty ? 'Nobody has said anything yet.' : 'What people said on launch day.'}
             </h2>
           </div>
           <p className="g-bn-lede">
             {empty
               ? 'This wall stays empty until someone real fills it. If the library saved you an afternoon, say so and it goes up here.'
-              : 'Sent by people who shipped something with it.'}
+              : 'Replies to the launch post on X, quoted as written. Every card opens the post it came from. Yours goes up here next.'}
           </p>
         </div>
       </Reveal>
 
+      {/* Three columns, drifting. The open slots are the empty state
+          only: once real posts are on the wall, the invitation is
+          the action under it, not a row of blanks. */}
       <Reveal delay={80}>
-        <div className="g-tm-wall">
-          {TESTIMONIALS.map((item) => (
-            <Card key={item.name} item={item} />
-          ))}
-          {Array.from({ length: slots }, (_, i) => (
-            <Slot key={`slot-${i}`} />
-          ))}
-        </div>
+        {empty ? null : <TestimonialWall items={TESTIMONIALS} />}
       </Reveal>
+
+      {empty ? (
+        <Reveal delay={120}>
+          <div className="g-tm-wall">
+            {Array.from({ length: slots }, (_, i) => (
+              <Slot key={`slot-${i}`} />
+            ))}
+          </div>
+        </Reveal>
+      ) : null}
 
       <Reveal delay={140}>
         <div className="g-tm-act">
           <a
-            className="g-btn"
+            className="g-btn g-spark"
             href={`${REPO_URL}/issues/new`}
             target="_blank"
             rel="noopener noreferrer"
@@ -116,7 +145,7 @@ export function Testimonials() {
             Send a testimonial
           </a>
           <a
-            className="g-btn-ghost"
+            className="g-btn-ghost g-spark g-spark--dark"
             href={X_URL}
             target="_blank"
             rel="noopener noreferrer"

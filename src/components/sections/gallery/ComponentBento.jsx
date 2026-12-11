@@ -101,7 +101,7 @@ export function ComponentBento() {
 
       <Reveal delay={140}>
         <div className="g-cb-act">
-          <Link to="/components" className="g-btn-3d">
+          <Link to="/components" className="g-btn-3d g-spark">
             Browse more
           </Link>
           <p className="g-meta">All {COMPONENT_COUNT} components, in one place.</p>

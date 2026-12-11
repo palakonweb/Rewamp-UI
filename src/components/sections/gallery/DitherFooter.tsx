@@ -139,7 +139,7 @@ int dither(vec3 c, float b) {
 /* 0 = miss, 1 = wing, 2 = body */
 int butterfly(vec2 d, float open, float heading) {
   float s = sin(heading), k = cos(heading);
-  d = mat2(k, -s, s, k) * d / 15.0;
+  d = mat2(k, -s, s, k) * d / 10.0;
   if (abs(d.x) < 0.1 && abs(d.y) < 0.5) return 2;
   vec2 w = vec2(abs(d.x) / open, d.y);
   vec2 hi = (w - vec2(0.56, -0.3)) / vec2(0.54, 0.46);
@@ -166,9 +166,15 @@ void main() {
   float b = bayer8(id);
 
   /* Page dissolves into sky along a slow cloud-shaped edge. */
-  float edge = (noise(c / 150.0 + vec2(uTime * 0.04, 0.0)) * 0.7
-              + noise(c / 52.0 - vec2(uTime * 0.05, 0.0)) * 0.3 - 0.5) * 0.2;
-  float cover = smoothstep(0.0, 0.27, c.y / uRes.y + edge * smoothstep(0.0, 0.1, c.y / uRes.y));
+  /* The top edge is a long, slow dissolve rather than a boundary:
+     three octaves so the ragged edge has detail at every size, and
+     a ramp that starts below zero, so the first rows carry a pixel
+     here and there and the page is well inside the valley before
+     the scene is solid. */
+  float edge = (noise(c / 190.0 + vec2(uTime * 0.03, 0.0)) * 0.55
+              + noise(c / 76.0 - vec2(uTime * 0.045, 0.0)) * 0.3
+              + noise(c / 24.0 + vec2(0.0, uTime * 0.06)) * 0.15 - 0.5) * 0.4;
+  float cover = smoothstep(-0.16, 0.56, c.y / uRes.y + edge);
   if (min(cover, arrive * 1.5) < b) { frag = vec4(0.0); return; }
 
   /* Hour, and the rings still changing it. */
@@ -224,16 +230,15 @@ void main() {
 
   /* Ground darkens under the legal row so its type always reads. */
   float bed = smoothstep(uRes.y - uGround * 2.1, uRes.y - uGround * 0.92, c.y);
-  col = mix(col, ink(0, 0), bed);
 
   for (int i = 0; i < ${FLIES}; i++) {
     vec2 d = c - uFlies[i].xy;
-    if (dot(d, d) > 3600.0) continue;
+    if (dot(d, d) > 1700.0) continue;
     int hit = butterfly(d, uFlies[i].z, uFlies[i].w);
     if (hit > 0) {
       forced = hit == 2 ? 0 : (i % 3 == 0 ? 11 : i % 3 == 1 ? 14 : 12);
       forcedHour = 0;
-    } else if (hour == 2 && b < 0.5 * exp(-dot(d, d) / 420.0)) {
+    } else if (hour == 2 && b < 0.5 * exp(-dot(d, d) / 260.0)) {
       forced = 14;
       forcedHour = 0;
     }
@@ -242,7 +247,18 @@ void main() {
   if (forced < 0 && b < ring * 0.4) forced = 15;
 
   int i = forced >= 0 ? forced : dither(col, b);
-  frag = vec4(ink(i, forcedHour), 1.0);
+  vec3 rgb = ink(i, forcedHour);
+
+  /* The bed is laid over the dither rather than mixed into it. Mixed
+     in, it was quantised straight back to the palette's darkest ink,
+     which is the pines' deep green - the footer read as a lawn. This
+     is the near-black the page's buttons are, with the Bayer value
+     deciding where it starts, so the edge is still dithered while
+     the bed itself is one flat colour. Hardcoded: a shader cannot
+     read a CSS token (src/Agent.md). */
+  if (b < bed) rgb = vec3(0.063, 0.063, 0.071);
+
+  frag = vec4(rgb, 1.0);
 }`;
 
 /* ── Helpers ────────────────────────────────────────────────────── */
@@ -391,6 +407,7 @@ function createScene(
     x: 0, y: 0, vx: 0, vy: 0, seed: i * 2.4 + 0.7, placed: false,
   }));
   const flyData = new Float32Array(FLIES * 4);
+  const band = { top: 0, bottom: 1 };
 
   let hour = 0;
   let waves: { x: number; y: number; hour: number; start: number; reach: number; r: number }[] = [];
@@ -417,7 +434,13 @@ function createScene(
 
     const ground = bar.offsetHeight;
     const bottom = H - ground * 0.55;
-    const scale = Math.max(W / land.naturalWidth, (bottom * 0.94) / land.naturalHeight);
+    /* Cover, but a narrow screen asks for less height: filling a tall
+       phone footer from a 16:9 painting would crop it to a strip of
+       hillside with no sky for the mark to stand in. */
+    const scale = Math.max(
+      W / land.naturalWidth,
+      (bottom * (W < 600 ? 0.72 : 0.94)) / land.naturalHeight
+    );
     const w = land.naturalWidth * scale;
     const h = land.naturalHeight * scale;
     painting = { x: clamp(W / 2 - w * 0.53, W - w, 0), y: bottom - h, w, h };
@@ -436,11 +459,19 @@ function createScene(
         (ctx.measureText(word.slice(0, i + 1)).width - ctx.measureText(l.char).width) / 100 +
         tracking * i
     );
-    const span = ctx.measureText(word).width / 100 + tracking * (word.length - 1);
-    fontSize = Math.min((W * (W < 600 ? 0.92 : 0.84)) / span, H * 0.36);
+    /* Fitted on the ink, not the advance: at this weight the last
+       letter overhangs its advance by a third of an em, which at
+       display size is enough to run off the right edge. */
+    const whole = ctx.measureText(word);
+    const ink = {
+      left: -whole.actualBoundingBoxLeft / 100,
+      right: whole.actualBoundingBoxRight / 100 + tracking * (word.length - 1),
+    };
+    const span = ink.right - ink.left;
+    fontSize = Math.min((W * (W < 600 ? 0.8 : 0.78)) / span, H * 0.33);
     baseline = painting.y + painting.h * BASELINE;
     wordTop = Math.floor(baseline - fontSize * 1.05);
-    const left = (W - span * fontSize) / 2;
+    const left = (W - span * fontSize) / 2 - ink.left * fontSize;
     letters.forEach((l, i) => {
       l.x = left + at[i] * fontSize;
       l.mid = l.x + (ctx.measureText(l.char).width / 200) * fontSize;
@@ -449,11 +480,15 @@ function createScene(
     ink2d.height = Math.ceil(fontSize * 1.35);
     wordDirty = true;
 
+    /* The band they wander in: the painting's sky and upper slopes,
+       never the legal row. */
+    band.top = painting.y + painting.h * 0.1;
+    band.bottom = Math.min(painting.y + painting.h * 0.62, H - ground * 1.5);
     flies.forEach((f, i) => {
       if (f.placed) return;
       f.placed = true;
-      f.x = W * (0.12 + (0.76 * ((i * 0.618) % 1)));
-      f.y = H * (0.42 + 0.4 * ((i * 0.37) % 1));
+      f.x = W * (0.12 + 0.76 * ((i * 0.618) % 1));
+      f.y = band.top + (band.bottom - band.top) * ((i * 0.37) % 1);
     });
 
     gl!.uniform2f(u('uRes'), W, H);
@@ -524,8 +559,9 @@ function createScene(
   function stepFlies(dt: number) {
     flies.forEach((f, i) => {
       const t = time * 0.5 + f.seed * 3;
+      const mid = (band.top + band.bottom) / 2;
       let tx = W * (0.5 + 0.42 * Math.sin(t * 0.31 + f.seed));
-      let ty = H * (0.62 + 0.2 * Math.sin(t * 0.47 + f.seed * 2));
+      let ty = mid + (band.bottom - band.top) * 0.42 * Math.sin(t * 0.47 + f.seed * 2);
       let pull = 0.5;
       /* Only some are curious, and they circle rather than land. */
       if (pointer.inside && i % 2 === 0) {
@@ -546,7 +582,7 @@ function createScene(
       f.vx += ((tx - f.x) * pull - f.vx * 1.8) * dt;
       f.vy += ((ty - f.y) * pull - f.vy * 1.8 + Math.sin(time * 7 + f.seed) * 60) * dt;
       f.x += f.vx * dt;
-      f.y += f.vy * dt;
+      f.y = clamp(f.y + f.vy * dt, band.top - 40, band.bottom + 40);
     });
   }
 
@@ -836,7 +872,7 @@ export function DitherFooter({
           {!plain && (
             <button
               type="button"
-              className="g-dfoot-hour"
+              className="g-dfoot-hour g-spark"
               onClick={onButtonClick}
               aria-label={`Time of day: ${name}. Change to ${nextName}`}
             >

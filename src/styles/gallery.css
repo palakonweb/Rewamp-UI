@@ -56,6 +56,42 @@
   --g-ac-700: #1c6da8;
   --g-ac-900: #0b3a5c;
 
+  /* ── The valley's inks ─────────────────────────────────────────
+     Sixteen per hour, sampled from the footer's painting and shared
+     with the pixel transitions between bands, so one palette covers
+     every coloured pixel on the page. The rows line up: ink 5 at
+     dusk is what ink 5 of the day turns into. Order runs dark to
+     light; 0 is the bed under the footer's legal row, 4 the
+     wordmark's shadow, 11/12/14 the butterflies, 15 highlights. */
+  --g-dither-day:
+    #1f3640 #2f5f55 #565a86 #7a7440 #3f6aa8 #a9873c #5a8bc8 #a3b83f
+    #9a7fb8 #7fabda #dcd95c #f08a4b #e58aa8 #d0b4c4 #f9d7a6 #fff4e4;
+  --g-dither-dusk:
+    #24183a #3f3457 #5c4580 #7d5560 #6a4a93 #b86a4c #a060a2 #b07a54
+    #b56a9e #d9809a #eaa45e #ff7a45 #f2718c #eb9b9b #ffc27d #ffe9c4;
+  --g-dither-night:
+    #070d1f #0f2233 #1b2350 #1d3640 #0f1a45 #34505a #16265c #2c5a62
+    #3a4288 #24397c #4b8583 #6a6bb0 #5a56a8 #4a5aa0 #8c9fd6 #cfdcff;
+
+  /* The pitch of every dot grid on the page: the washes in the
+     cards and on the wall, and the footer's resting cell. */
+  --g-dither-cell: 4px;
+
+  /* ── The valley, at a wash ─────────────────────────────────────
+     Six inks lifted out of the footer's day palette and used above
+     it at five to twelve per cent - enough that a card, an action
+     or an open slot carries a memory of the painting, not enough to
+     read as colour. The page is still white, grey and one blue. */
+  --g-v-sky: #5a8bc8;
+  --g-v-pine: #2f5f55;
+  --g-v-meadow: #a3b83f;
+  --g-v-gold: #a9873c;
+  --g-v-dusk: #e58aa8;
+  --g-v-cloud: #f9d7a6;
+  --g-v-sun: #dcd95c;
+  /* What a surface falls back to where no ink is assigned. */
+  --g-v: var(--g-v-sky);
+
   /* ── Geometry, measured off the reference ── */
   --g-tile-radius: 16px;
   --g-gutter: 24px;
@@ -130,9 +166,155 @@
   color: var(--g-ac-700);
 }
 
+/* ═══════════════════════════════════════════════════════════════════
+   Dither hover - every action, on contact.
+
+   Read off the supplied recording frame by frame: the pixels
+   themselves do not move or twinkle. What moves is their edge. A
+   field of squares a shade lighter than the button is wiped across
+   it from the right, with a long soft boundary, and wipes back off
+   the same way when the pointer leaves.
+
+   So: two tiles of unit squares at three opacities, held still, and
+   one gradient mask that travels. No canvas and no JS - the mask's
+   position is a transition, which means it reverses from wherever it
+   got to if the pointer leaves halfway, instead of snapping or
+   finishing a loop.
+
+   The layer sits at z-index -1 inside the button's own stacking
+   context, which puts it over the button's background and under its
+   label - the one place a decorative layer can go without wrapping
+   the text in an element.
+   ═══════════════════════════════════════════════════════════════════ */
+.rw-gallery {
+  --g-spark-a: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2016%2016%22%20width=%2216%22%20height=%2216%22%20fill=%22%23fff%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20opacity=%22.09%22%20d=%22M8%2011h1v1h-1zM0%2014h1v1h-1zM7%201h1v1h-1zM5%203h1v1h-1zM11%2015h1v1h-1zM7%2012h1v1h-1zM3%207h1v1h-1zM0%206h1v1h-1zM13%208h1v1h-1zM5%2012h1v1h-1zM5%202h1v1h-1zM4%2014h1v1h-1zM4%204h1v1h-1zM0%200h1v1h-1zM6%206h1v1h-1zM5%205h1v1h-1zM9%2010h1v1h-1zM5%206h1v1h-1zM12%209h1v1h-1zM0%2011h1v1h-1zM13%205h1v1h-1zM4%208h1v1h-1zM2%2010h1v1h-1zM9%200h1v1h-1zM10%202h1v1h-1zM9%2011h1v1h-1zM9%2015h1v1h-1zM10%205h1v1h-1zM15%2015h1v1h-1zM5%201h1v1h-1z%22/%3E%3Cpath%20opacity=%22.06%22%20d=%22M8%200h1v1h-1zM11%2012h1v1h-1zM0%2013h1v1h-1zM1%205h1v1h-1zM6%203h1v1h-1zM7%2014h1v1h-1zM11%2011h1v1h-1zM8%2014h1v1h-1zM3%2011h1v1h-1zM9%201h1v1h-1zM13%202h1v1h-1zM6%2010h1v1h-1zM11%204h1v1h-1zM10%208h1v1h-1zM2%209h1v1h-1zM10%209h1v1h-1zM4%209h1v1h-1zM15%205h1v1h-1zM1%202h1v1h-1zM12%201h1v1h-1zM7%2011h1v1h-1zM13%204h1v1h-1zM1%201h1v1h-1zM15%2010h1v1h-1zM6%204h1v1h-1zM4%2013h1v1h-1zM3%205h1v1h-1zM13%2011h1v1h-1zM4%201h1v1h-1zM13%209h1v1h-1zM5%2014h1v1h-1zM15%208h1v1h-1zM12%204h1v1h-1zM3%2012h1v1h-1zM5%2015h1v1h-1zM2%2015h1v1h-1zM2%2011h1v1h-1zM1%209h1v1h-1zM11%208h1v1h-1zM5%200h1v1h-1zM14%209h1v1h-1zM11%2010h1v1h-1zM4%205h1v1h-1zM6%2011h1v1h-1zM15%209h1v1h-1zM2%2013h1v1h-1z%22/%3E%3Cpath%20opacity=%22.035%22%20d=%22M5%2013h1v1h-1zM9%208h1v1h-1zM5%207h1v1h-1zM15%207h1v1h-1zM4%203h1v1h-1zM15%206h1v1h-1zM1%2013h1v1h-1zM14%2011h1v1h-1zM12%202h1v1h-1zM6%207h1v1h-1zM11%200h1v1h-1zM8%2013h1v1h-1zM3%209h1v1h-1zM13%2013h1v1h-1zM11%2014h1v1h-1zM12%2015h1v1h-1zM0%2012h1v1h-1zM3%2010h1v1h-1zM4%2010h1v1h-1zM12%2013h1v1h-1zM13%207h1v1h-1zM15%2012h1v1h-1zM12%205h1v1h-1zM8%209h1v1h-1zM13%200h1v1h-1zM4%2015h1v1h-1zM0%203h1v1h-1zM14%207h1v1h-1zM4%2012h1v1h-1zM0%2015h1v1h-1zM8%207h1v1h-1zM15%201h1v1h-1zM7%2015h1v1h-1zM8%204h1v1h-1zM9%209h1v1h-1zM3%200h1v1h-1zM1%200h1v1h-1zM3%206h1v1h-1zM13%2015h1v1h-1zM12%206h1v1h-1z%22/%3E%3C/svg%3E");
+  --g-spark-b: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2012%2012%22%20width=%2212%22%20height=%2212%22%20fill=%22%23fff%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20opacity=%22.07%22%20d=%22M4%201h1v1h-1zM0%209h1v1h-1zM4%206h1v1h-1zM6%208h1v1h-1zM5%202h1v1h-1zM11%203h1v1h-1zM4%207h1v1h-1zM0%203h1v1h-1zM9%207h1v1h-1zM0%201h1v1h-1zM1%2011h1v1h-1zM7%206h1v1h-1zM0%208h1v1h-1zM10%2011h1v1h-1zM6%205h1v1h-1zM5%2010h1v1h-1z%22/%3E%3Cpath%20opacity=%22.04%22%20d=%22M2%209h1v1h-1zM3%2011h1v1h-1zM5%209h1v1h-1zM4%2010h1v1h-1zM1%207h1v1h-1zM2%2011h1v1h-1zM7%209h1v1h-1zM7%2010h1v1h-1zM10%202h1v1h-1zM2%202h1v1h-1zM8%205h1v1h-1zM10%208h1v1h-1zM3%209h1v1h-1zM1%201h1v1h-1zM1%206h1v1h-1zM4%209h1v1h-1zM5%201h1v1h-1zM5%204h1v1h-1zM8%204h1v1h-1zM7%208h1v1h-1zM3%204h1v1h-1zM2%201h1v1h-1zM9%201h1v1h-1zM11%207h1v1h-1zM3%205h1v1h-1zM8%202h1v1h-1z%22/%3E%3C/svg%3E");
+  --g-spark-dark-a: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2016%2016%22%20width=%2216%22%20height=%2216%22%20fill=%22%23000%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20opacity=%22.05%22%20d=%22M8%2011h1v1h-1zM0%2014h1v1h-1zM7%201h1v1h-1zM5%203h1v1h-1zM11%2015h1v1h-1zM7%2012h1v1h-1zM3%207h1v1h-1zM0%206h1v1h-1zM13%208h1v1h-1zM5%2012h1v1h-1zM5%202h1v1h-1zM4%2014h1v1h-1zM4%204h1v1h-1zM0%200h1v1h-1zM6%206h1v1h-1zM5%205h1v1h-1zM9%2010h1v1h-1zM5%206h1v1h-1zM12%209h1v1h-1zM0%2011h1v1h-1zM13%205h1v1h-1zM4%208h1v1h-1zM2%2010h1v1h-1zM9%200h1v1h-1zM10%202h1v1h-1zM9%2011h1v1h-1zM9%2015h1v1h-1zM10%205h1v1h-1zM15%2015h1v1h-1zM5%201h1v1h-1z%22/%3E%3Cpath%20opacity=%22.03%22%20d=%22M8%200h1v1h-1zM11%2012h1v1h-1zM0%2013h1v1h-1zM1%205h1v1h-1zM6%203h1v1h-1zM7%2014h1v1h-1zM11%2011h1v1h-1zM8%2014h1v1h-1zM3%2011h1v1h-1zM9%201h1v1h-1zM13%202h1v1h-1zM6%2010h1v1h-1zM11%204h1v1h-1zM10%208h1v1h-1zM2%209h1v1h-1zM10%209h1v1h-1zM4%209h1v1h-1zM15%205h1v1h-1zM1%202h1v1h-1zM12%201h1v1h-1zM7%2011h1v1h-1zM13%204h1v1h-1zM1%201h1v1h-1zM15%2010h1v1h-1zM6%204h1v1h-1zM4%2013h1v1h-1zM3%205h1v1h-1zM13%2011h1v1h-1zM4%201h1v1h-1zM13%209h1v1h-1zM5%2014h1v1h-1zM15%208h1v1h-1zM12%204h1v1h-1zM3%2012h1v1h-1zM5%2015h1v1h-1zM2%2015h1v1h-1zM2%2011h1v1h-1zM1%209h1v1h-1zM11%208h1v1h-1zM5%200h1v1h-1zM14%209h1v1h-1zM11%2010h1v1h-1zM4%205h1v1h-1zM6%2011h1v1h-1zM15%209h1v1h-1zM2%2013h1v1h-1z%22/%3E%3Cpath%20opacity=%22.018%22%20d=%22M5%2013h1v1h-1zM9%208h1v1h-1zM5%207h1v1h-1zM15%207h1v1h-1zM4%203h1v1h-1zM15%206h1v1h-1zM1%2013h1v1h-1zM14%2011h1v1h-1zM12%202h1v1h-1zM6%207h1v1h-1zM11%200h1v1h-1zM8%2013h1v1h-1zM3%209h1v1h-1zM13%2013h1v1h-1zM11%2014h1v1h-1zM12%2015h1v1h-1zM0%2012h1v1h-1zM3%2010h1v1h-1zM4%2010h1v1h-1zM12%2013h1v1h-1zM13%207h1v1h-1zM15%2012h1v1h-1zM12%205h1v1h-1zM8%209h1v1h-1zM13%200h1v1h-1zM4%2015h1v1h-1zM0%203h1v1h-1zM14%207h1v1h-1zM4%2012h1v1h-1zM0%2015h1v1h-1zM8%207h1v1h-1zM15%201h1v1h-1zM7%2015h1v1h-1zM8%204h1v1h-1zM9%209h1v1h-1zM3%200h1v1h-1zM1%200h1v1h-1zM3%206h1v1h-1zM13%2015h1v1h-1zM12%206h1v1h-1z%22/%3E%3C/svg%3E");
+  --g-spark-twinkle: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2016%2016%22%20width=%2216%22%20height=%2216%22%20fill=%22%23fff%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20opacity=%22.14%22%20d=%22M12%2010h1v1h-1zM7%205h1v1h-1zM12%209h1v1h-1zM8%2012h1v1h-1zM0%207h1v1h-1zM0%2014h1v1h-1z%22/%3E%3Cpath%20opacity=%22.08%22%20d=%22M4%204h1v1h-1zM10%205h1v1h-1zM8%201h1v1h-1zM3%201h1v1h-1zM13%209h1v1h-1zM6%202h1v1h-1zM11%2015h1v1h-1zM4%200h1v1h-1zM3%203h1v1h-1z%22/%3E%3C/svg%3E");
+  --g-spark-twinkle-dark: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2016%2016%22%20width=%2216%22%20height=%2216%22%20fill=%22%23000%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20opacity=%22.07%22%20d=%22M12%2010h1v1h-1zM7%205h1v1h-1zM12%209h1v1h-1zM8%2012h1v1h-1zM0%207h1v1h-1zM0%2014h1v1h-1z%22/%3E%3Cpath%20opacity=%22.04%22%20d=%22M4%204h1v1h-1zM10%205h1v1h-1zM8%201h1v1h-1zM3%201h1v1h-1zM13%209h1v1h-1zM6%202h1v1h-1zM11%2015h1v1h-1zM4%200h1v1h-1zM3%203h1v1h-1z%22/%3E%3C/svg%3E");
+  --g-spark-dark-b: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2012%2012%22%20width=%2212%22%20height=%2212%22%20fill=%22%23000%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20opacity=%22.035%22%20d=%22M4%201h1v1h-1zM0%209h1v1h-1zM4%206h1v1h-1zM6%208h1v1h-1zM5%202h1v1h-1zM11%203h1v1h-1zM4%207h1v1h-1zM0%203h1v1h-1zM9%207h1v1h-1zM0%201h1v1h-1zM1%2011h1v1h-1zM7%206h1v1h-1zM0%208h1v1h-1zM10%2011h1v1h-1zM6%205h1v1h-1zM5%2010h1v1h-1z%22/%3E%3Cpath%20opacity=%22.02%22%20d=%22M2%209h1v1h-1zM3%2011h1v1h-1zM5%209h1v1h-1zM4%2010h1v1h-1zM1%207h1v1h-1zM2%2011h1v1h-1zM7%209h1v1h-1zM7%2010h1v1h-1zM10%202h1v1h-1zM2%202h1v1h-1zM8%205h1v1h-1zM10%208h1v1h-1zM3%209h1v1h-1zM1%201h1v1h-1zM1%206h1v1h-1zM4%209h1v1h-1zM5%201h1v1h-1zM5%204h1v1h-1zM8%204h1v1h-1zM7%208h1v1h-1zM3%204h1v1h-1zM2%201h1v1h-1zM9%201h1v1h-1zM11%207h1v1h-1zM3%205h1v1h-1zM8%202h1v1h-1z%22/%3E%3C/svg%3E");
+}
+
+.g-spark {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.g-spark::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  background-image: var(--g-spark-a), var(--g-spark-b);
+  background-size: 64px 64px, 60px 60px;
+  image-rendering: pixelated;
+  pointer-events: none;
+
+  /* The wipe. The mask is two and a half times the button wide and
+     mostly empty, so at rest the button sits over its clear end and
+     the field is nowhere; sliding it to the other end brings the
+     covered end in from the right, trailing a long feather. */
+  -webkit-mask-image: linear-gradient(to right, transparent 0 52%, #000 94%);
+  mask-image: linear-gradient(to right, transparent 0 52%, #000 94%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-position: 0% 0;
+  mask-position: 0% 0;
+  transition: -webkit-mask-position 560ms cubic-bezier(0.23, 1, 0.32, 1),
+    mask-position 560ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* On a pale control the sparks are cut out of it rather than laid
+   on it, so the effect reads the same way round. */
+.g-spark--dark::before {
+  background-image: var(--g-spark-dark-a), var(--g-spark-dark-b);
+}
+
+/* ── The twinkle ──────────────────────────────────────────────────
+   A second, far sparser tile over the field, re-rolling four times
+   in a loop. It is a handful of cells at a tenth opacity: the field
+   is what the hover is, and this is only there so a held pointer
+   does not sit on something completely still. */
+.g-spark::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  background-image: var(--g-spark-twinkle);
+  background-size: 64px 64px;
+  image-rendering: pixelated;
+  opacity: 0;
+  transition: opacity 320ms ease;
+  pointer-events: none;
+}
+
+.g-spark--dark::after {
+  background-image: var(--g-spark-twinkle-dark);
+}
+
+@keyframes g-spark-twinkle {
+  to {
+    background-position: -64px 64px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .g-spark:hover::before,
+  .g-spark:focus-visible::before {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+
+  .g-spark:hover::after,
+  .g-spark:focus-visible::after {
+    opacity: 1;
+    /* Four offsets, a third of a second each: slow enough to read as
+       the field settling rather than as static. */
+    animation: g-spark-twinkle 1.4s steps(4) infinite;
+    transition-delay: 220ms;
+  }
+}
+
+/* Touch: the field is simply there for the press. */
+.g-spark:active::before {
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+}
+
+/* Reduced motion: the field arrives, it just does not travel, and
+   nothing re-rolls. */
+@media (prefers-reduced-motion: reduce) {
+  .g-spark::after {
+    display: none;
+  }
+
+  .g-spark::before {
+    transition: opacity 120ms linear;
+    opacity: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .g-spark:hover::before,
+  .g-spark:focus-visible::before,
+  .g-spark:active::before {
+    opacity: 1;
+  }
+}
+
+
 /* ── Buttons: 48px, fully round ────────────────────────────────────
-   The reference pairs a filled white pill with a dark outlined one.
-   Inverted here: accent fill, then ink fill. */
+   Every action on the page is black. The accent pill that used to
+   carry the primary action is gone: with the nav capsule, the
+   headline's pill and the footer all carrying colour, a blue button
+   was a fourth voice. What the buttons carry instead is the dither,
+   on hover (.g-spark above).
+
+   The secondary action is its inverse: a white pill with an ink
+   label and a hairline, which is the only other surface the page
+   needs. It carries the same wipe, cut from the dark tiles so the
+   field reads on white the way the light one reads on black. */
 .g-btn,
 .g-btn-dark,
 .g-btn-ghost {
@@ -152,13 +334,9 @@
 }
 
 .g-btn {
-  background: var(--g-ac-200);
-  color: var(--g-ac-900);
-  border: 1px solid transparent;
-}
-
-.g-btn:hover {
-  background: var(--g-ac-300);
+  background: var(--g-ink);
+  color: var(--g-ink-inverse);
+  border: 1px solid var(--g-ink);
 }
 
 .g-btn-dark {
@@ -172,13 +350,15 @@
 }
 
 .g-btn-ghost {
-  background: transparent;
+  background: var(--g-bg);
   color: var(--g-ink);
   border: 1px solid var(--g-line-2);
+  box-shadow: 0 1px 2px rgba(10, 10, 10, 0.04);
 }
 
 .g-btn-ghost:hover {
-  border-color: var(--g-ink);
+  border-color: var(--g-line-2);
+  box-shadow: 0 2px 6px rgba(10, 10, 10, 0.07);
 }
 
 /* The small variant the top bar uses. */
@@ -274,113 +454,216 @@
 }
 
 
-/* ── Selection box ─────────────────────────────────────────────────
-   The highlighted word in the headline is treated as a drag selection,
-   per the supplied reference: a pale fill, a heavy rule down each
-   side, and two round handles at opposite corners (top-left and
-   bottom-right). No top or bottom rule - the sides and handles carry
-   it, the way a text selection does.
-
-   It animates once on load: the start handle lands, then the band is
-   dragged across the word with the far rule and its handle riding the
-   leading edge. Width is the only thing that moves, so the whole
-   gesture is one cheap layout-free paint on a two-element band.
-
-   Both colour tokens are measured from the reference. The fill stays
-   light enough that the word keeps near-black ink on top of it (about
-   13:1), so the type needs no second colour. Everything is sized in em
-   so it scales with the clamped headline. */
-.rw-gallery {
-  --g-sel-fill: #c7dcf2;
-  --g-sel-line: #2563eb;
-}
-
-.g-select {
-  position: relative;
-  /* Own stacking context, so the two handles can be ordered against
-     the band without reaching outside the headline. */
+/* ── The dithered surface, and the two things wearing it ─────────
+   DitherSurface.tsx paints a canvas inside whatever it is dropped
+   into. The host owns the shape; the canvas just fills it.
+   ═══════════════════════════════════════════════════════════════ */
+.g-dsurf {
+  position: absolute;
+  inset: 0;
   z-index: 0;
-  display: inline-block;
-  padding: 0.04em 0.16em 0.06em;
-  color: var(--g-ink);
-}
-
-/* The band: fill plus the rule down each side. Grows from the left. */
-.g-select-band {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 0;
-  background: var(--g-sel-fill);
-  border-left: 0.045em solid var(--g-sel-line);
-  border-right: 0.045em solid var(--g-sel-line);
-  animation: g-select-draw 760ms cubic-bezier(0.22, 1, 0.36, 1) 420ms forwards;
-}
-
-/* Handles. The start one is pinned to the word's top-left corner; the
-   end one hangs off the band's bottom-right, so it travels with the
-   leading edge as the band is drawn. */
-.g-select::before,
-.g-select-band::after {
-  content: '';
-  position: absolute;
-  width: 0.3em;
-  height: 0.3em;
-  border-radius: 50%;
-  background: var(--g-sel-line);
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  image-rendering: pixelated;
   pointer-events: none;
 }
 
-.g-select::before {
-  left: -0.172em;
-  top: -0.15em;
-  /* Above the band: the handle straddles the band's left edge, and
-     without this the fill paints over its inner half and the circle
-     reads as a clipped disc. */
-  z-index: 2;
-  transform: scale(0);
-  animation: g-select-handle 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 180ms forwards;
-}
-
-.g-select-band::after {
-  right: -0.172em;
-  bottom: -0.15em;
-}
-
-/* The word rides above the band, under the handles. */
-.g-select-word {
+/* The nav capsule: black, and nothing else. It hangs directly over
+   the headline's dithered pill, and the two of them carrying the
+   same weather at the same time was one too many - the word wins.
+   The capsule's own button still wipes the dither on hover. */
+.g-nav-skin {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0b0b0b;
+  box-shadow: 0 18px 50px -12px rgba(10, 10, 10, 0.45);
+}
+
+/* ── The hero's action ─────────────────────────────────────────────
+   Pill Hover, the library's own glass button, kept exactly as it is
+   - same size, same glass, same arrow swap - with its light show
+   turned off: the tint sweep, the refraction bands, the specular
+   streak, the label sheen and the travelling rim light all belonged
+   to a different hover vocabulary than the rest of this page.
+
+   What answers the pointer instead is .g-spark, the same dither
+   wipe the buttons carry, which the component's own layers sat on
+   top of until they were switched off here. The rim's static inner
+   hairline and the arrow stay: those are the button, not the sweep.
+   ═══════════════════════════════════════════════════════════════ */
+.g-hero-cta .gp-tint,
+.g-hero-cta .gp-bands,
+.g-hero-cta .gp-streak,
+.g-hero-cta .gp-rim-light {
+  display: none;
+}
+
+.g-hero-cta .gp-label::after {
+  content: none;
+}
+
+/* The grain layer is the one piece of the original that belongs with
+   a dither, so it stays - a step stronger, and no longer animated. */
+.g-hero-cta .gp-grain {
+  opacity: 0.16;
+  transition: none;
+}
+
+.g-hero-cta:hover .gp-grain,
+.g-hero-cta:focus-visible .gp-grain {
+  opacity: 0.16;
+}
+
+/* The wipe has to clear the button's own layers, which sit at z-index
+   0 to 2; -1 would put it under the glass. */
+.g-hero-cta::before {
   z-index: 1;
 }
 
-@keyframes g-select-draw {
-  from {
-    width: 0;
+/* ── The star pill - GitHubStars.tsx ──────────────────────────────
+   Built to the supplied recording: the GitHub mark turns into a star
+   on hover. The swap is dithered rather than faded - each glyph is
+   wiped behind a four-step mask, so one breaks up into columns of
+   pixels as the other builds out of them, and the pixel star is
+   drawn on the same sixteen-unit grid the mask steps on.
+
+   The pill lives in the black capsule, so it is white type on a
+   white film, and it carries .g-spark like every other action.
+   ═══════════════════════════════════════════════════════════════ */
+.g-stars {
+  position: relative;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px 0 12px;
+  border-radius: var(--g-pill);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  /* The count changes; the pill must not. */
+  font-variant-numeric: tabular-nums;
+  transition: background-color 180ms ease;
+}
+
+.g-stars:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.g-stars-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+}
+
+.g-stars-gh,
+.g-stars-star {
+  grid-area: 1 / 1;
+  /* Both glyphs are wiped by the same stepped mask, in opposite
+     directions: the mark leaves to the left as the star arrives from
+     it, and the steps make the crossing read as pixels rather than
+     as a dissolve. */
+  -webkit-mask-image: linear-gradient(to right, #000 0 50%, transparent 50%);
+  mask-image: linear-gradient(to right, #000 0 50%, transparent 50%);
+  -webkit-mask-size: 200% 100%;
+  mask-size: 200% 100%;
+  transition:
+    -webkit-mask-position 360ms steps(4),
+    mask-position 360ms steps(4);
+}
+
+.g-stars-gh {
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+}
+
+.g-stars-star {
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  /* The valley's own sun, which is the one warm ink bright enough to
+     carry a star on black. */
+  color: var(--g-v-sun);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .g-stars:hover .g-stars-gh,
+  .g-stars:focus-visible .g-stars-gh {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
   }
-  to {
-    width: 100%;
+
+  .g-stars:hover .g-stars-star,
+  .g-stars:focus-visible .g-stars-star {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
   }
 }
 
-@keyframes g-select-handle {
-  to {
-    transform: scale(1);
+/* No pointer, no hover to wait for: the star is simply the icon. */
+@media not all and (hover: hover) {
+  .g-stars-gh {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+
+  .g-stars-star {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
   }
 }
 
-/* Reduced motion: the selection is simply already made. */
 @media (prefers-reduced-motion: reduce) {
-  .g-select-band {
-    width: 100%;
-    animation: none;
-  }
-
-  .g-select::before {
-    transform: none;
-    animation: none;
+  .g-stars-gh,
+  .g-stars-star {
+    transition-duration: 1ms;
   }
 }
 
+/* ── The headline's pill ───────────────────────────────────────────
+   The word the library is about, in a pill carrying the valley by
+   day - its pine, its deep blue and its sky - with the word itself
+   in white over a veil that keeps it at 6.4:1 at worst. It replaces
+   the drag-selection treatment that used to be here: the page has
+   one way of showing colour now, and this is it at word scale -
+   same surface as the nav capsule, same family as the black
+   buttons under it.
 
+   Sized in em so it rides the clamped headline, and inline-block so
+   it still wraps as a word. The dither resolves itself on arrival,
+   so nothing here animates. The veil does for the word what the
+   nav's does for its links: holds the contrast wherever the field
+   happens to wander. */
+.g-ink-pill {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  padding: 0.04em 0.3em 0.08em;
+  border-radius: var(--g-pill);
+  overflow: hidden;
+  background: #13232c;
+  color: var(--g-ink-inverse);
+}
+
+.g-ink-pill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: rgba(19, 35, 44, 0.42);
+  pointer-events: none;
+}
+
+.g-ink-pill-word {
+  position: relative;
+  z-index: 2;
+}
 
 /* ── Eyebrow ──────────────────────────────────────────────────────
    Section kicker: a short accent bar followed by a small bold label,
@@ -459,18 +742,39 @@
 /* ═══════════════════════════════════════════════════════════════════
    Band rhythm and the shared section head.
 
-   Every band gets the same generous vertical padding, so the gap
-   between two sections is one value in one place rather than a
-   Tailwind utility repeated per component and drifting.
+   One value sets the distance between every two bands: each band
+   pads itself by half of it, top and bottom, so any two that meet
+   are exactly --g-rhythm apart - the hero and the bento, the bento
+   and the wall, the wall and the footer alike.
+
+   The footer is the one that used to break the rhythm. It pulled
+   itself up by a hundred pixels so its dissolve would start inside
+   the band above, which left eighteen pixels between the last
+   action on the page and the valley while the other joins had two
+   hundred. It no longer pulls: the dissolve has its own transparent
+   air at the top of the canvas, so it reads the same way and the
+   gap above it matches the rest.
 
    The head is centred: eyebrow, statement, supporting line, stacked
    on the centre line. It used to put the statement left and the
    supporting line right, which reads well on a wide band but fights
    a page whose hero, buttons and footer are all centred.
    ═══════════════════════════════════════════════════════════════════ */
+.rw-gallery {
+  /* The distance between any two bands. Each side pays half. */
+  --g-rhythm: clamp(104px, 15vw, 220px);
+}
+
 .g-band {
-  padding-top: clamp(68px, 9.5vw, 148px);
-  padding-bottom: clamp(68px, 9.5vw, 148px);
+  padding-top: calc(var(--g-rhythm) / 2);
+  padding-bottom: calc(var(--g-rhythm) / 2);
+}
+
+/* The hero closes on the same half-measure, so the first join is
+   the same size as the rest. Its top padding is nav clearance and
+   is not part of the rhythm. */
+.g-hero {
+  padding-bottom: calc(var(--g-rhythm) / 2);
 }
 
 .g-bn-head {
@@ -534,7 +838,9 @@
 
 .g-cb-card:hover,
 .g-cb-card:focus-within {
-  box-shadow: inset 0 0 0 1px var(--g-line-2);
+  /* The hairline warms toward the card's own valley ink instead of
+     simply darkening - the only colour the hover introduces. */
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--g-v) 32%, var(--g-line-2));
 }
 
 /* ── The preview ──────────────────────────────────────────────────
@@ -595,8 +901,8 @@
 
 .g-cb-new {
   flex-shrink: 0;
-  padding: 1px 7px 2px;
-  border-radius: 6px;
+  padding: 1px 8px 2px;
+  border-radius: var(--g-pill);
   box-shadow: inset 0 0 0 1px var(--g-ac-400);
   color: var(--g-ac-700);
   font-size: 11px;
@@ -613,7 +919,8 @@
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 10px;
+  /* Round, like every other control on the page. */
+  border-radius: var(--g-pill);
   color: var(--g-ink-3);
   transition: background-color 160ms ease, color 160ms ease;
 }
@@ -666,11 +973,14 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
-  height: 52px;
+  /* Same height and same shape as every other action: the raised
+     treatment is what makes this one the primary, not a different
+     silhouette. */
+  height: 48px;
   padding: 0 28px;
-  border: 2px solid #17171a;
-  border-radius: 17px;
-  background: linear-gradient(180deg, #4e4e54 0%, #2e2e33 52%, #26262a 100%);
+  border: 2px solid #000000;
+  border-radius: var(--g-pill);
+  background: linear-gradient(180deg, #2a2a2e 0%, #141417 52%, #0b0b0d 100%);
   color: #fff;
   font-size: 16px;
   font-weight: 700;
@@ -689,7 +999,7 @@
 }
 
 .g-btn-3d:hover {
-  background: linear-gradient(180deg, #5a5a61 0%, #37373d 52%, #2d2d32 100%);
+  background: linear-gradient(180deg, #343439 0%, #1b1b1f 52%, #121214 100%);
   transform: translateY(-1px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.26),
@@ -973,6 +1283,105 @@
 }
 
 
+/* ── The valley, at a wash ───────────────────────────────────────
+   No grey halftone sits on the bands: the only dither above the
+   footer is coloured, on the nav capsule and the headline's pill.
+   What the sections carry is the palette itself, at five to twelve
+   per cent, in the surfaces below.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* An open testimonial slot is a frame waiting to be filled: the
+   hairline becomes a dotted one and the card carries a faint grid,
+   which also tells it apart from a real card at a glance. */
+.g-tm--open {
+  position: relative;
+  isolation: isolate;
+  box-shadow: none;
+  outline: 1.5px dashed color-mix(in srgb, var(--g-v) 22%, var(--g-line-2));
+  outline-offset: -1.5px;
+  border-radius: 20px;
+}
+
+/* The grid is a layer of its own, not the card's background: masking
+   the card itself would take its placeholder type down with it. Each
+   card takes one valley ink in turn, filled and open alike, so the
+   wall carries the same weather the bento does. */
+.g-tm:nth-child(5n + 1) { --g-v: var(--g-v-sky); }
+.g-tm:nth-child(5n + 2) { --g-v: var(--g-v-meadow); }
+.g-tm:nth-child(5n + 3) { --g-v: var(--g-v-dusk); }
+.g-tm:nth-child(5n + 4) { --g-v: var(--g-v-gold); }
+.g-tm:nth-child(5n) { --g-v: var(--g-v-pine); }
+
+.g-tm::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--g-v) 16%, transparent) 42%,
+    transparent 46%
+  );
+  background-size: var(--g-dither-cell) var(--g-dither-cell);
+  /* An even wash with one soft corner, rather than a blob: the grid
+     should read as paper, not as a stain. */
+  -webkit-mask-image: linear-gradient(145deg, #000 0 40%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: linear-gradient(145deg, #000 0 40%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+/* A filled card sits on white, so its grid runs quieter still. */
+.g-tm--filled {
+  position: relative;
+  isolation: isolate;
+}
+
+.g-tm--filled::before {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--g-v) 11%, transparent) 42%,
+    transparent 46%
+  );
+}
+
+/* A bento card's preview recess gets the grid under whatever the
+   component draws, so an empty or transparent demo still reads as
+   part of this page - and the dots are tinted, each card taking one
+   ink from the valley in turn. At this strength it reads as warmth
+   in the grey rather than as six coloured cards. */
+.g-cb-view::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--g-v) 30%, transparent) 42%,
+    transparent 46%
+  );
+  background-size: var(--g-dither-cell) var(--g-dither-cell);
+}
+
+.g-cb-card:nth-child(6n + 1) { --g-v: var(--g-v-sky); }
+.g-cb-card:nth-child(6n + 2) { --g-v: var(--g-v-meadow); }
+.g-cb-card:nth-child(6n + 3) { --g-v: var(--g-v-dusk); }
+.g-cb-card:nth-child(6n + 4) { --g-v: var(--g-v-gold); }
+.g-cb-card:nth-child(6n + 5) { --g-v: var(--g-v-pine); }
+.g-cb-card:nth-child(6n) { --g-v: var(--g-v-cloud); }
+
+@media (max-width: 599px) {
+  .rw-gallery {
+    --g-dither-cell: 3px;
+  }
+}
+
+/* The washes are texture, not information: at high contrast they
+   drop out entirely. */
+@media (prefers-contrast: more) {
+  .g-cb-view::before,
+  .g-tm::before {
+    background-image: none;
+  }
+}
+
+
 /* ═══════════════════════════════════════════════════════════════════
    Dither footer - the valley scene in DitherFooter.tsx.
 
@@ -983,21 +1392,17 @@
    11/12/14 the butterflies, 15 the highlights.
    ═══════════════════════════════════════════════════════════════════ */
 .g-dfoot {
-  --g-dither-day:
-    #1f3640 #2f5f55 #565a86 #7a7440 #3f6aa8 #a9873c #5a8bc8 #a3b83f
-    #9a7fb8 #7fabda #dcd95c #f08a4b #e58aa8 #d0b4c4 #f9d7a6 #fff4e4;
-  --g-dither-dusk:
-    #24183a #3f3457 #5c4580 #7d5560 #6a4a93 #b86a4c #a060a2 #b07a54
-    #b56a9e #d9809a #eaa45e #ff7a45 #f2718c #eb9b9b #ffc27d #ffe9c4;
-  --g-dither-night:
-    #070d1f #0f2233 #1b2350 #1d3640 #0f1a45 #34505a #16265c #2c5a62
-    #3a4288 #24397c #4b8583 #6a6bb0 #5a56a8 #4a5aa0 #8c9fd6 #cfdcff;
-
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  height: clamp(560px, 64vw, 1080px);
-  background: var(--g-bg);
+  height: clamp(440px, 52vw, 880px);
+  /* No background of its own: the scene dissolves into whatever the
+     section above ends on. It used to pull itself up by a hundred
+     pixels; now it sits on the same rhythm as every other join, so
+     the last action on the page is as far from the valley as the
+     hero is from the bento. The dissolve's own transparent air is
+     the overlap. */
+  margin-top: calc(var(--g-rhythm) / 2);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -1054,8 +1459,8 @@
   height: 36px;
   padding: 0 14px;
   border-radius: var(--g-pill);
-  background: var(--g-bg);
-  color: var(--g-ink);
+  background: var(--g-ink);
+  color: var(--g-ink-inverse);
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
@@ -1088,7 +1493,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #1f3640;
+  background: #101012;
 }
 
 .g-dfoot-plain img {
@@ -1098,6 +1503,16 @@
   width: max(100%, 1000px);
   max-width: none;
   transform: translateX(-50%);
+}
+
+/* The shader darkens the ground under the legal row; the fallback has
+   to do it with a scrim of its own. */
+.g-dfoot-plain::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 62%;
+  background: linear-gradient(to top, #101012 0 18%, rgba(16, 16, 18, 0.72) 48%, transparent);
 }
 
 .g-dfoot-plain span {
@@ -1130,6 +1545,226 @@
 
 
 /* ═══════════════════════════════════════════════════════════════════
+   The wall - TestimonialWall.tsx.
+
+   Two rows of soft grey cards drifting sideways at two speeds,
+   built to the supplied reference. The page's own dither is what
+   makes it ours: the avatars are reduced to sixteen valley inks on
+   a three-pixel grid, each card carries the halftone wash, and the
+   rows break up at the ends behind a five-stop mask rather than
+   fading out smoothly.
+   ═══════════════════════════════════════════════════════════════ */
+.g-wall {
+  --g-wall-card: 392px;
+  --g-wall-gap: 18px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-wall-gap);
+  margin-top: clamp(34px, 4vw, 54px);
+  /* Full-bleed: the rows run past the page's measure. */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  /* Stepped, not smooth: the rows dither out at both ends. */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0 1%,
+    rgba(0, 0, 0, 0.25) 1% 4%,
+    rgba(0, 0, 0, 0.6) 4% 8%,
+    #000 8% 92%,
+    rgba(0, 0, 0, 0.6) 92% 96%,
+    rgba(0, 0, 0, 0.25) 96% 99%,
+    transparent 99%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0 1%,
+    rgba(0, 0, 0, 0.25) 1% 4%,
+    rgba(0, 0, 0, 0.6) 4% 8%,
+    #000 8% 92%,
+    rgba(0, 0, 0, 0.6) 92% 96%,
+    rgba(0, 0, 0, 0.25) 96% 99%,
+    transparent 99%
+  );
+}
+
+.g-wall-lane {
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* The second row runs the other way, so the wall reads as two rows
+   rather than as one sheet sliding past. */
+.g-wall-lane[data-lane='1'] .g-wall-run {
+  animation-direction: reverse;
+}
+
+.g-wall-run {
+  display: flex;
+  width: max-content;
+  align-items: stretch;
+  gap: var(--g-wall-gap);
+  animation: g-wall-run var(--g-wall-time, 64s) linear infinite;
+  animation-delay: var(--g-wall-delay, 0s);
+}
+
+/* Half the run is the second copy, so -50% lands the first copy
+   exactly where the second one started. */
+@keyframes g-wall-run {
+  to {
+    transform: translate3d(calc(-50% - var(--g-wall-gap) / 2), 0, 0);
+  }
+}
+
+.g-wall:hover .g-wall-run,
+.g-wall:focus-within .g-wall-run {
+  animation-play-state: paused;
+}
+
+.g-wall-card {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  flex: 0 0 var(--g-wall-card);
+  width: var(--g-wall-card);
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--g-bg-2);
+  transition:
+    transform 260ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 200ms ease;
+}
+
+/* The halftone wash, one valley ink per card in turn - the same
+   treatment the bento previews carry. */
+.g-wall-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--g-v) 14%, transparent) 42%,
+    transparent 46%
+  );
+  background-size: var(--g-dither-cell) var(--g-dither-cell);
+  -webkit-mask-image: linear-gradient(145deg, #000 0 40%, rgba(0, 0, 0, 0.3) 100%);
+  mask-image: linear-gradient(145deg, #000 0 40%, rgba(0, 0, 0, 0.3) 100%);
+}
+
+.g-wall-card:nth-child(5n + 1) { --g-v: var(--g-v-sky); }
+.g-wall-card:nth-child(5n + 2) { --g-v: var(--g-v-meadow); }
+.g-wall-card:nth-child(5n + 3) { --g-v: var(--g-v-dusk); }
+.g-wall-card:nth-child(5n + 4) { --g-v: var(--g-v-gold); }
+.g-wall-card:nth-child(5n) { --g-v: var(--g-v-pine); }
+
+@media (hover: hover) and (pointer: fine) {
+  a.g-wall-card:hover {
+    transform: translateY(-2px);
+    background: var(--g-bg-3);
+  }
+}
+
+.g-wall-who {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.g-wall-face {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  /* The avatars are dithered at 32 pixels square and drawn at 42, so
+     they stay pixels rather than turning to mush. */
+  image-rendering: pixelated;
+  object-fit: cover;
+}
+
+.g-wall-face--blank {
+  display: grid;
+  place-items: center;
+  background: var(--g-bg-3);
+  color: var(--g-ink-3);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.g-wall-id {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.g-wall-id b {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--g-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.g-wall-id i {
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--g-ink-3);
+}
+
+.g-wall-x {
+  flex: none;
+  color: var(--g-ink-4);
+}
+
+.g-wall-quote {
+  margin-top: 14px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--g-ink);
+}
+
+@media (max-width: 899px) {
+  .g-wall {
+    --g-wall-card: 330px;
+  }
+}
+
+@media (max-width: 599px) {
+  .g-wall {
+    --g-wall-card: 290px;
+  }
+
+  /* One row is enough on a phone; two halve the card and read as
+     wallpaper. */
+  .g-wall-lane[data-lane='1'] {
+    display: none;
+  }
+}
+
+/* No travel: the rows become scrollers the reader drives. */
+@media (prefers-reduced-motion: reduce) {
+  .g-wall-lane {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .g-wall-run {
+    animation: none;
+  }
+
+  .g-wall-card {
+    scroll-snap-align: center;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
    Testimonials.
 
    Three columns of cards. CSS columns rather than a grid, because
@@ -1142,7 +1777,7 @@
    one.
    ═══════════════════════════════════════════════════════════════════ */
 .g-tm-wall {
-  margin-top: clamp(38px, 4.4vw, 58px);
+  margin-top: clamp(22px, 2.6vw, 34px);
   column-count: 3;
   column-gap: 16px;
 }
@@ -1155,6 +1790,17 @@
   border-radius: 20px;
 }
 
+.g-tm--shot {
+  padding: 6px;
+}
+
+.g-tm--shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
 .g-tm--filled {
   background: var(--g-bg);
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -1162,6 +1808,7 @@
 
 a.g-tm--filled:hover {
   transform: translateY(-3px);
+  box-shadow: 0 14px 26px -16px color-mix(in srgb, var(--g-v-sky) 55%, rgba(10, 10, 10, 0.5));
 }
 
 .g-tm--open {
@@ -1221,7 +1868,15 @@ a.g-tm--filled:hover {
 }
 
 .g-tm-face--blank {
-  background: var(--g-bg-3);
+  /* Where a face will go: a scrap of the valley's sky, dithered down
+     to almost nothing. */
+  background:
+    radial-gradient(
+        color-mix(in srgb, var(--g-v) 45%, transparent) 42%,
+        transparent 46%
+      )
+      0 0 / var(--g-dither-cell) var(--g-dither-cell),
+    var(--g-bg-3);
   color: var(--g-ink-3);
   font-size: 13px;
   font-weight: 700;
