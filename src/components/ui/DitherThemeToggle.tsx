@@ -1,248 +1,186 @@
 "use client";
 
 import React, { useCallback, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 /**
- * DitherThemeToggle — a light/dark switch whose change is dithered.
+ * DitherThemeToggle — a light/dark switch with a sweeping reveal.
  *
- * The usual version of this control cross-fades, or wipes a circle out from
- * itself with a soft edge. This one has no soft edge: the outgoing theme is
- * held on a canvas over the surface and then punched away cell by cell, on an
- * ordered (Bayer) threshold, so the new theme arrives as a spreading field of
- * square pixels with a ragged front. The old theme is above and the new one is
- * already underneath — nothing re-renders mid-transition, which is why this
- * stays smooth on a page with real content on it.
+ * Step one: an exact replica of the supplied recording, before any dither.
+ * The change does not radiate from the switch - it sweeps down the surface,
+ * top to bottom, as a soft band of coloured light. The old view stays visible
+ * below the band and the new one fills in above it, and the band's colour
+ * depends on where it is: going to dark it is lime at the top, mint through
+ * the middle and cyan to indigo at the bottom; going to light it is teal,
+ * blue, then violet. A faint tint arrives a beat before the band does.
  *
- *   <DitherThemeToggle onChange={(dark) => setDark(dark)} target={pageRef} />
+ * Measured off the recording: ~1.5s end to end, a slow first half-second
+ * while the tint gathers at the top, then a fast sweep that eases into the
+ * bottom edge. The band covers a little under half the surface's height.
+ *
+ * How: the View Transitions API. It snapshots the surface before and after
+ * the change, and the reveal is a mask moving down the new snapshot, with a
+ * second, fixed element carrying the colour - which is why the hue can be
+ * tied to position rather than time. `target` scopes it to one element (it
+ * gets a view-transition-name for the duration); without one it is the
+ * whole document.
+ *
+ * Where the API is missing, or the reader asks for reduced motion, the theme
+ * simply swaps.
+ *
+ *   <DitherThemeToggle value={dark} onChange={setDark} target={panelRef} />
  *
  * The control itself is an ordinary switch - a track, a knob, and one glyph
- * that goes from sun to moon in place. All of the character is in what the
- * click does, not in the switch.
- *
- * `target` is whatever should be covered while it changes: a ref to a panel,
- * or nothing at all, in which case the whole document is used. The control
- * itself is uncontrolled unless `value` is passed.
- *
- * Reduced motion gets the swap with no reveal: the field would be the whole
- * point of the animation, so there is nothing to soften — it just happens.
- *
- * The trade-off of doing it this way: for the length of the reveal the
- * surface is a flat sheet of its old colour, so its content is veiled rather
- * than visible underneath. Keeping the content would mean a real snapshot of
- * the old view (the View Transitions API), which is not everywhere yet and
- * cannot be scoped to one element; this works in every browser, on a panel or
- * on a whole page, and at 620ms the shutter is the effect rather than a wait.
- *
- * Colour: the sheet is filled with whatever the surface already is, read off
- * the element at the moment of the change, so the component brings no palette
- * with it - except the one thing it is for, the glow the leading edge burns
- * with, which is a prop and defaults to the reference's mint. That default is
- * the project's documented exception for this file (owner's instruction,
- * 2026-12-11); pass `glow` a grey and it is monochrome again.
+ * that goes from sun to moon in place.
  */
 
 export interface DitherThemeToggleProps {
   /** Controlled state. Leave it out to let the toggle hold its own. */
   value?: boolean;
-  /** Called with the new state, before the reveal finishes. */
+  /** Called with the new state, inside the transition. */
   onChange?: (dark: boolean) => void;
-  /** What gets covered while it changes. Defaults to the document. */
+  /** What sweeps. Defaults to the whole document. */
   target?: React.RefObject<HTMLElement | null>;
-  /** Cell size in px. Bigger is chunkier. */
-  cell?: number;
-  /** Reveal duration in ms. Default 620. */
+  /** Sweep duration in ms. Default 1500. */
   duration?: number;
-  /** The colour the leading edge burns with as it crosses. */
-  glow?: string;
   className?: string;
 }
 
-const BAYER = [
-  [0, 32, 8, 40, 2, 34, 10, 42],
-  [48, 16, 56, 24, 50, 18, 58, 26],
-  [12, 44, 4, 36, 14, 46, 6, 38],
-  [60, 28, 52, 20, 62, 30, 54, 22],
-  [3, 35, 11, 43, 1, 33, 9, 41],
-  [51, 19, 59, 27, 49, 17, 57, 25],
-  [15, 47, 7, 39, 13, 45, 5, 37],
-  [63, 31, 55, 23, 61, 29, 53, 21],
-];
+/* The band's colour, top to bottom, for each direction - sampled off the
+   recording at the top, middle and bottom of the page as the band crossed. */
+const TO_DARK = ["#d4e06a", "#a7dd8a", "#79cbb0", "#6aa6d4", "#4a5fb0"];
+const TO_LIGHT = ["#58c9b8", "#5fa9cf", "#7b8fd8", "#9a82d8", "#b59be6"];
 
-function hash(x: number, y: number) {
-  const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
-  return n - Math.floor(n);
-}
+/* Slow gather, fast sweep, soft landing. */
+const EASE = "cubic-bezier(0.6, 0, 0.25, 1)";
 
-const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+let sweepCount = 0;
 
 export default function DitherThemeToggle({
   value,
   onChange,
   target,
-  cell = 7,
-  duration = 760,
-  glow = "#67e8d2",
+  duration = 1500,
   className = "",
 }: DitherThemeToggleProps) {
   const controlled = value !== undefined;
   const [own, setOwn] = useState(false);
   const dark = controlled ? (value as boolean) : own;
 
-  const buttonRef = useRef<HTMLButtonElement>(null);
   const busy = useRef(false);
-  const titleId = useId();
+  const titleId = useId().replace(/[^a-zA-Z0-9]/g, "");
 
   const run = useCallback(() => {
     if (busy.current) return;
 
-    const host =
-      target?.current ??
-      (typeof document !== "undefined" ? document.documentElement : null);
-    const button = buttonRef.current;
-    if (!host || !button) return;
-
     const next = !dark;
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
     const commit = () => {
       if (!controlled) setOwn(next);
       onChange?.(next);
     };
 
-    if (reduced) {
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => {
+        ready: Promise<void>;
+        finished: Promise<void>;
+      };
+    };
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!doc.startViewTransition || reduced) {
       commit();
       return;
     }
 
-    const box = host.getBoundingClientRect();
-    const spot = button.getBoundingClientRect();
+    busy.current = true;
+    const id = ++sweepCount;
+    const el = target?.current ?? null;
+    const surface = el ? `dtt-surface-${id}` : "root";
+    const glowName = `dtt-glow-${id}`;
+    const box = el
+      ? el.getBoundingClientRect()
+      : { left: 0, top: 0, width: innerWidth, height: innerHeight };
 
-    /* The canvas holds the theme that is leaving: the colour the surface
-       has right now, caught before anything changes. */
-    const leaving = getComputedStyle(host).backgroundColor;
-
-    const canvas = document.createElement("canvas");
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.ceil(box.width);
-    const h = Math.ceil(box.height);
-    canvas.width = Math.ceil(w * dpr);
-    canvas.height = Math.ceil(h * dpr);
-    Object.assign(canvas.style, {
+    /* The colour lives on its own element, fixed over the surface, so the
+       hue stays tied to height while the mask carries the band down it. */
+    const glow = document.createElement("div");
+    const stops = next ? TO_DARK : TO_LIGHT;
+    Object.assign(glow.style, {
       position: "fixed",
       left: `${box.left}px`,
       top: `${box.top}px`,
-      width: `${w}px`,
-      height: `${h}px`,
+      width: `${box.width}px`,
+      height: `${box.height}px`,
       pointerEvents: "none",
       zIndex: "2147483646",
-    } as CSSStyleDeclaration);
+      borderRadius: el ? getComputedStyle(el).borderRadius : "0",
+      background: `linear-gradient(to bottom, ${stops.join(", ")})`,
+      opacity: "0.82",
+      viewTransitionName: glowName,
+    } as unknown as CSSStyleDeclaration);
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) {
-      commit();
-      return;
-    }
+    if (el) el.style.viewTransitionName = surface;
 
-    ctx.scale(dpr, dpr);
-    ctx.fillStyle = leaving;
-    ctx.fillRect(0, 0, w, h);
-    document.body.appendChild(canvas);
+    /* The masks are static; only their position moves. Each mask is three
+       surfaces tall and slides up through its window, so the edge enters
+       above the top and leaves below the bottom.
 
-    /* The new theme goes on underneath straight away, so the canvas is the
-       only thing that moves from here. */
-    commit();
-    busy.current = true;
+         surface: opaque above the edge, clear below it - the new view
+                  fills in from the top
+         glow:    a band riding just ahead of that edge, with a long soft
+                  lead (the tint that arrives first) and a short tail */
+    const style = document.createElement("style");
+    const mask = (img: string) => `
+      animation: none;
+      mask-image: ${img};
+      -webkit-mask-image: ${img};
+      mask-size: 100% 300%;
+      -webkit-mask-size: 100% 300%;
+      mask-repeat: no-repeat;
+      -webkit-mask-repeat: no-repeat;
+      mask-position: 0 100%;
+      -webkit-mask-position: 0 100%;`;
+    style.textContent = `
+      ::view-transition-old(${surface}) { animation: none; }
+      ::view-transition-new(${surface}) {${mask(
+        "linear-gradient(to bottom, #000 0 41%, transparent 55% 100%)"
+      )} }
+      ::view-transition-group(${glowName}) { animation: none; }
+      ::view-transition-new(${glowName}) {${mask(
+        "linear-gradient(to bottom, transparent 0 40%, rgba(0,0,0,.85) 47%, #000 52%, rgba(0,0,0,.35) 62%, transparent 74% 100%)"
+      )} }
+      ${el ? "::view-transition-old(root), ::view-transition-new(root) { animation: none; }" : ""}
+    `;
+    document.head.appendChild(style);
 
-    /* The reveal starts at the control and has to reach the far corner. */
-    const ox = spot.left + spot.width / 2 - box.left;
-    const oy = spot.top + spot.height / 2 - box.top;
-    const reach = Math.hypot(
-      Math.max(ox, w - ox),
-      Math.max(oy, h - oy)
-    );
+    const transition = doc.startViewTransition(() => {
+      flushSync(commit);
+      document.body.appendChild(glow);
+    });
 
-    const cols = Math.ceil(w / cell);
-    const rows = Math.ceil(h / cell);
-    const started = performance.now();
+    const sweep = (pseudo: string) =>
+      document.documentElement.animate(
+        { maskPosition: ["0 100%", "0 0%"], webkitMaskPosition: ["0 100%", "0 0%"] } as Keyframe,
+        { duration, easing: EASE, fill: "forwards", pseudoElement: pseudo }
+      );
 
-    /* The band the front burns in, and how far past the corner it has to
-       travel for that band to clear the last cell. */
-    const band = cell * 34;
+    transition.ready
+      .then(() => {
+        sweep(`::view-transition-new(${surface})`);
+        sweep(`::view-transition-new(${glowName})`);
+      })
+      .catch(() => {});
 
-    /* A critically damped spring rather than an ease: it leaves fast, then
-       takes its time arriving, which is the movement the reference has. */
-    const travel = (t: number) => 1 - Math.exp(-5.4 * t) * (1 + 5.4 * t);
-
-    const rgb = (() => {
-      const probe = document.createElement("canvas").getContext("2d");
-      if (!probe) return "103,232,210";
-      probe.fillStyle = glow;
-      const hex = probe.fillStyle as string;
-      if (hex.startsWith("#")) {
-        const n = parseInt(hex.slice(1), 16);
-        return `${n >> 16},${(n >> 8) & 255},${n & 255}`;
-      }
-      return hex.replace(/[^\d,.]/g, "").split(",").slice(0, 3).join(",");
-    })();
-
-    const step = (now: number) => {
-      const t = Math.min(1, (now - started) / duration);
-      const front = travel(t) * (reach + band);
-
-      /* Redrawn from scratch each frame: the sheet, the cells punched out
-         of it, and the burning edge laid over both. */
-      ctx.globalCompositeOperation = "source-over";
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = leaving;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.globalCompositeOperation = "destination-out";
-      for (let j = 0; j < rows; j++) {
-        for (let i = 0; i < cols; i++) {
-          const x = i * cell;
-          const y = j * cell;
-          const d = Math.hypot(x + cell / 2 - ox, y + cell / 2 - oy);
-          const edge = (front - d) / band;
-          if (edge <= 0) continue;
-          if (edge < 1 && BAYER[j & 7][i & 7] / 64 + hash(i, j) * 0.22 > edge) continue;
-          ctx.fillRect(x, y, cell, cell);
-        }
-      }
-
-      /* The edge itself: brightest in the middle of the band, dithered the
-         same way, and thrown a little further out as a loose halo. */
-      ctx.globalCompositeOperation = "source-over";
-      for (let j = 0; j < rows; j++) {
-        for (let i = 0; i < cols; i++) {
-          const x = i * cell;
-          const y = j * cell;
-          const d = Math.hypot(x + cell / 2 - ox, y + cell / 2 - oy);
-          const edge = (front - d) / band;
-          if (edge <= -0.55 || edge >= 1.25) continue;
-          const heat = Math.max(0, Math.sin(Math.PI * ((edge + 0.55) / 1.8)));
-          const keep = heat * heat;
-          if (BAYER[j & 7][i & 7] / 64 > keep) continue;
-          ctx.fillStyle = `rgba(${rgb},${(0.2 + 0.75 * keep) * (1 - t * 0.35)})`;
-          ctx.fillRect(x, y, cell, cell);
-        }
-      }
-
-      if (t < 1) {
-        requestAnimationFrame(step);
-        return;
-      }
-      canvas.remove();
+    transition.finished.finally(() => {
+      glow.remove();
+      style.remove();
+      if (el) el.style.viewTransitionName = "";
       busy.current = false;
-    };
-
-    requestAnimationFrame(step);
-  }, [controlled, dark, onChange, target, cell, duration, glow]);
+    });
+  }, [controlled, dark, onChange, target, duration]);
 
   return (
     <button
-      ref={buttonRef}
       type="button"
       onClick={run}
       role="switch"
@@ -265,12 +203,7 @@ export default function DitherThemeToggle({
             fill="currentColor"
             mask={`url(#${titleId}-bite)`}
           />
-          <g
-            className="dtt-rays"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          >
+          <g className="dtt-rays" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <path d="M12 1.8v2.4M12 19.8v2.4M22.2 12h-2.4M4.2 12H1.8" />
             <path d="M19.2 4.8 17.5 6.5M6.5 17.5 4.8 19.2M19.2 19.2 17.5 17.5M6.5 6.5 4.8 4.8" />
           </g>

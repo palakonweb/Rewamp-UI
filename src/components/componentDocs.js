@@ -8,14 +8,13 @@
 // here fall back to the older auto-generated prompt text in the drawer.
 export const componentDocs = {
   'dither-theme-toggle': {
-    description: 'A light/dark switch whose change is dithered: the outgoing theme is held on a canvas over the surface and punched away cell by cell on an ordered Bayer threshold, so the new theme spreads out from the control with a ragged front of square pixels instead of a soft wipe. The sun becomes a moon in place - the rays retract as a bite opens in the disc, with nothing crossfading.',
-    interaction: 'Click or press the switch. The reveal starts at the control itself and travels to the furthest corner of whatever it was pointed at; the new theme is already underneath when it begins, so nothing re-renders mid-transition. With prefers-reduced-motion the theme simply swaps.',
+    description: 'A light/dark switch whose change sweeps down the surface as a soft band of coloured light. The old view stays visible below the band and the new one fills in above it; the band\u2019s hue is tied to height, lime through mint to indigo going dark, teal through blue to violet going light, with a faint tint arriving a beat before it. Built on the View Transitions API, which snapshots the surface before and after.',
+    interaction: 'Click or press the switch. The sweep takes about a second and a half: a slow gather at the top, a fast pass, a soft landing at the bottom edge. With prefers-reduced-motion, or in a browser without View Transitions, the theme simply swaps.',
     props: [
       { name: 'value', type: 'boolean', description: 'Controlled dark state. Leave it out and the toggle holds its own.' },
-      { name: 'onChange', type: '(dark: boolean) => void', description: 'Called with the new state, as the reveal starts.' },
-      { name: 'target', type: 'RefObject<HTMLElement>', description: 'What gets covered while it changes. Defaults to the whole document.' },
-      { name: 'cell', type: 'number', description: 'Cell size in px for the dither. Bigger is chunkier. Default 7.' },
-      { name: 'duration', type: 'number', description: 'Reveal duration in ms. Default 820.' },
+      { name: 'onChange', type: '(dark: boolean) => void', description: 'Called with the new state, inside the transition, so the DOM it changes is what the new snapshot captures.' },
+      { name: 'target', type: 'RefObject<HTMLElement>', description: 'What sweeps. Defaults to the whole document.' },
+      { name: 'duration', type: 'number', description: 'Sweep duration in ms. Default 1500.' },
     ],
   },
   'glass-stretch-nav': {

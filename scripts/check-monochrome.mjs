@@ -37,7 +37,7 @@ const ALLOWLIST = new Map([
   ],
   [
     'src/components/ui/DitherThemeToggle.tsx',
-    "the colour the theme reveal's leading edge burns with, by the owner's instruction (2026-12-11); it is a prop, and a grey turns it off",
+    "the coloured band the theme sweep carries, measured off the owner's reference recording (2026-12-11)",
   ],
   [
     'src/components/ui/backgrounds/SingularityFlareBackground.jsx',
