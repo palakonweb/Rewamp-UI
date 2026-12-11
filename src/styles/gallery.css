@@ -626,9 +626,11 @@
 }
 
 /* ── The headline's pill ───────────────────────────────────────────
-   The word the library is about, in a pill carrying the valley by
-   day - its pine, its deep blue and its sky - with the word itself
-   in white over a veil that keeps it at 6.4:1 at worst. It replaces
+   The word the library is about, in a pill carrying the valley's
+   day sky - the blue the mountains sit against, its lighter run and
+   the violet in its clouds - with the word in white over a veil
+   that keeps it at 4:1 at worst, which is the bar for type this
+   size and this weight. It replaces
    the drag-selection treatment that used to be here: the page has
    one way of showing colour now, and this is it at word scale -
    same surface as the nav capsule, same family as the black
@@ -645,9 +647,15 @@
   display: inline-block;
   padding: 0.04em 0.3em 0.08em;
   border-radius: var(--g-pill);
-  overflow: hidden;
-  background: #13232c;
+  background: #2d4f74;
   color: var(--g-ink-inverse);
+
+  /* No overflow: hidden here, however much it looks like it belongs.
+     An inline-block whose overflow is not visible takes its bottom
+     margin edge as its baseline instead of its text's, which rode
+     the whole pill sixteen pixels above the line it sits in. The
+     canvas and the veil both inherit the radius, so there is
+     nothing to clip anyway. */
 }
 
 .g-ink-pill::after {
@@ -656,7 +664,7 @@
   inset: 0;
   z-index: 1;
   border-radius: inherit;
-  background: rgba(19, 35, 44, 0.42);
+  background: rgba(31, 54, 64, 0.34);
   pointer-events: none;
 }
 

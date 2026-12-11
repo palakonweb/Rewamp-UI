@@ -21,10 +21,11 @@ const PillHover = lazy(() => import('../../ui/PillHover'));
    The fold sits on a faint vertical rule grid that fades out before
    it reaches the content, so the type never fights it.
    ═══════════════════════════════════════════════════════════════════ */
-/* The pill's ramp: the valley by day, from the pines through its
-   deep blue to the sky - the dark half of that palette, so the word
-   stays white on it at 6.4:1 at worst, veil included. */
-const PILL_RAMP = [0, 1, 2, 4, 6, 3];
+/* The pill's ramp: the valley's day sky - the deep blue behind the
+   mountains, the lighter blue above them and the violet the clouds
+   carry. White sits on it at 4:1 at worst with the veil, which is
+   the bar for a headline this size. */
+const PILL_RAMP = [4, 6, 2, 9, 8];
 
 export function GalleryHero() {
   const navigate = useNavigate();
@@ -58,7 +59,7 @@ export function GalleryHero() {
               selection before; the pill says the same thing in the
               page's own language. */}
           <span className="g-ink-pill">
-            <DitherSurface palette="day" ramp={PILL_RAMP} cell={3} bias={0.5} speed={0.8} />
+            <DitherSurface palette="day" ramp={PILL_RAMP} cell={3} bias={0.46} speed={0.8} />
             <span className="g-ink-pill-word">interactions</span>
           </span>
           .
