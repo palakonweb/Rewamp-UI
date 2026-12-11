@@ -1,35 +1,29 @@
 import React, { lazy, Suspense, useRef } from 'react';
 import { useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { Maximize2 } from 'lucide-react';
 
 import { BENTO, COMPONENT_COUNT } from './galleryData';
 import { Reveal } from './galleryBits';
 
 /* ═══════════════════════════════════════════════════════════════════
-   The bento - six components, running, and one way out.
+   The bento - six components, running, and one way through.
 
-   This replaces two bands. The page used to carry a filtered masonry
-   wall and then a bento under it, which was two grids making the
-   same argument twice, and the wall's filter rail was a catalogue
-   growing inside a landing page. /components is the catalogue; this
-   is the invitation.
+   Built to the supplied reference: a uniform three-column grid, not
+   a bento of mismatched cells. Each card is an inset preview with a
+   label row beneath it inside the same bordered box - name on the
+   left with a New badge where the registry says so, and an open
+   control on the right.
 
-   Six cells on a three-column grid:
+   Equal cells on purpose. The varied-cell version that was here
+   before made the component in the big tile look more important
+   than the one in the small tile, which is a claim about the library
+   that is not true. Six equal frames say the opposite.
 
-     ┌───────────────┬───────┐
-     │               │ tall  │   hero  Pixel Cloud, full bleed
-     │     hero      │       │   tall  Command Search
-     │               ├───────┤   small Marbled Fluid Orb
-     ├───────┬───────┤ small │   small Todo List
-     │ small │ small │       │   wide  Glass Action Dock
-     └───────┴───────┴───────┘   small Kinetic Reel Text
-
-   Each tile is the real component, mounted lazily as it nears the
-   viewport, bleeding to all four edges. The only chrome is the name
-   plate, which appears on hover and is the link to the component's
-   page - the tile itself is not a link, so drags and clicks reach
-   the live component inside it.
+   This band replaced two: a filtered masonry wall and a bento under
+   it were two grids making the same argument, and the wall's filter
+   rail was a catalogue growing inside a landing page. /components is
+   the catalogue; this is the invitation.
    ═══════════════════════════════════════════════════════════════════ */
 
 const LAZY = BENTO.reduce((acc, item) => {
@@ -37,27 +31,44 @@ const LAZY = BENTO.reduce((acc, item) => {
   return acc;
 }, {});
 
-function Tile({ item }) {
+function Card({ item }) {
   const ref = useRef(null);
-  /* Mount a little before the tile arrives, so the first frame of the
+  /* Mount a little before the card arrives, so the first frame of the
      component's animation is not what slides into view. */
   const inView = useInView(ref, { once: true, margin: '400px 0px' });
   const Demo = LAZY[item.slug];
 
   return (
-    <article ref={ref} className={`g-cb-tile g-cb-tile--${item.cell}`}>
+    <article ref={ref} className="g-cb-card">
       {/* preserve-bg: these showcases bring their own surface, and for
           a background component that surface IS the component.
           prompt-embed hides the showcase's own copy-the-prompt
           footer, which belongs on the docs page, not here. */}
-      <div className="g-cb-stage prompt-embed preserve-bg">
+      <div className="g-cb-view prompt-embed preserve-bg">
         <Suspense fallback={null}>{inView ? <Demo /> : null}</Suspense>
       </div>
 
-      <Link to={`/components/${item.slug}`} className="g-cb-plate">
-        <b>{item.title}</b>
-        <i>{item.blurb}</i>
-      </Link>
+      <div className="g-cb-bar">
+        {/* The name is the link. The card is not, so drags and clicks
+            reach the live component above. */}
+        <Link to={`/components/${item.slug}`} className="g-cb-name">
+          {item.title}
+          {item.isNew ? <span className="g-cb-new">new</span> : null}
+        </Link>
+
+        {/* The reference puts two controls here, an expand and a
+            "...". Only the expand has anywhere to go on this site, so
+            it is the only one here - a menu that opens nothing is
+            worse than one fewer button. */}
+        <Link
+          to={`/components/${item.slug}`}
+          className="g-cb-open"
+          aria-label={`Open ${item.title}`}
+          tabIndex={-1}
+        >
+          <Maximize2 size={15} strokeWidth={2} aria-hidden="true" />
+        </Link>
+      </div>
     </article>
   );
 }
@@ -83,16 +94,15 @@ export function ComponentBento() {
       <Reveal delay={80}>
         <div className="g-cb-grid">
           {BENTO.map((item) => (
-            <Tile key={item.slug} item={item} />
+            <Card key={item.slug} item={item} />
           ))}
         </div>
       </Reveal>
 
       <Reveal delay={140}>
         <div className="g-cb-act">
-          <Link to="/components" className="g-btn">
+          <Link to="/components" className="g-btn-3d">
             Browse more
-            <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
           </Link>
           <p className="g-meta">All {COMPONENT_COUNT} components, in one place.</p>
         </div>

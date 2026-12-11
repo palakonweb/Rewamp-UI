@@ -495,188 +495,204 @@
 
 
 /* ═══════════════════════════════════════════════════════════════════
-   The bento - six live components on one grid.
+   The bento - six live components, uniform cards.
 
-     ┌───────────────┬───────┐
-     │               │ tall  │
-     │     hero      │       │
-     │               ├───────┤
-     ├───────┬───────┤ small │
-     │ small │ small │       │
-     └───────┴───────┴───────┘
+   Built to the supplied reference: a three-column grid of identical
+   cards, each a bordered box holding an inset preview with a label
+   row beneath it - name and New badge on the left, an open control
+   on the right.
 
-   Written as explicit placements rather than auto-flow, because the
-   shape is the design: the backdrop needs the two-by-two cell, the
-   palette needs the tall one, the dock needs a wide one. Auto-flow
-   would reshuffle them the moment a tile changed size.
+   Equal cells on purpose. A varied-cell bento makes whatever sits
+   in the big tile look more important than the rest, which is a
+   claim about the library that is not true.
    ═══════════════════════════════════════════════════════════════════ */
 .g-cb-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: clamp(176px, 15vw, 218px);
-  gap: 16px;
+  gap: 20px;
   margin-top: clamp(38px, 4.4vw, 58px);
 }
 
-.g-cb-tile {
-  position: relative;
+.g-cb-card {
+  display: flex;
   min-width: 0;
-  border-radius: 22px;
+  flex-direction: column;
+  padding: 10px;
+  border-radius: 24px;
+  background: var(--g-bg);
+  box-shadow: inset 0 0 0 1px var(--g-line);
+  transition: box-shadow 240ms ease;
+}
+
+.g-cb-card:hover,
+.g-cb-card:focus-within {
+  box-shadow: inset 0 0 0 1px var(--g-line-2);
+}
+
+/* ── The preview ──────────────────────────────────────────────────
+   Inset inside the card, with its own surface. Stretch, not centre:
+   a showcase built as `h-full` with a `flex-1` preview inside
+   collapses to nothing if it is centred, which is what once made
+   the Pixel Cloud card render as a sliver of sky. */
+.g-cb-view {
+  position: relative;
+  display: grid;
+  place-items: stretch;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
   background: #f6f6f4;
   overflow: hidden;
   isolation: isolate;
-  /* Only the demo inside animates; containment keeps a tile's
+  /* Only the demo inside animates; containment keeps a card's
      repaints out of its neighbours. */
   contain: layout paint;
 }
 
-.g-cb-tile--hero {
-  grid-column: 1 / 3;
-  grid-row: 1 / 3;
-}
-
-.g-cb-tile--tall {
-  grid-column: 3;
-  grid-row: 1 / 3;
-}
-
-.g-cb-tile--wide {
-  grid-column: 3;
-  grid-row: 3 / 5;
-}
-
-.g-cb-tile--small:nth-of-type(3) {
-  grid-column: 1;
-  grid-row: 3 / 5;
-}
-
-.g-cb-tile--small:nth-of-type(4) {
-  grid-column: 2;
-  grid-row: 3 / 5;
-}
-
-.g-cb-tile--small:nth-of-type(6) {
-  grid-column: 1 / 3;
-  grid-row: 5;
-}
-
-/* ── The stage ────────────────────────────────────────────────────
-   Stretch, not centre: a showcase built as `h-full` with a `flex-1`
-   preview inside collapses to nothing if it is centred, which is
-   what once made the Pixel Cloud tile render as a sliver of sky. */
-.g-cb-stage {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: stretch;
-  overflow: hidden;
-}
-
-.g-cb-stage > * {
+.g-cb-view > * {
   width: 100%;
   height: 100%;
   max-width: none;
 }
 
-/* ── The name plate ───────────────────────────────────────────────
-   The tile is not a link, so drags and clicks reach the live
-   component; the plate is. */
-.g-cb-plate {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  z-index: 2;
+/* ── The label row ── */
+.g-cb-bar {
   display: flex;
-  max-width: calc(100% - 24px);
-  flex-direction: column;
-  padding: 8px 13px 9px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.74);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
-  backdrop-filter: saturate(180%) blur(14px);
-  box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.06);
-  line-height: 1.25;
-  opacity: 0;
-  transform: translateY(5px);
-  transition: opacity 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 44px;
+  padding: 0 6px 0 10px;
 }
 
-.g-cb-plate b {
-  font-size: 12.5px;
+.g-cb-name {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   color: var(--g-ink);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.g-cb-plate i {
-  margin-top: 2px;
-  font-size: 11.5px;
-  font-style: normal;
-  font-weight: 500;
-  color: var(--g-ink-2);
+.g-cb-name:hover {
+  color: var(--g-ac-700);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .g-cb-tile:hover .g-cb-plate,
-  .g-cb-tile:focus-within .g-cb-plate {
-    opacity: 1;
-    transform: none;
-  }
+.g-cb-new {
+  flex-shrink: 0;
+  padding: 1px 7px 2px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--g-ac-400);
+  color: var(--g-ac-700);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
-/* No hover to reveal it on touch, so the plate is simply always
-   there. */
-@media (hover: none) {
-  .g-cb-plate {
-    opacity: 1;
-    transform: none;
-  }
+/* The open control repeats the name's destination, so it is out of
+   the tab order - a keyboard user should not stop twice on one
+   link. The name carries the accessible name for both. */
+.g-cb-open {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: var(--g-ink-3);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.g-cb-card:hover .g-cb-open {
+  background: var(--g-bg-2);
+  color: var(--g-ink);
 }
 
 .g-cb-act {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 16px;
-  margin-top: clamp(28px, 3.2vw, 40px);
+  gap: 12px 18px;
+  margin-top: clamp(30px, 3.4vw, 44px);
 }
 
-/* ── Narrow ───────────────────────────────────────────────────────
-   Two columns, then one. The explicit placements are dropped so the
-   tiles flow in source order. */
 @media (max-width: 899px) {
   .g-cb-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: clamp(168px, 24vw, 200px);
-  }
-
-  .g-cb-tile,
-  .g-cb-tile--hero,
-  .g-cb-tile--tall,
-  .g-cb-tile--wide,
-  .g-cb-tile--small:nth-of-type(3),
-  .g-cb-tile--small:nth-of-type(4),
-  .g-cb-tile--small:nth-of-type(6) {
-    grid-column: auto;
-    grid-row: span 2;
-  }
-
-  .g-cb-tile--hero {
-    grid-column: 1 / 3;
+    gap: 16px;
   }
 }
 
 @media (max-width: 599px) {
   .g-cb-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
   }
+}
 
-  .g-cb-tile,
-  .g-cb-tile--hero {
-    grid-column: auto;
-  }
+
+/* ═══════════════════════════════════════════════════════════════════
+   The raised button.
+
+   The supplied reference is a blue one; this is the same object in
+   the page's dark grey. What makes it read as a physical key is
+   four layers, in this order:
+
+     a hard darker border, which is the moulded edge
+     a top-to-bottom fill, lighter at the top where light lands
+     an inset white hairline just inside the top edge, the specular
+     a short cast shadow, so it sits above the page rather than on it
+
+   Pressing it moves the button down and takes the cast shadow with
+   it, rather than darkening the fill: the fill is the material, and
+   material does not change colour when you push it.
+   ═══════════════════════════════════════════════════════════════════ */
+.g-btn-3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 52px;
+  padding: 0 28px;
+  border: 2px solid #17171a;
+  border-radius: 17px;
+  background: linear-gradient(180deg, #4e4e54 0%, #2e2e33 52%, #26262a 100%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 2px 3px rgba(10, 10, 10, 0.2),
+    0 10px 20px -10px rgba(10, 10, 10, 0.55);
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms ease,
+    background 180ms ease;
+}
+
+.g-btn-3d:hover {
+  background: linear-gradient(180deg, #5a5a61 0%, #37373d 52%, #2d2d32 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 3px 5px rgba(10, 10, 10, 0.2),
+    0 14px 24px -10px rgba(10, 10, 10, 0.6);
+}
+
+.g-btn-3d:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 2px 4px rgba(0, 0, 0, 0.3),
+    0 1px 1px rgba(10, 10, 10, 0.2);
 }
 
 

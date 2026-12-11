@@ -59,31 +59,30 @@ export const CATEGORY_INDEX = categories.map((c) => ({
    wall's filter rail was a catalogue growing inside a landing page -
    /components is the catalogue.
 
-   Chosen for spread and for the shape of the tile they sit in: a
-   full-bleed backdrop wants the big cell, a palette wants a tall
-   one, a dock wants a wide one. One per category, so six tiles show
-   six different kinds of thing.
+   One per category, so six cards show six different kinds of thing:
+   a backdrop, a palette, an orb, a list, a dock and a piece of
+   kinetic type.
 
-   Only the slug, the cell and a one-line description are written
-   here; the title and the lazy import come from docsRegistry, so a
-   rename there cannot leave this page stale. */
+   Every cell is the same size, so there is nothing to write here but
+   the slug - the title, the New flag and the lazy import all come
+   from docsRegistry, and a rename there cannot leave this page
+   stale. */
 const BENTO_PICKS = [
-  ['pixel-cloud-background', 'hero', 'Drifting pixel-art sky, drawn in WebGL.'],
-  ['command-search', 'tall', 'Keyboard-first search and command palette.'],
-  ['marbled-fluid-orb', 'small', 'Marbled fluid orb for AI interfaces.'],
-  ['todo-list', 'small', 'Task list with spring-loaded transitions.'],
-  ['glass-action-dock', 'wide', 'Floating glass navigation dock.'],
-  ['kinetic-reel-text', 'small', 'Type that rolls a word at a time.'],
+  'pixel-cloud-background',
+  'command-search',
+  'marbled-fluid-orb',
+  'todo-list',
+  'glass-action-dock',
+  'kinetic-reel-text',
 ];
 
-export const BENTO = BENTO_PICKS.map(([slug, cell, blurb]) => {
+export const BENTO = BENTO_PICKS.map((slug) => {
   const found = findComponentBySlug(slug);
   if (!found) throw new Error(`galleryData: unknown component slug "${slug}"`);
   return {
     slug,
-    cell,
-    blurb,
     title: found.entry.title,
+    isNew: Boolean(found.entry.isNew),
     category: found.category.id,
     load: found.entry.importFn,
   };
