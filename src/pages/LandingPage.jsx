@@ -5,21 +5,26 @@ import '../styles/gallery.css';
 import { GalleryHero } from '../components/sections/gallery/GalleryHero';
 import { GalleryWall } from '../components/sections/gallery/GalleryWall';
 import { UseCaseBento } from '../components/sections/gallery/UseCaseBento';
-import { SponsorSlots } from '../components/sections/gallery/SponsorSlots';
-import { ClosingBanner } from '../components/sections/gallery/ClosingBanner';
+import { Testimonials } from '../components/sections/gallery/Testimonials';
 import { GalleryFooter } from '../components/sections/gallery/GalleryFooter';
 
 /* ═══════════════════════════════════════════════════════════════════
-   Landing page - five bands and nothing else.
+   Landing page - four bands and the footer, in the order asked for:
+   hero, components, bento, testimonials, footer.
 
-     hero       pill nav, the statement, two actions
-     wall       the components gallery, running live, rising where the
-                browser mock used to sit and dissolving into the page
-     use cases  four jobs as a bento grid, each tile mounting the real
-                component that does the job
-     sponsors   six open slots on graph paper
-     closing    the one dark block, two actions
-     footer     three columns of real links
+     hero         pill nav, the statement, one action - Pill Hover,
+                  taken from the library itself
+     components   the gallery: a filter rail over a masonry of live
+                  components, dissolving into the page at its foot
+     bento        three jobs, each tile mounting the real component
+                  that does the job
+     testimonials an empty wall of open slots, and honest about it
+     footer       the wordmark at display size over one legal row
+
+   The sponsor band and the dark closing block are not in this order
+   and are no longer mounted. Both components still exist untouched -
+   SponsorSlots.jsx and ClosingBanner.jsx - so either is one import
+   and one line away from coming back.
 
    The page is held to roughly two hundred words of prose, total. A
    benefits grid, a how-it-works, a tech-stack band and a ten-question
@@ -51,8 +56,7 @@ export function LandingPage() {
         <GalleryHero />
         <GalleryWall />
         <UseCaseBento />
-        <SponsorSlots />
-        <ClosingBanner />
+        <Testimonials />
       </main>
       <GalleryFooter />
     </div>

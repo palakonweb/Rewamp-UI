@@ -1409,3 +1409,129 @@
     align-self: flex-start;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   Testimonials.
+
+   Three columns of cards. CSS columns rather than a grid, because
+   quotes are different lengths and a grid would stretch every card
+   in a row to the tallest one - the ragged bottom edge is correct
+   here.
+
+   The open slots are the same card drawn in hairlines, so an empty
+   wall reads as a wall waiting to be filled rather than as a broken
+   one.
+   ═══════════════════════════════════════════════════════════════════ */
+.g-tm-wall {
+  margin-top: clamp(38px, 4.4vw, 58px);
+  column-count: 3;
+  column-gap: 16px;
+}
+
+.g-tm {
+  display: block;
+  break-inside: avoid;
+  margin-bottom: 16px;
+  padding: 22px;
+  border-radius: 20px;
+}
+
+.g-tm--filled {
+  background: #f6f6f4;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a.g-tm--filled:hover {
+  transform: translateY(-3px);
+}
+
+.g-tm--open {
+  box-shadow: inset 0 0 0 1.5px var(--g-line);
+}
+
+.g-tm-mark {
+  color: var(--g-ink-4);
+}
+
+.g-tm-quote {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--g-ink);
+}
+
+.g-tm-quote--open {
+  color: var(--g-ink-4);
+}
+
+.g-tm-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.g-tm-who span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.g-tm-who b {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--g-ink);
+}
+
+.g-tm-who i {
+  font-size: 12.5px;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--g-ink-3);
+}
+
+.g-tm-face {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.g-tm-face--blank {
+  background: var(--g-bg-3);
+  color: var(--g-ink-3);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* An open slot's name and handle are placeholders, not facts: drawn
+   at the faintest ink so they cannot be mistaken for someone. */
+.g-tm--open .g-tm-who b,
+.g-tm--open .g-tm-who i {
+  color: var(--g-ink-4);
+}
+
+.g-tm-act {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: clamp(30px, 3.4vw, 44px);
+}
+
+@media (max-width: 899px) {
+  .g-tm-wall {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 599px) {
+  .g-tm-wall {
+    column-count: 1;
+  }
+}

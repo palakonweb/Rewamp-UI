@@ -210,3 +210,30 @@ export const STACK = [
   'three.js',
   'MIT',
 ];
+
+/* ── Testimonials ────────────────────────────────────────────────────
+   Empty, and empty on purpose.
+
+   This array ships with nothing in it because RewampUI has no
+   testimonials yet, and an invented one is not a placeholder - it is
+   a fabricated endorsement from a person who did not say it. The
+   section renders open slots instead, the same way the sponsor band
+   renders open slots rather than borrowed logos.
+
+   To fill one, add an object and it renders in place of a slot:
+
+     {
+       quote: 'What they actually said.',
+       name:  'Their name',
+       handle: '@theirhandle',
+       role:  'What they do',
+       href:  'https://x.com/theirhandle/status/...',  // the source
+       avatar: '/avatars/name.jpg',                     // optional
+     }
+
+   `href` should point at the post or message the quote came from, so
+   anyone can check it. */
+export const TESTIMONIALS = [];
+
+/* How many slots the wall shows while it is empty. */
+export const TESTIMONIAL_SLOTS = 6;
