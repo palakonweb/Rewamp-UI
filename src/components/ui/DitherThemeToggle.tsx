@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useCallback, useId, useRef, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { motion } from "framer-motion";
 
 /**
  * DitherThemeToggle — a light/dark switch with a sweeping reveal.
@@ -30,8 +31,10 @@ import { flushSync } from "react-dom";
  *
  *   <DitherThemeToggle value={dark} onChange={setDark} target={panelRef} />
  *
- * The control itself is an ordinary switch - a track, a knob, and one glyph
- * that goes from sun to moon in place.
+ * The control is an iOS-style switch with the physics of the real one: the
+ * knob rides a spring across the track, and while it is held it stretches
+ * toward the side it is about to travel to, then snaps back to round as it
+ * lands. No glyph, no label - the sweep is the feedback.
  */
 
 export interface DitherThemeToggleProps {
@@ -68,7 +71,8 @@ export default function DitherThemeToggle({
   const dark = controlled ? (value as boolean) : own;
 
   const busy = useRef(false);
-  const titleId = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const [pressed, setPressed] = useState(false);
+  const selfRef = useRef<HTMLButtonElement>(null);
 
   const run = useCallback(() => {
     if (busy.current) return;
@@ -97,6 +101,7 @@ export default function DitherThemeToggle({
     const el = target?.current ?? null;
     const surface = el ? `dtt-surface-${id}` : "root";
     const glowName = `dtt-glow-${id}`;
+    const switchName = `dtt-switch-${id}`;
     const box = el
       ? el.getBoundingClientRect()
       : { left: 0, top: 0, width: innerWidth, height: innerHeight };
@@ -120,6 +125,13 @@ export default function DitherThemeToggle({
     } as unknown as CSSStyleDeclaration);
 
     if (el) el.style.viewTransitionName = surface;
+
+    /* The switch is lifted out of the sweep onto its own layer, above it,
+       with no mask: the snapshot of the new view is live, so the knob's
+       spring plays at once instead of waiting behind the band for its turn
+       to be revealed - by which time it would long since have landed. */
+    const self = selfRef.current;
+    if (self) self.style.viewTransitionName = switchName;
 
     /* The masks are static; only their position moves. Each mask is three
        surfaces tall and slides up through its window, so the edge enters
@@ -150,6 +162,9 @@ export default function DitherThemeToggle({
         "linear-gradient(to bottom, transparent 0 40%, rgba(0,0,0,.85) 47%, #000 52%, rgba(0,0,0,.35) 62%, transparent 74% 100%)"
       )} }
       ${el ? "::view-transition-old(root), ::view-transition-new(root) { animation: none; }" : ""}
+      ::view-transition-group(${switchName}) { animation: none; z-index: 2147483647; }
+      ::view-transition-old(${switchName}) { animation: none; opacity: 0; }
+      ::view-transition-new(${switchName}) { animation: none; }
     `;
     document.head.appendChild(style);
 
@@ -175,41 +190,42 @@ export default function DitherThemeToggle({
       glow.remove();
       style.remove();
       if (el) el.style.viewTransitionName = "";
+      if (self) self.style.viewTransitionName = "";
       busy.current = false;
     });
   }, [controlled, dark, onChange, target, duration]);
 
+  /* The knob's geometry, in px. Held, it widens by STRETCH and the extra
+     width grows toward the far side, so an off knob reaches right and an on
+     knob reaches left - which is what makes the real switch feel tactile. */
+  const W = 51, H = 31, PAD = 2, KNOB = H - PAD * 2, STRETCH = 7;
+  const width = KNOB + (pressed ? STRETCH : 0);
+  const x = dark ? W - PAD - width : PAD;
+
   return (
     <button
+      ref={selfRef}
       type="button"
       onClick={run}
+      onPointerDown={() => setPressed(true)}
+      onPointerUp={() => setPressed(false)}
+      onPointerLeave={() => setPressed(false)}
+      onPointerCancel={() => setPressed(false)}
       role="switch"
       aria-checked={dark}
       aria-label="Dark mode"
       className={`dtt ${className}`.trim()}
       data-dark={dark ? "true" : "false"}
+      style={{ width: W, height: H }}
     >
-      <span className="dtt-knob" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none">
-          <mask id={`${titleId}-bite`}>
-            <rect width="24" height="24" fill="#fff" />
-            <circle className="dtt-bite" cx="25" cy="3" r="8" fill="#000" />
-          </mask>
-          <circle
-            className="dtt-disc"
-            cx="12"
-            cy="12"
-            r="5"
-            fill="currentColor"
-            mask={`url(#${titleId}-bite)`}
-          />
-          <g className="dtt-rays" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            <path d="M12 1.8v2.4M12 19.8v2.4M22.2 12h-2.4M4.2 12H1.8" />
-            <path d="M19.2 4.8 17.5 6.5M6.5 17.5 4.8 19.2M19.2 19.2 17.5 17.5M6.5 6.5 4.8 4.8" />
-          </g>
-        </svg>
-      </span>
-
+      <motion.span
+        className="dtt-knob"
+        aria-hidden="true"
+        initial={false}
+        animate={{ x, width }}
+        transition={{ type: "spring", stiffness: 520, damping: 32, mass: 0.7 }}
+        style={{ height: KNOB, top: PAD }}
+      />
       <style>{css}</style>
     </button>
   );
@@ -217,61 +233,31 @@ export default function DitherThemeToggle({
 
 const css = `
 .dtt {
-  --dtt-ease: cubic-bezier(.23, 1, .32, 1);
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  width: 62px;
-  height: 34px;
-  padding: 3px;
+  display: inline-block;
+  padding: 0;
   border: 0;
   border-radius: 999px;
-  background: currentColor;
+  background: #e9e9eb;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: opacity 180ms var(--dtt-ease);
-  opacity: .14;
+  transition: background-color 260ms cubic-bezier(.23, 1, .32, 1);
 }
-.dtt:hover { opacity: .2; }
-.dtt:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; opacity: .22; }
-.dtt:active .dtt-knob { width: 34px; }
+.dtt[data-dark='true'] { background: #34c759; }
+.dtt:focus-visible { outline: 2px solid #0a84ff; outline-offset: 3px; }
 
-/* The knob carries the page's own colour, so it reads as a hole punched
-   in the track rather than as a part with a palette of its own. */
 .dtt-knob {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
+  position: absolute;
+  left: 0;
   border-radius: 999px;
-  background: var(--dtt-knob, #fff);
-  color: #111;
-  box-shadow: 0 1px 2px rgba(0,0,0,.18);
-  transform: translateX(0);
-  transition:
-    transform 420ms var(--dtt-ease),
-    width 220ms var(--dtt-ease),
-    background-color 220ms var(--dtt-ease),
-    color 220ms var(--dtt-ease);
+  background: #fff;
+  box-shadow:
+    0 3px 8px rgba(0,0,0,.15),
+    0 3px 1px rgba(0,0,0,.06),
+    0 0 0 .5px rgba(0,0,0,.04);
 }
-
-.dtt[data-dark='true'] .dtt-knob {
-  transform: translateX(28px);
-  background: var(--dtt-knob, #111);
-  color: #fff;
-}
-
-.dtt-disc,
-.dtt-rays,
-.dtt-bite { transition: all 380ms var(--dtt-ease); }
-
-.dtt-rays { transform-origin: 12px 12px; }
-.dtt[data-dark='false'] .dtt-rays { opacity: 1; transform: rotate(0deg); }
-.dtt[data-dark='true'] .dtt-rays { opacity: 0; transform: rotate(-60deg); }
-.dtt[data-dark='true'] .dtt-disc { r: 7; }
-.dtt[data-dark='true'] .dtt-bite { cx: 18; cy: 5; }
 
 @media (prefers-reduced-motion: reduce) {
-  .dtt-knob, .dtt-disc, .dtt-rays, .dtt-bite { transition-duration: 1ms; }
+  .dtt { transition: none; }
 }
 `;
