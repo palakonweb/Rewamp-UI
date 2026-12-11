@@ -1,151 +1,206 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, Bell, Folder, MessageCircle, Plus, FileText, FolderPlus, CheckSquare } from 'lucide-react';
+import {
+  CalendarDays,
+  Layers,
+  User,
+  Folder,
+  Plus,
+  FileText,
+  ListChecks,
+  Image as ImageIcon,
+  ScanLine,
+  Mic,
+  PenLine,
+} from 'lucide-react';
 
-// Icon-first: every item shows just its icon by default, and its label
-// mounts in only while that item is hovered/active.
-const navItems = [
-    { id: 'home', label: 'Home', icon: Home },
-    { id: 'notifications', label: 'Notifications', icon: Bell },
-    { id: 'files', label: 'Files', icon: Folder },
-    { id: 'messages', label: 'Messages', icon: MessageCircle },
+/* ═══════════════════════════════════════════════════════════════════
+   Glass Stretch Nav - a soft dock that unfolds into its own menu.
+
+   Built to the supplied recording: a moulded pill of icons with the
+   active one sitting on a raised lozenge, and a separate round
+   button beside it. Press the button and the pill does not open a
+   popover over itself - it gives way, and a panel of labelled
+   actions takes its place in the same spot, with the button turning
+   from a plus into a close.
+
+   The surface is moulded rather than glassy: every piece is the same
+   near-white, and what separates them is light - a white inner edge
+   along the top, a darker one along the bottom, and a soft drop
+   shadow underneath. Nothing has a border.
+
+   Two details carry the illusion:
+
+     - the lozenge under the active icon is one element that moves
+       between them (layoutId), so the light stays attached to it
+     - the panel grows from the bar's own height and width rather
+       than fading in, so the dock reads as one object changing
+       shape instead of two swapping over
+
+   Greys only (src/Agent.md): the depth here is light, and light has
+   no colour of its own.
+   ═══════════════════════════════════════════════════════════════════ */
+
+const NAV = [
+  { id: 'calendar', label: 'Calendar', Icon: CalendarDays },
+  { id: 'stacks', label: 'Stacks', Icon: Layers },
+  { id: 'people', label: 'People', Icon: User },
+  { id: 'files', label: 'Files', Icon: Folder },
 ];
 
-const createOptions = [
-    { id: 'note', label: 'New Note', icon: FileText },
-    { id: 'folder', label: 'New Folder', icon: FolderPlus },
-    { id: 'task', label: 'New Task', icon: CheckSquare },
+const ACTIONS = [
+  { id: 'note', label: 'Note', Icon: FileText },
+  { id: 'checklist', label: 'Checklist', Icon: ListChecks },
+  { id: 'photo', label: 'Photo', Icon: ImageIcon },
+  { id: 'scan', label: 'Scan', Icon: ScanLine },
+  { id: 'voice', label: 'Voice', Icon: Mic },
+  { id: 'sketch', label: 'Sketch', Icon: PenLine },
 ];
 
-// Near-critically-damped (damping ~2*sqrt(stiffness*mass)) so the pill
-// glides smoothly to its new size/position with no bounce-back overshoot,
-// while still feeling quick rather than sluggish. Each button's own padding
-// is fixed (not animated), so only the shared pill moves/resizes, not the
-// buttons themselves.
-const STRETCH_SPRING = { type: 'spring', stiffness: 340, damping: 32, mass: 0.8 };
-const POPOVER_SPRING = { type: 'spring', stiffness: 420, damping: 34 };
+/* One spring for the whole dock: quick, and just short of critical
+   damping so the panel settles without a wobble. */
+const SPRING = { type: 'spring', stiffness: 320, damping: 30, mass: 0.9 };
+
+/* The moulded surface, as three layers of light. */
+const SURFACE = {
+  background: 'linear-gradient(145deg, #f7f7f8 0%, #ececed 100%)',
+  boxShadow: [
+    'inset 0 1px 0 rgba(255,255,255,0.95)',
+    'inset 0 -1px 0 rgba(0,0,0,0.04)',
+    '0 1px 2px rgba(23,23,23,0.05)',
+    '0 12px 26px -12px rgba(23,23,23,0.22)',
+  ].join(', '),
+};
+
+const RAISED = {
+  background: 'linear-gradient(145deg, #ffffff 0%, #f4f4f5 100%)',
+  boxShadow: [
+    'inset 0 1px 0 rgba(255,255,255,1)',
+    '0 1px 2px rgba(23,23,23,0.06)',
+    '0 6px 14px -6px rgba(23,23,23,0.25)',
+  ].join(', '),
+};
+
+/* A tile is the same surface pressed in rather than raised: the top
+   edge is the shadow and the bottom edge is the light. */
+const SUNKEN = {
+  background: 'linear-gradient(145deg, #f0f0f1 0%, #f7f7f8 100%)',
+  boxShadow: [
+    'inset 0 1px 2px rgba(23,23,23,0.06)',
+    'inset 0 -1px 0 rgba(255,255,255,0.9)',
+  ].join(', '),
+};
+
+function Dock() {
+  const [active, setActive] = useState('calendar');
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="flex items-start gap-3 sm:gap-4">
+      <motion.div layout transition={SPRING} className="rounded-[30px] p-2" style={SURFACE}>
+        <AnimatePresence mode="popLayout" initial={false}>
+          {open ? (
+            /* ── Open: the actions, three across ── */
+            <motion.div
+              key="actions"
+              layout
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={SPRING}
+              className="grid grid-cols-3 gap-2"
+            >
+              {ACTIONS.map((item, i) => (
+                <motion.button
+                  key={item.id}
+                  type="button"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.03 * i, duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+                  whileTap={{ scale: 0.96 }}
+                  className="flex w-[88px] sm:w-[104px] cursor-pointer flex-col items-center gap-2 rounded-[22px] px-2 py-4 text-neutral-800 transition-colors hover:text-black"
+                  style={SUNKEN}
+                >
+                  <item.Icon className="h-[22px] w-[22px]" strokeWidth={1.8} />
+                  <span className="text-[12px] font-medium tracking-[-0.01em]">{item.label}</span>
+                </motion.button>
+              ))}
+            </motion.div>
+          ) : (
+            /* ── Closed: the bar ── */
+            <motion.div
+              key="nav"
+              layout
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={SPRING}
+              className="flex items-center gap-1"
+            >
+              {NAV.map((item) => {
+                const on = item.id === active;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActive(item.id)}
+                    aria-label={item.label}
+                    aria-current={on ? 'page' : undefined}
+                    className="relative grid h-[52px] w-[64px] cursor-pointer place-items-center rounded-[22px]"
+                  >
+                    {on ? (
+                      <motion.span
+                        layoutId="dock-lozenge"
+                        transition={SPRING}
+                        className="absolute inset-0 rounded-[22px]"
+                        style={RAISED}
+                      />
+                    ) : null}
+                    <item.Icon
+                      className={`relative h-[22px] w-[22px] transition-colors ${
+                        on ? 'text-neutral-900' : 'text-neutral-500'
+                      }`}
+                      strokeWidth={1.9}
+                    />
+                  </button>
+                );
+              })}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
+
+      {/* ── The one control that changes the dock's shape ── */}
+      <motion.button
+        type="button"
+        layout
+        transition={SPRING}
+        whileTap={{ scale: 0.94 }}
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-label={open ? 'Close actions' : 'Open actions'}
+        className="grid h-[68px] w-[68px] shrink-0 cursor-pointer place-items-center rounded-full text-neutral-900"
+        style={RAISED}
+      >
+        <motion.span
+          animate={{ rotate: open ? 135 : 0 }}
+          transition={SPRING}
+          className="grid place-items-center"
+        >
+          <Plus className="h-6 w-6" strokeWidth={2} />
+        </motion.span>
+      </motion.button>
+    </div>
+  );
+}
 
 export default function GlassStretchNavShowcase() {
-    const [active, setActive] = useState('home');
-    const [hovered, setHovered] = useState(null);
-    const [createOpen, setCreateOpen] = useState(false);
-    const [createSpins, setCreateSpins] = useState(0);
-
-    // The pill previews whatever's hovered, falling back to the clicked
-    // item once the cursor leaves - a hover-driven stretch, not just a
-    // click-driven slide.
-    const highlighted = hovered ?? active;
-
-    return (
-        <div className="w-full h-full flex items-center justify-center p-6 sm:p-10">
-            <div className="flex items-center gap-4" onMouseLeave={() => setHovered(null)}>
-                {/* Glass track */}
-                <div
-                    className="relative flex items-center gap-1 rounded-full p-2"
-                    style={{
-                        backgroundColor: 'rgba(255,255,255,0.6)',
-                        backdropFilter: 'blur(10px)',
-                        border: '1px solid rgba(255,255,255,0.8)',
-                        boxShadow: '0 16px 32px -14px rgba(0,0,0,0.18)',
-                    }}
-                >
-                    {navItems.map((item) => {
-                        const Icon = item.icon;
-                        const isHighlighted = highlighted === item.id;
-
-                        return (
-                            <motion.button
-                                key={item.id}
-                                type="button"
-                                onMouseEnter={() => setHovered(item.id)}
-                                onClick={() => setActive(item.id)}
-                                className="relative z-10 flex items-center gap-2 h-12 rounded-full cursor-pointer"
-                                animate={{ paddingLeft: isHighlighted ? 16 : 14, paddingRight: isHighlighted ? 18 : 14 }}
-                                transition={STRETCH_SPRING}
-                            >
-                                {isHighlighted && (
-                                    <motion.span
-                                        layoutId="glass-stretch-pill"
-                                        transition={STRETCH_SPRING}
-                                        className="absolute inset-0 rounded-full bg-white"
-                                        style={{ boxShadow: '0 8px 18px -8px rgba(0,0,0,0.25)' }}
-                                    />
-                                )}
-                                <Icon
-                                    size={18}
-                                    strokeWidth={2}
-                                    className="relative shrink-0 transition-colors duration-150"
-                                    style={{ color: isHighlighted ? '#171717' : '#C9C9C9' }}
-                                />
-                                <AnimatePresence initial={false}>
-                                    {isHighlighted && (
-                                        <motion.span
-                                            initial={{ opacity: 0, width: 0 }}
-                                            animate={{ opacity: 1, width: 'auto' }}
-                                            exit={{ opacity: 0, width: 0 }}
-                                            transition={STRETCH_SPRING}
-                                            className="relative text-[15px] font-semibold text-neutral-900 whitespace-nowrap overflow-hidden"
-                                        >
-                                            {item.label}
-                                        </motion.span>
-                                    )}
-                                </AnimatePresence>
-                            </motion.button>
-                        );
-                    })}
-                </div>
-
-                {/* Standalone create button, with its own hover submenu */}
-                <div className="relative" onMouseEnter={() => setCreateOpen(true)} onMouseLeave={() => setCreateOpen(false)}>
-                    <AnimatePresence>
-                        {createOpen && (
-                            <motion.div
-                                initial={{ opacity: 0, scale: 0.94, y: 6 }}
-                                animate={{ opacity: 1, scale: 1, y: 0 }}
-                                exit={{ opacity: 0, scale: 0.94, y: 6, transition: { duration: 0.12 } }}
-                                transition={POPOVER_SPRING}
-                                style={{ originY: 1 }}
-                                className="absolute bottom-full right-0 mb-3 w-44 z-20"
-                            >
-                                <div className="rounded-xl bg-white shadow-[0_16px_32px_-12px_rgba(0,0,0,0.25)] p-1.5">
-                                    {createOptions.map((option) => {
-                                        const OptionIcon = option.icon;
-                                        return (
-                                            <div
-                                                key={option.id}
-                                                className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium text-neutral-700 hover:bg-neutral-100 cursor-pointer transition-colors"
-                                            >
-                                                <OptionIcon size={15} strokeWidth={2} className="text-neutral-400 shrink-0" />
-                                                {option.label}
-                                            </div>
-                                        );
-                                    })}
-                                </div>
-                                <div className="absolute right-6 top-full -mt-1.5 h-2.5 w-2.5 rotate-45 bg-white shadow-[2px_2px_3px_-1px_rgba(0,0,0,0.08)]" />
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
-
-                    <motion.button
-                        type="button"
-                        onClick={() => setCreateSpins((n) => n + 1)}
-                        whileHover={{ scale: 1.06 }}
-                        whileTap={{ scale: 0.92 }}
-                        transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                        aria-label="Create"
-                        className="relative z-10 h-16 w-16 shrink-0 rounded-full flex items-center justify-center cursor-pointer bg-white"
-                        style={{ boxShadow: '0 14px 26px -10px rgba(0,0,0,0.22)' }}
-                    >
-                        <motion.span
-                            animate={{ rotate: createSpins * 180 + (createOpen ? 90 : 0) }}
-                            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                            className="flex"
-                        >
-                            <Plus size={24} strokeWidth={2.5} className="text-neutral-900" />
-                        </motion.span>
-                    </motion.button>
-                </div>
-            </div>
-        </div>
-    );
+  return (
+    <div
+      className="flex h-full w-full items-center justify-center rounded-[24px] p-6 sm:p-10"
+      style={{ background: 'linear-gradient(180deg, #f4f4f5 0%, #e8e8ea 100%)' }}
+    >
+      <Dock />
+    </div>
+  );
 }

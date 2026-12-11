@@ -375,26 +375,8 @@ export const componentPrompts = {
 - Tech Stack: React, Three.js (WebGL), GLSL Shaders, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install three framer-motion lucide-react clsx tailwind-merge`,
 
-  "particle-dot-orb": `Create a 3D Fibonacci Particle Dot Orb AI Thinking Capsule in React:
-- Visual Identity: Pure white floating pill capsule (bg-white, border border-black/10, soft shadow).
-- Left: 3D rotating Fibonacci particle sphere rendered with Three.js (crisp charcoal dots with depth scaling).
-- Right: Shimmery text with animated light sweep cycling: "thinking..." -> "connecting dots..." -> "cooking up ideas..." -> "hold tight..." -> "let me cook..." -> "done bestie".
-- Tech Stack: React, Three.js (WebGL), Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install three framer-motion lucide-react clsx tailwind-merge`,
 
-  "fluid-morph-orb": `Create a 3D Fluid Morph Orb AI Thinking Capsule in React:
-- Visual Identity: Floating dark matte pill capsule (bg-[#1E1E23], border border-white/12, shadow-2xl).
-- Left: Real-time 3D fluid morphing mesh orb displaced with harmonic 3D noise shaders.
-- Right: Smooth cycling reasoning status text with blur-fade transitions: "pondering..." -> "manifesting vibes..." -> "brewing thoughts..." -> "hold up a sec..." -> "crafting magic..." -> "all set for you".
-- Tech Stack: React, Three.js (WebGL), GLSL Shaders, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install three framer-motion lucide-react clsx tailwind-merge`,
 
-  "wireframe-ring-orb": `Create a 3D Wireframe Contour Ring Orb AI Reasoning Capsule in React:
-- Visual Identity: Floating dark capsule (bg-[#1C1C21], border border-white/12, shadow-2xl).
-- Left: Real-time 3D wireframe orb composed of concentric latitude contour rings slicing through a sphere at a 32° tilt with harmonic wave breathing.
-- Right: Reasoning status text smoothly cycling: "analyzing..." -> "mapping contours..." -> "simulating..." -> "hold on tight..." -> "piecing it together..." -> "nailed it".
-- Tech Stack: React, Three.js (WebGL), Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install three framer-motion lucide-react clsx tailwind-merge`,
 
   "particle-morph-orb": `Create a 3D Particle Morph Mesh Orb AI Reasoning Capsule in React:
 - Visual Identity: Deep obsidian dark matte capsule (bg-[#18181B], border border-white/12, shadow-2xl).
@@ -559,23 +541,7 @@ export const componentPrompts = {
 - Accessibility: role="status" with aria-live="polite" on the row, aria-hidden on the canvas, and prefers-reduced-motion draws a single static frame instead of animating.
 - Tech Stack: React 19, TypeScript, Canvas 2D with Path2D. No animation library and no npm dependencies.`,
 
-  "pixel-status": `Create a chunky LED-matrix agent status indicator in React + TypeScript:
-- Visual Identity: An 8x8 pixel matrix glyph (18px canvas, device-pixel-ratio aware) beside a monospace label. Deliberately low resolution with visible gaps - each cell is inset by 22% of a cell - so it reads as a hardware readout rather than an icon. Strictly monochrome, three brightness steps: unlit cells kept faintly glowing at 10% opacity, mid cells in a grey ink, bright cells in the highlight ink.
-- Engine: Shares the intensity-field engine described for the dithered variant - the same twelve animated shapes sampled as (x, y, t) -> 0..1 - but thresholds the tone into off (<0.3), mid (<0.7) and bright, and batches each bucket into its own Path2D for three fills per frame.
-- Retro timing: the animation is stepped at a fixed 10fps rather than per-frame. The draw loop computes a frame index and only re-renders when that index changes, which both sells the retro feel and avoids redundant work.
-- Machine-flavoured state names: Booting, Scanning, Parsing, Downloading, Mapping, Running, Idling, Swapping, Sorting, Testing, Cleared, Crashed.
-- Label: types itself on one character at a time at 45ms per character, then holds a blinking block cursor (0.6em x 1em, 1s steps(1) blink) in the mid ink. Terminal states (cleared, crashed) drop the cursor and render the label solid at weight 600.
-- Accessibility: role="status" with aria-live="polite" and an aria-label carrying the complete label so assistive tech never announces a half-typed word; the typed span and the canvas are aria-hidden. prefers-reduced-motion shows the full label immediately and stops the matrix.
-- Tech Stack: React 19, TypeScript, Canvas 2D with Path2D. No npm dependencies.`,
 
-  "noise-status": `Create a film-grain agent status indicator in React + TypeScript:
-- Visual Identity: A fine 24x24 grain field (18px canvas, device-pixel-ratio aware) beside a monospace label. Strictly monochrome: the brightest grains print in the highlight ink, the rest in a mid-grey.
-- Engine: Shares the intensity-field engine described for the dithered variant, but dithers stochastically instead of with an ordered matrix. Each cell's threshold is a blend of a fixed per-cell hash and a per-frame hash, mixed by a grain parameter (0 = stable blue-noise-ish, 1 = fully re-rolled each frame, default 0.85), so the shape visibly boils rather than animating cleanly. Whether a lit grain prints bright is itself a hash compared against (tone - 0.45) * 1.6, so brighter areas statistically print brighter.
-- Timing: grain refreshes at 24fps via a frame-index check rather than every animation frame. The terminal "settled" state slows its seed to every sixth frame so it keeps a calm drift instead of freezing dead.
-- Atmospheric state names: Dreaming, Tuning, Absorbing, Flowing, Charting, Weaving, Breathing, Aligning, Shuffling, Confirming, Settled, Static.
-- Label: each letter is its own span flickering on an independent, deterministic timing (2.4s steps(1) loop, per-letter delay and duration derived from a hash of the index) so the word reads like a weak signal, with a trailing ellipsis fading on its own 1.4s cycle. Terminal states (settled, static) render the label solid at weight 600.
-- Accessibility: role="status" with aria-live="polite" and an aria-label carrying the plain text, since the per-letter spans are aria-hidden. prefers-reduced-motion stops both the grain and the flicker.
-- Tech Stack: React 19, TypeScript, Canvas 2D with Path2D. No npm dependencies.`,
 
 
 

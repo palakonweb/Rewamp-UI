@@ -254,7 +254,23 @@
     z-index: -1;
   }
 
-  @media (prefers-reduced-motion: reduce) {
+  /* ── The components gallery ───────────────────────────────────────
+   The docs shell sets every heading in uppercase with wide tracking,
+   which suits a one-word panel title and not a sentence or a
+   component's name, so the gallery opts out. (The stage scale is set
+   on the element itself, measured per card - see ComponentGallery.)
+   ═══════════════════════════════════════════════════════════════ */
+.g-gal-name {
+  text-transform: none !important;
+  letter-spacing: -0.01em;
+}
+
+h2.g-gal-name {
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
     .liquid-metal::before {
       animation: none;
     }

@@ -1,6 +1,12 @@
 /**
- * status-core — shared engine behind the dithered status indicators
- * (DitherStatus, PixelStatus, NoiseStatus).
+ * status-core — the engine behind DitherStatus.
+ *
+ * It drove three indicators once - a Bayer-dithered one, a chunky LED one
+ * and a film-grain one - which were the same component three times over:
+ * same states, same labels, same layout, a different glyph renderer each.
+ * The dithered one is the one the project kept (2026-12-11); the field
+ * and the state vocabulary below are still written as a general engine,
+ * so a second renderer can be added without touching it.
  *
  * Each indicator is a tiny canvas glyph driven by an *intensity field*: a pure
  * function of (x, y, t) returning 0..1, where x and y sweep -1..1 across the

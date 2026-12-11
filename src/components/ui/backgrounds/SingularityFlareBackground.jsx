@@ -27,6 +27,7 @@ uniform float uPinchX;
 uniform float uFlareHeight;
 uniform float uFlowIntensity;
 uniform float uSparkleIntensity;
+uniform float uMirror;
 
 // Color Palette Uniforms
 uniform vec3 uColorBg;
@@ -69,6 +70,15 @@ float fbm(vec2 p) {
 
 void main() {
   vec2 uv = gl_FragCoord.xy / uResolution.xy;
+
+  /* The horn used to open at the left edge and pinch shut in the
+     middle, which put all of its mass in the left corner and read as
+     something arriving from off-stage. Mirrored, the throat stays
+     where it was - the exact centre of the canvas - and the flare
+     streams out of it toward the right, so the eye starts in the
+     middle of the frame. Everything below works in the mirrored
+     coordinate, so the geometry is untouched. */
+  if (uMirror > 0.5) uv.x = 1.0 - uv.x;
 
   // Strictly fixed center line (zero silhouette movement)
   float centerY = 0.5;
@@ -193,13 +203,20 @@ export default function SingularityFlareBackground({
   flareHeight = 0.94,
   flowIntensity = 1.0,
   sparkleIntensity = 1.0,
-  colorBg = '#020205',
+  mirror = true,
+  /* The palette this effect was drawn for: a white-hot throat, cyan
+     along the axis, azure below it and violet into magenta above.
+     The greyed-out version it shipped with was the monochrome rule
+     applied to the one component whose whole subject is chromatic
+     dispersion - by the owner's instruction (2026-12-11) it is a
+     documented exception, listed in scripts/check-monochrome.mjs. */
+  colorBg = '#03030b',
   colorCore = '#ffffff',
-  colorCyan = '#A9A9A9',
-  colorBlue = '#292929',
-  colorViolet = '#727272',
-  colorMagenta = '#717171',
-  colorBeam = '#999999',
+  colorCyan = '#2fe4f0',
+  colorBlue = '#2563eb',
+  colorViolet = '#7c3aed',
+  colorMagenta = '#e0369c',
+  colorBeam = '#a855f7',
   className = '',
   style = {},
 }) {
@@ -250,6 +267,7 @@ export default function SingularityFlareBackground({
       uFlareHeight: { value: flareHeight },
       uFlowIntensity: { value: flowIntensity },
       uSparkleIntensity: { value: sparkleIntensity },
+      uMirror: { value: mirror ? 1 : 0 },
       uColorBg: { value: new Vector3(parsedColors.bg.r, parsedColors.bg.g, parsedColors.bg.b) },
       uColorCore: { value: new Vector3(parsedColors.core.r, parsedColors.core.g, parsedColors.core.b) },
       uColorCyan: { value: new Vector3(parsedColors.cyan.r, parsedColors.cyan.g, parsedColors.cyan.b) },
@@ -319,6 +337,7 @@ export default function SingularityFlareBackground({
     u.uFlareHeight.value = flareHeight;
     u.uFlowIntensity.value = flowIntensity;
     u.uSparkleIntensity.value = sparkleIntensity;
+    u.uMirror.value = mirror ? 1 : 0;
     u.uColorBg.value.set(parsedColors.bg.r, parsedColors.bg.g, parsedColors.bg.b);
     u.uColorCore.value.set(parsedColors.core.r, parsedColors.core.g, parsedColors.core.b);
     u.uColorCyan.value.set(parsedColors.cyan.r, parsedColors.cyan.g, parsedColors.cyan.b);
@@ -326,7 +345,7 @@ export default function SingularityFlareBackground({
     u.uColorViolet.value.set(parsedColors.violet.r, parsedColors.violet.g, parsedColors.violet.b);
     u.uColorMagenta.value.set(parsedColors.magenta.r, parsedColors.magenta.g, parsedColors.magenta.b);
     u.uColorBeam.value.set(parsedColors.beam.r, parsedColors.beam.g, parsedColors.beam.b);
-  }, [speed, pinchX, flareHeight, flowIntensity, sparkleIntensity, parsedColors]);
+  }, [speed, pinchX, flareHeight, flowIntensity, sparkleIntensity, mirror, parsedColors]);
 
   return (
     <div

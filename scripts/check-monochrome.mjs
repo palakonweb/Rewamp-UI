@@ -36,6 +36,10 @@ const ALLOWLIST = new Map([
     'prose describing components, not rendered colour',
   ],
   [
+    'src/components/ui/backgrounds/SingularityFlareBackground.jsx',
+    "the one component whose subject is chromatic dispersion: cyan, azure, violet and magenta by the owner's instruction (2026-12-11)",
+  ],
+  [
     'src/styles/gallery.css',
     "landing page's baby-blue accent ramp, scoped to .rw-gallery by the owner's instruction (2026-12-10) - see src/Agent.md",
   ],

@@ -7,6 +7,12 @@
 // Filled in batches as each component is reviewed; components not yet listed
 // here fall back to the older auto-generated prompt text in the drawer.
 export const componentDocs = {
+  'glass-stretch-nav': {
+    description: 'A moulded dock: a pill of four icons with the active one sitting on a raised white lozenge, and a round button beside it. Pressing the button does not open a popover over the bar - the bar gives way and a three-by-two panel of labelled actions takes its place in the same spot, while the plus turns into a close.',
+    interaction: 'Click an icon to move the lozenge to it; the lozenge is one element that travels between icons, so its highlight stays attached. Click the round button to swap the bar for the action panel and back; the panel\u2019s tiles arrive on a short stagger.',
+    props: [],
+  },
+
   'liquid-cursor-gradient': {
     description: 'A full-bleed hero background of huge, heavily blurred color orbs. One orb follows the cursor with spring physics while two others drift on their own slow loop, giving a soft, premium SaaS-style glow.',
     interaction: 'Move the cursor anywhere over the panel and the tracking orb eases toward it. No click targets - it is a passive background.',
@@ -200,33 +206,6 @@ export const componentDocs = {
       { name: 'iconSize', type: 'number', description: 'Rendered glyph size in px. Defaults to 18.' },
       { name: 'className', type: 'string', description: 'Extra classes merged onto the root element.' },
       { name: 'style', type: 'CSSProperties', description: 'Inline styles merged onto the root element, e.g. to change font size.' },
-    ],
-  },
-  'pixel-status': {
-    description: 'The same twelve status animations rendered as a chunky 8x8 LED matrix: visible gaps between cells, unlit cells left faintly glowing, three brightness steps, and the animation stepped at 10fps for a deliberately retro feel. The label types itself on character by character and ends in a blinking block cursor. State names are machine-flavoured - Booting, Scanning, Parsing, Downloading, Mapping, Running, Idling, Swapping, Sorting, Testing, Cleared, Crashed.',
-    interaction: 'Passive. Changing `state` retypes the label from scratch. `cleared` and `crashed` are terminal: the cursor disappears and the matrix freezes. With prefers-reduced-motion the label appears in full immediately and the glyph draws one frame.',
-    props: [
-      { name: 'state', type: 'PixelState', description: 'One of booting, scanning, parsing, downloading, mapping, running, idling, swapping, sorting, testing, cleared, crashed.' },
-      { name: 'label', type: 'string', description: 'Overrides the default label text for the state.' },
-      { name: 'theme', type: "'dark' | 'light'", description: 'Which ink set to use. Defaults to dark.' },
-      { name: 'accent', type: 'string', description: 'Overrides the mid-brightness ink and the cursor fill.' },
-      { name: 'resolution', type: 'number', description: 'Cells per side. Keep it low - 8 is the intended chunky look.' },
-      { name: 'iconSize', type: 'number', description: 'Rendered glyph size in px. Defaults to 18.' },
-      { name: 'className', type: 'string', description: 'Extra classes merged onto the root element.' },
-      { name: 'style', type: 'CSSProperties', description: 'Inline styles merged onto the root element.' },
-    ],
-  },
-  'noise-status': {
-    description: 'The same twelve status animations rendered as film grain: a fine 24x24 field whose thresholds are re-rolled every frame, so the shape boils rather than animating cleanly. The brightest grains print in the highlight ink and the rest in mid-grey. Each label letter flickers on its own timing like a weak signal, trailing an ellipsis. State names are atmospheric - Dreaming, Tuning, Absorbing, Flowing, Charting, Weaving, Breathing, Aligning, Shuffling, Confirming, Settled, Static.',
-    interaction: 'Passive. `settled` and `static` are terminal: the label stops flickering and renders solid, though a settled glyph keeps a slow calm grain instead of freezing outright. With prefers-reduced-motion both the grain and the letter flicker stop.',
-    props: [
-      { name: 'state', type: 'NoiseState', description: 'One of dreaming, tuning, absorbing, flowing, charting, weaving, breathing, aligning, shuffling, confirming, settled, static.' },
-      { name: 'label', type: 'string', description: 'Overrides the default label text for the state.' },
-      { name: 'theme', type: "'dark' | 'light'", description: 'Which ink set to use. Defaults to dark.' },
-      { name: 'accent', type: 'string', description: 'Overrides the mid-tone ink and the trailing ellipsis.' },
-      { name: 'iconSize', type: 'number', description: 'Rendered glyph size in px. Defaults to 18.' },
-      { name: 'className', type: 'string', description: 'Extra classes merged onto the root element.' },
-      { name: 'style', type: 'CSSProperties', description: 'Inline styles merged onto the root element.' },
     ],
   },
 

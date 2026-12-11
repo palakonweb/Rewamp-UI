@@ -22,6 +22,7 @@ import {
   Info
 } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
+import ComponentGallery from './ComponentGallery';
 import { categories, findComponentBySlug } from '../docsRegistry';
 import { getSiteTheme, setSiteTheme, SITE_THEME_EVENT } from '../../lib/siteTheme';
 import CanvasShimmerSkeleton from '../ui/CanvasShimmerSkeleton';
@@ -480,6 +481,12 @@ export default function RewampShowcase() {
   // "documentation" is a pseudo-slug: it renders the docs prose in the canvas
   // instead of a live component, using the same shell/sidebar/dock as everything else.
   const isDocsView = activeSlug === 'documentation';
+
+  /* /components with nothing after it is the archive: every component
+     running at once in a grid, rather than whichever one happens to be
+     first in the registry. Picking one from the sidebar or a tile sets
+     a slug and the canvas takes over again. */
+  const isGalleryView = !slug;
 
   // Find active component for canvas
   const currentFound = useMemo(() => {
@@ -1089,7 +1096,22 @@ export default function RewampShowcase() {
           )}
 
           {/* ── Centered Showcase Stage ── */}
-          {isDocsView ? (
+          {isGalleryView ? (
+            <div
+              className={`w-full h-full rounded-[20px] sm:rounded-[24px] overflow-hidden ${
+                theme === 'light' ? 'bg-white' : 'bg-[#121212]'
+              }`}
+            >
+              <ComponentGallery
+                theme={theme}
+                query={query}
+                onOpen={(next) => {
+                  setActiveSlug(next);
+                  navigate(`/components/${next}`);
+                }}
+              />
+            </div>
+          ) : isDocsView ? (
             <div
               className={`w-full h-full overflow-y-auto no-scrollbar rounded-[20px] sm:rounded-[24px] p-6 pt-16 pb-16 sm:p-10 sm:pt-10 lg:p-14 ${
                 theme === 'light' ? 'bg-white text-neutral-900' : 'bg-[#1A1A1A] text-white'

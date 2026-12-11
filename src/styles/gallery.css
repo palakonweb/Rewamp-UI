@@ -97,8 +97,15 @@
   --g-gutter: 24px;
   --g-pill: 999px;
 
-  /* ── Type: the reference's face, with a metric-ish fallback ── */
+  /* ── Type ──────────────────────────────────────────────────────
+     Two faces, one job each. Satoshi sets the page; Outfit sets what
+     is meant to be looked at rather than read - the headings, the
+     wordmark and the footer's giant mark. Outfit's bowls are true
+     circles, which is what gives the display line its roundness
+     against Satoshi's squarer body text. */
   --g-sans: 'Satoshi', system-ui, -apple-system, 'SF Pro', 'Segoe UI', Roboto, sans-serif;
+  --g-display: 'Outfit', 'Satoshi', system-ui, -apple-system, 'SF Pro', 'Segoe UI', Roboto,
+    sans-serif;
 
   /* One surface for the whole page. The hero used to be --g-bg-2
      and everything under it --g-bg, which met on a hard line right
@@ -120,9 +127,11 @@
 .rw-gallery h2,
 .rw-gallery h3,
 .rw-gallery h4 {
-  font-family: var(--g-sans);
+  font-family: var(--g-display);
   font-weight: 700;
-  letter-spacing: -0.028em;
+  /* Outfit sets wider than Satoshi at the same size, so the display
+     tracking tightens a step to keep the long lines on two rows. */
+  letter-spacing: -0.034em;
   line-height: 1.06;
   /* index.css sets every heading uppercase with +0.06em tracking for
      the monochrome docs shell; the reference is sentence case, so this
@@ -138,6 +147,7 @@
    Set lowercase and heavy, like the reference's centred mark, with the
    © lifted as a superscript. */
 .g-wordmark {
+  font-family: var(--g-display);
   font-weight: 900;
   font-size: clamp(26px, 2.6vw, 38px);
   letter-spacing: -0.04em;
@@ -1404,6 +1414,10 @@
   isolation: isolate;
   overflow: hidden;
   height: clamp(440px, 52vw, 880px);
+  /* DitherFooter draws the giant mark on a canvas with whatever font
+     this element resolves to, so the display face is set here and the
+     legal row below takes the body face back. */
+  font-family: var(--g-display);
   /* No background of its own: the scene dissolves into whatever the
      section above ends on. It used to pull itself up by a hundred
      pixels; now it sits on the same rhythm as every other join, so
@@ -1424,6 +1438,7 @@
 }
 
 .g-dfoot-bar {
+  font-family: var(--g-sans);
   position: absolute;
   inset: auto 0 0;
   display: flex;
