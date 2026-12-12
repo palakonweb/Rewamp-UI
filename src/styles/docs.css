@@ -1,0 +1,53 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Docs shell - type only.
+
+   The /components docs page uses the landing page's two faces, at the
+   owner's instruction (2026-12-12): Satoshi for body text, Outfit for
+   anything meant to be looked at rather than read. Both are already
+   loaded in index.html for the landing page.
+
+   The stacks are declared here rather than taken from `.rw-gallery`
+   on purpose: that scope also carries the landing page's baby-blue
+   accent, its light-mode lock and its page background, none of which
+   belong in the docs shell. The docs shell stays on the monochrome
+   tokens in src/index.css - only the faces are shared. If the landing
+   page changes face, change it in both places (src/styles/gallery.css,
+   --g-sans / --g-display).
+   ═══════════════════════════════════════════════════════════════════ */
+
+.rw-docs {
+  --docs-sans: 'Satoshi', system-ui, -apple-system, 'SF Pro', 'Segoe UI', Roboto, sans-serif;
+  --docs-display: 'Outfit', 'Satoshi', system-ui, -apple-system, 'SF Pro', 'Segoe UI', Roboto,
+    sans-serif;
+
+  font-family: var(--docs-sans);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Outfit for the display line: the page title, every section heading,
+   the wordmark and the nav's group labels. Satoshi keeps the prose,
+   the tables and the code captions. */
+.rw-docs h1,
+.rw-docs h2,
+.rw-docs h3,
+.rw-docs h4,
+.rw-docs h5,
+.rw-docs .rw-docs-display {
+  font-family: var(--docs-display);
+  letter-spacing: -0.02em;
+}
+
+.rw-docs h1 {
+  font-weight: 700;
+}
+
+/* Code keeps the mono face - Satoshi has no business setting a
+   terminal command. */
+.rw-docs code,
+.rw-docs pre,
+.rw-docs .font-mono {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0;
+}

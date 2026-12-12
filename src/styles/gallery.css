@@ -25,7 +25,8 @@
 
 .rw-gallery,
 .rw-gallery[data-theme='dark'],
-[data-theme='dark'] .rw-gallery {
+[data-theme='dark'] .rw-gallery,
+.rw-tokens {
   color-scheme: light;
 
   /* ── Surfaces: the reference's black page, inverted ── */
@@ -107,10 +108,22 @@
   --g-display: 'Outfit', 'Satoshi', system-ui, -apple-system, 'SF Pro', 'Segoe UI', Roboto,
     sans-serif;
 
-  /* One surface for the whole page. The hero used to be --g-bg-2
-     and everything under it --g-bg, which met on a hard line right
-     under the fold. The page is now that same grey end to end, and
-     the cards are what the white is for. */
+}
+
+/* ── Tokens without the page ──────────────────────────────────────
+   Everything above is a custom property and nothing more, so a
+   second scope can take the same palette without the page styles
+   that follow. `.rw-tokens` is that scope: the docs shell uses it
+   for the two type faces, and for the dither palettes its Get
+   started action reads (DitherSurface resolves --g-dither-* off
+   computed style). It inherits the block above; this selector adds
+   nothing of its own and exists to document the split. */
+
+/* The page itself. The hero used to be --g-bg-2 and everything under
+   it --g-bg, which met on a hard line right under the fold. The page
+   is now that same grey end to end, and the cards are what the white
+   is for. */
+.rw-gallery {
   background: var(--g-bg-2);
   color: var(--g-ink);
   font-family: var(--g-sans);
@@ -681,6 +694,21 @@
 .g-ink-pill-word {
   position: relative;
   z-index: 2;
+}
+
+/* ── The same pill, as an action ───────────────────────────────────
+   The docs shell's Get started button (src/components/dashboard/
+   DocsShell.jsx) wears the hero pill at header size: same fill, same
+   veil, same ramp, so the one dithered action over there speaks this
+   page's language. The two inks live here with the rest of the
+   dither rather than in the shell, which is monochrome by rule - see
+   src/Agent.md and scripts/check-monochrome.mjs. */
+.g-cta-dither {
+  background: #2d4f74;
+}
+
+.g-cta-dither-veil {
+  background: rgba(31, 54, 64, 0.34);
 }
 
 /* ── Eyebrow ──────────────────────────────────────────────────────

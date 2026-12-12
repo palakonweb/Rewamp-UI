@@ -193,7 +193,12 @@ function Card({ entry, theme, onOpen }) {
   );
 }
 
-export default function ComponentGallery({ theme = 'dark', onOpen, query = '' }) {
+/**
+ * `embedded` drops the tile's own scroll container and page padding, for when
+ * the gallery sits inside a document column that scrolls on its own (the docs
+ * shell's index page) rather than filling a fixed viewport.
+ */
+export default function ComponentGallery({ theme = 'dark', onOpen, query = '', embedded = false }) {
   const dark = theme !== 'light';
   const needle = query.trim().toLowerCase();
 
@@ -209,7 +214,13 @@ export default function ComponentGallery({ theme = 'dark', onOpen, query = '' })
   const total = groups.reduce((n, c) => n + c.components.length, 0);
 
   return (
-    <div className="w-full h-full overflow-y-auto no-scrollbar px-4 pt-16 pb-16 sm:px-8 sm:pt-8 lg:px-12">
+    <div
+      className={
+        embedded
+          ? 'w-full'
+          : 'w-full h-full overflow-y-auto no-scrollbar px-4 pt-16 pb-16 sm:px-8 sm:pt-8 lg:px-12'
+      }
+    >
       <div className="mx-auto w-full max-w-[1080px]">
         <header className="mb-8">
           <p
