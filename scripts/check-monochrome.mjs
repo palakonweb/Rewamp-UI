@@ -26,7 +26,53 @@ const TOLERANCE = 6;
  * short as the owner's decisions require - an entry here is a documented
  * exception, not a parking space for colour that has not been dealt with.
  */
+/**
+ * The visual components - backgrounds, orbs, cursors, waves, washes - whose
+ * subject IS colour: a pixel sky, an iridescent marble, an aurora, a halftone
+ * field. Their palettes were restored to the values they were designed with
+ * by the owner's instruction (2026-12-12): the site chrome stays black and
+ * white, the components on show in it do not have to. Each entry covers the
+ * component, its showcase and the copy-paste source string, so what a visitor
+ * copies matches what they saw.
+ */
+const COLOUR_BY_SUBJECT = [
+  'src/components/ui/backgrounds/PixelCloud.jsx',
+  'src/components/ui/backgrounds/PixelCloud.css',
+  'src/components/ui/backgrounds/PixelSnow.jsx',
+  'src/components/ui/backgrounds/GradientWaveBackground.jsx',
+  'src/components/ui/PixelCloudBackgroundShowcase.jsx',
+  'src/components/ui/PixelSnowBackgroundShowcase.jsx',
+  'src/components/ui/GradientWaveBackgroundShowcase.jsx',
+  'src/components/ui/AuroraBackgroundShowcase.jsx',
+  'src/components/ui/SoftAuroraShowcase.jsx',
+  'src/components/ui/HalftonePixelBackground.jsx',
+  'src/components/ui/HalftoneDotCursor.jsx',
+  'src/components/ui/HalftoneDotCursorShowcase.jsx',
+  'src/components/ui/MarbledFluidOrb.tsx',
+  'src/components/ui/MarbledFluidOrbShowcase.jsx',
+  'src/components/ui/ParticleMorphOrb.tsx',
+  'src/components/ui/ParticleMorphOrbShowcase.jsx',
+  'src/components/ui/ParticleWaveShowcase.jsx',
+  'src/components/ui/PillTrailCursor.tsx',
+  'src/components/ui/PillTrailCursorShowcase.jsx',
+  'src/components/ui/LiquidCursorGradientShowcase.jsx',
+  'src/components/ui/PlexusEngineShowcase.jsx',
+  'src/components/ui/AsciiMatrixHoverShowcase.jsx',
+  'src/components/ui/SpotlightGridShowcase.jsx',
+  'src/components/ui/SpotlightTextShowcase.jsx',
+  'src/components/ui/pixelCloudSource.js',
+  'src/components/ui/gradientWaveSource.js',
+  'src/components/ui/singularityFlareSource.js',
+  'src/components/ui/marbledFluidOrbSource.ts',
+  'src/components/ui/particleMorphOrbSource.ts',
+  'src/components/ui/pillTrailSource.ts',
+];
+
 const ALLOWLIST = new Map([
+  ...COLOUR_BY_SUBJECT.map((f) => [
+    f,
+    "colour is this component's subject: restored to its designed palette by the owner's instruction (2026-12-12)",
+  ]),
   [
     'src/components/ui/CatBadge.tsx',
     "status badge tones kept by the owner's decision: hue carries meaning here",
@@ -36,12 +82,16 @@ const ALLOWLIST = new Map([
     'prose describing components, not rendered colour',
   ],
   [
+    'src/components/ui/ThemeSweepToggle.tsx',
+    "the coloured band the theme sweep carries, measured off the owner's reference recording (2026-12-11)",
+  ],
+  [
     'src/components/ui/DitherThemeToggle.tsx',
     "the coloured band the theme sweep carries, measured off the owner's reference recording (2026-12-11)",
   ],
   [
     'src/components/ui/backgrounds/SingularityFlareBackground.jsx',
-    "the one component whose subject is chromatic dispersion: cyan, azure, violet and magenta by the owner's instruction (2026-12-11)",
+    "chromatic dispersion is the whole subject: cyan, azure, violet and magenta by the owner's instruction (2026-12-11)",
   ],
   [
     'src/styles/gallery.css',
@@ -155,5 +205,13 @@ console.log(
     perFile.length === 1 ? '' : 's'
   } (of ${files.length - ALLOWLIST.size} scanned, ${ALLOWLIST.size} allowlisted)`
 );
-for (const [file, why] of ALLOWLIST) console.log(`  allowlisted: ${file} - ${why}`);
+const bySubject = new Set(COLOUR_BY_SUBJECT);
+console.log(
+  `  allowlisted: ${bySubject.size} visual components whose subject is colour` +
+    ' (backgrounds, orbs, cursors, washes) - see COLOUR_BY_SUBJECT'
+);
+for (const [file, why] of ALLOWLIST) {
+  if (bySubject.has(file)) continue;
+  console.log(`  allowlisted: ${file} - ${why}`);
+}
 process.exit(total === 0 ? 0 : 1);

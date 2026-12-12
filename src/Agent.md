@@ -28,7 +28,9 @@ Rules:
 
 ## Color - Monochrome v4.0 (FINAL)
 
-**There is no brand color.** The entire product - landing page, docs shell, and every one of the library's components, demos and backgrounds - is black, white and pure grey. This replaces every earlier palette (lilac/purple, the interim pink ramp, and the Monday Blues `#1D56CF` blue ramp). Do not reintroduce a hue without explicit instruction.
+**There is no brand color.** The site itself - docs shell, `/components`, navigation, every page of chrome the library sits inside - is black, white and pure grey. This replaces every earlier palette (lilac/purple, the interim pink ramp, and the Monday Blues `#1D56CF` blue ramp). Do not reintroduce a hue into the chrome without explicit instruction.
+
+The library's own visual components are the documented exception: the ones whose **subject** is colour keep their designed palettes (see below). The site stays monochrome so the work on show in it can carry colour.
 
 **The grey ramp** (every step is a pure neutral: R = G = B, so nothing can carry a tint)
 | Token | Hex | Usage |
@@ -53,7 +55,7 @@ Rules:
 
 Rules:
 - Source every color from these tokens via CSS variables - never hardcode a hex value in component code. (Canvas/WebGL/shader contexts that cannot read CSS vars at runtime are the one exception: hardcode the matching grey from the ramp above, and say so in a comment.)
-- **Zero saturation anywhere.** Any hex, `rgb()`, `hsl()` or shader vec3 where the channels are not equal is a bug - including gradients, glows, confetti, charts, avatars, status dots and demo data. Greyscale gradients and opacity are the only ways to create depth.
+- **Zero saturation in the chrome.** Any hex, `rgb()`, `hsl()` or shader vec3 where the channels are not equal is a bug - including gradients, glows, confetti, charts, avatars, status dots and demo data. Greyscale gradients and opacity are the only ways to create depth. The exceptions are the files allowlisted in `scripts/check-monochrome.mjs`, each for a documented reason.
 - The accent is ink, not a color: `--accent` is near-black in light mode and near-white in dark mode, with `--accent-contrast` for anything sitting on top of it. Use it for active states, focus rings and primary actions.
 - Hierarchy comes from **contrast, weight, size and space** - not hue. If two things need to be told apart, change their grey step or their type weight.
 - Light and dark mode read the same ramp from opposite ends; never branch to a different palette per theme.
@@ -72,11 +74,29 @@ Scope and rules for it:
   `--g-*` and scoped to the `.rw-gallery` wrapper class. Nothing leaks: the
   component library, the docs shell and `/components` keep the monochrome
   tokens in `src/index.css`.
-- `src/styles/gallery.css` is the only allowlisted hued file outside
-  `CatBadge.tsx` (see `scripts/check-monochrome.mjs`). Do not add hue anywhere
-  else, and do not "fix" this file back to grey.
+- `src/styles/gallery.css` is allowlisted in `scripts/check-monochrome.mjs`.
+  Do not "fix" this file back to grey.
 - The greys inside that scope are still pure neutrals, and the accent is used
   for one thing at a time: active state, focus ring, hover rule, one banner.
+
+### Documented exception: components whose subject is colour (added 2026-12-12, owner's instruction)
+
+Backgrounds, orbs, cursors, waves and washes - a pixel sky, an iridescent
+marble, an aurora, a halftone field, a dispersing flare - keep the palettes
+they were designed with. The December 2026 monochrome sweep had greyed them;
+it was reverted for these components only. The site around them did not change.
+
+Scope and rules for it:
+- The list lives in `COLOUR_BY_SUBJECT` in `scripts/check-monochrome.mjs`.
+  Adding a component to it is an owner's decision, not a convenience.
+- It covers three files per component where they exist: the component, its
+  showcase, and the copy-paste source string (`*Source.{js,ts}`). Keep them in
+  step - what a visitor copies must match what they saw.
+- UI widgets stay monochrome: buttons, navbars, sidebars, cards, task and todo
+  lists, inputs, toolbars. Hue there is decoration; hue in a background is the
+  component.
+- Everything outside this list and the landing page still answers to the rule
+  above, and `node scripts/check-monochrome.mjs` must exit 0.
 
 ---
 

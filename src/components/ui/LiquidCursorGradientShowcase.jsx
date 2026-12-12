@@ -52,7 +52,7 @@ export default function LiquidCursorGradientShowcase() {
                 }}
                 transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
                 className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] rounded-full mix-blend-screen opacity-80"
-                style={{ backgroundColor: '#949494' }}
+                style={{ backgroundColor: '#9C8EB8' }}
             />
             <motion.div
                 animate={{
@@ -62,14 +62,14 @@ export default function LiquidCursorGradientShowcase() {
                 }}
                 transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
                 className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[60%] rounded-full mix-blend-screen opacity-80"
-                style={{ backgroundColor: '#CFCFCF' }}
+                style={{ backgroundColor: '#D4CBE5' }}
             />
 
             {/* The Mouse Tracking Orb */}
             <motion.div
                 className="absolute w-[400px] h-[400px] rounded-full mix-blend-screen opacity-70"
                 style={{
-                    backgroundColor: '#E0E0E0',
+                    backgroundColor: '#E4DDF0',
                     x: springX,
                     y: springY,
                     translateX: '-50%',

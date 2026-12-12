@@ -11,9 +11,9 @@ export default function HalftoneDotCursorShowcase() {
         minDotRadius={0.7}
         influenceRadius={55}
         trailLifetime={1200}
-        darkColor="#949494"
-        lightColor="#AEAEAE"
-        className="w-full min-h-[420px] sm:min-h-[520px] rounded-[24px] sm:rounded-[32px] bg-[#111111] dark:bg-[#09080E] border border-black/10 dark:border-white/12 shadow-2xl cursor-default overflow-hidden flex items-center justify-center relative"
+        darkColor="#9C8EB8"
+        lightColor="#B8A7D6"
+        className="w-full min-h-[420px] sm:min-h-[520px] rounded-[24px] sm:rounded-[32px] bg-[#121018] dark:bg-[#09080E] border border-black/10 dark:border-white/12 shadow-2xl cursor-default overflow-hidden flex items-center justify-center relative"
       >
         {/* Centered Guide in the Middle of the Cursor Frame */}
         <div className="pointer-events-none select-none flex flex-col items-center justify-center gap-2 z-10 px-4 text-center">

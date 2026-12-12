@@ -115,9 +115,9 @@ export default function PixelSnow({
 
       // Atmospheric deep winter night background gradient (dark only)
       const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
-      bgGrad.addColorStop(0, '#060606');
-      bgGrad.addColorStop(0.45, '#0C0C0C');
-      bgGrad.addColorStop(1, '#111111');
+      bgGrad.addColorStop(0, '#05060C');
+      bgGrad.addColorStop(0.45, '#090C18');
+      bgGrad.addColorStop(1, '#0D1024');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
@@ -126,8 +126,8 @@ export default function PixelSnow({
         width * 0.5, height * 0.25, 10,
         width * 0.5, height * 0.25, width * 0.65
       );
-      glowGrad.addColorStop(0, 'rgba(207, 207, 207, 0.09)');
-      glowGrad.addColorStop(0.55, 'rgba(148, 148, 148, 0.03)');
+      glowGrad.addColorStop(0, 'rgba(212, 203, 229, 0.09)');
+      glowGrad.addColorStop(0.55, 'rgba(156, 142, 184, 0.03)');
       glowGrad.addColorStop(1, 'transparent');
       ctx.fillStyle = glowGrad;
       ctx.fillRect(0, 0, width, height);
