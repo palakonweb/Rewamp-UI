@@ -7,14 +7,25 @@
 // Filled in batches as each component is reviewed; components not yet listed
 // here fall back to the older auto-generated prompt text in the drawer.
 export const componentDocs = {
-  'dither-theme-toggle': {
-    description: 'A light/dark switch whose change sweeps down the surface as a soft band of coloured light. The old view stays visible below the band and the new one fills in above it; the band\u2019s hue is tied to height, lime through mint to indigo going dark, teal through blue to violet going light, with a faint tint arriving a beat before it. Built on the View Transitions API, which snapshots the surface before and after.',
+  'theme-sweep-toggle': {
+    description: 'An iOS-style light/dark switch whose change sweeps down the surface as a soft band of coloured light. The old view stays visible below the band and the new one fills in above it; the band\u2019s hue is tied to height, lime through mint to indigo going dark, teal through blue to violet going light, with a faint tint arriving a beat before it. Built on the View Transitions API, which snapshots the surface before and after.',
     interaction: 'Click or press the switch. The sweep takes about a second and a half: a slow gather at the top, a fast pass, a soft landing at the bottom edge. With prefers-reduced-motion, or in a browser without View Transitions, the theme simply swaps.',
     props: [
       { name: 'value', type: 'boolean', description: 'Controlled dark state. Leave it out and the toggle holds its own.' },
       { name: 'onChange', type: '(dark: boolean) => void', description: 'Called with the new state, inside the transition, so the DOM it changes is what the new snapshot captures.' },
       { name: 'target', type: 'RefObject<HTMLElement>', description: 'What sweeps. Defaults to the whole document.' },
       { name: 'duration', type: 'number', description: 'Sweep duration in ms. Default 1500.' },
+    ],
+  },
+  'dither-theme-toggle': {
+    description: 'The same iOS-style switch and full-page sweep as Theme Sweep Toggle, dithered: the line where the new view meets the old, and the coloured band riding ahead of it, are drawn as square pixels on an ordered Bayer threshold instead of as gradients. Timing, colour and the way the band\u2019s hue follows its height are unchanged.',
+    interaction: 'Click or press the switch. The knob springs across at once, on its own layer above the sweep, while the page dithers from one theme to the other top to bottom. With prefers-reduced-motion, or without View Transitions, the theme simply swaps.',
+    props: [
+      { name: 'value', type: 'boolean', description: 'Controlled dark state. Leave it out and the toggle holds its own.' },
+      { name: 'onChange', type: '(dark: boolean) => void', description: 'Called with the new state, inside the transition.' },
+      { name: 'target', type: 'RefObject<HTMLElement>', description: 'What sweeps. Defaults to the whole document.' },
+      { name: 'duration', type: 'number', description: 'Sweep duration in ms. Default 1500.' },
+      { name: 'cell', type: 'number', description: 'Dither cell size in px. Bigger is chunkier. Default 8.' },
     ],
   },
   'glass-stretch-nav': {

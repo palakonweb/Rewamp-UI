@@ -1,7 +1,9 @@
 {
   "name": "dither-theme-toggle",
   "category": "toggles",
-  "npmDependencies": [],
+  "npmDependencies": [
+    "framer-motion"
+  ],
   "registryDependencies": [],
   "files": [
     {

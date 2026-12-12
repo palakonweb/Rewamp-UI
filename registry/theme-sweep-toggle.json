@@ -1,0 +1,14 @@
+{
+  "name": "theme-sweep-toggle",
+  "category": "toggles",
+  "npmDependencies": [
+    "framer-motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/ThemeSweepToggle.tsx",
+      "target": "ThemeSweepToggle.tsx"
+    }
+  ]
+}
