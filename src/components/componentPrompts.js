@@ -209,80 +209,8 @@ export const componentPrompts = {
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
 
   // ──────────────────────────────────────────────────────────────────────────
-  // 3. TEXT ANIMATIONS (text)
+  // 3. TOGGLES (toggles)
   // ──────────────────────────────────────────────────────────────────────────
-  "kinetic-reel-text": `Create an authentic Kinetic Rolling Slot Reel Text animation in React:
-- Visual Identity: Pure pitch-black backdrop (#000000). Static bold lowercase prefix "we do" on the left with letter-spacing -0.03em.
-- 3D Drum Reel Mechanics:
-  - 3D cylindrical tumbling reel on the right cycling through services: "Websites", "Brand identity", "SEO optimization", "Digital marketing", "Lead generation", "Influencer marketing".
-  - Center active item is full opacity pure white (#FFFFFF), aligned perfectly with prefix baseline.
-  - Above/below items curve along the cylinder with 3D perspective tilt (rotateX: ±35deg) and opacity falloff (0.35).
-  - Interactive mouse wheel scrubbing, touch/pointer drag, click-to-roll, and auto-tumble timer with spring physics.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "split-text-reveal": `Create an editorial Split Text Character Reveal animation in React:
-- Visual Identity: Dark container with large bold heading typography.
-- Motion Mechanics: Text splits into individual character spans; on trigger/mount, characters fly in from randomized vertical offsets (-60px to +60px) with staggered spring timing (0.03s delay per char), blur-to-focus transitions (blur(8px) -> blur(0px)), and opacity fade.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "word-by-word-text": `Create a smooth Word-by-Word Sequence Reveal animation in React:
-- Visual Identity: Dark minimalist editorial layout with high-contrast warm white typography (#FFFDF2).
-- Motion: Splits sentence into word tokens; words slide up smoothly from an overflow-hidden mask with staggered spring physics, creating a rhythmic and unhurried reading experience.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "character-scramble-text": `Create a Hacker Matrix Character Scramble Decode text animation in React:
-- Visual Identity: Monospace dark terminal layout with mint-green / cyan accent highlights (#4ECCA3).
-- Scramble Algorithm: Each character cycles rapidly through random ASCII symbols ("!@#$%^&*<>[]{}~") for a randomized duration before locking smoothly into the final target character from left to right.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "gradient-reveal-text": `Create a Living Gradient Shimmer Heading text component in React:
-- Visual Identity: Bold display typography masked over a continuous shifting multi-stop linear gradient (lavender #C084FC, cyan #38BDF8, rose #FB7185, and amber #FBBF24).
-- Animation: Smooth 8s horizontal background-position animation loop with CSS background-clip: text.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "spotlight-text": `Create an interactive Spotlight Text Reveal component in React:
-- Visual Identity: Pitch-black container where text is initially concealed.
-- Mask Interaction: Cursor acts as a saturated gradient spotlight, revealing the high-contrast typography underneath using CSS mask-image and Framer Motion spring coordinates.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "flip-3-d-text": `Create a 3D Mechanical Flip Clock / Ticker Text animation in React:
-- Visual Identity: Mechanical airport ticker board aesthetic.
-- 3D Flip Physics: Text phrases split into character tiles; on transition, top and bottom tile halves rotate 180° along the horizontal X-axis (rotateX) with realistic bevel shadows and spring landing overshoot.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "typewriter-text": `Create a Typewriter Text component with an interactive blinking cursor in React:
-- Visual Identity: Clean monospace typography on dark backdrop with warm white characters and an amber/cyan vertical blinking caret.
-- Typing Logic: Types out phrases character-by-character with realistic randomized keystroke intervals (50ms-120ms), pauses at sentence completion, deletes with accelerated backspace, and cycles to next phrase.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "velocity-marquee-text": `Create an interactive Velocity Marquee Text component in React:
-- Visual Identity: Large bold uppercase typography running continuously in an infinite horizontal track.
-- Physics: Track scrolls at a baseline velocity (v = 2px/frame); user horizontal dragging or window scrolling increases velocity proportionally with momentum coasting and spring deceleration.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  // ──────────────────────────────────────────────────────────────────────────
-  // 4. TOGGLES (toggles)
-  // ──────────────────────────────────────────────────────────────────────────
-  "glass-orb-toggle": `Create an interactive Dark/Light Mode Toggle with an oversized 3D Crystal Glass Sphere in React:
-- Pill Track: Sleek rounded capsule (248px x 78px) with inset shadow and subtle rim border.
-  - Dark Mode: Deep charcoal surface (#18181B) with visible "Light" label on the right.
-  - Light Mode: Soft graphite surface (#56565E) with visible "Dark" label on the left.
-- 3D Glass Orb Thumb:
-  - Oversized crystal sphere (104px diameter) extending beyond track boundaries.
-  - Realistic multi-layered glass shader highlights: top-left specular reflection arc, bottom-right subsurface caustic glow, and backdrop blur refracting track labels as it slides.
-  - Inside the sphere: morphs between a glowing white crescent moon (dark mode) and a radiant sun with 8 rounded beams (light mode) with spring physics.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
   "day-night-sky-toggle": `Create an illustrated Day/Night Sky Capsule Toggle component in React:
 - Visual Identity: Wide glass pill containing a miniature illustrated sky scene.
 - Transitions:
@@ -293,7 +221,7 @@ export const componentPrompts = {
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
 
   // ──────────────────────────────────────────────────────────────────────────
-  // 5. CURSORS (cursors)
+  // 4. CURSORS (cursors)
   // ──────────────────────────────────────────────────────────────────────────
   "pill-trail-cursor": `Create a Custom Animated Cursor Trail of Biotech Pill Tags in React:
 - Mechanics: Cursor leaves an overlapping ribbon trail of ~16 compact biotech pills ("biotech", "health", "science", "dna", "cells", "future") following an elastic inverse-kinematics spring chain.
@@ -307,7 +235,7 @@ export const componentPrompts = {
 - Dependencies: npm install lucide-react clsx tailwind-merge`,
 
   // ──────────────────────────────────────────────────────────────────────────
-  // 6. NAVBARS (navbars)
+  // 5. NAVBARS (navbars)
   // ──────────────────────────────────────────────────────────────────────────
 
   "pill-expand-navbar": `Create a Compact Expanding Icon Pill Navbar in React:
@@ -326,39 +254,14 @@ export const componentPrompts = {
 - Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
 
-  "fluid-wave-navbar": `Create an interactive Floating Pill Navbar with Liquid Scoop Notch in React:
-- Visual Identity: White rounded capsule (350px) over a dark grey surface (#222227). 4 tabs (Home, Favorites, Messages, Files).
-- Motion: Hovering over any tab springs the active icon upward (-5px, scale: 1.15) and glides a dark liquid scoop notch along the bottom edge beneath the active item via spring physics.
-- Tech Stack: React, TypeScript, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "orbiting-planets-navbar": `Create an Orbiting Planets Navigation Menu in React:
-- Mechanics: Avant-garde nav where icon nodes orbit around a central sun in idle state and snap smoothly into a horizontal linear toolbar on hover.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  // ──────────────────────────────────────────────────────────────────────────
-  // 7. SEARCH BARS (search-bars)
-  // ──────────────────────────────────────────────────────────────────────────
-
   "animated-search-demo": `Create an Expandable Search Capsule in React:
 - Mechanics: Idle circular capsule (64px) with centered search icon; hovering smoothly expands via spring physics into a 420px wide search bar with placeholder and "⌘K" keyboard shortcut badge.
 - Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
 
   // ──────────────────────────────────────────────────────────────────────────
-  // 8. SIDEBARS (sidebars)
+  // 6. CARDS (cards)
   // ──────────────────────────────────────────────────────────────────────────
-
-  "flower-sidebar": `Create a vertical Flower Flightpath Rail Sidebar in React:
-- Visual Identity: Curved SVG flightpath rail with a blooming 6-petal lilac flower indicator icon gliding smoothly along the rail using Framer Motion springs. Active trace line draws filled progress up to the active flower node.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  // ──────────────────────────────────────────────────────────────────────────
-  // 9. CARDS (cards)
-  // ──────────────────────────────────────────────────────────────────────────
-
 
   "matte-folder-card": `Create a tactile Matte Folder Card with Living Aurora Mesh Gradient in React:
 - Visual Identity: Inverted-fillet folder tab geometry on dark matte obsidian surface with continuous animated aurora mesh gradient drifting beneath.
@@ -366,7 +269,7 @@ export const componentPrompts = {
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
 
   // ──────────────────────────────────────────────────────────────────────────
-  // 10. UI FOR AI (ai-ui)
+  // 7. UI FOR AI (ai-ui)
   // ──────────────────────────────────────────────────────────────────────────
   "marbled-fluid-orb": `Create an Iridescent Marbled Fluid Silk Orb AI Thinking Indicator in React:
 - Visual Identity: Clean white floating AI pill capsule (bg-white, border border-black/10, shadow-lg).
@@ -374,9 +277,6 @@ export const componentPrompts = {
 - Right: Shimmery reasoning text cycling: "thinking..." -> "weaving thoughts..." -> "connecting sparks..." -> "almost there..." -> "crafting magic..." -> "all set for you".
 - Tech Stack: React, Three.js (WebGL), GLSL Shaders, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install three framer-motion lucide-react clsx tailwind-merge`,
-
-
-
 
   "particle-morph-orb": `Create a 3D Particle Morph Mesh Orb AI Reasoning Capsule in React:
 - Visual Identity: Deep obsidian dark matte capsule (bg-[#18181B], border border-white/12, shadow-2xl).
@@ -396,12 +296,6 @@ export const componentPrompts = {
 - Visual Identity: Deep obsidian bento grid with animated SVG neural network graph, soft violet accents, interconnected pulsing nodes, typewriter prompt engine tile, and latency progress stats.
 - Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "singularity-flare-background": `Create a dynamic WebGL Singularity Flare Background with flowing chromatic gradient motion in React:
-- Visual Identity: Exponential trumpet/funnel horn flare on a deep obsidian canvas tapering into an ultra-sharp glowing laser beam along the horizon. Features flowing iridescent violet/magenta, oceanic azure, electric cyan plasma waves, incandescent white-hot core, and twinkling stardust rim particles.
-- Interactive Mechanics: Real-time GPU fluid wave motion, traveling laser solitons, interactive mouse parallax / gravitational lensing, and customizable color themes/speed.
-- Tech Stack: React, Three.js, WebGL GLSL Shaders, Tailwind CSS.
-- Dependencies: npm install three lucide-react clsx tailwind-merge`,
 
   "data-viz-bento": `Create a Dark Analytics Dashboard Bento Grid in React:
 - Visual Identity: Dark analytics dashboard bento grid with animated SVG sparkline drawing, animated donut chart, spring-up bar charts, and eased number counters.
@@ -444,33 +338,15 @@ export const componentPrompts = {
 - Tech Stack: React, TypeScript, CSS-in-JS (grid 0fr/1fr expand-collapse), zero external dependencies.
 - Dependencies: none beyond React`,
 
-  "notification-bell-stack": `Create a Notification Bell Stack in React:
-- Layout: A white bell button with a red unread-count badge; clicking it unfurls a stack of four notification toasts above it (New comment / Reminder / Build Complete / Mention), each a rounded pill with a pastel-gradient circular icon badge, bold title, and gray subtitle, plus a "View all notifications" label above the stack.
-- Mechanics: Toasts cascade in with a staggered spring (closest to the bell animates in last, so it reads as unfurling upward) and collapse back down into the bell in reverse when closed.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
   "receipt-printer": `Create a Receipt Printer in React:
 - Layout: A mobile "Payment Status" screen with a WebGL thermal-printer rig: a realistic cloth-simulated receipt sheet (cream thermal paper, grain, lit shading) feeds out of a printer slot line by line.
 - Mechanics: Pressing "Print receipt" feeds the receipt out (red LED blinking) and pops confetti when done (green LED). Drag the sheet to bend it; pull down firmly and it tears off at the slot with a serrated edge, flutters away under cloth physics, and the printer prints a duplicate copy. Built with a mass-spring cloth sim + a custom GLSL shader for the paper material - no animation library.
 - Tech Stack: React, TypeScript, Three.js, GLSL, zero other dependencies.
 - Dependencies: npm install three`,
 
-  "ai-prompt-status-input": `Create an AI Prompt Status Input in React:
-- Layout: A rounded prompt input card with a real editable textarea, a paperclip/apps/model-selector toolbar, and a black send button.
-- Mechanics: The paperclip opens its own hover submenu (Upload file / Upload image / Add from Drive). In place of a static model label, a "Thinking effort" pill opens a hover popover with a Low/Medium/High segmented slider (shared layoutId pill); the sparkle icon scales up and glows at High, with two extra sparkle flecks popping in around it. Typing text and clicking the black button (or pressing Enter) swaps the textarea for "Hold on, we're generating your answer..." and reveals a "Thinking..." banner with a spinner below the card; after a beat it clears back to the empty editable state. A "Shift + Enter to add new line" hint appears while actively typing.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
   "duration-book-call-button": `Create a Duration Book Call Button in React:
 - Layout: A white rounded pill holding a "30 mins" duration readout with a small up/down stepper on the left, and a gradient "Book a Call" CTA inset on the right.
 - Mechanics: The stepper adjusts the duration in 15-minute steps (15-120 clamped). The CTA's peach-to-indigo gradient slowly drifts (animated background-position) with a soft grain overlay for texture, and scales on hover/press.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "create-new-button": `Create a Create New Button in React:
-- Layout: A minimal white rounded-pill button with a thin "+" icon and "Create New" label, soft drop shadow. Clicking it opens a "Create New" modal: a sand-colored header frame (title + circular close button) behind an inset white content card holding a 3x2 icon grid (Project, Task, Note, Goal, Milestone, Reminder).
-- Mechanics: Button scales up slightly with a lifted shadow on hover and compresses on press. The modal fades in over a blurred backdrop with a spring scale-up entrance; each grid icon scales on hover/press and darkens from light gray to near-black.
 - Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
 
@@ -541,10 +417,6 @@ export const componentPrompts = {
 - Accessibility: role="status" with aria-live="polite" on the row, aria-hidden on the canvas, and prefers-reduced-motion draws a single static frame instead of animating.
 - Tech Stack: React 19, TypeScript, Canvas 2D with Path2D. No animation library and no npm dependencies.`,
 
-
-
-
-
   "command-search": `Create an expanding command-palette search component in React + TypeScript:
 - Collapsed State: A 50px circular pill holding only a search glyph, with a hairline border and a soft two-layer shadow.
 - Expanded State: Animates to min(420px, 100%) and from a 25px radius to a 14px card radius over 300ms on a cubic-bezier(.2,.8,.2,1) curve. The input fades in on a 100ms delay so the width transition leads and the text follows.
@@ -556,7 +428,6 @@ export const componentPrompts = {
 - Accessibility: input is role="combobox" with aria-expanded, aria-controls and aria-activedescendant; the panel is role="listbox" with role="option" and aria-selected rows; the collapsed panel is aria-hidden.
 - Tech Stack: React 19, TypeScript, Tailwind CSS. No animation library and no npm dependencies.`,
 
-
   "expanding-nav": `Create an expanding icon-pill navbar in React + TypeScript:
 - Layout: A horizontal row of four rounded pills (14px radius, 40px tall, 12px gap), each holding a single 18px line icon at 1.75 stroke weight. Only the active pill also shows its text label, so the row's total width changes as the selection moves.
 - Motion: Put Framer Motion's layout animation on each pill with a no-overshoot spring (type: "spring", duration: 0.7, bounce: 0) so the growing pill pushes its neighbours aside smoothly instead of snapping. The icon itself uses layout="position" on the same spring so it glides rather than stretching. The label is wrapped in AnimatePresence with mode="popLayout" and initial={false}: entering it goes from opacity 0, blur(6px), x -6 and scale 0.96 to clear, over 550ms on a [0.22, 1, 0.36, 1] ease with an 80ms delay; exiting it reverses in 300ms. The delay is what sells it - the pill opens first and the text arrives into the space that just appeared.
@@ -565,7 +436,6 @@ export const componentPrompts = {
 - Component API: items (id, label, Lucide icon), defaultActive, onChange, className.
 - Tech Stack: React 19, TypeScript, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install framer-motion lucide-react`,
-
 
   "pill-hover": `Create a glass pill button with a full specular hover sequence in React + TypeScript:
 - Resting State: An 84px-tall dark pill (999px radius, no border) with a layered background - two soft radial washes over a vertical #2a2a2d to #1c1c1f gradient - and a four-part shadow: a 1px white inset top lip, a black inset bottom lip, a tight contact shadow and a wide 50px drop. A 22px semibold label sits at 34px left padding, with a 60px circular icon disc holding a right-arrow at the trailing edge.
@@ -580,7 +450,6 @@ export const componentPrompts = {
 - Visual Identity: Strictly monochrome (src/Agent.md) - every highlight, band, rim light and glow is a grey at the same perceptual luminance its colored equivalent would have had. Specular light carries the effect; it needs no hue. An SVG feTurbulence fractal-noise grain, inlined as a data URI, keeps the glass from looking flat.
 - Accessibility: a real button element, aria-hidden on all decorative layers, a visible focus-visible outline with offset, and a prefers-reduced-motion block that sets every transition to .01s and disables every animation.
 - Tech Stack: React 19, TypeScript, plain CSS in a single injected style tag. No animation library and no npm dependencies.`,
-
 
   "cat-badge": `Create a status badge with an animated pixel-cat face in React + TypeScript:
 - Badge: A soft rounded pill (999px radius) with a 1px border, a tinted fill, an inset top highlight and a hairline contact shadow, holding the cat sprite and a label. Three sizes scale font, padding and sprite together (1x / 1.5x / 2x per sprite pixel), with slightly tighter left padding than right so the sprite reads as optically centred.

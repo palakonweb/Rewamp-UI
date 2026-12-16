@@ -129,26 +129,6 @@ export const componentDocs = {
       { name: 'style', type: 'React.CSSProperties', description: 'Inline styles merged onto the root canvas wrapper.' },
     ],
   },
-  'singularity-flare-background': {
-    description: 'A WebGL shader background of a glowing accretion-disk-like flare with flowing plasma streaks and sparkle particles, pinched toward a bright core.',
-    interaction: 'Fully ambient - the flare animates continuously with no cursor or click interaction.',
-    props: [
-      { name: 'speed', type: 'number', description: 'Playback speed of the flare animation.' },
-      { name: 'pinchX', type: 'number', description: 'Horizontal position (0-1) where the flare pinches toward its core.' },
-      { name: 'flareHeight', type: 'number', description: 'Vertical extent of the flare shape.' },
-      { name: 'flowIntensity', type: 'number', description: 'Strength of the flowing plasma distortion.' },
-      { name: 'sparkleIntensity', type: 'number', description: 'Density/brightness of the sparkle particles.' },
-      { name: 'colorBg', type: 'string', description: 'Background color behind the flare.' },
-      { name: 'colorCore', type: 'string', description: 'Color of the brightest core.' },
-      { name: 'colorCyan', type: 'string', description: 'One of the flare\'s gradient accent colors.' },
-      { name: 'colorBlue', type: 'string', description: 'One of the flare\'s gradient accent colors.' },
-      { name: 'colorViolet', type: 'string', description: 'One of the flare\'s gradient accent colors.' },
-      { name: 'colorMagenta', type: 'string', description: 'One of the flare\'s gradient accent colors.' },
-      { name: 'colorBeam', type: 'string', description: 'Color of the streaking plasma beams.' },
-      { name: 'className', type: 'string', description: 'Extra classes merged onto the root canvas wrapper.' },
-      { name: 'style', type: 'React.CSSProperties', description: 'Inline styles merged onto the root canvas wrapper.' },
-    ],
-  },
   'googly-eyes-button': {
     description: 'A button with two cartoon eyes that track the cursor around the screen; the eyes go smirky and the label swaps text when clicked.',
     interaction: 'Move the cursor anywhere near the button to make both pupils follow it. Click the button to trigger the smirk expression and swap the label text.',
@@ -186,35 +166,6 @@ export const componentDocs = {
     interaction: 'The shimmer sweeps on a repeating timer by itself; hovering lifts the button slightly and clicking speeds up the next sweep.',
     props: [],
   },
-  'kinetic-reel-text': {
-    description: 'A centered 3D cylinder text reel that mechanically rotates through a list of words, like a slot-machine drum, cycling on a timer.',
-    interaction: 'Cycles automatically on the configured interval; when `onSelect` is wired up, clicking the reel can also be used to trigger a selection.',
-    props: [
-      { name: 'prefix', type: 'string', description: 'Static text shown before the rotating word.' },
-      { name: 'items', type: 'string[]', description: 'Words the reel cycles through, in order.' },
-      { name: 'interval', type: 'number', description: 'Milliseconds between automatic word changes.' },
-      { name: 'className', type: 'string', description: 'Extra classes merged onto the root wrapper.' },
-      { name: 'theme', type: "'dark' | 'light'", description: 'Color scheme for the reel text and drum shading.' },
-      { name: 'autoPlay', type: 'boolean', description: 'Whether the reel cycles automatically on its own.' },
-      { name: 'onSelect', type: '(item: string) => void', description: 'Called with the newly active word whenever the reel advances.' },
-    ],
-  },
-  'split-text-reveal': {
-    description: 'A heading where every character flies in from a random vertical offset with staggered timing and a slight blur, settling into place.',
-    interaction: 'Plays automatically once on mount/scroll into view; there is no ongoing pointer interaction.',
-    props: [],
-  },
-  'word-by-word-text': {
-    description: 'A paragraph that reveals one word at a time, each fading in and sliding up in sequence for an editorial, premium reading feel.',
-    interaction: 'Plays automatically once on mount/scroll into view; there is no ongoing pointer interaction.',
-    props: [],
-  },
-  'character-scramble-text': {
-    description: 'A monospace text effect where each character cycles rapidly through random glyphs before settling on its real letter, like a matrix-style decode.',
-    interaction: 'Plays automatically on mount; re-triggering (if wired to a button or hover in your usage) restarts the scramble-to-reveal sequence.',
-    props: [],
-  },
-
   'dither-status': {
     description: 'An agent status line: a 14x14 ordered-dither canvas glyph next to a label whose text carries a shimmer sweep and animated dots. Twelve states (thinking, searching, reading, streaming, planning, executing, waiting, syncing, indexing, verifying, done, error) each have their own animated shape - orbiting blobs, a spinning globe, text lines being scanned, a signal crest, a route being wired, stacking columns, a breathing square, converging streams, rows sorting, a check mark drawing itself, a finished check, and a glitching X. Two inks only: bright cells for highlights, mid-grey for the lower tones.',
     interaction: 'Passive - it reports state rather than accepting input. Drive it by changing the `state` prop as your own work progresses. `done` and `error` are terminal: the label stops shimmering and the glyph holds still. Respects prefers-reduced-motion by drawing a single static frame.',

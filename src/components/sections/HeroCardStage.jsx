@@ -15,13 +15,13 @@ const PREVIEW_COMPONENTS = {
   'pixel-cloud-background': lazy(() => import('../ui/PixelCloudBackgroundShowcase')),
   'pixel-snow-background': lazy(() => import('../ui/PixelSnowBackgroundShowcase')),
   'googly-eyes-button': lazy(() => import('../ui/GooglyEyesButtonShowcase')),
-  'kinetic-reel-text': lazy(() => import('../ui/KineticReelTextShowcase')),
-  'flower-sidebar': lazy(() => import('../ui/FlowerSidebarShowcase')),
+  'gradient-card-carousel': lazy(() => import('../ui/GradientCardCarouselShowcase')),
+  'glass-action-dock': lazy(() => import('../ui/GlassActionDockShowcase')),
   'animated-search-demo': lazy(() => import('../ui/AnimatedSearchDemo')),
   'day-night-sky-toggle': lazy(() => import('../ui/DayNightSkyToggleShowcase')),
   'cosmic-sparkle-toggle': lazy(() => import('../ui/CosmicSparkleToggleShowcase')),
-  'glass-orb-toggle': lazy(() => import('../ui/GlassOrbToggleShowcase')),
-  'gradient-reveal-text': lazy(() => import('../ui/GradientRevealTextShowcase')),
+  'theme-sweep-toggle': lazy(() => import('../ui/ThemeSweepToggleShowcase')),
+  'marbled-fluid-orb': lazy(() => import('../ui/MarbledFluidOrbShowcase')),
 };
 
 // Every card renders at this exact size so the camera never has to reframe
@@ -81,15 +81,15 @@ const RAW_CARDS = [
 
   { id: 'pixel-snow-background', col: 1, row: 0 },
   { id: 'googly-eyes-button', col: 1, row: 1 },
-  { id: 'kinetic-reel-text', col: 1, row: 2 },
+  { id: 'gradient-card-carousel', col: 1, row: 2 },
 
-  { id: 'flower-sidebar', col: 2, row: 0 },
+  { id: 'glass-action-dock', col: 2, row: 0 },
   { id: 'animated-search-demo', col: 2, row: 1 },
   { id: 'day-night-sky-toggle', col: 2, row: 2 },
 
   { id: 'cosmic-sparkle-toggle', col: 3, row: 0 },
-  { id: 'glass-orb-toggle', col: 3, row: 1 },
-  { id: 'gradient-reveal-text', col: 3, row: 2 },
+  { id: 'theme-sweep-toggle', col: 3, row: 1 },
+  { id: 'marbled-fluid-orb', col: 3, row: 2 },
 ];
 
 const CARDS = RAW_CARDS.map((c) => ({
@@ -100,7 +100,7 @@ const CARDS = RAW_CARDS.map((c) => ({
   h: CARD_H,
 }));
 
-const START_INDEX = CARDS.findIndex((c) => c.id === 'gradient-reveal-text');
+const START_INDEX = CARDS.findIndex((c) => c.id === 'marbled-fluid-orb');
 const FOCUS_INTERVAL_MS = 4200;
 // Never hop to a card bordering the current one - a focus change should read
 // as a real flight, not a shuffle to a neighbor.

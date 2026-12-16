@@ -26,12 +26,10 @@ export const NEW_COUNT = categories.reduce(
 const SHORT_LABEL = {
   bgs: 'Backgrounds',
   buttons: 'Buttons',
-  text: 'Text',
   toggles: 'Toggles',
   cursors: 'Cursors',
   navbars: 'Navbars',
   'search-bars': 'Search',
-  sidebars: 'Sidebars',
   cards: 'Cards',
   'ai-ui': 'UI for AI',
 };
@@ -60,8 +58,7 @@ export const CATEGORY_INDEX = categories.map((c) => ({
    /components is the catalogue.
 
    One per category, so six cards show six different kinds of thing:
-   a backdrop, a palette, an orb, a list, a dock and a piece of
-   kinetic type.
+   a backdrop, a palette, an orb, a list, a dock and a switch.
 
    Every cell is the same size, so there is nothing to write here but
    the slug - the title, the New flag and the lazy import all come
@@ -73,7 +70,7 @@ const BENTO_PICKS = [
   'marbled-fluid-orb',
   'todo-list',
   'glass-action-dock',
-  'kinetic-reel-text',
+  'theme-sweep-toggle',
 ];
 
 export const BENTO = BENTO_PICKS.map((slug) => {

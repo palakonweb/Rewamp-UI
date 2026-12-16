@@ -59,10 +59,8 @@ const COLOUR_BY_SUBJECT = [
   'src/components/ui/PlexusEngineShowcase.jsx',
   'src/components/ui/AsciiMatrixHoverShowcase.jsx',
   'src/components/ui/SpotlightGridShowcase.jsx',
-  'src/components/ui/SpotlightTextShowcase.jsx',
   'src/components/ui/pixelCloudSource.js',
   'src/components/ui/gradientWaveSource.js',
-  'src/components/ui/singularityFlareSource.js',
   'src/components/ui/marbledFluidOrbSource.ts',
   'src/components/ui/particleMorphOrbSource.ts',
   'src/components/ui/pillTrailSource.ts',
@@ -88,10 +86,6 @@ const ALLOWLIST = new Map([
   [
     'src/components/ui/DitherThemeToggle.tsx',
     "the coloured band the theme sweep carries, measured off the owner's reference recording (2026-12-11)",
-  ],
-  [
-    'src/components/ui/backgrounds/SingularityFlareBackground.jsx',
-    "chromatic dispersion is the whole subject: cyan, azure, violet and magenta by the owner's instruction (2026-12-11)",
   ],
   [
     'src/styles/gallery.css',

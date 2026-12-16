@@ -3,8 +3,33 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { HeroCardStage } from './HeroCardStage';
-import { GradientText } from '../ui/GradientRevealTextShowcase';
 import { getSiteTheme, SITE_THEME_EVENT } from '../../lib/siteTheme';
+
+// Was imported from GradientRevealTextShowcase, which has been removed along
+// with the rest of the Text Animations category. The headline's sweep is the
+// only thing this page used it for, so it lives here now.
+function GradientText({ children, className }) {
+  return (
+    <motion.span
+      className={className}
+      style={{
+        // Ink -> mid-grey -> ink. The mid stop has to be a genuinely lighter
+        // grey (not --accent, which equals the ink ends) or the sweep is
+        // invisible.
+        backgroundImage:
+          'linear-gradient(90deg, var(--text-primary), var(--neutral-400), var(--text-primary))',
+        backgroundSize: '300% 100%',
+        WebkitBackgroundClip: 'text',
+        WebkitTextFillColor: 'transparent',
+        backgroundClip: 'text',
+      }}
+      animate={{ backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }}
+      transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+    >
+      {children}
+    </motion.span>
+  );
+}
 
 function GithubIcon() {
   return (
