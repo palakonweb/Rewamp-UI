@@ -10,10 +10,6 @@
     {
       "source": "src/components/ui/ParticleWaveShowcase.jsx",
       "target": "ParticleWaveShowcase.jsx"
-    },
-    {
-      "source": "src/components/ui/BackgroundHeroOverlay.jsx",
-      "target": "BackgroundHeroOverlay.jsx"
     }
   ]
 }

@@ -7,10 +7,6 @@
     {
       "source": "src/components/ui/PixelSnowBackgroundShowcase.jsx",
       "target": "PixelSnowBackgroundShowcase.jsx"
-    },
-    {
-      "source": "src/components/ui/BackgroundHeroOverlay.jsx",
-      "target": "BackgroundHeroOverlay.jsx"
     }
   ]
 }

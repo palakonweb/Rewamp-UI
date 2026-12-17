@@ -5,8 +5,8 @@
   "registryDependencies": [],
   "files": [
     {
-      "source": "src/components/ui/HalftoneDotCursor.jsx",
-      "target": "HalftoneDotCursor.jsx"
+      "source": "src/components/ui/HalftoneDotCursor.tsx",
+      "target": "HalftoneDotCursor.tsx"
     }
   ]
 }

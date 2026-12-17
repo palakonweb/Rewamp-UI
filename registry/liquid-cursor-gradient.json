@@ -10,10 +10,6 @@
     {
       "source": "src/components/ui/LiquidCursorGradientShowcase.jsx",
       "target": "LiquidCursorGradientShowcase.jsx"
-    },
-    {
-      "source": "src/components/ui/BackgroundHeroOverlay.jsx",
-      "target": "BackgroundHeroOverlay.jsx"
     }
   ]
 }

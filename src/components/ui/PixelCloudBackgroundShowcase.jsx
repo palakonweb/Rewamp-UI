@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import BackgroundHeroOverlay from './BackgroundHeroOverlay';
 import { motion } from 'framer-motion';
 import { Copy, Check } from 'lucide-react';
 import PixelCloud from './backgrounds/PixelCloud';
@@ -17,7 +16,7 @@ export default function PixelCloudBackgroundShowcase() {
     };
 
     return (
-        <div className="w-full h-full flex flex-col gap-6 max-w-4xl mx-auto">
+        <div className="w-full h-full flex flex-col">
             {/* PREVIEW SECTION - live PixelCloud (three.js / WebGL) */}
             <div className="relative w-full flex-1 min-h-0 rounded-[24px] overflow-hidden border border-black/5 dark:border-white/10 bg-[#3876ba] shadow-2xl">
                 <div className="absolute inset-0 z-0">
@@ -30,11 +29,10 @@ export default function PixelCloudBackgroundShowcase() {
                         pixelSize={6}
                     />
                 </div>
-                <BackgroundHeroOverlay />
             </div>
 
             {/* PROMPT CARD */}
-<p className="text-[11px] text-black/40 dark:text-white/40 text-center -mt-2">
+<p className="mt-3 shrink-0 text-[11px] text-black/40 dark:text-white/40 text-center">
                 Requires the <code className="font-mono">three</code> package.
             </p>
         </div>

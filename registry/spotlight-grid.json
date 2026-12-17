@@ -10,10 +10,6 @@
     {
       "source": "src/components/ui/SpotlightGridShowcase.jsx",
       "target": "SpotlightGridShowcase.jsx"
-    },
-    {
-      "source": "src/components/ui/BackgroundHeroOverlay.jsx",
-      "target": "BackgroundHeroOverlay.jsx"
     }
   ]
 }

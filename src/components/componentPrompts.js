@@ -175,15 +175,6 @@ export const componentPrompts = {
 - Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
 
-  "neumorphic-download-button": `Create a 3-State Neumorphic Download Button component in React:
-- Visual Identity: Soft raised light-gray tactile surface (#E5E7EB) with dual extruded neumorphic drop shadows.
-- 3 Interactive States:
-  1. Idle State: Circular disc with cloud-download icon on the left, reading "Download".
-  2. Downloading State (on click): Amber progress ring sweeps clockwise around the disc over ~2s while the icon shifts to amber and label reads "Downloading...".
-  3. Downloaded State (completion): Progress ring completes, disc displays a bright emerald checkmark, and label crossfades to "Downloaded". Resets after 2s.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
   "slide-to-confirm-button": `Create an animated Slide to Confirm Order Button component in React:
 - Visual Identity: Deep navy/charcoal rounded pill track reading "Complete Order".
 - Interactive Sequence: On click, label fades out; a tan package icon appears on the left; a white cargo-trailer truck slides from left to right across the track leaving a dashed road line trail and headlight beams; track settles and label crossfades to "Order Placed" with an animated green check.

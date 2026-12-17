@@ -1,0 +1,12 @@
+{
+  "name": "glass-status",
+  "category": "ai-ui",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/GlassStatus.tsx",
+      "target": "GlassStatus.tsx"
+    }
+  ]
+}

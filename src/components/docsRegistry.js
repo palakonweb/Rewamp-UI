@@ -9,6 +9,8 @@ import {
     Search as SearchIcon,
     CreditCard,
     Bot,
+    LoaderCircle,
+    ChartSpline,
 } from 'lucide-react';
 
 // perf: the full prompt/code text for every component (readyDetails, ~500KB of
@@ -79,10 +81,9 @@ export const categories = [
         components: [
             makeLazy('Googly Eyes Button', 'googly-eyes-button', () => import('./ui/GooglyEyesButtonShowcase'), 'GooglyEyesButtonShowcase'),
             makeLazy('Gloss Button', 'gloss-button', () => import('./ui/GlossButtonShowcase'), 'GlossButtonShowcase'),
-            makeLazy('Neumorphic Download Button', 'neumorphic-download-button', () => import('./ui/NeumorphicDownloadButtonShowcase'), 'NeumorphicDownloadButtonShowcase'),
             makeLazy('Slide To Confirm Button', 'slide-to-confirm-button', () => import('./ui/SlideToConfirmButtonShowcase'), 'SlideToConfirmButtonShowcase'),
             makeLazy('Chrome Border Button', 'chrome-border-button', () => import('./ui/ChromeBorderButtonShowcase'), 'ChromeBorderButtonShowcase'),
-            makeLazy('Book A Call Button', 'book-a-call-button', () => import('./ui/BookACallButton'), 'BookACallButton'),
+            makeLazy('Book A Call Button', 'book-a-call-button', () => import('./ui/BookACallButtonShowcase'), 'BookACallButtonShowcase'),
             makeLazy('Shimmer Button', 'shimmer-button', () => import('./ui/ShimmerButtonShowcase'), 'ShimmerButtonShowcase'),
             { ...makeLazy('Copy Code Button', 'copy-code-button', () => import('./ui/CopyCodeButtonShowcase'), 'CopyCodeButtonShowcase'), isNew: true },
             { ...makeLazy('Duration Book Call Button', 'duration-book-call-button', () => import('./ui/DurationBookCallButtonShowcase'), 'DurationBookCallButtonShowcase'), isNew: true },
@@ -96,11 +97,37 @@ export const categories = [
         size: 'sm',
         description: 'Switches and toggles with elastic, skeuomorphic, and ambient motion. Not original work - inspired by the goats of the internet, made with love by Palak aka palakonweb (GitHub: palakonweb · X: @palakonweb).',
         components: [
+            { ...makeLazy('Liquid Color Picker', 'liquid-color-picker', () => import('./ui/LiquidColorPickerShowcase'), 'LiquidColorPickerShowcase'), isNew: true },
             { ...makeLazy('Theme Sweep Toggle', 'theme-sweep-toggle', () => import('./ui/ThemeSweepToggleShowcase'), 'ThemeSweepToggleShowcase'), isNew: true },
             { ...makeLazy('Dither Theme Toggle', 'dither-theme-toggle', () => import('./ui/DitherThemeToggleShowcase'), 'DitherThemeToggleShowcase'), isNew: true },
             makeLazy('Day Night Sky Toggle', 'day-night-sky-toggle', () => import('./ui/DayNightSkyToggleShowcase'), 'DayNightSkyToggleShowcase'),
             { ...makeLazy('Glow Charge Slider', 'glow-charge-slider', () => import('./ui/GlowChargeSliderShowcase'), 'GlowChargeSliderShowcase'), isNew: true },
             { ...makeLazy('Day Stretch Slider', 'day-stretch-slider', () => import('./ui/DayStretchSliderShowcase'), 'DayStretchSliderShowcase'), isNew: true },
+        ],
+    },
+    {
+        id: 'charts',
+        name: 'Charts',
+        icon: ChartSpline,
+        size: 'md',
+        description: 'Inspectable chart cards and a dotted globe, all sized in container query units off one width. Not original work - inspired by the goats of the internet, made with love by Palak aka palakonweb (GitHub: palakonweb · X: @palakonweb).',
+        components: [
+            { ...makeLazy('Dot Plan Chart', 'dot-plan-chart', () => import('./ui/DotPlanChartShowcase'), 'DotPlanChartShowcase'), isNew: true },
+            { ...makeLazy('Area Chart', 'area-chart', () => import('./ui/AreaChartShowcase'), 'AreaChartShowcase'), isNew: true },
+            { ...makeLazy('Growth Chart', 'growth-chart', () => import('./ui/GrowthChartShowcase'), 'GrowthChartShowcase'), isNew: true },
+            { ...makeLazy('Glow Cash Chart', 'glow-cash-chart', () => import('./ui/GlowCashChartShowcase'), 'GlowCashChartShowcase'), isNew: true },
+            { ...makeLazy('Traffic Globe', 'traffic-globe', () => import('./ui/TrafficGlobeShowcase'), 'TrafficGlobeShowcase'), isNew: true },
+        ],
+    },
+    {
+        id: 'loaders',
+        name: 'Loaders',
+        icon: LoaderCircle,
+        size: 'sm',
+        description: 'Canvas-painted spinners that carry their own light and their own pixels. Not original work - inspired by the goats of the internet, made with love by Palak aka palakonweb (GitHub: palakonweb · X: @palakonweb).',
+        components: [
+            { ...makeLazy('Glass Loader', 'glass-loader', () => import('./ui/GlassLoaderShowcase'), 'GlassLoaderShowcase'), isNew: true },
+            { ...makeLazy('Dither Loader', 'dither-loader', () => import('./ui/DitherLoaderShowcase'), 'DitherLoaderShowcase'), isNew: true },
         ],
     },
     {
@@ -151,6 +178,7 @@ export const categories = [
         size: 'md',
         description: 'Layered, interactive, and tactile card components with physical animations. Not original work - inspired by the goats of the internet, made with love by Palak aka palakonweb (GitHub: palakonweb · X: @palakonweb).',
         components: [
+            { ...makeLazy('Health Stack', 'health-stack', () => import('./ui/HealthStackV2Showcase'), 'HealthStackV2Showcase'), isNew: true },
             { ...makeLazy('Gradient Card Carousel', 'gradient-card-carousel', () => import('./ui/GradientCardCarouselShowcase'), 'GradientCardCarouselShowcase'), isNew: true },
             { ...makeLazy('Smooth FAQ Accordion', 'smooth-faq-accordion', () => import('./ui/SmoothFaqAccordionShowcase'), 'SmoothFaqAccordionShowcase'), isNew: true },
             { ...makeLazy('Task Card', 'task-card', () => import('./ui/TaskCardShowcase'), 'TaskCardShowcase'), isNew: true },
@@ -168,6 +196,7 @@ export const categories = [
             makeLazy('Marbled Fluid Orb', 'marbled-fluid-orb', () => import('./ui/MarbledFluidOrbShowcase'), 'MarbledFluidOrbShowcase'),
             makeLazy('Particle Morph Orb', 'particle-morph-orb', () => import('./ui/ParticleMorphOrbShowcase'), 'ParticleMorphOrbShowcase'),
             { ...makeLazy('Message Input Bar', 'message-input-bar', () => import('./ui/MessageInputBarShowcase'), 'MessageInputBarShowcase'), isNew: true },
+            { ...makeLazy('Glass Status', 'glass-status', () => import('./ui/GlassStatusShowcase'), 'GlassStatusShowcase'), isNew: true },
             { ...makeLazy('Dither Status', 'dither-status', () => import('./ui/DitherStatusShowcase'), 'DitherStatusShowcase'), isNew: true },
             { ...makeLazy('Cat Badge', 'cat-badge', () => import('./ui/CatBadgeShowcase'), 'CatBadgeShowcase'), isNew: true },
         ],

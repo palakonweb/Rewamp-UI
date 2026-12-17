@@ -17,6 +17,18 @@ const SHARED_FILE_TO_SLUG = {
   CanvasShimmerSkeleton: 'canvas-shimmer-skeleton',
 };
 
+// Showcases whose implementation is not a file named after them. The GraphKit
+// charts are five gallery entries over one kit file, so without this each one
+// would fall back to shipping its own showcase plus GraphKitFrame, a docs-only
+// scaffold nobody should install.
+const IMPLEMENTATION_ALIAS = {
+  DotPlanChart: 'GraphKit',
+  AreaChart: 'GraphKit',
+  GrowthChart: 'GraphKit',
+  GlowCashChart: 'GraphKit',
+  TrafficGlobe: 'GraphKit',
+};
+
 const EXTS = ['.tsx', '.jsx', '.ts', '.js'];
 
 function findFile(baseName) {
@@ -87,7 +99,8 @@ function main() {
 
   for (const { slug, fileName, category } of calls) {
     const baseName = fileName.replace(/Showcase$/, '');
-    let sourceFile = baseName !== fileName ? findFile(baseName) : null;
+    const implName = IMPLEMENTATION_ALIAS[baseName] ?? baseName;
+    let sourceFile = baseName !== fileName ? findFile(implName) : null;
     let isSelfContained = false;
     if (!sourceFile) {
       sourceFile = findFile(fileName);

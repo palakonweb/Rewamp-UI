@@ -1,15 +1,12 @@
 {
   "name": "copy-code-button",
   "category": "buttons",
-  "npmDependencies": [
-    "framer-motion",
-    "lucide-react"
-  ],
+  "npmDependencies": [],
   "registryDependencies": [],
   "files": [
     {
-      "source": "src/components/ui/CopyCodeButtonShowcase.jsx",
-      "target": "CopyCodeButtonShowcase.jsx"
+      "source": "src/components/ui/CopyCodeButton.tsx",
+      "target": "CopyCodeButton.tsx"
     }
   ]
 }

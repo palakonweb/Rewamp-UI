@@ -10,10 +10,6 @@
     {
       "source": "src/components/ui/HyperspeedWarpShowcase.jsx",
       "target": "HyperspeedWarpShowcase.jsx"
-    },
-    {
-      "source": "src/components/ui/BackgroundHeroOverlay.jsx",
-      "target": "BackgroundHeroOverlay.jsx"
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "name": "liquid-color-picker",
+  "category": "toggles",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/LiquidColorPicker.tsx",
+      "target": "LiquidColorPicker.tsx"
+    }
+  ]
+}

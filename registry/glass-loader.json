@@ -1,0 +1,12 @@
+{
+  "name": "glass-loader",
+  "category": "loaders",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/GlassLoader.tsx",
+      "target": "GlassLoader.tsx"
+    }
+  ]
+}

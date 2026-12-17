@@ -88,6 +88,26 @@ const ALLOWLIST = new Map([
     "the coloured band the theme sweep carries, measured off the owner's reference recording (2026-12-11)",
   ],
   [
+    'src/components/ui/GlassStatus.tsx',
+    "per-state badge tones kept by the owner's decision (2026-12-16): hue carries meaning here, as in CatBadge",
+  ],
+  [
+    'src/components/ui/GlassLoader.tsx',
+    "the backlit field it paints is the component, down to its tinted drop shadow - owner's decision (2026-12-16)",
+  ],
+  [
+    'src/components/ui/HealthStackV2.tsx',
+    "per-metric accents kept by the owner's decision (2026-12-16): the accent is how a card is read at a glance",
+  ],
+  [
+    'src/components/ui/LiquidColorPicker.tsx',
+    "a colour picker: the spectrum is the component - owner's decision (2026-12-16)",
+  ],
+  [
+    'src/components/ui/GraphKit.tsx',
+    "chart series colour carries which series is which - two greys cannot be read apart in a paired chart - owner's decision (2026-12-16)",
+  ],
+  [
     'src/styles/gallery.css',
     "landing page's baby-blue accent ramp, scoped to .rw-gallery by the owner's instruction (2026-12-10) - see src/Agent.md",
   ],

@@ -1,15 +1,12 @@
 {
   "name": "duration-book-call-button",
   "category": "buttons",
-  "npmDependencies": [
-    "framer-motion",
-    "lucide-react"
-  ],
+  "npmDependencies": [],
   "registryDependencies": [],
   "files": [
     {
-      "source": "src/components/ui/DurationBookCallButtonShowcase.jsx",
-      "target": "DurationBookCallButtonShowcase.jsx"
+      "source": "src/components/ui/DurationBookCallButton.tsx",
+      "target": "DurationBookCallButton.tsx"
     }
   ]
 }

@@ -1,5 +1,4 @@
 import React, { useRef, useState, useEffect } from 'react';
-import BackgroundHeroOverlay from './BackgroundHeroOverlay';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { Copy, Check } from 'lucide-react';
 
@@ -34,7 +33,7 @@ export default function LiquidCursorGradientShowcase() {
   };
 
   return (
-    <div className="w-full h-full flex flex-col gap-6 max-w-4xl mx-auto">
+    <div className="w-full h-full flex flex-col">
       <div 
         ref={containerRef}
         onMouseMove={handleMouseMove}
@@ -84,7 +83,6 @@ export default function LiquidCursorGradientShowcase() {
         {/* Subtle Noise Texture */}
         <div className="absolute inset-0 z-10 opacity-20 pointer-events-none mix-blend-overlay" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }} />
 
-        <BackgroundHeroOverlay />
 
       </div>
 </div>

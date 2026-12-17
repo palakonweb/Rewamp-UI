@@ -10,10 +10,6 @@
     {
       "source": "src/components/ui/RefractedBeamsShowcase.jsx",
       "target": "RefractedBeamsShowcase.jsx"
-    },
-    {
-      "source": "src/components/ui/BackgroundHeroOverlay.jsx",
-      "target": "BackgroundHeroOverlay.jsx"
     }
   ]
 }

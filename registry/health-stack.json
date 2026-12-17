@@ -1,0 +1,12 @@
+{
+  "name": "health-stack",
+  "category": "cards",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/HealthStackV2.tsx",
+      "target": "HealthStackV2.tsx"
+    }
+  ]
+}

@@ -10,10 +10,6 @@
     {
       "source": "src/components/ui/PlexusEngineShowcase.jsx",
       "target": "PlexusEngineShowcase.jsx"
-    },
-    {
-      "source": "src/components/ui/BackgroundHeroOverlay.jsx",
-      "target": "BackgroundHeroOverlay.jsx"
     }
   ]
 }

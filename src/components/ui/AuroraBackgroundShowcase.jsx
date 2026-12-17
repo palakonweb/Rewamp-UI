@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import BackgroundHeroOverlay from './BackgroundHeroOverlay';
 import { motion } from 'framer-motion';
 import { Copy, Check } from 'lucide-react';
 
@@ -15,9 +14,9 @@ export default function AuroraBackgroundShowcase() {
     };
 
     return (
-        <div className="w-full h-full flex flex-col gap-6 max-w-4xl mx-auto">
+        <div className="w-full h-full flex flex-col">
             {/* PREVIEW SECTION */}
-            <div className="relative w-full flex-1 min-h-0 rounded-[24px] overflow-hidden border border-black/5 dark:border-white/10 bg-[#0a0a0a] shadow-2xl flex items-center justify-center p-8">
+            <div className="relative w-full flex-1 min-h-0 rounded-[24px] overflow-hidden border border-black/5 dark:border-white/10 bg-[#0a0a0a] shadow-2xl">
                 
                 {/* MOTION BACKGROUND */}
                 <div className="absolute inset-0 z-0 overflow-hidden bg-[#050505]">
@@ -59,7 +58,6 @@ export default function AuroraBackgroundShowcase() {
                     />
                 </div>
 
-                <BackgroundHeroOverlay />
             </div>
 
             {/* PROMPT CARD */}
