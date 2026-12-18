@@ -24,7 +24,7 @@ function ordered(rows: Row[]) {
 }
 
 export default function TodoList({
-  items=defaults, accent="#6a6a6a", settleDelay=650, onChange, className=""
+  items=defaults, accent="var(--component-accent,#007aff)", settleDelay=650, onChange, className=""
 }: TodoListProps) {
   const [rows,setRows] = React.useState<Row[]>(() => ordered(items.map((item,rank) =>
     ({...item,rank,completed:rank,done:!!item.done}))));
@@ -186,6 +186,27 @@ const css=`
 }
 .lt-list button{transition:transform .46s var(--lt-curve),translate .35s var(--lt-curve),scale .35s var(--lt-curve),background-color .45s}
 .lt-list button:active{scale:.974;translate:0 0;transition-duration:.12s}
+
+
+
+/* ── Dark ────────────────────────────────────────────────────────
+   The glass is white laid over what is behind it, so on a dark page
+   it came out as a white card with dark text. Only the declarations
+   that carry colour are restated; the geometry and the timing above
+   are shared. The page wins over the OS: the shell sets data-theme,
+   and its light mode must survive a dark system. */
+:is(.dark,[data-theme=dark]) .lt-list{color:#ededed}
+:is(.dark,[data-theme=dark]) .lt-list button{background:linear-gradient(155deg,#ffffff21,#ffffff0d 58%,#ffffff17);box-shadow:inset 0 1.5px 1px #ffffff33,inset 1px 0 1px #ffffff1f,inset -1px -1px 1px #ffffff17,inset 0 -3px 6px #0000003d,0 10px 24px -12px #0000008a}
+:is(.dark,[data-theme=dark]) .lt-list button[aria-checked=true]{background-color:#ffffff14}
+:is(.dark,[data-theme=dark]) .lt-check{background:#ffffff1f}
+
+@media(prefers-color-scheme:dark){
+:root:not([data-theme]) .lt-list{color:#ededed}
+:root:not([data-theme]) .lt-list button{background:linear-gradient(155deg,#ffffff21,#ffffff0d 58%,#ffffff17);box-shadow:inset 0 1.5px 1px #ffffff33,inset 1px 0 1px #ffffff1f,inset -1px -1px 1px #ffffff17,inset 0 -3px 6px #0000003d,0 10px 24px -12px #0000008a}
+:root:not([data-theme]) .lt-list button[aria-checked=true]{background-color:#ffffff14}
+:root:not([data-theme]) .lt-check{background:#ffffff1f}
+}
+
 @media(prefers-reduced-motion:reduce){
   .lt-list *,.lt-list *::before,.lt-list *::after{animation:none!important;transition:none!important}
   .lt-list button{transform:none!important;translate:none!important;scale:none!important}

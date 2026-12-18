@@ -500,5 +500,37 @@ const css = `
 @keyframes hvDraw{from{stroke-dashoffset:1}}
 @keyframes hvBars{from{transform:scaleY(.02)}}
 @media(hover:hover){.hv-stack article:is([data-pos="1"],[data-pos="-1"]):hover{transform:scale(1.025);box-shadow:0 7px 23px -7px #22335524}}
+
+/* ── Dark ────────────────────────────────────────────────────────
+   The cards are white with near-black ink, so on a dark page the
+   stack was a stack of lights. The accents stay - they are how a
+   metric is told apart at a glance - and everything they are mixed
+   into switches from white to the card's own dark. The page wins
+   over the OS: the shell sets data-theme, and its light mode must
+   survive a dark system. */
+:is(.dark,[data-theme=dark]) .hv-stack{color:#e8eaee}
+:is(.dark,[data-theme=dark]) .hv-stack article{background:#1b1c20;box-shadow:0 0 0 1px #ffffff14,0 2px 3px #00000040,0 7px 18px -8px #00000073}
+:is(.dark,[data-theme=dark]) .hv-icon{background:color-mix(in srgb,var(--hue) 22%,#1b1c20)}
+:is(.dark,[data-theme=dark]) .hv-read small,.hv-unit{color:#9a9fa9}
+:is(.dark,[data-theme=dark]) .hv-stack .hv-switch{color:#8d939d}
+:is(.dark,[data-theme=dark]) .hv-period{background:#2a2c31}
+:is(.dark,[data-theme=dark]) .hv-period button{color:#9a9fa9}
+:is(.dark,[data-theme=dark]) .hv-period button[aria-pressed=true]{background:#3a3d44;color:#f3f4f6;box-shadow:0 1px 4px #00000059}
+:is(.dark,[data-theme=dark]) .hv-value>span{color:#9a9fa9}
+:is(.dark,[data-theme=dark]) .hv-value>span:before{box-shadow:0 0 0 .76cqw color-mix(in srgb,var(--hue) 26%,#1b1c20)}
+
+@media(prefers-color-scheme:dark){
+:root:not([data-theme]) .hv-stack{color:#e8eaee}
+:root:not([data-theme]) .hv-stack article{background:#1b1c20;box-shadow:0 0 0 1px #ffffff14,0 2px 3px #00000040,0 7px 18px -8px #00000073}
+:root:not([data-theme]) .hv-icon{background:color-mix(in srgb,var(--hue) 22%,#1b1c20)}
+:root:not([data-theme]) .hv-read small,.hv-unit{color:#9a9fa9}
+:root:not([data-theme]) .hv-stack .hv-switch{color:#8d939d}
+:root:not([data-theme]) .hv-period{background:#2a2c31}
+:root:not([data-theme]) .hv-period button{color:#9a9fa9}
+:root:not([data-theme]) .hv-period button[aria-pressed=true]{background:#3a3d44;color:#f3f4f6;box-shadow:0 1px 4px #00000059}
+:root:not([data-theme]) .hv-value>span{color:#9a9fa9}
+:root:not([data-theme]) .hv-value>span:before{box-shadow:0 0 0 .76cqw color-mix(in srgb,var(--hue) 26%,#1b1c20)}
+}
+
 @media(prefers-reduced-motion:reduce){.hv-stack *{transition:none!important;animation:none!important}}
 `;

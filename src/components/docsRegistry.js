@@ -181,6 +181,8 @@ export const categories = [
         components: [
             makeLazy('Marbled Fluid Orb', 'marbled-fluid-orb', () => import('./ui/MarbledFluidOrbShowcase'), 'MarbledFluidOrbShowcase'),
             makeLazy('Particle Morph Orb', 'particle-morph-orb', () => import('./ui/ParticleMorphOrbShowcase'), 'ParticleMorphOrbShowcase'),
+            { ...makeLazy('Dither Effort', 'dither-effort', () => import('./ui/DitherEffortShowcase'), 'DitherEffortShowcase'), isNew: true },
+            { ...makeLazy('Liquid Effort', 'liquid-effort', () => import('./ui/LiquidEffortShowcase'), 'LiquidEffortShowcase'), isNew: true },
             { ...makeLazy('Liquid Message', 'liquid-message', () => import('./ui/LiquidMessageShowcase'), 'LiquidMessageShowcase'), isNew: true },
             { ...makeLazy('Glass Status', 'glass-status', () => import('./ui/GlassStatusShowcase'), 'GlassStatusShowcase'), isNew: true },
             { ...makeLazy('Dither Status', 'dither-status', () => import('./ui/DitherStatusShowcase'), 'DitherStatusShowcase'), isNew: true },

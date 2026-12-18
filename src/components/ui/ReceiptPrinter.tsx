@@ -65,17 +65,13 @@ export const DEMO_INVOICE: Invoice = {
     { label: "FLIGHTS DEL-NRT", note: "6 x RETURN ECONOMY", amount: 12600 },
     { label: "HOTEL GRACERY", note: "7 NIGHTS · 3 ROOMS", amount: 9800 },
     { label: "JR RAIL PASS", note: "6 x 7-DAY", amount: 3240 },
-    { label: "FOOD & ACTIVITIES", amount: 3560 },
-    { label: "TRAVEL INSURANCE", amount: 800 },
+    { label: "FOOD & ACTIVITIES", amount: 4360 },
   ],
   serviceFee: 0,
   members: [
-    { name: "Task Card", paid: true },
-    { name: "Todo List", paid: true },
+    { name: "Liquid Todo", paid: true },
     { name: "Glass Dock", paid: true },
-    { name: "AI Input", paid: false },
-    { name: "Account Menu", paid: true },
-    { name: "Process Steps", paid: false },
+    { name: "Liquid Message", paid: false },
   ],
   card: "VISA **** 2122",
   auth: "7F21A0",
@@ -240,7 +236,6 @@ function layoutReceipt(c: CanvasRenderingContext2D, inv: Invoice, W: number, cop
 
   row("CARD", inv.card);
   row("AUTH CODE", inv.auth);
-  row("ENTRY", "CONTACTLESS");
   dashes();
 
   centre("THANK YOU FOR USING REWAMP UI", { bold: true, h: 18 });
@@ -256,13 +251,13 @@ function layoutReceipt(c: CanvasRenderingContext2D, inv: Invoice, W: number, cop
     const d = +code[i % code.length];
     const bar = 1 + (d % 3);
     const gap = 1 + ((d + i) % 2) + (i % 7 === 0 ? 1 : 0);
-    c.fillRect(x, y, bar, 44);
+    c.fillRect(x, y, bar, 32);
     x += bar + gap;
     i++;
   }
-  y += 44;
+  y += 32;
   centre(code.slice(0, 16).replace(/(\d{4})(?=\d)/g, "$1 "), { size: 9.5, h: 13 });
-  y += 26; // tail
+  y += 14; // tail
 
   return Math.ceil(y);
 }

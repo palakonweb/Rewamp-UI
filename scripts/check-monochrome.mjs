@@ -104,6 +104,34 @@ const ALLOWLIST = new Map([
     "chart series colour carries which series is which - two greys cannot be read apart in a paired chart - owner's decision (2026-12-16)",
   ],
   [
+    'src/index.css',
+    "defines --component-accent, the blue a component's accent uses - owner's instruction (2026-12-18). The chrome's own --accent stays ink",
+  ],
+  [
+    'src/components/ui/ThinkingEffort.tsx',
+    "the four levels ramp through blue, so the level reads from colour as well as length - owner's instruction (2026-12-18)",
+  ],
+  [
+    'src/components/ui/LiquidFAQ.tsx',
+    "accent blue on the open row - owner's instruction (2026-12-18)",
+  ],
+  [
+    'src/components/ui/LiquidBoost.tsx',
+    "accent blue on the fill and the bolt - owner's instruction (2026-12-18)",
+  ],
+  [
+    'src/components/ui/LiquidTodo.tsx',
+    "accent blue on the tick - owner's instruction (2026-12-18)",
+  ],
+  [
+    'src/components/ui/LiquidMessage.tsx',
+    "accent blue on the send and the focus ring - owner's instruction (2026-12-18)",
+  ],
+  [
+    'src/components/dashboard/SidebarNav.jsx',
+    "the rail's cursor, blue by the owner's instruction (2026-12-18); the links and their pills stay ink",
+  ],
+  [
     'src/styles/gallery.css',
     "landing page's baby-blue accent ramp, scoped to .rw-gallery by the owner's instruction (2026-12-10) - see src/Agent.md",
   ],

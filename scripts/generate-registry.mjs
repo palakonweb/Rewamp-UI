@@ -27,6 +27,8 @@ const IMPLEMENTATION_ALIAS = {
   GrowthChart: 'GraphKit',
   GlowCashChart: 'GraphKit',
   TrafficGlobe: 'GraphKit',
+  DitherEffort: 'ThinkingEffort',
+  LiquidEffort: 'ThinkingEffort',
 };
 
 const EXTS = ['.tsx', '.jsx', '.ts', '.js'];

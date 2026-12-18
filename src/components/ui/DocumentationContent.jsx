@@ -46,13 +46,25 @@ const CLI_RUNNERS = [
   { id: 'yarn', label: 'yarn', runner: 'yarn dlx' },
 ];
 
-/**
- * The actual documentation prose (Introduction, Installation, CLI Workflow,
- * Framer Motion, Tailwind CSS, Glassmorphism, Credits) with no outer nav,
- * sidebar, or footer - so it can be dropped into any shell (the standalone
- * DocumentationPage, or RewampShowcase's canvas stage when "documentation"
- * is the active slug).
- */
+/* ═══════════════════════════════════════════════════════════════════
+   The documentation, set as a long read.
+
+   It used to be a reference wall: a display title in caps, a serif
+   italic lede, an eyebrow over every section, a 3xl heading under
+   that, and a rule between each one. Five devices all saying "a new
+   section starts here", which is four more than a reader needs.
+
+   It is now the same reading layout as the writing on the portfolio
+   - a quiet rail on the left for where you are, and one narrow column
+   beside it: 16px type at 1.75, headings in sentence case that trail
+   off into a hairline. The eyebrows became the rail, which is where
+   that information was useful; the rules went with the hairlines.
+
+   No outer nav, sidebar or footer, so it can be dropped into any
+   shell (the standalone DocumentationPage, or RewampShowcase's canvas
+   stage when "documentation" is the active slug).
+   ═══════════════════════════════════════════════════════════════════ */
+
 export default function DocumentationContent() {
   const [cliPm, setCliPm] = useState('npm');
   const activeCliRunner = CLI_RUNNERS.find((p) => p.id === cliPm).runner;
@@ -61,23 +73,25 @@ export default function DocumentationContent() {
 
   return (
     <motion.div
+      data-article
+      className="rw-read"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
     >
-      <h1 className="font-display text-[clamp(2.5rem,4vw,3.5rem)] leading-[1.1] tracking-tight text-[var(--text)] mb-6">
-        Documentation
-      </h1>
-      <p className="text-lg text-[var(--text-2)] font-serif italic mb-12 leading-relaxed">
-        Everything you need to build stunning, agency-grade React applications using Rewamp UI.
-      </p>
+      <div className="flex justify-center">
+        <div className="min-w-0 max-w-[600px]">
+          <header>
+            <h1 className="text-[var(--text)]">Documentation</h1>
+            <p className="!mt-3 !text-[18px] !leading-[1.6] !text-[var(--text-2)]">
+              Everything you need to build stunning, agency-grade React applications
+              using Rewamp UI.
+            </p>
+          </header>
 
-      <section id="introduction" className="mb-16">
-        <div className="mb-6">
-          <p className="text-[13px] text-[var(--text-2)] mb-1">Overview</p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">Introduction</h2>
-        </div>
-        <p className="text-[15px] text-[var(--text-2)] leading-[1.8] mb-6">
+      <section id="introduction" >
+        <h2>Introduction</h2>
+        <p>
           Rewamp UI is not just a component library; it's a design system built for the modern web. Inspired by the absolute best in the industry (Aceternity, Linear, Vercel), Rewamp UI provides a set of highly interactive, physically-accurate, and beautifully styled components that you can drop directly into your React codebase.
         </p>
 
@@ -85,24 +99,19 @@ export default function DocumentationContent() {
           <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
             <LayoutTemplate size={20} className="text-[var(--text-2)] mb-4" />
             <h3 className="text-sm font-semibold mb-2 text-[var(--text)]">Any Package Manager</h3>
-            <p className="text-[13px] text-[var(--text-2)] leading-relaxed">Install components with a single command via npm, pnpm, yarn, or bun. The CLI drops the source straight into your project.</p>
+            <p>Install components with a single command via npm, pnpm, yarn, or bun. The CLI drops the source straight into your project.</p>
           </div>
           <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
             <Zap size={20} className="text-[var(--text-2)] mb-4" />
             <h3 className="text-sm font-semibold mb-2 text-[var(--text)]">Framer Motion Physics</h3>
-            <p className="text-[13px] text-[var(--text-2)] leading-relaxed">Every interaction is built using mathematically accurate spring physics for a premium feel.</p>
+            <p>Every interaction is built using mathematically accurate spring physics for a premium feel.</p>
           </div>
         </div>
       </section>
 
-      <hr className="border-[var(--border)] mb-16" />
-
-      <section id="installation" className="mb-16">
-        <div className="mb-6">
-          <p className="text-[13px] text-[var(--text-2)] mb-1">Getting Started</p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">Installation</h2>
-        </div>
-        <p className="text-[15px] text-[var(--text-2)] leading-[1.8] mb-6">
+      <section id="installation" >
+        <h2>Installation</h2>
+        <p>
           To use Rewamp UI components, you need a React environment with Tailwind CSS and Framer Motion installed.
         </p>
 
@@ -114,8 +123,8 @@ export default function DocumentationContent() {
           <pre className="text-[13px] font-mono whitespace-pre">{highlightCode('npm install framer-motion lucide-react clsx tailwind-merge', codeTheme)}</pre>
         </CodeCard>
 
-        <h3 className="text-base font-semibold mb-3 text-[var(--text)]">Utility Setup</h3>
-        <p className="text-[15px] text-[var(--text-2)] leading-[1.8] mb-4">
+        <h3>Utility Setup</h3>
+        <p>
           Many of our advanced components use a `cn` utility to merge Tailwind classes cleanly. Create a `utils.js` file in your `lib` folder:
         </p>
 
@@ -133,15 +142,10 @@ export function cn(...inputs) {
         </CodeCard>
       </section>
 
-      <hr className="border-[var(--border)] mb-16" />
-
-      <section id="cli" className="mb-16">
-        <div className="mb-6">
-          <p className="text-[13px] text-[var(--text-2)] mb-1">Getting Started</p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">CLI Workflow</h2>
-        </div>
-        <p className="text-[15px] text-[var(--text-2)] leading-[1.8] mb-6">
-          Skip the manual copy-paste. The <code className="px-1 py-0.5 rounded text-[13px] font-mono bg-[var(--elevated)]">rewampui</code> CLI
+      <section id="cli" >
+        <h2>CLI Workflow</h2>
+        <p>
+          Skip the manual copy-paste. The <code>rewampui</code> CLI
           drops a component's source file and its dependencies straight into your project with one command.
         </p>
 
@@ -172,21 +176,16 @@ ${activeCliRunner} rewampui add arch-card-carousel theme-toggle
 ${activeCliRunner} rewampui add --all`, codeTheme)}</pre>
         </CodeCard>
 
-        <p className="text-[13px] text-[var(--text-2)] leading-relaxed">
-          <code className="px-1 py-0.5 rounded text-[12px] font-mono bg-[var(--elevated)]">add &lt;component...&gt;</code> accepts one or
-          more slugs from the registry; <code className="px-1 py-0.5 rounded text-[12px] font-mono bg-[var(--elevated)]">--all</code> installs
+        <p>
+          <code>add &lt;component...&gt;</code> accepts one or
+          more slugs from the registry; <code>--all</code> installs
           every component at once. Requires Node 18+.
         </p>
       </section>
 
-      <hr className="border-[var(--border)] mb-16" />
-
-      <section id="framer-motion" className="mb-16">
-        <div className="mb-6">
-          <p className="text-[13px] text-[var(--text-2)] mb-1">Architecture</p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">Framer Motion</h2>
-        </div>
-        <p className="text-[15px] text-[var(--text-2)] leading-[1.8] mb-6">
+      <section id="framer-motion" >
+        <h2>Framer Motion</h2>
+        <p>
           Every interactive component in Rewamp UI is driven by Framer Motion springs rather than CSS transitions.
           Spring physics (stiffness, damping, mass) react naturally to interruption: dragging, re-hovering, or
           toggling mid-animation never snaps or resets, it just retargets from the current velocity.
@@ -205,33 +204,23 @@ ${activeCliRunner} rewampui add --all`, codeTheme)}</pre>
         </CodeCard>
       </section>
 
-      <hr className="border-[var(--border)] mb-16" />
-
-      <section id="tailwind" className="mb-16">
-        <div className="mb-6">
-          <p className="text-[13px] text-[var(--text-2)] mb-1">Architecture</p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">Tailwind CSS</h2>
-        </div>
-        <p className="text-[15px] text-[var(--text-2)] leading-[1.8] mb-6">
+      <section id="tailwind" >
+        <h2>Tailwind CSS</h2>
+        <p>
           Styling is utility-first with Tailwind CSS 4, with no separate stylesheet per component. Every reusable
-          token (background, surface, border, text, accent) is exposed as a CSS variable in <code className="px-1 py-0.5 rounded text-[13px] font-mono bg-[var(--elevated)]">index.css</code>,
-          so components read <code className="px-1 py-0.5 rounded text-[13px] font-mono bg-[var(--elevated)]">bg-[var(--surface)]</code> instead
+          token (background, surface, border, text, accent) is exposed as a CSS variable in <code>index.css</code>,
+          so components read <code>bg-[var(--surface)]</code> instead
           of a hardcoded color, which is what lets the entire library switch between light and dark mode instantly.
         </p>
-        <p className="text-[13px] text-[var(--text-2)] leading-relaxed">
-          Class strings are merged with the <code className="px-1 py-0.5 rounded text-[12px] font-mono bg-[var(--elevated)]">cn()</code> utility
+        <p>
+          Class strings are merged with the <code>cn()</code> utility
           (see Installation above) so conditional and override classes never collide.
         </p>
       </section>
 
-      <hr className="border-[var(--border)] mb-16" />
-
-      <section id="glassmorphism" className="mb-16">
-        <div className="mb-6">
-          <p className="text-[13px] text-[var(--text-2)] mb-1">Architecture</p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">Glassmorphism</h2>
-        </div>
-        <p className="text-[15px] text-[var(--text-2)] leading-[1.8] mb-6">
+      <section id="glassmorphism" >
+        <h2>Glassmorphism</h2>
+        <p>
           The frosted-glass look used across docks, panels, and floating navbars comes from layering a translucent
           background, a backdrop blur, and a soft inner highlight border. It's never a flat semi-transparent fill on
           its own, which reads muddy against busy backgrounds.
@@ -249,19 +238,14 @@ ${activeCliRunner} rewampui add --all`, codeTheme)}</pre>
         </CodeCard>
       </section>
 
-      <hr className="border-[var(--border)] mb-16" />
-
-      <section id="credits" className="mb-16">
-        <div className="mb-6">
-          <p className="text-[13px] text-[var(--text-2)] mb-1">About</p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">Credits & Attribution</h2>
-        </div>
-        <p className="text-[15px] text-[var(--text-2)] leading-[1.8] mb-6">
+      <section id="credits" >
+        <h2>Credits & Attribution</h2>
+        <p>
           Every component in this library is a study, remix, or homage - none of it is claimed as original work.
           Rewamp UI exists because of the incredible open-source design work already out there from the goats of the
           internet. This project simply collects, adapts, and re-implements those ideas in one place for convenience.
         </p>
-        <p className="text-[15px] text-[var(--text-2)] leading-[1.8] mb-6">
+        <p>
           Made with love by <span className="font-semibold text-[var(--text)]">Palak</span>, aka{' '}
           <span className="font-semibold text-[var(--text)]">palakonweb</span>.
         </p>
@@ -285,7 +269,9 @@ ${activeCliRunner} rewampui add --all`, codeTheme)}</pre>
             x.com/palakonweb
           </a>
         </div>
-      </section>
+          </section>
+        </div>
+      </div>
     </motion.div>
   );
 }

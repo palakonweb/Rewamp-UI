@@ -16,52 +16,34 @@ import { Search, X } from 'lucide-react';
    which slug is live, the search text, and the groups already filtered
    by it.
 
-   ── The bending line ──────────────────────────────────────────────
+   ── The cursor ────────────────────────────────────────────────────
 
-   A guide line runs the length of the list, and bends outward at
-   whichever item is live, after Kevin's "Bending Line Page Navigation"
-   (x.com/keviduk/status/2125963533821067730). The bend is the active
-   marker: that is why the live item no longer carries a filled pill,
-   which would have said the same thing twice.
+   A solid cursor marks the live item. It began as a line that bent
+   outward at the selection, after Kevin's "Bending Line Page
+   Navigation"; the line was a second edge beside the panel's own, so
+   it went and the marker stayed. The marker is the active state: that
+   is why the live item carries no filled pill, which would have said
+   the same thing twice.
 
-   One path, not a line plus a bulge: the straight runs above and below
-   are part of the same d, so the bend grows out of the line rather
-   than sitting on top of it. Its apex travels on a spring, so moving
-   down the list drags the bend after the selection and lets it settle.
-
-   The line lives inside the scroll container rather than over it, so
-   it scrolls with the list and no scroll handler is needed; the apex
-   is measured from the item's offsetTop, which is content-relative for
-   the same reason.
+   It travels on a spring, so moving down the list drags it after the
+   selection and lets it settle. It lives inside the scroll container
+   rather than over it, so it scrolls with the list and needs no scroll
+   handler; its position comes from the item's offsetTop, which is
+   content-relative for the same reason.
    ═══════════════════════════════════════════════════════════════════ */
 
 export const DOCS_SLUG = 'documentation';
 
-/** The line's own x, how far the bend bows out, and its taper. */
-const LINE_X = 1.5;
-const BEND_OUT = 8;
-const BEND_ARM = 30;
-const LANE = 14;
+/* How far the cursor sits from the left edge, and how close to the ends
+   of the list it is allowed to travel. */
+const CURSOR_X = 5.5;
+const EDGE = 12;
+const LANE = 22;
 
-function bendPath(y, height, bent) {
-  if (!bent || height <= 0) return `M ${LINE_X} 0 L ${LINE_X} ${Math.max(0, height)}`;
-
-  const apex = Math.min(Math.max(y, BEND_ARM), Math.max(BEND_ARM, height - BEND_ARM));
-  const out = LINE_X + BEND_OUT;
-
-  return [
-    `M ${LINE_X} 0`,
-    `L ${LINE_X} ${apex - BEND_ARM}`,
-    `C ${LINE_X} ${apex - BEND_ARM / 2} ${out} ${apex - BEND_ARM / 2.4} ${out} ${apex}`,
-    `C ${out} ${apex + BEND_ARM / 2.4} ${LINE_X} ${apex + BEND_ARM / 2} ${LINE_X} ${apex + BEND_ARM}`,
-    `L ${LINE_X} ${height}`,
-  ].join(' ');
-}
-
-function BendingLine({ apex, height, bent }) {
-  /* The spring carries the apex; the path is rebuilt from it on each
-     frame. Its first value is set rather than animated, so the bend
-     starts at the live item instead of travelling down to it. */
+function ActiveCursor({ apex, height, bent }) {
+  /* The spring carries the cursor. Its first value is set rather than
+     animated, so it starts at the live item instead of travelling down
+     the whole list to reach it. */
   const y = useSpring(apex, { stiffness: 300, damping: 32, mass: 0.7 });
   const settled = useRef(false);
 
@@ -73,9 +55,8 @@ function BendingLine({ apex, height, bent }) {
     }
   }, [apex, y]);
 
-  const d = useTransform(y, (value) => bendPath(value, height, bent));
-  const dotY = useTransform(y, (value) =>
-    Math.min(Math.max(value, BEND_ARM), Math.max(BEND_ARM, height - BEND_ARM))
+  const cursorY = useTransform(y, (value) =>
+    Math.min(Math.max(value, EDGE), Math.max(EDGE, height - EDGE))
   );
 
   return (
@@ -85,19 +66,15 @@ function BendingLine({ apex, height, bent }) {
       width={LANE}
       height={height}
     >
-      <motion.path
-        d={d}
-        fill="none"
-        stroke="var(--border-strong)"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
       {bent && (
-        <motion.circle
-          cx={LINE_X + BEND_OUT}
-          cy={dotY}
-          r="2.6"
-          fill="var(--accent)"
+        <motion.path
+          d="M -4.6 -7.2 L 8 0 L -4.6 7.2 Q -2 0 -4.6 -7.2 Z"
+          style={{ x: CURSOR_X, y: cursorY }}
+          fill="var(--component-accent,#007aff)"
+          stroke="var(--component-accent,#007aff)"
+          strokeWidth="2.6"
+          strokeLinejoin="round"
+          strokeLinecap="round"
         />
       )}
     </svg>
@@ -112,20 +89,19 @@ export function Tag({ children }) {
   );
 }
 
-export function NavLink({ label, tag, active, onClick, innerRef }) {
+export function NavLink({ label, active, onClick, innerRef }) {
   return (
     <button
       ref={innerRef}
       type="button"
       onClick={onClick}
-      className={`flex w-full items-center gap-2 rounded-lg py-[6px] pl-[22px] pr-2 text-left text-[13px] transition-colors cursor-pointer ${
+      className={`flex w-full items-center gap-2 rounded-lg py-[7px] pl-[26px] pr-2 text-left text-[14px] transition-colors cursor-pointer ${
         active
           ? 'font-semibold text-[var(--text-primary)]'
           : 'font-normal text-[var(--text-secondary)] hover:bg-[var(--elevated)] hover:text-[var(--text-primary)]'
       }`}
     >
       <span className="min-w-0 truncate">{label}</span>
-      {tag && <Tag>{tag}</Tag>}
     </button>
   );
 }
@@ -192,10 +168,10 @@ export default function SidebarNav({
         ref={listRef}
         className="relative flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto no-scrollbar"
       >
-        <BendingLine apex={line.apex} height={line.height} bent={line.bent} />
+        <ActiveCursor apex={line.apex} height={line.height} bent={line.bent} />
 
         <div>
-          <h4 className="mb-1.5 pl-[22px] text-[11px] font-semibold uppercase tracking-[0.09em] text-[var(--text-subtle)]">Get started</h4>
+          <h4 className="mb-2 pl-[26px] text-[13.5px] font-bold tracking-[-0.01em] text-[var(--text-secondary)]">Get started</h4>
           <NavLink
             label="Introduction"
             active={activeSlug === DOCS_SLUG}
@@ -212,12 +188,11 @@ export default function SidebarNav({
 
         {groups.map((group) => (
           <div key={group.id}>
-            <h4 className="mb-1.5 pl-[22px] text-[11px] font-semibold uppercase tracking-[0.09em] text-[var(--text-subtle)]">{group.name}</h4>
+            <h4 className="mb-2 pl-[26px] text-[13.5px] font-bold tracking-[-0.01em] text-[var(--text-secondary)]">{group.name}</h4>
             {group.components.map((comp) => (
               <NavLink
                 key={comp.slug}
                 label={comp.title}
-                tag={comp.isNew ? 'New' : null}
                 active={comp.slug === activeSlug}
                 onClick={() => onSelect(comp.slug)}
                 innerRef={comp.slug === activeSlug ? activeRef : undefined}
@@ -227,7 +202,7 @@ export default function SidebarNav({
         ))}
 
         {groups.length === 0 && (
-          <p className="pl-[22px] text-[12.5px] text-[var(--text-subtle)]">Nothing matches “{query}”.</p>
+          <p className="pl-[26px] text-[13px] text-[var(--text-subtle)]">Nothing matches “{query}”.</p>
         )}
       </div>
     </div>

@@ -1,0 +1,12 @@
+{
+  "name": "dither-effort",
+  "category": "ai-ui",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/ThinkingEffort.tsx",
+      "target": "ThinkingEffort.tsx"
+    }
+  ]
+}

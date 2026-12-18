@@ -57,6 +57,14 @@
     --accent-soft: var(--neutral-100);
     --accent-contrast: var(--neutral-0);
 
+
+    /* Component accent (2026-12-18, owner's instruction): the blue a
+       component uses when its accent carries meaning - a level on a
+       slider, the tick on a task, the open row of an accordion. It is
+       deliberately NOT --accent: the chrome around the components, its
+       pills, its nav and its focus rings, stays monochrome ink. Only the
+       components listed in scripts/check-monochrome.mjs reach for it. */
+    --component-accent: #007aff;
     /* Hover glow color for the liquid-metal chrome (ink at low alpha, never
        a colored halo). Was previously referenced but never defined, so those
        hover shadows silently did nothing. */
@@ -112,6 +120,7 @@
 
     --glow: rgba(255, 255, 255, 0.18);
 
+    --component-accent: #4da3ff;
     --brand: var(--accent);
     --brand-strong: var(--accent-strong);
     --brand-soft: var(--accent-soft);
@@ -253,6 +262,99 @@
     background: var(--surface);
     z-index: -1;
   }
+
+  /* ── The reading layout ───────────────────────────────────────────
+   The docs page is set like a long read rather than a reference wall:
+   one narrow column of 16px type at 1.75, headings in sentence case
+   that trail off into a hairline, and a quiet contents rail beside it.
+
+   The shell sets every heading uppercase with wide tracking, which
+   suits a one-word panel title and not a sentence, so this opts out -
+   the same exemption the gallery takes, for the same reason.
+   ═══════════════════════════════════════════════════════════════ */
+.rw-read :is(h1, h2, h3, h4) {
+  text-transform: none !important;
+  font-weight: 600;
+}
+
+.rw-read h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .rw-read h1 { font-size: 34px; }
+}
+
+/* A small heading that trails off into a hairline. */
+.rw-read h2 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 64px 0 16px;
+  font-size: 19px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.rw-read h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.rw-read h3 {
+  margin: 40px 0 8px;
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  color: var(--text);
+}
+
+/* The reading voice: one size, generous leading, a shade off full ink. */
+.rw-read p {
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--text) 85%, transparent);
+}
+
+/* Prose lists only: the contents rail is a nav, not something being read. */
+.rw-read :is(ul, ol):not(nav ul, nav ol) {
+  margin-top: 20px;
+  padding-left: 20px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--text) 85%, transparent);
+}
+
+.rw-read ul:not(nav ul) { list-style: disc; }
+.rw-read ol:not(nav ol) { list-style: decimal; }
+.rw-read li:not(nav li) { margin-top: 10px; }
+
+.rw-read strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Inline code, not the code cards: those bring their own surface. */
+.rw-read :not(pre) > code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 14px;
+}
+
+/* The first paragraph after a heading closes up: the heading's own
+   margin has already opened the gap. */
+.rw-read :is(h1, h2, h3) + p {
+  margin-top: 12px;
+}
 
   /* ── The components gallery ───────────────────────────────────────
    The docs shell sets every heading in uppercase with wide tracking,

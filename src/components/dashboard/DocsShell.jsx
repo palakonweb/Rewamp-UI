@@ -35,11 +35,11 @@ import SidebarNav, { DOCS_SLUG, Tag } from './SidebarNav';
 import { categories, findComponentBySlug } from '../docsRegistry';
 import { getSiteTheme, setSiteTheme, SITE_THEME_EVENT } from '../../lib/siteTheme';
 import ErrorBoundary from '../ui/ErrorBoundary';
+import LoadingDots from '../ui/LoadingDots';
 import InstallSection, { CopyButton } from '../ui/InstallSection';
 import DocumentationContent from '../ui/DocumentationContent';
 import { getComponentDoc } from '../componentDocs';
 import { highlightCode } from '../ui/CodeHighlight';
-import { CardSkeleton, FolderCardSkeleton, GlowTextChipSkeleton } from '../ui/Skeleton';
 import { useComponentSource } from './componentSource';
 import { DitherSurface } from '../sections/gallery/DitherSurface';
 /* gallery.css is the landing page's stylesheet; the docs shell loads it for one
@@ -146,11 +146,6 @@ function CodeCard({ code, label, theme, maxHeight = 520 }) {
   );
 }
 
-function getComponentSkeleton(slug) {
-  if (slug === 'glow-text-chip' || slug?.includes('chip')) return <GlowTextChipSkeleton />;
-  if (slug?.includes('folder')) return <FolderCardSkeleton />;
-  return <CardSkeleton />;
-}
 
 /* ──────────────────────────────── header ──────────────────────────────── */
 
@@ -382,7 +377,7 @@ function PreviewCard({ slug, title, Component, code, fileName, theme }) {
           their own code card. Neither belongs on a stage this size. */}
       <div className="canvas-stage flex h-full w-full items-center justify-center p-3 sm:p-6 [&_.blur-3xl]:hidden [&_.shadow-sm:has(code)]:hidden">
         <ErrorBoundary key={`${slug}-${nonce}`}>
-          <Suspense fallback={getComponentSkeleton(slug)}>
+          <Suspense fallback={<LoadingDots />}>
             <div className="animate-component-fade-in flex h-full w-full items-center justify-center overflow-visible">
               {Component ? <Component /> : null}
             </div>
@@ -776,7 +771,7 @@ export default function DocsShell() {
 
       <div className="mx-auto flex max-w-[1500px] items-start px-0 sm:px-6">
         {/* Left nav */}
-        <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-[268px] shrink-0 border-r border-[var(--border)] lg:block">
+        <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-[292px] shrink-0 border-r border-[var(--border)] lg:block">
           {sidebar}
         </aside>
 
@@ -825,7 +820,6 @@ export default function DocsShell() {
 
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-[32px] font-bold leading-tight tracking-[-0.02em] text-[var(--text-primary)]">{entry.title}</h1>
-                  {entry.isNew && <Tag>New</Tag>}
                 </div>
 
                 {doc?.description && (

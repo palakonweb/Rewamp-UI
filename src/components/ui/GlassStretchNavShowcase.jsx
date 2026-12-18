@@ -196,10 +196,7 @@ function Dock() {
 
 export default function GlassStretchNavShowcase() {
   return (
-    <div
-      className="flex h-full w-full items-center justify-center rounded-[24px] p-6 sm:p-10"
-      style={{ background: 'linear-gradient(180deg, #f4f4f5 0%, #e8e8ea 100%)' }}
-    >
+    <div className="flex h-full w-full items-center justify-center p-6 sm:p-10">
       <Dock />
     </div>
   );

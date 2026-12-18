@@ -148,7 +148,7 @@ export default function LiquidMessage({onSend,pickDrive}:Props) {
 const css=`
 .lm,.lm *{box-sizing:border-box}
 .lm{
- --ink:#232323;--muted:#545454;--blue:var(--brand,#606060);
+ --ink:#232323;--muted:#545454;--blue:var(--component-accent,#007aff);
  --glass:linear-gradient(145deg,#ffffffb8,#ffffff61 62%,#ffffff92);
  --lens:#ffffffa8;--pop:#f8f8f8eb;--line:#3333331a;
  --rim:inset 0 1.5px 1px #fffffff5,inset 1px 0 1px #fffb,inset -1px -1px 1px #fffc,inset 0 -4px 9px #5555550d;
@@ -203,5 +203,7 @@ const css=`
 .lm-last small,.lm-last span{display:block;color:var(--muted)}
 @keyframes lmRise{from{opacity:0;transform:translateY(9px) scale(.95)}}
 @keyframes lmShine{0%,65%{transform:translateX(-220%) skew(-22deg)}100%{transform:translateX(220%) skew(-22deg)}}
+
+
 @media(prefers-reduced-motion:reduce){.lm *,.lm *:after{animation:none!important;transition:none!important}}
 `;

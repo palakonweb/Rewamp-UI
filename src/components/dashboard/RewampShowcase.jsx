@@ -1,5 +1,5 @@
 // perf: lazy-loaded component streaming with Suspense, zero-CLS per-component skeletons, isolated ErrorBoundary
-import React, { useState, useEffect, useMemo, Suspense } from 'react';
+import React, { useState, useEffect, useMemo, useRef, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Plane,
@@ -26,12 +26,12 @@ import ComponentGallery from './ComponentGallery';
 import { categories, findComponentBySlug } from '../docsRegistry';
 import SidebarNav from './SidebarNav';
 import { getSiteTheme, setSiteTheme, SITE_THEME_EVENT } from '../../lib/siteTheme';
-import CanvasShimmerSkeleton from '../ui/CanvasShimmerSkeleton';
 import ErrorBoundary from '../ui/ErrorBoundary';
-import InstallSection, { CopyButton } from '../ui/InstallSection';
+import CodeBlock from '../ui/CodeBlock';
+import LoadingDots from '../ui/LoadingDots';
 import DocumentationContent from '../ui/DocumentationContent';
+import ReadingProgressPill from '../ui/ReadingProgressPill';
 import { getComponentDoc } from '../componentDocs';
-import { highlightCode } from '../ui/CodeHighlight';
 import {
   GlowTextChipSkeleton,
   FolderCardSkeleton,
@@ -180,19 +180,6 @@ function extractDependencies(sources) {
   return [...deps];
 }
 
-/**
- * Get dedicated zero-CLS skeleton matching the component's reserved dimensions
- */
-function getComponentSkeleton(slug) {
-  if (slug === 'glow-text-chip' || slug?.includes('chip')) {
-    return <GlowTextChipSkeleton />;
-  }
-  if (slug === 'matte-folder-card' || slug === 'frosted-folder-card' || slug === 'foldercomponent' || slug?.includes('folder')) {
-    return <FolderCardSkeleton />;
-  }
-  return <CardSkeleton />;
-}
-
 // Single icon in the right-side vertical liquid-glass dock: macOS-style magnify on hover + tooltip
 function DockIcon({ children, label, onClick, theme, accent = false, active = false }) {
   const [hovered, setHovered] = useState(false);
@@ -273,7 +260,6 @@ export default function RewampShowcase() {
     return false;
   });
   const [query, setQuery] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
 
   // Derived: is any side panel open? Used to scale down the canvas component.
   const panelOpen = codeDrawerOpen || descDrawerOpen;
@@ -296,15 +282,6 @@ export default function RewampShowcase() {
       setActiveSlug('soft-aurora');
     }
   }, [slug]);
-
-  // Trigger quick loading skeleton transition on slug changes
-  useEffect(() => {
-    setIsLoading(true);
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 450);
-    return () => clearTimeout(timer);
-  }, [activeSlug]);
 
   const toggleTheme = () => {
     setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
@@ -374,6 +351,9 @@ export default function RewampShowcase() {
   // "documentation" is a pseudo-slug: it renders the docs prose in the canvas
   // instead of a live component, using the same shell/sidebar/dock as everything else.
   const isDocsView = activeSlug === 'documentation';
+  /* The docs pane scrolls, not the document, so the reading pill is told
+     what to measure. */
+  const docsScroller = useRef(null);
 
   /* /components with nothing after it is the archive: every component
      running at once in a grid, rather than whichever one happens to be
@@ -525,7 +505,7 @@ export default function RewampShowcase() {
   }, [activeSlug]);
 
   const renderSidebarInner = (isMobile = false) => (
-    <div className="w-[280px] h-full flex flex-col justify-between py-3 pl-3 pr-2 shrink-0 overflow-hidden">
+    <div className="w-[300px] h-full flex flex-col justify-between py-3 pl-3 pr-2 shrink-0 overflow-hidden">
       {/* Top Row: Sidebar Toggle on Left & RewampUI Brand */}
       <div className="flex items-center justify-between gap-2 pb-3">
         <div className="flex items-center gap-2">
@@ -631,7 +611,7 @@ export default function RewampShowcase() {
               animate={{ x: 0 }}
               exit={{ x: -280 }}
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed inset-y-0 left-0 z-50 h-full w-[280px] overflow-hidden shadow-2xl border-r border-[var(--border)] md:hidden flex flex-col justify-between"
+              className="fixed inset-y-0 left-0 z-50 h-full w-[300px] overflow-hidden shadow-2xl border-r border-[var(--border)] md:hidden flex flex-col justify-between"
               style={{
                 backgroundColor: theme === 'light' ? '#FAFAFA' : '#121212'
               }}
@@ -817,14 +797,45 @@ export default function RewampShowcase() {
               />
             </div>
           ) : isDocsView ? (
+            /* The docs are a long read, so they get the reading furniture
+               that goes with one: the pill rides the scroll at the foot of
+               the pane, naming the section and offering the way back up. */
             <div
-              className={`w-full h-full overflow-y-auto no-scrollbar rounded-[20px] sm:rounded-[24px] p-6 pt-16 pb-16 sm:p-10 sm:pt-10 lg:p-14 ${
+              className={`relative w-full h-full rounded-[20px] sm:rounded-[24px] overflow-hidden ${
                 theme === 'light' ? 'bg-white text-neutral-900' : 'bg-[#1A1A1A] text-white'
               }`}
               style={{ '--text': theme === 'light' ? '#171717' : '#FAFAFA', '--text-2': theme === 'light' ? '#737373' : '#A3A3A3', '--border': theme === 'light' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)', '--surface': theme === 'light' ? '#F5F5F5' : '#242424', '--elevated': theme === 'light' ? '#EDEDED' : '#2E2E2E', '--accent': theme === 'light' ? '#0A0A0A' : '#FAFAFA' }}
             >
-              <div className="max-w-[720px] mx-auto">
-                <DocumentationContent />
+              <div
+                ref={docsScroller}
+                className="w-full h-full overflow-y-auto no-scrollbar p-6 pt-16 pb-28 sm:p-10 sm:pt-10 sm:pb-28 lg:p-14 lg:pb-28"
+              >
+                {/* The reading layout brings a contents rail beside the
+                    column, so the pane is wider than the measure it sets. */}
+                <div className="max-w-[900px] mx-auto">
+                  <DocumentationContent />
+                </div>
+              </div>
+
+              {/* The soft fade the pill rests on, so the text does not run
+                  into it on its way past. */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
+                style={{
+                  background: `linear-gradient(to top, ${
+                    theme === 'light' ? '#ffffff, #ffffffb3' : '#1A1A1A, #1A1A1Ab3'
+                  }, transparent)`,
+                }}
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-5 flex justify-center px-6">
+                <div className="pointer-events-auto max-w-full">
+                  <ReadingProgressPill
+                    scrollRef={docsScroller}
+                    theme={theme === 'light' ? 'light' : 'dark'}
+                    fallbackLabel="Documentation"
+                  />
+                </div>
               </div>
             </div>
           ) : (
@@ -838,28 +849,13 @@ export default function RewampShowcase() {
                 style={{ transformOrigin: 'center center' }}
               >
                 <ErrorBoundary key={activeSlug}>
-                  <Suspense fallback={getComponentSkeleton(activeSlug)}>
+                  <Suspense fallback={<LoadingDots />}>
                     <div className="animate-component-fade-in flex items-center justify-center w-full max-w-full h-full p-1 sm:p-4 overflow-visible">
                       {currentFound?.entry?.Component && <currentFound.entry.Component />}
                     </div>
                   </Suspense>
                 </ErrorBoundary>
               </motion.div>
-
-              {/* Sweeping Chromatic Shimmer Skeleton */}
-              <AnimatePresence>
-                {isLoading && (
-                  <motion.div
-                    key="shimmer-canvas"
-                    initial={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.24, ease: 'easeOut' }}
-                    className="absolute inset-0 z-20 pointer-events-none rounded-[22px] sm:rounded-[36px] overflow-hidden flex items-center justify-center"
-                  >
-                    <CanvasShimmerSkeleton theme={theme} />
-                  </motion.div>
-                )}
-              </AnimatePresence>
             </div>
           )}
         </div>
@@ -888,239 +884,26 @@ export default function RewampShowcase() {
               animate={{ width: isDesktop ? '46%' : undefined, x: 0, opacity: 1 }}
               exit={{ width: isDesktop ? 0 : undefined, x: isDesktop ? 0 : 40, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 350, damping: 32 }}
-              className={`h-full overflow-hidden flex flex-col shrink-0 border backdrop-blur-2xl ${
-                isDesktop
-                  ? 'rounded-[22px] sm:rounded-[24px]'
-                  : 'fixed inset-y-2 right-2 z-50 w-[calc(100%-16px)] sm:w-[500px] rounded-[22px] shadow-2xl'
-              } ${
-                theme === 'light' ? 'text-neutral-900' : 'text-white'
+              className={`h-full overflow-hidden flex flex-col shrink-0 ${
+                isDesktop ? '' : 'fixed inset-y-2 right-2 z-50 w-[calc(100%-16px)] sm:w-[500px]'
               }`}
-              style={{
-                minWidth: 0,
-                background: theme === 'light'
-                  ? 'linear-gradient(165deg, rgba(255,255,255,0.92) 0%, rgba(0,0,0,0.06) 100%)'
-                  : 'linear-gradient(165deg, rgba(26,26,26,0.92) 0%, rgba(255,255,255,0.05) 100%)',
-                borderColor: theme === 'light' ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.12)',
-                boxShadow: theme === 'light'
-                  ? '0 24px 60px -20px rgba(0,0,0,0.22), inset 0 1px 1px rgba(255,255,255,0.9)'
-                  : '0 24px 60px -20px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.06)',
-              }}
+              style={{ minWidth: 0 }}
             >
-              {/* Header bar with Install, Expand, Close, Copy */}
-              <div className={`flex items-center justify-between px-4 py-3 border-b shrink-0 ${
-                theme === 'light' ? 'border-black/10' : 'border-white/10'
-              }`}>
-                <div className="flex items-center gap-2">
-                  <span className={`font-semibold text-sm ${theme === 'light' ? 'text-neutral-900' : 'text-white'}`}>
-                    Code Block
-                  </span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  {/* Copy current tab code */}
-                  <button
-                    onClick={() => {
-                      const textToCopy = codeTab === 'css' ? sourceInfo.css
-                        : codeTab === 'usage' ? sourceInfo.usage
-                        : codeTab === 'deps' ? `npm install ${sourceInfo.dependencies.join(' ')}`
-                        : sourceInfo.code;
-                      navigator.clipboard.writeText(textToCopy || '');
-                      setCopiedCode(true);
-                      setTimeout(() => setCopiedCode(false), 2000);
-                    }}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
-                      theme === 'light'
-                        ? 'bg-neutral-100 hover:bg-neutral-200 text-neutral-700'
-                        : 'bg-white/[0.06] hover:bg-white/[0.12] text-neutral-300'
-                    }`}
-                    title="Copy code"
-                  >
-                    {copiedCode ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                    <span>{copiedCode ? 'Copied' : 'Copy'}</span>
-                  </button>
-                  {/* Close */}
-                  <button
-                    onClick={() => setCodeDrawerOpen(false)}
-                    className={`w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition-colors ${
-                      theme === 'light' ? 'hover:bg-neutral-100 text-neutral-500' : 'hover:bg-[#222222] text-neutral-400'
-                    }`}
-                    title="Close"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Code section tabs */}
-              <div className={`flex items-center gap-1 px-4 py-2 border-b shrink-0 ${
-                theme === 'light' ? 'border-black/10' : 'border-white/10'
-              }`}>
-                <button
-                  onClick={() => setCodeTab('install')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
-                    codeTab === 'install'
-                      ? 'bg-[var(--accent)] text-[var(--accent-contrast)] shadow-sm'
-                      : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#222222]')
-                  }`}
-                >
-                  Install
-                </button>
-                <button
-                  onClick={() => setCodeTab('component')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
-                    codeTab === 'component'
-                      ? 'bg-[var(--accent)] text-[var(--accent-contrast)] shadow-sm'
-                      : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#222222]')
-                  }`}
-                >
-                  Component
-                </button>
-                {sourceInfo.css && (
-                  <button
-                    onClick={() => setCodeTab('css')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
-                      codeTab === 'css'
-                        ? 'bg-[var(--accent)] text-[var(--accent-contrast)] shadow-sm'
-                        : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#222222]')
-                    }`}
-                  >
-                    CSS
-                  </button>
-                )}
-                {sourceInfo.usage && (
-                  <button
-                    onClick={() => setCodeTab('usage')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
-                      codeTab === 'usage'
-                        ? 'bg-[var(--accent)] text-[var(--accent-contrast)] shadow-sm'
-                        : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#222222]')
-                    }`}
-                  >
-                    Usage
-                  </button>
-                )}
-                {sourceInfo.dependencies.length > 0 && (
-                  <button
-                    onClick={() => setCodeTab('deps')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
-                      codeTab === 'deps'
-                        ? 'bg-[var(--accent)] text-[var(--accent-contrast)] shadow-sm'
-                        : (theme === 'light' ? 'text-neutral-500 hover:bg-neutral-100' : 'text-neutral-400 hover:bg-[#222222]')
-                    }`}
-                  >
-                    Dependencies
-                  </button>
-                )}
-              </div>
-
-              {/* Code content - tabbed sections */}
-              <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 no-scrollbar">
-                {sourceInfo.loading ? (
-                  <p className="text-neutral-400 font-mono text-xs">Loading source…</p>
-                ) : (
-                  <>
-                    {/* Install Tab */}
-                    {codeTab === 'install' && (
-                      <InstallSection
-                        componentName={activeSlug}
-                        npmDependencies={sourceInfo.dependencies}
-                        sourceCode={sourceInfo.code}
-                        usageSnippet={sourceInfo.usage}
-                        theme={theme}
-                      />
-                    )}
-
-                    {/* Component Code Tab */}
-                    {codeTab === 'component' && (
-                      <div className={`rounded-[26px] p-2 pb-0 shadow-sm ${theme === 'light' ? 'bg-neutral-200' : 'bg-[#0C0C0C]'}`}>
-                        <div className={`rounded-2xl overflow-x-auto no-scrollbar ${theme === 'light' ? 'bg-white' : 'bg-[#181818]'}`}>
-                          <pre className="p-4 font-mono text-[12px] leading-[1.7] whitespace-pre">
-                            {sourceInfo.code ? highlightCode(sourceInfo.code, theme) : (
-                              <span className={theme === 'light' ? 'text-neutral-400' : 'text-neutral-500'}>// Source unavailable for this component</span>
-                            )}
-                          </pre>
-                        </div>
-                        <div className="flex items-center justify-between px-3 py-3">
-                          <span className={`text-[11px] font-mono ${theme === 'light' ? 'text-neutral-500' : 'text-neutral-400'}`}>Component</span>
-                          <CopyButton text={sourceInfo.code || ''} highlighted />
-                        </div>
-                      </div>
-                    )}
-
-                    {/* CSS Tab */}
-                    {codeTab === 'css' && sourceInfo.css && (
-                      <div className={`rounded-[26px] p-2 pb-0 shadow-sm ${theme === 'light' ? 'bg-neutral-200' : 'bg-[#0C0C0C]'}`}>
-                        <div className={`rounded-2xl overflow-x-auto no-scrollbar ${theme === 'light' ? 'bg-white' : 'bg-[#181818]'}`}>
-                          <pre className="p-4 font-mono text-[12px] leading-[1.7] whitespace-pre">{highlightCode(sourceInfo.css, theme)}</pre>
-                        </div>
-                        <div className="flex items-center justify-between px-3 py-3">
-                          <span className={`text-[11px] font-mono ${theme === 'light' ? 'text-neutral-500' : 'text-neutral-400'}`}>styles.css</span>
-                          <CopyButton text={sourceInfo.css} highlighted />
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Usage Tab */}
-                    {codeTab === 'usage' && sourceInfo.usage && (
-                      <div className="space-y-4">
-                        <div>
-                          <h4 className={`text-xs font-mono uppercase tracking-wider mb-2 ${
-                            theme === 'light' ? 'text-neutral-400' : 'text-neutral-500'
-                          }`}>Usage Example</h4>
-                          <div className={`rounded-[26px] p-2 pb-0 shadow-sm ${theme === 'light' ? 'bg-neutral-200' : 'bg-[#0C0C0C]'}`}>
-                            <div className={`rounded-2xl overflow-x-auto no-scrollbar ${theme === 'light' ? 'bg-white' : 'bg-[#181818]'}`}>
-                              <pre className="p-4 font-mono text-[12px] leading-[1.7] whitespace-pre">{highlightCode(sourceInfo.usage, theme)}</pre>
-                            </div>
-                            <div className="flex items-center justify-between px-3 py-3">
-                              <span className={`text-[11px] font-mono ${theme === 'light' ? 'text-neutral-500' : 'text-neutral-400'}`}>Usage</span>
-                              <CopyButton text={sourceInfo.usage} highlighted />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Dependencies Tab */}
-                    {codeTab === 'deps' && sourceInfo.dependencies.length > 0 && (
-                      <div className="space-y-4">
-                        <div>
-                          <h4 className={`text-xs font-mono uppercase tracking-wider mb-2 ${
-                            theme === 'light' ? 'text-neutral-400' : 'text-neutral-500'
-                          }`}>Install Dependencies</h4>
-                          <div className={`rounded-[26px] p-2 pb-0 shadow-sm ${theme === 'light' ? 'bg-neutral-200' : 'bg-[#0C0C0C]'}`}>
-                            <div className={`rounded-2xl px-4 py-3 font-mono text-[12px] overflow-x-auto no-scrollbar ${theme === 'light' ? 'bg-white' : 'bg-[#181818]'}`}>
-                              <code>{highlightCode(`npm install ${sourceInfo.dependencies.join(' ')}`, theme)}</code>
-                            </div>
-                            <div className="flex items-center justify-between px-3 py-3">
-                              <span className={`text-[11px] font-mono ${theme === 'light' ? 'text-neutral-500' : 'text-neutral-400'}`}>Terminal</span>
-                              <CopyButton text={`npm install ${sourceInfo.dependencies.join(' ')}`} highlighted />
-                            </div>
-                          </div>
-                        </div>
-                        <div>
-                          <h4 className={`text-xs font-mono uppercase tracking-wider mb-2 ${
-                            theme === 'light' ? 'text-neutral-400' : 'text-neutral-500'
-                          }`}>Required Packages</h4>
-                          <div className="flex flex-wrap gap-1.5">
-                            {sourceInfo.dependencies.map((dep) => (
-                              <code
-                                key={dep}
-                                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono ${
-                                  theme === 'light'
-                                    ? 'bg-neutral-100 text-neutral-700 border border-neutral-200'
-                                    : 'bg-[#222222] text-neutral-300 border border-[#292929]'
-                                }`}
-                              >
-                                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0" />
-                                {dep}
-                              </code>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </>
-                )}
-              </div>
+              {/* The drawer is the code block now: its own header, its
+                  tabs, its copy and its wrap, rather than two hundred lines
+                  of panel here doing the same job less well. Styles only
+                  appears for a component that ships CSS. */}
+              <CodeBlock
+                filename={`${(currentFound?.entry?.title || 'Component').replace(/\s+/g, '')}.tsx`}
+                source={sourceInfo.code || '// Source unavailable for this component'}
+                usage={sourceInfo.usage}
+                styles={sourceInfo.css || undefined}
+                packages={sourceInfo.dependencies}
+                slug={isDocsView ? undefined : activeSlug}
+                theme={theme}
+                onClose={() => setCodeDrawerOpen(false)}
+                height="100%"
+              />
             </motion.div>
           )}
         </AnimatePresence>

@@ -156,6 +156,24 @@ export const componentDocs = {
       { name: 'onChange', type: '(city: City) => void', description: 'Fired with the city that has been selected.' },
     ],
   },
+  'dither-effort': {
+    description: 'A four-stop effort control - Low, Medium, High, Extreme - whose fill is painted as ordered dither on a canvas, so the bar coarsens into pixels as it grows rather than sliding as a solid block. Each level has its own ink, and the four of them ramp darker as the effort rises.',
+    interaction: 'Drag the track, or click one of the four names under it, to set the level. The track is a real slider: arrows step one level, Home and End jump to Low and Extreme. Each change is reported through onChange with both the index and the name.',
+    props: [
+      { name: 'defaultValue', type: 'Level', description: 'Which level it starts on, 0 to 3. Defaults to 0.' },
+      { name: 'onChange', type: '(level: Level, name: string) => void', description: 'Fired with the new level and its name.' },
+      { name: 'className', type: 'string', description: 'Extra classes merged onto the root element.' },
+    ],
+  },
+  'liquid-effort': {
+    description: 'The same four-stop effort control in glass: the fill is a lit slab under a rim rather than a dithered field, and the thumb carries the light with it. One component with ThinkingEffort\u2019s other face, registered on its own because the choice of material is a design decision, not something to hunt for in a prop.',
+    interaction: 'Drag the track, or click one of the four names under it, to set the level. The track is a real slider: arrows step one level, Home and End jump to Low and Extreme. Each change is reported through onChange with both the index and the name.',
+    props: [
+      { name: 'defaultValue', type: 'Level', description: 'Which level it starts on, 0 to 3. Defaults to 0.' },
+      { name: 'onChange', type: '(level: Level, name: string) => void', description: 'Fired with the new level and its name.' },
+      { name: 'className', type: 'string', description: 'Extra classes merged onto the root element.' },
+    ],
+  },
   'liquid-todo': {
     description: 'A glass task list where ticking a row sends it to the bottom. The reorder is a FLIP: every row\u2019s position is taken before the change and animated from there afterwards, so the rows slide past each other instead of jumping, and the one you ticked travels with them. Done rows keep the order they were completed in, so the list reads as a record rather than a reshuffle.',
     interaction: 'Click a row to tick it; it settles for a moment before moving, so the tick is seen before the list reorders. Each row is a real checkbox with aria-checked, reachable by keyboard, and the whole list is reported through onChange. The settle delay and the accent are both configurable.',

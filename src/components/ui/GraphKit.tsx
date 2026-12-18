@@ -495,7 +495,8 @@ const css = `
 .gk-key i:nth-child(2){margin-left:1.3cqw}
 .gk-plot{margin:0 3.5cqw;position:relative}
 .gk-plot svg{width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair;overflow:visible}
-.gk svg:focus-visible{outline:2px solid #7386f7;outline-offset:3px;border-radius:8px}
+.gk svg:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+.gk button:focus-visible,.gk select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .gk-tip{position:absolute;pointer-events:none;background:#191924ec;color:white;max-width:52%;box-shadow:0 3px 12px #0002;line-height:1.3;text-align:center;backdrop-filter:blur(10px)}
 .gk[data-theme=dark] .gk-tip{background:#30303ae8;box-shadow:inset 0 0 0 1px #fff1}
 .gk footer{padding:0 6cqw 5cqw;font-size:3cqw;color:var(--muted);min-height:4cqw}

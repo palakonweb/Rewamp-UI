@@ -64,7 +64,7 @@ const styles = `
 .lfaq,.lfaq *{box-sizing:border-box}
 .lfaq{
   --ease:cubic-bezier(.22,.85,.24,1);
-  --accent:var(--brand,#5a5a5a);
+  --accent:var(--component-accent,#007aff);
   width:min(100%,468px);margin:auto;padding:8px;border-radius:34px;
   color:#1f1f1f;font:400 15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   background:linear-gradient(135deg,#ffffffb8,#ffffff69 54%,#ffffff94);
@@ -114,6 +114,63 @@ const styles = `
   .lfaq-answer p{padding-inline:41px 18px;font-size:14px}
   .lfaq-row::after{left:41px}
 }
+
+/* ── Dark ──────────────────────────────────────────────────────────
+   The glass is built from white laid over whatever is behind it, so a
+   dark page showed a white card with dark text on it. Only the
+   colour-bearing declarations are restated here: the light rules above
+   are untouched, and the geometry and timing are shared.
+
+   It follows the page first (.dark or data-theme=dark, which is what
+   the shell sets) and the OS second, so a component dropped into a
+   dark app does not wait for the system to agree. */
+:is(.dark,[data-theme=dark]) .lfaq{
+  color:#ededed;
+  background:linear-gradient(135deg,#ffffff1c,#ffffff0a 54%,#ffffff14);
+  box-shadow:0 24px 54px -19px #00000085,0 4px 10px #0000003d,
+    inset 0 1.5px 1px #ffffff2e,inset 1px 0 1px #ffffff1a,
+    inset -1px -1px 1px #ffffff12,inset 0 -4px 8px #0000002e;
+}
+:is(.dark,[data-theme=dark]) .lfaq .lfaq-row::before{
+  background:linear-gradient(145deg,#ffffff1f,#ffffff0d 68%,#ffffff17);
+  box-shadow:inset 0 1px 1px #ffffff33,inset 1px 0 1px #ffffff1f,
+    inset -1px -1px 1px #ffffff17,0 4px 12px -5px #0000005c;
+}
+:is(.dark,[data-theme=dark]) .lfaq .lfaq-row::after{background:#ffffff1f}
+:is(.dark,[data-theme=dark]) .lfaq button>svg,:is(.dark,[data-theme=dark]) .lfaq .lfaq-arrow{color:#a8a8a8}
+:is(.dark,[data-theme=dark]) .lfaq .lfaq-arrow{background:#ffffff14}
+:is(.dark,[data-theme=dark]) .lfaq button[aria-expanded=true] .lfaq-arrow{color:#141414;box-shadow:inset 0 1px 1px #ffffff5c,0 2px 5px #00000057}
+:is(.dark,[data-theme=dark]) .lfaq .lfaq-answer p{color:#a3a3a3}
+
+@media(prefers-color-scheme:dark){
+/* ── Dark ──────────────────────────────────────────────────────────
+   The glass is built from white laid over whatever is behind it, so a
+   dark page showed a white card with dark text on it. Only the
+   colour-bearing declarations are restated here: the light rules above
+   are untouched, and the geometry and timing are shared.
+
+   It follows the page first (.dark or data-theme=dark, which is what
+   the shell sets) and the OS second, so a component dropped into a
+   dark app does not wait for the system to agree. */
+:root:not([data-theme]) .lfaq{
+  color:#ededed;
+  background:linear-gradient(135deg,#ffffff1c,#ffffff0a 54%,#ffffff14);
+  box-shadow:0 24px 54px -19px #00000085,0 4px 10px #0000003d,
+    inset 0 1.5px 1px #ffffff2e,inset 1px 0 1px #ffffff1a,
+    inset -1px -1px 1px #ffffff12,inset 0 -4px 8px #0000002e;
+}
+:root:not([data-theme]) .lfaq .lfaq-row::before{
+  background:linear-gradient(145deg,#ffffff1f,#ffffff0d 68%,#ffffff17);
+  box-shadow:inset 0 1px 1px #ffffff33,inset 1px 0 1px #ffffff1f,
+    inset -1px -1px 1px #ffffff17,0 4px 12px -5px #0000005c;
+}
+:root:not([data-theme]) .lfaq .lfaq-row::after{background:#ffffff1f}
+:root:not([data-theme]) .lfaq button>svg,:root:not([data-theme]) .lfaq .lfaq-arrow{color:#a8a8a8}
+:root:not([data-theme]) .lfaq .lfaq-arrow{background:#ffffff14}
+:root:not([data-theme]) .lfaq button[aria-expanded=true] .lfaq-arrow{color:#141414;box-shadow:inset 0 1px 1px #ffffff5c,0 2px 5px #00000057}
+:root:not([data-theme]) .lfaq .lfaq-answer p{color:#a3a3a3}
+}
+
 @media(prefers-reduced-motion:reduce){
   .lfaq *,.lfaq *::before,.lfaq *::after{transition:none!important}
 }

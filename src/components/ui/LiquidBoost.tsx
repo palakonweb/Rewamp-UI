@@ -108,7 +108,7 @@ const css = `
 .lb-host{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;width:100%;min-height:108px}
 .lb-panel,.lb-panel *{box-sizing:border-box}
 .lb-panel{
-  --blue:var(--brand,#0a0a0a);--ease:cubic-bezier(.2,.95,.26,1.09);
+  --blue:var(--component-accent,#007aff);--ease:cubic-bezier(.2,.95,.26,1.09);
   position:relative;width:min(246px,100%);height:56px;border-radius:999px;
   font:600 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#222222;
@@ -153,5 +153,22 @@ const css = `
 .lb-track input::-webkit-slider-thumb{-webkit-appearance:none;width:64px;height:44px;cursor:grab}
 .lb-track input::-moz-range-thumb{width:64px;height:44px;border:none;cursor:grab}
 .lb-track input:active::-webkit-slider-thumb{cursor:grabbing}
+
+/* ── Dark ────────────────────────────────────────────────────────
+   The glass is white laid over what is behind it, so on a dark page
+   it came out as a pale card with dark text. Only the declarations
+   that carry colour are restated. The page wins over the OS: the
+   shell sets data-theme, and its light mode must survive a dark
+   system. */
+:is(.dark,[data-theme=dark]) .lb-panel{color:#ededed;background:linear-gradient(155deg,#ffffff1f,#ffffff0a 54%,#ffffff17);box-shadow:0 14px 32px -9px #0000008f,0 3px 6px #00000040,inset 0 1.5px 1px #ffffff2b,inset 1px 0 2px #ffffff1c,inset -1px -1px 1px #ffffff17,inset 0 -3px 6px #00000038}
+:is(.dark,[data-theme=dark]) .lb-rail{background:#ffffff1f;box-shadow:inset 0 1px 2px #00000057,0 1px 1px #ffffff12}
+:is(.dark,[data-theme=dark]) .lb-lens{background:linear-gradient(160deg,#ffffff3d,#ffffff1f 60%,#ffffff33);box-shadow:0 5px 11px #00000057,0 1px 3px #0000004d,inset 0 2px 2px #ffffff40,inset 1px 0 1px #ffffff33,inset -1px -1px 1px #ffffff2b,inset 0 -3px 4px #00000033}
+
+@media(prefers-color-scheme:dark){
+:root:not([data-theme]) .lb-panel{color:#ededed;background:linear-gradient(155deg,#ffffff1f,#ffffff0a 54%,#ffffff17);box-shadow:0 14px 32px -9px #0000008f,0 3px 6px #00000040,inset 0 1.5px 1px #ffffff2b,inset 1px 0 2px #ffffff1c,inset -1px -1px 1px #ffffff17,inset 0 -3px 6px #00000038}
+:root:not([data-theme]) .lb-rail{background:#ffffff1f;box-shadow:inset 0 1px 2px #00000057,0 1px 1px #ffffff12}
+:root:not([data-theme]) .lb-lens{background:linear-gradient(160deg,#ffffff3d,#ffffff1f 60%,#ffffff33);box-shadow:0 5px 11px #00000057,0 1px 3px #0000004d,inset 0 2px 2px #ffffff40,inset 1px 0 1px #ffffff33,inset -1px -1px 1px #ffffff2b,inset 0 -3px 4px #00000033}
+}
+
 @media(prefers-reduced-motion:reduce){.lb-panel,.lb-panel *{transition:none!important}}
 `;
