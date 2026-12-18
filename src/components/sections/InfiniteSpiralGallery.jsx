@@ -6,13 +6,13 @@ import GlassProfileCardShowcase from '../ui/GlassProfileCardShowcase';
 import AuroraBackgroundShowcase from '../ui/AuroraBackgroundShowcase';
 import CosmicSparkleToggleShowcase from '../ui/CosmicSparkleToggleShowcase';
 import FloatingDockNavbarShowcase from '../ui/FloatingDockNavbarShowcase';
-import GradientCardCarouselShowcase from '../ui/GradientCardCarouselShowcase';
+import ReceiptPrinterShowcase from '../ui/ReceiptPrinterShowcase';
 import AIProductBentoShowcase from '../ui/AIProductBentoShowcase';
 import ConfettiButtonShowcase from '../ui/ConfettiButtonShowcase';
 import MacOSSidebarShowcase from '../ui/MacOSSidebarShowcase';
 import AuroraToggleShowcase from '../ui/AuroraToggleShowcase';
 import MinimalDotNavbarShowcase from '../ui/MinimalDotNavbarShowcase';
-import TodoListShowcase from '../ui/TodoListShowcase';
+import LiquidTodoShowcase from '../ui/LiquidTodoShowcase';
 
 const COLUMNS = [
   {
@@ -39,7 +39,7 @@ const COLUMNS = [
     items: [
       { name: 'Bento Grids', count: 10, Component: AIProductBentoShowcase },
       { name: 'Buttons', count: 19, Component: ConfettiButtonShowcase },
-      { name: 'Cards', count: 6, Component: GradientCardCarouselShowcase },
+      { name: 'Cards', count: 6, Component: ReceiptPrinterShowcase },
     ],
   },
   {
@@ -48,7 +48,7 @@ const COLUMNS = [
     items: [
       { name: 'Toggles', count: 12, Component: AuroraToggleShowcase },
       { name: 'Navbars', count: 14, Component: MinimalDotNavbarShowcase },
-      { name: 'Cards', count: 6, Component: TodoListShowcase },
+      { name: 'Cards', count: 6, Component: LiquidTodoShowcase },
     ],
   },
 ];

@@ -3,16 +3,16 @@ import PillTrailCursor from './PillTrailCursor';
 
 export default function PillTrailCursorShowcase() {
     return (
-        <div className="w-full flex flex-col items-center justify-center p-2 sm:p-6 select-none">
+        <div className="w-full h-full flex flex-col items-center justify-center p-2 sm:p-6 select-none">
             {/* ── Prominently Framed Interactive Cursor Preview ── */}
-            <div className="w-full max-w-4xl flex items-center justify-center">
+            <div className="w-full h-full flex items-center justify-center">
                 <PillTrailCursor
                     trailLength={16}
                     baseSpacing={24}
                     maxSpacing={38}
                     pillHeight={28}
                     fontSize={12}
-                    className="w-full min-h-[420px] sm:min-h-[520px] rounded-[24px] sm:rounded-[32px] bg-white dark:bg-[#0D0B12] border border-black/10 dark:border-white/12 shadow-2xl relative overflow-hidden flex items-center justify-center transition-colors duration-200"
+                    className="w-full h-full rounded-[24px] sm:rounded-[32px] bg-white dark:bg-[#0D0B12] border border-black/10 dark:border-white/12 shadow-2xl relative overflow-hidden flex items-center justify-center transition-colors duration-200"
                 >
                     {/* Centered Guide in the Middle of the Cursor Frame */}
                     <div className="pointer-events-none select-none flex flex-col items-center justify-center gap-2 z-10 px-4 text-center">

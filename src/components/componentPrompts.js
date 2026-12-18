@@ -6,63 +6,6 @@ export const componentPrompts = {
   // ──────────────────────────────────────────────────────────────────────────
   // 1. ANIMATED BACKGROUNDS (bgs)
   // ──────────────────────────────────────────────────────────────────────────
-  "ascii-matrix-hover": `Create an interactive ASCII Matrix Character Stream background component in React:
-- Visual Identity: Deep obsidian black canvas (#0D0C10 or #000000) filled with a dense orthogonal matrix grid of monospace typography characters ("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+<>[]{}").
-- Baseline State: Characters render at 24px grid spacing with faint low-opacity slate (#333333 / 15% opacity), maintaining subtle ambient matrix density.
-- Proximity Hover Interaction:
-  - Tracks cursor position in real-time with Framer Motion spring physics (stiffness: 60, damping: 20).
-  - A 250px radial spotlight mask (using CSS mask-image: radial-gradient) illuminates characters near the cursor.
-  - Characters inside the cursor cone undergo rapid randomized character mutation (cycling at 60fps) and illuminate in brilliant neon mint / cyan (#4ECCA3 / #00F2FE) with vivid text-shadow bloom.
-  - As the cursor leaves, characters smoothly stabilize back to their idle glyphs with exponential decay.
-- Responsive canvas/grid sizing: Dynamically recalculates columns and rows on viewport resize with debounced window listeners.
-- Overlay & Demo Shell: Includes centered hero title with Rewamp UI badge, high-contrast typography, and live demo content toggle switch.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "elastic-line-grid": `Create an interactive Elastic Line Grid Canvas background in React:
-- Visual Identity: Dark minimalist grid system (#0D0C10) composed of intersecting horizontal and vertical vector grid lines (50px cell pitch) drawn in translucent silver-slate (#2A2734).
-- Elastic Physics Simulation:
-  - Line vertices act as physical elastic spring nodes with mass, damping (0.85), and stiffness tension (0.08).
-  - Cursor pointer drag or hover physically displaces the nearest grid lines with an influence radius of 120px, stretching and bowing them along the mouse trajectory vector.
-  - On cursor release or departure, displaced lines snap back and oscillate with harmonic damped harmonic vibration before settling to static rest.
-  - Line stroke color and opacity dynamically brighten from faint mist to luminous neon orange (#EC5E27) proportionally to elongation strain.
-- Performance: Native HTML5 Canvas 2D rendering loop with requestAnimationFrame, offscreen delta calculations, and zero React DOM re-renders during active drag.
-- Tech Stack: React, HTML5 Canvas 2D, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install lucide-react clsx tailwind-merge`,
-
-  "spotlight-grid": `Create an ultra-premium dark mode Spotlight Grid Background component in React:
-- Visual Identity: Pitch-black container (#0A090D) overlaying a subtle geometric dot/line grid (40px square grid in #1E1B26 with 1px border stroke).
-- Dynamic Cursor Spotlight:
-  - Mouse coordinates tracked via Framer Motion useMotionValue with spring smoothing (stiffness: 300, damping: 30).
-  - Two-stage radial gradient illumination mask created via useMotionTemplate:
-    1. Intense inner core: 180px radial cone illuminating grid lines with radiant warm amber (#F59E0B) and brand orange (#EC5E27).
-    2. Atmospheric outer halo: 450px soft ambient falloff fading seamlessly to 0% opacity into the dark background.
-  - Subtle tactile grain noise overlay (mix-blend-mode: overlay, opacity: 0.04) across the entire surface.
-- Smooth idle resting state: When mouse exits viewport, spotlight eases to the center of the canvas at 50% luminosity.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "liquid-cursor-gradient": `Create an ethereal Liquid Cursor Gradient ambient background in React:
-- Visual Identity: Deep nocturnal indigo-slate backdrop (#0B0A10) layered with 4 massive, overlapping organic fluid gradient blobs.
-- Color Symphony: Curated palette consisting of electric violet (#7C3AED), luminous neon peach (#FB923C), deep coral rose (#F43F5E), and cool cyan (#06B6D4).
-- Multi-Layer Motion & Physics:
-  - Background Blobs: 3 large background blobs (400px-600px diameter) float autonomously along smooth Lissajous curve paths using CSS keyframe oscillations (18s-25s durations).
-  - Cursor Interactive Stalker: A dedicated primary gradient orb (350px diameter) follows cursor coordinates using Framer Motion springs (stiffness: 120, damping: 24, mass: 0.8).
-  - Extreme Gaussian Depth Blur: Backdrop filter blur (backdrop-blur-[100px] to blur-[140px]) transforms sharp circles into voluptuous, interconnected chromatic silk metaballs.
-  - Surface Frosted Card: Centered translucent frosted glass container (bg-white/5, backdrop-blur-xl, border border-white/10, rounded-3xl) floating above the fluid layer.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "ripple-grid": `Create a high-performance Ripple Grid Canvas background in React:
-- Visual Identity: Minimalist dark matrix grid (#0D0C10) composed of a uniform 2D array of circular dot nodes (spaced 28px apart, baseline dot radius: 1.5px, color: #4B4658).
-- Wave Propagation Dynamics:
-  - On mouse move or click, an impulse wave emits outward from the cursor origin with propagation velocity (v = 320px/s) and exponential distance decay.
-  - Wave peaks modulate both dot scale (enlarging up to 4.5px) and opacity (brightening to pure white #FFFDF2 and brand orange #EC5E27).
-  - Constructive interference: Multiple concurrent wave pulses combine harmonically across intersecting wavefronts.
-- Rendering Pipeline: HTML5 Canvas 2D context optimized with pre-allocated Float32Array buffers for wave centers, amplitudes, and phases, executing at a locked 60fps with zero garbage collection allocations.
-- Tech Stack: React, HTML5 Canvas 2D, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install lucide-react clsx tailwind-merge`,
-
   "soft-aurora": `Create an animated Soft Aurora Mesh Gradient background in React:
 - Visual Identity: Dark luxury aesthetic (#09080D) with undulating, translucent aurora borealis ribbon waves blending seamlessly across the viewport.
 - Gradient Architecture:
@@ -72,19 +15,6 @@ export const componentPrompts = {
 - Performance & Interactivity: GPU-accelerated CSS/WebGL animation loop with subtle parallax shift reacting to mouse movements.
 - Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "plexus-engine": `Create an interactive Plexus Constellation Engine background in React:
-- Visual Identity: Dark spatial canvas (#0B0A10) populated with 80-120 floating celestial nodes (radii: 2px to 3.5px, color: #E0E7FF).
-- Autonomous Particle Dynamics:
-  - Particles drift autonomously with 2D velocity vectors (vx, vy), softly bouncing off viewport boundaries with velocity preservation.
-  - Dynamic Proximity Connections:
-    - Distance between all node pairs calculated every frame.
-    - When distance d < 120px, an anti-aliased connecting line is drawn with opacity proportional to (1 - d / 120).
-    - When distance d < 60px, connecting lines glow with brand lilac-orange accent.
-  - Interactive Cursor Gravity: Cursor exerts a magnetic attract/repel force within a 180px radius, with particles springing toward the pointer and forming dense constellation hubs.
-- High Performance: Native Canvas 2D implementation with spatial hash grid partitioning for O(N log N) distance checks.
-- Tech Stack: React, HTML5 Canvas 2D, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install lucide-react clsx tailwind-merge`,
 
   "particle-wave": `Create a 3D Oscillating Particle Wave data ocean surface in React:
 - Visual Identity: Deep nocturnal perspective ocean (#07060A) displaying a 3D grid of 2,500 glowing data nodes (50 x 50 grid).
@@ -157,33 +87,10 @@ export const componentPrompts = {
   // ──────────────────────────────────────────────────────────────────────────
   // 2. BUTTONS (buttons)
   // ──────────────────────────────────────────────────────────────────────────
-  "googly-eyes-button": `Create an interactive Googly Eyes Button component in React:
-- Visual Identity: Dark charcoal rounded-full pill button (bg-[#1E1C24], border border-white/10, shadow-xl) reading "Look Around".
-- Googly Eyes Mechanics:
-  - Contains two white circular eyeball discs (22px diameter) with dark iris pupils (8px diameter).
-  - Pupils track the real-time global cursor position using trigonometric angle calculation: theta = atan2(mouseY - eyeCenterY, mouseX - eyeCenterX).
-  - Pupil distance clamped inside the eyeball socket with elastic spring physics (stiffness: 300, damping: 20).
-  - On button hover: Eyeballs widen and pupils bounce playfully with micro-vibrations.
-  - On button press: Eyes squish vertically (scaleY: 0.7, scaleX: 1.15) with tactile click audio/visual confirmation.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
   "gloss-button": `Create an ultra-glossy Marbled Oil-Slick Pill Button component in React:
 - Visual Identity: Rounded-full pill CTA with a living, iridescent marbled oil-slick surface (swirling blush rose, lavender, and champagne gold hues) that slowly undulates in an infinite loop.
 - Optical Sheen: Fixed glossy top highlight arc (white 40% opacity gradient) simulating curved glass reflection with deep drop shadow beneath.
 - Hover & Press Feedback: On hover, button lifts 2px with intensified specular sheen; on click, springs inward with a soft ripple pulse.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "slide-to-confirm-button": `Create an animated Slide to Confirm Order Button component in React:
-- Visual Identity: Deep navy/charcoal rounded pill track reading "Complete Order".
-- Interactive Sequence: On click, label fades out; a tan package icon appears on the left; a white cargo-trailer truck slides from left to right across the track leaving a dashed road line trail and headlight beams; track settles and label crossfades to "Order Placed" with an animated green check.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "chrome-border-button": `Create a Polished Chrome Border Pill Button component in React:
-- Visual Identity: Crisp white rounded-full pill button wrapped in a rotating true-chrome metallic border ring (conic gradient in shades of silver, white, and obsidian).
-- Metallic Text Sheen: Centered text rendered with a looping horizontal metallic gradient sweep simulating polished platinum reflection.
 - Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
 
@@ -193,24 +100,9 @@ export const componentPrompts = {
 - Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
 
-  "shimmer-button": `Create a Minimalist Shimmer Light Streak Button component in React:
-- Visual Identity: Clean white pill with delicate slate border and dark charcoal typography.
-- Light Streak Animation: A narrow soft specular light streak periodically sweeps diagonally across the surface at a 45° angle, accelerating smoothly on click with 1-2px hover lift.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
   // ──────────────────────────────────────────────────────────────────────────
   // 3. TOGGLES (toggles)
   // ──────────────────────────────────────────────────────────────────────────
-  "day-night-sky-toggle": `Create an illustrated Day/Night Sky Capsule Toggle component in React:
-- Visual Identity: Wide glass pill containing a miniature illustrated sky scene.
-- Transitions:
-  - Night State: Deep navy sky with twinkling starfield, crescent moon, drifting clouds, and glowing orb on the right.
-  - Day State: Morphs seamlessly to sky blue, orb glides left, moon rotates into a sun, stars fade out as tiny flying birds fade in.
-  - Continuous 900ms spring-eased transition with zero hard cuts.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
   // ──────────────────────────────────────────────────────────────────────────
   // 4. CURSORS (cursors)
   // ──────────────────────────────────────────────────────────────────────────
@@ -232,11 +124,6 @@ export const componentPrompts = {
   "pill-expand-navbar": `Create a Compact Expanding Icon Pill Navbar in React:
 - Layout: Rounded-full dark container packed with 5 icon-only tabs (Home, Category, Cart, Save, Profile).
 - Expand Interaction: Hovering or selecting any tab smoothly expands its width via spring physics to reveal the text label beside the icon while non-hovered tabs stay collapsed.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "pixel-dot-navbar": `Create a Minimalist Pixel-Dot Matrix Navbar component in React:
-- Mechanics: Each nav link is preceded by a 7x7 pixel-matrix icon built from individual 1.5px dots (no SVG paths). Idle dots sit in light gray with subtle jitter; on hover/active, dots snap into a crisp aligned grid and darken with spring physics.
 - Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
 
@@ -293,12 +180,6 @@ export const componentPrompts = {
 - Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
 
-  "account-menu": `Create an Account Dropdown Menu in React:
-- Layout: A "Share +" pill button beside a circular rose-ringed avatar trigger (cat-mark SVG icon). Clicking the avatar opens a rounded card menu listing Profile (selected state), Community, Subscription (with a "Pro" badge), Settings, Help Center, and a divider above Sign Out.
-- Mechanics: Framer Motion AnimatePresence scale/fade entrance, click-outside and Escape to close, selectable active row highlight.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
   "glass-action-dock": `Create a Floating Glass Action Dock in React:
 - Layout: A dark, pill-shaped, blurred-glass dock holding six circular icon buttons (Chat, Inbox, Preview, Focus, Share, Menu), with small blue notification dots on Inbox and Menu.
 - Mechanics: A single shared tooltip (Framer Motion layoutId) glides between icons on hover instead of each icon spawning its own, with its label cross-fading; a matching shared circular highlight slides beneath the hovered icon using the same spring physics.
@@ -310,24 +191,6 @@ export const componentPrompts = {
 - Mechanics: Hovering a placeholder floats a black pill tooltip with icon + label just above it; a single shared tooltip (Framer Motion layoutId) glides between items using the same spring physics as the Account Menu's active pill, rather than each item spawning its own.
 - Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "gradient-card-carousel": `Create a Gradient Card Carousel in React:
-- Layout: A scroll/drag-driven infinite carousel of six photo dashboard cards (Success Rate, B2.Score, Revenue Insight, Measure, Operation Performance, Conversion), each a full-bleed photo with a dark scrim and overlaid metric/label UI, seen through a curved glass lens on a white stage.
-- Mechanics: An SVG feDisplacementMap-based lens refracts and chromatically splits (RGB fringing) the cards toward the stage edges, with perspective rotation and blur that intensify with scroll/drag speed; wheel, pointer-drag with momentum, and arrow keys all drive the position with buttery spring-like easing.
-- Tech Stack: React, TypeScript, inline SVG filters, zero external dependencies.
-- Dependencies: none beyond React`,
-
-  "todo-list": `Create a Todo List in React:
-- Layout: Pill-shaped to-do rows with a circular checkbox, label, and strikethrough.
-- Mechanics: Checking a row pops an accent-colored check with a halo burst, draws a strikethrough, then after a pause sinks the row beneath the others and it settles at the bottom via a FLIP (first/last/invert/play) animation using the Web Animations API; unchecking floats it back up immediately. No animation library - raw \`element.animate()\`.
-- Tech Stack: React, TypeScript, Web Animations API, zero external dependencies.
-- Dependencies: none beyond React`,
-
-  "task-card": `Create a Task Card in React:
-- Layout: A collapsed task header (segmented progress ring, title, status pill, due date, stacked assignee avatars) that expands on hover into a checklist with a footer.
-- Mechanics: Clicking the status pill opens an inline status picker; hovering a checklist row reveals its assignee avatar and updates the footer to "Assigned to / Done by"; hovering an avatar spotlights that person's tasks (fading the rest) and shows their done/total count in the footer. Light and dark themes via a theme prop.
-- Tech Stack: React, TypeScript, CSS-in-JS (grid 0fr/1fr expand-collapse), zero external dependencies.
-- Dependencies: none beyond React`,
 
   "receipt-printer": `Create a Receipt Printer in React:
 - Layout: A mobile "Payment Status" screen with a WebGL thermal-printer rig: a realistic cloth-simulated receipt sheet (cream thermal paper, grain, lit shading) feeds out of a printer slot line by line.
@@ -353,45 +216,9 @@ export const componentPrompts = {
 - Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
 
-  "smooth-faq-accordion": `Create a Smooth FAQ Accordion in React:
-- Layout: A white rounded card listing FAQ rows, each with an icon, bold title, and a chevron; a row's description reveals beneath it when expanded.
-- Mechanics: Expanding a row lifts it slightly above its neighbors (scale + shadow via a layout spring) while its description height/opacity tweens in with an ease-out curve rather than a spring, and its chevron rotates 180deg - only one row open at a time.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
   "share-sheet-toolbar": `Create a Share Sheet Toolbar in React:
 - Layout: A light rounded-pill toolbar (send, delete, a highlighted "share" pill, invite, save).
 - Mechanics: Every icon - not just "share" - opens its own minimal popover on hover: a small white card with 2-3 plain icon+label rows (no colors, no secondary buttons, no footer), connected by a speech-bubble pointer nested in its own button wrapper rather than hardcoded offsets.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "day-stretch-slider": `Create a Day Stretch Slider in React:
-- Layout: A single rounded-pill track with no separate thumb - a dark fill starting at the left carries the live value ("2 days") and a small white grip bar at its leading edge, while the maximum ("7 days") sits in muted text at the right end, revealed as the fill retreats.
-- Mechanics: The whole control is the drag surface (pointer capture, grab/grabbing cursors). Dragging sets the fill width straight from the pointer with a grab offset so the grip stays under the finger; a motion-value listener snaps the displayed number to whatever step that width reaches, and on release the fill springs to the exact snapped width. The fill scales up ~1.5% and the grip stretches vertically while dragging.
-- Number roll: The digit lives in a fixed-width overflow-hidden well and swaps via AnimatePresence popLayout with a direction-aware variant - the outgoing digit blurs and slides opposite to the incoming one, so the unit label beside it never shifts.
-- Accessibility: A real role="slider" with aria-valuemin/max/now/valuetext plus arrow, Home and End keys. Controlled or uncontrolled via value/defaultValue/onChange, with configurable width, height and unit formatter.
-- Notes: Colors come from the theme tokens (--surface rail, --text-primary fill, --bg label/grip) so it flips with light and dark mode, and the font is inherited rather than set per-component.
-- Tech Stack: React, Framer Motion, Tailwind CSS.
-- Dependencies: npm install framer-motion clsx tailwind-merge`,
-
-  "glow-charge-slider": `Create a Glow Charge Slider in React:
-- Layout: A soft white rounded slab holding a pure-black capsule panel. Collapsed, the capsule is a short status pill with a red lightning bolt on the left and the current value on the right; expanded, it is a taller panel containing a slider track and a red "~15m" ETA label at its right end.
-- Visual Identity: The filled part of the 6px track is pure red (#ff2d20) against a near-black unfilled rail; the thumb is a red capsule carrying the bolt and the live value rather than a plain dot, with a large soft red bloom behind it clipped by the panel's rounded edge.
-- Mechanics: Hover, focus or drag expands the capsule into the panel via a Framer Motion layout spring and collapses it on leave (a drag in progress keeps it open). The thumb is dragged with pointer events bound to the window so tracking survives leaving the panel, clicking anywhere on the track jumps to that value, and arrow/Home/End keys step it (Shift for a bigger step) on a proper role="slider" with aria-valuenow/valuetext. The ETA recomputes from the value and the thumb's glow radius and opacity scale with it.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "frosted-glass-tab-bar": `Create a Frosted Glass Tab Bar in React:
-- Layout: A wide fully-rounded frosted-glass pill holding four icon-only tabs (solid house, check-in-circle, calendar with date dots, and a target pierced by a dart), floating over a dark teal scene lit by a cyan source off the top-right corner that falls off to near-black at the bottom-left.
-- Visual Identity: The bar is a milky white gradient at 5-14% opacity with backdrop-blur and saturation, plus inset hairline rims (bright along the top lip, dimmer along the bottom) that give the pane thickness; the selected tab sits in a smoked near-black capsule with its own faint top highlight, its glyph solid white while the unselected glyphs stay hairline outlines at 65% white.
-- Mechanics: Clicking a tab slides the smoked capsule across via a Framer Motion layoutId spring (the same spring as the kit's other sliding pills); hovering an unselected tab glides a separate faint white wash under the cursor and lifts its glyph to 90% white.
-- Notes: The house and target glyphs are inline SVGs on lucide's 24-box geometry - the house knocks its arched doorway out with fill-rule evenodd, and the target's rings are left open where the dart passes through.
-- Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons, inline SVG.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "message-input-bar": `Create a Message Input Bar in React:
-- Layout: A rounded chat composer card with a plain text input ("Follow palakonweb"), a divider, and a bottom row of four attachment icon buttons (attach, image, document, video) beside a circular gradient send button with an up-arrow.
-- Mechanics: Hovering an attachment icon floats a shared-layoutId tooltip with its label; clicking one opens its own dropdown submenu of related actions (e.g. Attach -> Upload from computer / Add from Drive / Recent files), click-outside and Escape to close. The send button's background is an animated lilac gradient (oversized background-size tweening background-position in an infinite loop) plus a diagonal light-sweep overlay layered on top so the motion reads clearly. Theme-aware via the site's data-theme attribute and CSS custom properties, matching light/dark automatically.
 - Tech Stack: React, Framer Motion, Tailwind CSS, Lucide Icons.
 - Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
 

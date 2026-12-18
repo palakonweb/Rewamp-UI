@@ -1,5 +1,5 @@
 // perf: lazy-loaded component streaming with Suspense, zero-CLS per-component skeletons, isolated ErrorBoundary
-import React, { useState, useEffect, useMemo, useRef, Suspense } from 'react';
+import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Plane,
@@ -24,6 +24,7 @@ import {
 import { useNavigate, useParams } from 'react-router-dom';
 import ComponentGallery from './ComponentGallery';
 import { categories, findComponentBySlug } from '../docsRegistry';
+import SidebarNav from './SidebarNav';
 import { getSiteTheme, setSiteTheme, SITE_THEME_EVENT } from '../../lib/siteTheme';
 import CanvasShimmerSkeleton from '../ui/CanvasShimmerSkeleton';
 import ErrorBoundary from '../ui/ErrorBoundary';
@@ -47,7 +48,7 @@ function resolveRawPath(entry, slug) {
   const allKeys = Object.keys(RAW_JS_MODULES);
   if (!allKeys.length) return null;
 
-  // 1. Explicit fileName from docsRegistry entry (e.g. 'AsciiMatrixHoverShowcase')
+  // 1. Explicit fileName from docsRegistry entry (e.g. 'TrafficGlobeShowcase')
   if (entry?.fileName) {
     const fn = entry.fileName.replace(/\.(jsx|tsx|js|ts)$/, '');
     const directMatch = allKeys.find((k) =>
@@ -70,7 +71,7 @@ function resolveRawPath(entry, slug) {
     }
   }
 
-  // 3. Match by normalized slug (e.g. "ascii-matrix-hover" -> "asciimatrixhover")
+  // 3. Match by normalized slug (e.g. "traffic-globe" -> "trafficglobe")
   const targetSlug = (slug || entry?.slug || '').replace(/[^a-z0-9]/gi, '').toLowerCase();
   const targetTitle = (entry?.title || '').replace(/[^a-z0-9]/gi, '').toLowerCase();
 
@@ -192,29 +193,6 @@ function getComponentSkeleton(slug) {
   return <CardSkeleton />;
 }
 
-// Clean SVG Flower Icon for the Sidebar Rail
-function FlowerIcon({ className = "w-4 h-4" }) {
-  return (
-    <svg 
-      viewBox="0 0 24 24" 
-
-      className={className} 
-      fill="none" 
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      {/* 6 blooming petals, ink on paper */}
-      <circle cx="12" cy="5.8" r="3.6" fill="#171717" stroke="#FAFAFA" strokeWidth="0.8" />
-      <circle cx="17.4" cy="8.9" r="3.6" fill="#171717" stroke="#FAFAFA" strokeWidth="0.8" />
-      <circle cx="17.4" cy="15.1" r="3.6" fill="#171717" stroke="#FAFAFA" strokeWidth="0.8" />
-      <circle cx="12" cy="18.2" r="3.6" fill="#171717" stroke="#FAFAFA" strokeWidth="0.8" />
-      <circle cx="6.6" cy="15.1" r="3.6" fill="#171717" stroke="#FAFAFA" strokeWidth="0.8" />
-      <circle cx="6.6" cy="8.9" r="3.6" fill="#171717" stroke="#FAFAFA" strokeWidth="0.8" />
-      {/* Center Core */}
-      <circle cx="12" cy="12" r="3.4" fill="#FAFAFA" stroke="#171717" strokeWidth="0.8" />
-      <circle cx="12" cy="12" r="1.3" fill="#171717" />
-    </svg>
-  );
-}
 // Single icon in the right-side vertical liquid-glass dock: macOS-style magnify on hover + tooltip
 function DockIcon({ children, label, onClick, theme, accent = false, active = false }) {
   const [hovered, setHovered] = useState(false);
@@ -270,7 +248,7 @@ export default function RewampShowcase() {
   const { slug } = useParams();
   const navigate = useNavigate();
 
-  const [activeSlug, setActiveSlug] = useState(slug || 'liquid-cursor-gradient');
+  const [activeSlug, setActiveSlug] = useState(slug || 'soft-aurora');
   const [folderColor, setFolderColor] = useState('black');
   const [theme, setTheme] = useState(() => getSiteTheme());
   const [copiedInstall, setCopiedInstall] = useState(false);
@@ -296,7 +274,6 @@ export default function RewampShowcase() {
   });
   const [query, setQuery] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const scrollContainerRef = useRef(null);
 
   // Derived: is any side panel open? Used to scale down the canvas component.
   const panelOpen = codeDrawerOpen || descDrawerOpen;
@@ -316,7 +293,7 @@ export default function RewampShowcase() {
     if (slug) {
       setActiveSlug(slug);
     } else {
-      setActiveSlug('liquid-cursor-gradient');
+      setActiveSlug('soft-aurora');
     }
   }, [slug]);
 
@@ -337,111 +314,27 @@ export default function RewampShowcase() {
     return categories.reduce((sum, cat) => sum + cat.components.length, 0);
   }, []);
 
-  // Build the 74-component tree navigation items
-  const navItems = useMemo(() => {
-    const list = [];
+  /* The sidebar is the documentation page's rail now, at the owner's
+     instruction: the same grouped list, the same search, in this shell.
+     The flower flightpath it replaces - a curved SVG path with a bloom
+     gliding along it - and the geometry that placed every node went
+     with it. The groups arrive already filtered, as that rail expects. */
+  const groups = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
-
-    categories.forEach(cat => {
-      const matchingComps = trimmed
-        ? cat.components.filter(c => c.title.toLowerCase().includes(trimmed) || c.slug.includes(trimmed))
-        : cat.components;
-
-      if (matchingComps.length > 0) {
-        list.push({
-          id: `cat-${cat.id}`,
-          label: cat.name,
-          level: 0,
-          isCategory: true,
-        });
-
-        matchingComps.forEach(comp => {
-          list.push({
-            id: comp.slug,
-            label: comp.title,
-            slug: comp.slug,
-            level: 1,
-            Component: comp.Component,
-            isNew: comp.isNew,
-          });
-        });
-      }
-    });
-
-    return list;
+    return categories
+      .map((cat) => ({
+        id: cat.id,
+        name: cat.name,
+        components: trimmed
+          ? cat.components.filter((c) => c.title.toLowerCase().includes(trimmed) || c.slug.includes(trimmed))
+          : cat.components,
+      }))
+      .filter((cat) => cat.components.length > 0);
   }, [query]);
 
-  // Geometry for airplane supersonic flightpath
-  const itemHeight = 32;
-  const startY = 16;
-  const rootX = 16;
-  const nestedX = 30;
-
-  const nodes = useMemo(() => {
-    return navItems.map((item, index) => ({
-      ...item,
-      x: item.level === 0 ? rootX : nestedX,
-      y: startY + index * itemHeight,
-      index,
-    }));
-  }, [navItems]);
-
-  // Curved SVG rail
-  const railPath = useMemo(() => {
-    if (nodes.length === 0) return '';
-    let d = `M ${nodes[0].x} ${nodes[0].y}`;
-
-    for (let i = 1; i < nodes.length; i++) {
-      const prev = nodes[i - 1];
-      const curr = nodes[i];
-
-      if (prev.x === curr.x) {
-        d += ` L ${curr.x} ${curr.y}`;
-      } else {
-        const midY = (prev.y + curr.y) / 2;
-        d += ` C ${prev.x} ${midY}, ${curr.x} ${midY}, ${curr.x} ${curr.y}`;
-      }
-    }
-    return d;
-  }, [nodes]);
-
-  const activeNode = useMemo(() => {
-    const found = nodes.find(n => n.id === activeSlug && !n.isCategory);
-    return found || nodes.find(n => !n.isCategory) || nodes[0] || { x: rootX, y: startY, index: 0 };
-  }, [nodes, activeSlug]);
-
-  // Covered rail path up to the active flower node (drawn in a darker shade of grey)
-  const coveredRailPath = useMemo(() => {
-    if (!activeNode || nodes.length === 0 || activeNode.index <= 0) return '';
-    const activeIdx = Math.min(activeNode.index, nodes.length - 1);
-    let d = `M ${nodes[0].x} ${nodes[0].y}`;
-
-    for (let i = 1; i <= activeIdx; i++) {
-      const prev = nodes[i - 1];
-      const curr = nodes[i];
-
-      if (prev.x === curr.x) {
-        d += ` L ${curr.x} ${curr.y}`;
-      } else {
-        const midY = (prev.y + curr.y) / 2;
-        d += ` C ${prev.x} ${midY}, ${curr.x} ${midY}, ${curr.x} ${curr.y}`;
-      }
-    }
-    return d;
-  }, [nodes, activeNode]);
-
-  // Auto-scroll sidebar to follow flower indicator
-  useEffect(() => {
-    if (activeNode && scrollContainerRef.current) {
-      const targetY = activeNode.y - 100;
-      scrollContainerRef.current.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
-    }
-  }, [activeNode]);
-
-  const handleSelectComponent = (compNode) => {
-    if (compNode.isCategory) return;
-    setActiveSlug(compNode.id);
-    navigate(`/components/${compNode.id}`);
+  const handleSelectComponent = (next) => {
+    setActiveSlug(next);
+    navigate(next ? `/components/${next}` : '/components');
     if (typeof window !== 'undefined' && window.innerWidth < 768) {
       setSidebarCollapsed(true);
     }
@@ -493,7 +386,7 @@ export default function RewampShowcase() {
     if (isDocsView) {
       return { entry: { title: 'Documentation', Component: null } };
     }
-    return findComponentBySlug(activeSlug) || findComponentBySlug('liquid-cursor-gradient') || {
+    return findComponentBySlug(activeSlug) || findComponentBySlug('soft-aurora') || {
       entry: { title: 'Liquid Cursor Gradient', Component: () => null }
     };
   }, [activeSlug, isDocsView]);
@@ -653,9 +546,8 @@ export default function RewampShowcase() {
             className="flex items-center gap-2 cursor-pointer"
             title="Back to landing page"
           >
-            <img src="/logos/logo.svg" alt="RewampUI" className="w-8 h-8 shrink-0 object-contain" />
-            <span className="font-bold text-[16px] tracking-tight text-[var(--text-primary)]">
-              RewampUI
+            <span className="text-[17px] font-black lowercase tracking-[-0.04em] text-[var(--text-primary)]">
+              rewampui
             </span>
           </button>
         </div>
@@ -699,205 +591,19 @@ export default function RewampShowcase() {
         </div>
       )}
 
-      {isDocsView ? (
-        /* Documentation Section Nav (swapped in for the component rail while viewing docs) */
-        <div className="flex-1 overflow-y-auto no-scrollbar pr-1 pt-4">
-          <h4 className="text-[10px] font-bold tracking-[0.15em] text-neutral-400 dark:text-neutral-500 uppercase mb-2 px-1">Getting Started</h4>
-          <div className="flex flex-col gap-1 mb-5">
-            <a href="#introduction" className="px-3 py-2 text-[13px] text-[var(--text-primary)] bg-[var(--elevated)] font-medium rounded-lg">Introduction</a>
-            <a href="#installation" className="px-3 py-2 text-[13px] text-neutral-400 hover:text-[var(--text-primary)] hover:bg-[var(--elevated)] rounded-lg transition-colors">Installation</a>
-            <a href="#cli" className="px-3 py-2 text-[13px] text-neutral-400 hover:text-[var(--text-primary)] hover:bg-[var(--elevated)] rounded-lg transition-colors">CLI Workflow</a>
-          </div>
-
-          <h4 className="text-[10px] font-bold tracking-[0.15em] text-neutral-400 dark:text-neutral-500 uppercase mb-2 px-1">Architecture</h4>
-          <div className="flex flex-col gap-1 mb-5">
-            <a href="#framer-motion" className="px-3 py-2 text-[13px] text-neutral-400 hover:text-[var(--text-primary)] hover:bg-[var(--elevated)] rounded-lg transition-colors">Framer Motion</a>
-            <a href="#tailwind" className="px-3 py-2 text-[13px] text-neutral-400 hover:text-[var(--text-primary)] hover:bg-[var(--elevated)] rounded-lg transition-colors">Tailwind CSS</a>
-            <a href="#glassmorphism" className="px-3 py-2 text-[13px] text-neutral-400 hover:text-[var(--text-primary)] hover:bg-[var(--elevated)] rounded-lg transition-colors">Glassmorphism</a>
-          </div>
-
-          <h4 className="text-[10px] font-bold tracking-[0.15em] text-neutral-400 dark:text-neutral-500 uppercase mb-2 px-1">About</h4>
-          <div className="flex flex-col gap-1">
-            <a href="#credits" className="px-3 py-2 text-[13px] text-neutral-400 hover:text-[var(--text-primary)] hover:bg-[var(--elevated)] rounded-lg transition-colors">Credits & Attribution</a>
-          </div>
-        </div>
-      ) : (
-        <>
-          {/* Instant Search Bar */}
-          <div className="relative mb-3">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-neutral-400 pointer-events-none" />
-            <input
-              type="text"
-              value={query}
-              onChange={e => setQuery(e.target.value)}
-              placeholder={`Search ${totalComponentCount} components...`}
-              className="w-full bg-[var(--elevated)] border border-[var(--border)] rounded-xl pl-8 pr-3 py-1.5 text-xs text-[var(--text-primary)] placeholder-neutral-400 outline-none focus:border-[var(--accent)] transition-colors"
-            />
-            {query && (
-              <button
-                onClick={() => setQuery('')}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-neutral-400 hover:text-neutral-700"
-              >
-                ✕
-              </button>
-            )}
-          </div>
-
-          {/* Documentation */}
-          <button
-            onClick={() => {
-              setActiveSlug('documentation');
-              navigate('/components/documentation');
-              if (isMobile) setSidebarCollapsed(true);
-            }}
-            className="w-full flex items-center justify-center gap-1.5 mb-3 py-1.5 px-2.5 rounded-xl bg-[var(--elevated)] hover:bg-[var(--surface)] border border-[var(--border)] text-xs font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
-          >
-            <FileText className="w-3.5 h-3.5 text-neutral-400" />
-            <span>Documentation</span>
-          </button>
-
-          {/* Flower Flightpath Tree */}
-          <div
-            ref={scrollContainerRef}
-            className="flex-1 overflow-y-auto no-scrollbar relative pr-1"
-            style={{ height: 'calc(100% - 100px)' }}
-          >
-            <div className="relative" style={{ height: Math.max(nodes.length * itemHeight + 30, 400) }}>
-              {/* Organic Curved SVG Rail Path */}
-              <svg
-                className="absolute top-0 left-0 w-full h-full pointer-events-none"
-                style={{ overflow: 'visible' }}
-              >
-                {/* 1. Base / Uncovered Path (Subtle light grey dashed) */}
-                <path
-                  d={railPath}
-                  fill="none"
-                  stroke={theme === 'light' ? 'rgba(0, 0, 0, 0.12)' : 'rgba(255, 255, 255, 0.12)'}
-                  strokeWidth={1.5}
-                  strokeDasharray="2 3"
-                />
-
-                {/* 2. Covered Path (Darker shade of grey as requested!) */}
-                {coveredRailPath && (
-                  <path
-                    d={coveredRailPath}
-                    fill="none"
-                    stroke={theme === 'light' ? '#404040' : '#A3A3A3'}
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                )}
-
-                {/* Node Dots on the Rail */}
-                {nodes.map(node => {
-                  const isActive = node.id === activeSlug;
-                  const isCovered = !isDocsView && node.index <= activeNode.index;
-
-                  return (
-                    <circle
-                      key={`dot-${node.id}`}
-                      cx={node.x}
-                      cy={node.y}
-                      r={isActive ? 0 : node.level === 0 ? 3.2 : 2}
-                      fill={
-                        node.level === 0
-                          ? (isCovered ? (theme === 'light' ? '#737373' : '#D4D4D4') : (theme === 'light' ? '#0A0A0A' : '#FAFAFA'))
-                          : isCovered
-                          ? (theme === 'light' ? '#404040' : '#A3A3A3')
-                          : (theme === 'light' ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)')
-                      }
-                    />
-                  );
-                })}
-              </svg>
-
-              {/* Blooming Lilac Flower Indicator Gliding Along Rail */}
-              <motion.div
-                className="absolute z-20 pointer-events-none flex items-center justify-center"
-                animate={{
-                  x: activeNode.x - 9,
-                  y: activeNode.y - 9,
-                }}
-                transition={{
-                  type: 'spring',
-                  stiffness: 360,
-                  damping: 26,
-                  mass: 0.75,
-                }}
-                style={{ width: 18, height: 18 }}
-              >
-                <motion.div
-                  animate={{ rotate: [0, 8, -8, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                  className="flex items-center justify-center"
-                >
-                  <FlowerIcon className="w-4 h-4" />
-                </motion.div>
-              </motion.div>
-
-              {/* Interactive Tree Labels */}
-              {nodes.map(node => {
-                const isActive = node.id === activeSlug;
-                const textLeft = node.level === 0 ? 32 : 46;
-
-                if (node.isCategory) {
-                  return (
-                    <div
-                      key={node.id}
-                      className="absolute flex items-center select-none"
-                      style={{
-                        top: node.y - 9,
-                        left: textLeft,
-                        height: 18,
-                        right: 0,
-                      }}
-                    >
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-neutral-400 dark:text-neutral-500">
-                        {node.label}
-                      </span>
-                    </div>
-                  );
-                }
-
-                return (
-                  <button
-                    key={node.id}
-                    onClick={() => handleSelectComponent(node)}
-                    className={`absolute flex items-center gap-1.5 cursor-pointer transition-colors text-left group truncate ${
-                      isActive
-                        ? theme === 'light'
-                          ? 'font-bold text-[#171717]'
-                          : 'font-bold text-[#FAFAFA]'
-                        : theme === 'light'
-                        ? 'font-normal text-neutral-400 hover:text-neutral-800'
-                        : 'font-normal text-neutral-400 hover:text-neutral-100'
-                    }`}
-                    style={{
-                      top: node.y - 10,
-                      left: textLeft,
-                      height: 20,
-                      right: 0,
-                    }}
-                  >
-                    <span className="text-[12.5px] truncate min-w-0">
-                      {node.label}
-                    </span>
-                    {node.isNew && (
-                      <span
-                        className="shrink-0 text-[9px] font-bold uppercase tracking-wide px-1.5 py-[1px] rounded-full"
-                        style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-contrast)' }}
-                      >
-                        New
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </>
-      )}
+      {/* The documentation page's rail, shared rather than copied: the same
+          grouped component list, the same search, the same New tags. It
+          reports a slug, the docs pseudo-slug, or null for the archive. */}
+      <div className="flex-1 min-h-0 -mx-3">
+        <SidebarNav
+          activeSlug={isGalleryView ? null : activeSlug}
+          onSelect={handleSelectComponent}
+          query={query}
+          setQuery={setQuery}
+          groups={groups}
+          componentCount={totalComponentCount}
+        />
+      </div>
     </div>
   );
 
@@ -953,10 +659,9 @@ export default function RewampShowcase() {
       <header className="md:hidden absolute top-3 inset-x-3 z-30 flex items-center justify-between pointer-events-none">
         {/* Brand & Active Component Badge */}
         <div className="pointer-events-auto flex items-center gap-2 bg-[var(--surface)]/95 backdrop-blur-xl border border-[var(--border)] px-3 py-1.5 rounded-2xl shadow-md">
-          <img src="/logos/logo.svg" alt="RewampUI" className="w-5 h-5 object-contain shrink-0" />
           <div className="flex flex-col">
-            <span className="font-bold text-[11px] tracking-tight text-[var(--text-primary)] leading-tight">
-              RewampUI
+            <span className="text-[12px] font-black lowercase tracking-[-0.04em] text-[var(--text-primary)] leading-tight">
+              rewampui
             </span>
             <span className="text-[10px] text-[var(--text-subtle)] truncate max-w-[140px] leading-tight font-medium">
               {currentFound?.entry?.title || 'Components'}

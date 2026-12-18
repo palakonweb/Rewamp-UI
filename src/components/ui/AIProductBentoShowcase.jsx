@@ -132,7 +132,7 @@ export default function AIProductBentoShowcase() {
   const handleCopy = () => { navigator.clipboard.writeText(promptContent); setCopied(true); setTimeout(() => setCopied(false), 2000); };
 
   return (
-    <div className="w-full flex flex-col gap-6 max-w-4xl mx-auto px-1 sm:px-0">
+    <div className="w-full flex flex-col px-1 sm:px-0">
       <div className="relative w-full rounded-[24px] overflow-hidden border border-white/[0.04] p-4 sm:p-8"
         style={{ background: '#111111', minHeight: 480 }}>
 

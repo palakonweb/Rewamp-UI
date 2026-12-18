@@ -48,27 +48,43 @@ function Card({ item }) {
         <Suspense fallback={null}>{inView ? <Demo /> : null}</Suspense>
       </div>
 
-      <div className="g-cb-bar">
-        {/* The name is the link. The card is not, so drags and clicks
-            reach the live component above. */}
-        <Link to={`/components/${item.slug}`} className="g-cb-name">
-          {item.title}
-          {item.isNew ? <span className="g-cb-new">new</span> : null}
-        </Link>
+      {/* The label block, built like the writing cards on the
+          portfolio: name, one line under it, and a row of small pills
+          at the foot. The expand sits on the name's row so the card
+          keeps a visible way through without a second stop in the tab
+          order. */}
+      <div className="g-cb-body">
+        <div className="g-cb-head">
+          {/* The name is the link. The card is not, so drags and clicks
+              reach the live component above. */}
+          <Link to={`/components/${item.slug}`} className="g-cb-name">
+            {item.title}
+          </Link>
 
-        {/* The reference puts two controls here, an expand and a
-            "...". Only the expand has anywhere to go on this site, so
-            it is the only one here - a menu that opens nothing is
-            worse than one fewer button. */}
-        <Link
-          to={`/components/${item.slug}`}
-          className="g-cb-open"
-          aria-label={`Open ${item.title}`}
-          tabIndex={-1}
-        >
-          <Maximize2 size={15} strokeWidth={2} aria-hidden="true" />
-        </Link>
+          {/* The reference puts two controls here, an expand and a
+              "...". Only the expand has anywhere to go on this site, so
+              it is the only one here - a menu that opens nothing is
+              worse than one fewer button. */}
+          <Link
+            to={`/components/${item.slug}`}
+            className="g-cb-open"
+            aria-label={`Open ${item.title}`}
+            tabIndex={-1}
+          >
+            <Maximize2 size={15} strokeWidth={2} aria-hidden="true" />
+          </Link>
+        </div>
+
+        {item.description ? (
+          <p className="g-cb-desc">{item.description}</p>
+        ) : null}
+
+        <ul className="g-cb-tags">
+          <li className="g-cb-tag">{item.categoryName}</li>
+          {item.isNew ? <li className="g-cb-tag g-cb-tag-new">New</li> : null}
+        </ul>
       </div>
+
     </article>
   );
 }

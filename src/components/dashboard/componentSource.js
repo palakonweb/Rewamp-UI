@@ -18,7 +18,7 @@ export function resolveRawPath(entry, slug) {
   const allKeys = Object.keys(RAW_JS_MODULES);
   if (!allKeys.length) return null;
 
-  // 1. Explicit fileName from the docsRegistry entry (e.g. 'AsciiMatrixHoverShowcase')
+  // 1. Explicit fileName from the docsRegistry entry (e.g. 'TrafficGlobeShowcase')
   if (entry?.fileName) {
     const fn = entry.fileName.replace(/\.(jsx|tsx|js|ts)$/, '');
     const directMatch = allKeys.find(
@@ -41,7 +41,7 @@ export function resolveRawPath(entry, slug) {
     }
   }
 
-  // 3. Match by normalized slug (e.g. "ascii-matrix-hover" -> "asciimatrixhover")
+  // 3. Match by normalized slug (e.g. "traffic-globe" -> "trafficglobe")
   const targetSlug = (slug || entry?.slug || '').replace(/[^a-z0-9]/gi, '').toLowerCase();
   const targetTitle = (entry?.title || '').replace(/[^a-z0-9]/gi, '').toLowerCase();
 

@@ -55,7 +55,7 @@ function WhenNear({ children, placeholder }) {
   );
 }
 
-function Card({ entry, theme, onOpen }) {
+function Card({ entry, theme, onOpen, categoryName }) {
   const doc = getComponentDoc(entry.slug);
   const dark = theme !== 'light';
 
@@ -64,27 +64,85 @@ function Card({ entry, theme, onOpen }) {
      number, which is still a length - the declaration is invalid and
      the stage renders at full size inside the tile, showing its
      top-left corner. One observer per card, which is cheap next to
-     what the components themselves cost. */
+     what the components themselves cost.
+
+     Fitting to the tile's width alone was not enough. A showcase that
+     asks for more than the stage's 425px - a 550px desktop frame, a
+     640px carousel, a card stack that derives its height from its own
+     aspect ratio - overflowed it, and the tile clipped the overflow:
+     the component came out half cut. So the reach of the showcase is
+     measured too, and whichever axis runs out first sets the scale.
+
+     offsetHeight, not getBoundingClientRect: offset sizes are layout
+     px and ignore the transform, so reading them cannot feed the scale
+     back into its own input. Only the top of the tree is walked. An
+     over-tall showcase declares its height on its own root or on the
+     panel just inside it, while the elements that would make walking
+     expensive - a thousand-span ASCII grid, a field of dots - sit
+     deeper than this ever looks. */
   const stageRef = useRef(null);
+  const boxRef = useRef(null);
   const [scale, setScale] = useState(0);
 
   useEffect(() => {
-    const el = stageRef.current;
-    if (!el) return undefined;
+    const tile = stageRef.current;
+    const box = boxRef.current;
+    if (!tile || !box) return undefined;
 
-    const fit = () => setScale(el.clientWidth / STAGE.w);
+    const reach = () => {
+      let width = STAGE.w;
+      let height = STAGE.h;
+
+      const walk = (el, depth) => {
+        for (const child of el.children) {
+          width = Math.max(width, child.offsetWidth || 0);
+          height = Math.max(height, child.offsetHeight || 0);
+          if (depth > 0) walk(child, depth - 1);
+        }
+      };
+      walk(box, 2);
+
+      return { width, height };
+    };
+
+    const fit = () => {
+      const { width, height } = reach();
+      setScale(Math.min(tile.clientWidth / width, tile.clientHeight / height));
+    };
+
+    /* The showcase is lazy: at this point the box is usually still empty,
+       and the box's own size never changes, so a ResizeObserver on it
+       would never fire. The mutation is the signal - the chunk resolves,
+       the showcase's root is attached as the box's one child, and only
+       then is there anything to measure. */
+    let queued = 0;
+    const soon = () => {
+      cancelAnimationFrame(queued);
+      queued = requestAnimationFrame(fit);
+    };
+
     fit();
     const watch = new ResizeObserver(fit);
-    watch.observe(el);
-    return () => watch.disconnect();
+    watch.observe(tile);
+    const mounted = new MutationObserver(soon);
+    mounted.observe(box, { childList: true });
+
+    return () => {
+      cancelAnimationFrame(queued);
+      watch.disconnect();
+      mounted.disconnect();
+    };
   }, []);
 
   return (
+    /* The writing cards on the portfolio: a thin tray with real padding
+       round an inset preview, a soft drop shadow under it, and a small
+       lift on hover. */
     <article
-      className={`group relative flex flex-col rounded-[22px] overflow-hidden border transition-colors ${
+      className={`group relative flex flex-col rounded-[28px] p-2.5 border transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 ${
         dark
-          ? 'border-white/[0.08] bg-[#141414] hover:border-white/[0.16]'
-          : 'border-black/[0.07] bg-white hover:border-black/[0.14]'
+          ? 'border-white/[0.08] bg-[#141414] shadow-[0_8px_24px_-12px_rgb(0_0_0/0.6)] hover:border-white/[0.16] hover:shadow-[0_14px_30px_-12px_rgb(0_0_0/0.75)]'
+          : 'border-black/[0.07] bg-white shadow-[0_8px_24px_-12px_rgb(0_0_0/0.18)] hover:border-black/[0.14] hover:shadow-[0_14px_30px_-12px_rgb(0_0_0/0.25)]'
       }`}
     >
       {/* ── The component, running ── */}
@@ -94,8 +152,10 @@ function Card({ entry, theme, onOpen }) {
           below it, laid over the top. */}
       <div
         ref={stageRef}
-        className={`g-gal-stage relative block w-full aspect-[16/10] overflow-hidden ${
-          dark ? 'bg-[#0F0F0F]' : 'bg-[#F5F5F5]'
+        className={`g-gal-stage relative block w-full aspect-[16/10] overflow-hidden rounded-[20px] ${
+          dark
+            ? 'bg-[#0F0F0F] shadow-[inset_0_14px_24px_-18px_rgb(0_0_0/0.9)]'
+            : 'bg-[#F5F5F5] shadow-[inset_0_14px_24px_-18px_rgb(0_0_0/0.18)]'
         }`}
       >
         <WhenNear
@@ -119,6 +179,7 @@ function Card({ entry, theme, onOpen }) {
                 centre wherever the overflow left it, and the scaled
                 result landed outside the tile entirely. */}
             <div
+              ref={boxRef}
               className="absolute left-1/2 top-1/2"
               style={{
                 width: STAGE.w,
@@ -146,48 +207,61 @@ function Card({ entry, theme, onOpen }) {
       </div>
 
       {/* ── Its name, its line, and the way through ── */}
-      <div className="flex items-start gap-4 p-5">
-        <div className="min-w-0 flex-1">
-          <h3
-            className={`g-gal-name text-[15px] font-bold tracking-[-0.01em] ${
-              dark ? 'text-white' : 'text-neutral-900'
-            }`}
-          >
-            {entry.title}
-            {entry.isNew ? (
-              <span
-                className={`ml-2 align-middle rounded-full px-2 py-[1px] text-[10px] font-bold ${
-                  dark ? 'bg-white/10 text-neutral-300' : 'bg-neutral-100 text-neutral-500'
-                }`}
-              >
-                new
-              </span>
-            ) : null}
-          </h3>
-          {doc?.description ? (
-            <p
-              className={`mt-1.5 text-[13px] leading-relaxed line-clamp-2 ${
-                dark ? 'text-neutral-400' : 'text-neutral-500'
+      <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
+        <div className="flex items-start gap-4">
+          <div className="min-w-0 flex-1">
+            <h3
+              className={`g-gal-name text-[18px] font-semibold leading-[1.3] tracking-[-0.01em] ${
+                dark ? 'text-white' : 'text-neutral-900'
               }`}
             >
-              {doc.description}
-            </p>
-          ) : null}
+              {entry.title}
+            </h3>
+            {doc?.description ? (
+              <p
+                className={`mt-2 text-[15px] leading-[1.55] line-clamp-2 ${
+                  dark ? 'text-neutral-400' : 'text-neutral-500'
+                }`}
+              >
+                {doc.description}
+              </p>
+            ) : null}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onOpen(entry.slug)}
+            tabIndex={-1}
+            aria-hidden="true"
+            className={`shrink-0 w-9 h-9 rounded-full grid place-items-center transition-colors cursor-pointer ${
+              dark
+                ? 'bg-white/[0.06] text-neutral-400 group-hover:bg-white group-hover:text-black'
+                : 'bg-neutral-100 text-neutral-500 group-hover:bg-neutral-900 group-hover:text-white'
+            }`}
+          >
+            <ArrowUpRight className="w-4 h-4" />
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onOpen(entry.slug)}
-          tabIndex={-1}
-          aria-hidden="true"
-          className={`shrink-0 w-9 h-9 rounded-full grid place-items-center transition-colors cursor-pointer ${
-            dark
-              ? 'bg-white/[0.06] text-neutral-400 group-hover:bg-white group-hover:text-black'
-              : 'bg-neutral-100 text-neutral-500 group-hover:bg-neutral-900 group-hover:text-white'
-          }`}
-        >
-          <ArrowUpRight className="w-4 h-4" />
-        </button>
+        {/* The foot of the writing card: small outlined pills. */}
+        <ul className="mt-auto flex flex-wrap gap-1.5 pt-4">
+          <li
+            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+              dark ? 'border-white/[0.12] text-neutral-400' : 'border-black/[0.09] text-neutral-500'
+            }`}
+          >
+            {categoryName}
+          </li>
+          {entry.isNew ? (
+            <li
+              className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+                dark ? 'border-white/25 text-neutral-200' : 'border-neutral-400 text-neutral-700'
+              }`}
+            >
+              New
+            </li>
+          ) : null}
+        </ul>
       </div>
     </article>
   );
@@ -259,7 +333,13 @@ export default function ComponentGallery({ theme = 'dark', onOpen, query = '', e
 
             <div className="grid gap-5 sm:grid-cols-2">
               {cat.components.map((entry) => (
-                <Card key={entry.slug} entry={entry} theme={theme} onOpen={onOpen} />
+                <Card
+                  key={entry.slug}
+                  entry={entry}
+                  theme={theme}
+                  onOpen={onOpen}
+                  categoryName={cat.name}
+                />
               ))}
             </div>
           </section>

@@ -23,8 +23,8 @@ export default function MacOSSidebarShowcase() {
     ];
 
     return (
-        <div className="w-full flex flex-col gap-6 max-w-4xl mx-auto">
-            <div className="relative w-full h-[550px] rounded-[24px] overflow-hidden border border-black/5 dark:border-white/10 shadow-xl flex bg-[url('https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center">
+        <div className="w-full h-full flex flex-col">
+            <div className="relative w-full h-full min-h-0 rounded-[24px] overflow-hidden border border-black/5 dark:border-white/10 shadow-xl flex bg-[url('https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center">
                 
                 {/* Simulated Desktop Window Wrapper */}
                 <div className="absolute inset-8 rounded-xl overflow-hidden border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex">

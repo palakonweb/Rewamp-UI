@@ -1,0 +1,16 @@
+{
+  "name": "reading-progress-pill",
+  "category": "navbars",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/ReadingProgressPill.tsx",
+      "target": "ReadingProgressPill.tsx"
+    },
+    {
+      "source": "src/components/ui/liquidGlass.tsx",
+      "target": "liquidGlass.tsx"
+    }
+  ]
+}

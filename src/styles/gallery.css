@@ -875,18 +875,32 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
+  /* The writing cards on the portfolio: a thin tray with real padding
+     round an inset preview, a soft drop shadow under it, and a half-pixel
+     lift on hover. Nothing here is a third shade - the tray is white, the
+     recess is the page's grey. */
   padding: 10px;
-  border-radius: 24px;
+  border: 1px solid var(--g-line);
+  border-radius: 28px;
   background: var(--g-bg);
-  box-shadow: inset 0 0 0 1px var(--g-line);
-  transition: box-shadow 240ms ease;
+  box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.18);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 240ms ease;
 }
 
 .g-cb-card:hover,
 .g-cb-card:focus-within {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.25);
   /* The hairline warms toward the card's own valley ink instead of
      simply darkening - the only colour the hover introduces. */
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--g-v) 32%, var(--g-line-2));
+  border-color: color-mix(in srgb, var(--g-v) 32%, var(--g-line-2));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-cb-card:hover,
+  .g-cb-card:focus-within {
+    transform: none;
+  }
 }
 
 /* ── The preview ──────────────────────────────────────────────────
@@ -898,12 +912,14 @@
   position: relative;
   display: grid;
   place-items: stretch;
-  aspect-ratio: 4 / 3;
-  border-radius: 16px;
+  /* 16/10, the ratio the writing cards use. */
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
   /* The page's own grey, so a demo with a transparent background
      reads as a recess in the white card rather than as a third
      shade. */
   background: var(--g-bg-2);
+  box-shadow: inset 0 14px 24px -18px rgb(0 0 0 / 0.18);
   overflow: hidden;
   isolation: isolate;
   /* Only the demo inside animates; containment keeps a card's
@@ -917,14 +933,21 @@
   max-width: none;
 }
 
-/* ── The label row ── */
-.g-cb-bar {
+/* ── The label block ── */
+.g-cb-body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  padding: 20px 12px 12px;
+}
+
+.g-cb-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  height: 44px;
-  padding: 0 6px 0 10px;
+  min-width: 0;
 }
 
 .g-cb-name {
@@ -932,9 +955,11 @@
   min-width: 0;
   align-items: center;
   gap: 8px;
-  font-size: 14.5px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--g-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   color: var(--g-ink);
   white-space: nowrap;
   overflow: hidden;
@@ -945,15 +970,40 @@
   color: var(--g-ac-700);
 }
 
-.g-cb-new {
-  flex-shrink: 0;
-  padding: 1px 8px 2px;
+.g-cb-desc {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--g-ink-2);
+  /* The docs line is written for a documentation page and runs long;
+     two lines is what the card has room for. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.g-cb-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.g-cb-tag {
+  padding: 2px 10px;
+  border: 1px solid var(--g-line);
   border-radius: var(--g-pill);
-  box-shadow: inset 0 0 0 1px var(--g-ac-400);
-  color: var(--g-ac-700);
+  color: var(--g-ink-2);
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.g-cb-tag-new {
+  border-color: var(--g-ac-400);
+  color: var(--g-ac-700);
 }
 
 /* The open control repeats the name's destination, so it is out of

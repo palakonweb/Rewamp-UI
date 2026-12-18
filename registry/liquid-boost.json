@@ -1,0 +1,12 @@
+{
+  "name": "liquid-boost",
+  "category": "toggles",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/LiquidBoost.tsx",
+      "target": "LiquidBoost.tsx"
+    }
+  ]
+}

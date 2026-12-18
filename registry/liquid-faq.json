@@ -1,0 +1,14 @@
+{
+  "name": "liquid-faq",
+  "category": "cards",
+  "npmDependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/LiquidFAQ.tsx",
+      "target": "LiquidFAQ.tsx"
+    }
+  ]
+}

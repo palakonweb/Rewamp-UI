@@ -1,0 +1,14 @@
+{
+  "name": "liquid-message",
+  "category": "ai-ui",
+  "npmDependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/LiquidMessage.tsx",
+      "target": "LiquidMessage.tsx"
+    }
+  ]
+}

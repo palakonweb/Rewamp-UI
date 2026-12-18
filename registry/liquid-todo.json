@@ -1,0 +1,12 @@
+{
+  "name": "liquid-todo",
+  "category": "cards",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/LiquidTodo.tsx",
+      "target": "LiquidTodo.tsx"
+    }
+  ]
+}

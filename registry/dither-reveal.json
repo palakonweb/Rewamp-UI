@@ -1,0 +1,12 @@
+{
+  "name": "dither-reveal",
+  "category": "loaders",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/DitherReveal.tsx",
+      "target": "DitherReveal.tsx"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { categories, findComponentBySlug } from '../../docsRegistry';
+import { getComponentDoc } from '../../componentDocs';
 
 /* ═══════════════════════════════════════════════════════════════════
    Landing-page data, all of it derived from the real registry so the
@@ -68,7 +69,7 @@ const BENTO_PICKS = [
   'pixel-cloud-background',
   'command-search',
   'marbled-fluid-orb',
-  'todo-list',
+  'liquid-todo',
   'glass-action-dock',
   'theme-sweep-toggle',
 ];
@@ -81,6 +82,11 @@ export const BENTO = BENTO_PICKS.map((slug) => {
     title: found.entry.title,
     isNew: Boolean(found.entry.isNew),
     category: found.category.id,
+    /* The card now carries a line under its name, the way the writing
+       cards do. It comes from the docs so there is one description per
+       component and this page cannot drift from it. */
+    description: getComponentDoc(slug)?.description ?? '',
+    categoryName: SHORT_LABEL[found.category.id] ?? found.category.name,
     load: found.entry.importFn,
   };
 });

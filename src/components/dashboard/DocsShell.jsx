@@ -11,7 +11,7 @@
  * Colour comes only from the component on show: the shell itself reads the
  * monochrome tokens in src/index.css (see src/Agent.md).
  */
-import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Check,
@@ -26,12 +26,12 @@ import {
   Moon,
   Plus,
   RotateCw,
-  Search,
   Sun,
   X,
 } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import ComponentGallery from './ComponentGallery';
+import SidebarNav, { DOCS_SLUG, Tag } from './SidebarNav';
 import { categories, findComponentBySlug } from '../docsRegistry';
 import { getSiteTheme, setSiteTheme, SITE_THEME_EVENT } from '../../lib/siteTheme';
 import ErrorBoundary from '../ui/ErrorBoundary';
@@ -50,7 +50,6 @@ import '../../styles/gallery.css';
 import '../../styles/docs.css';
 
 const REPO_URL = 'https://github.com/palakonweb/Rewamp-UI';
-const DOCS_SLUG = 'documentation';
 
 /* The ramp the landing page's hero pill walks: the valley's day sky, the
    lighter blue above the mountains and the violet its clouds carry. Same five
@@ -79,14 +78,6 @@ function DitherCTA({ onClick, children }) {
 }
 
 /* ─────────────────────────── small shared pieces ─────────────────────────── */
-
-function Tag({ children }) {
-  return (
-    <span className="shrink-0 rounded-full px-1.5 py-[1px] text-[9px] font-bold uppercase tracking-wide bg-[var(--accent)] text-[var(--accent-contrast)]">
-      {children}
-    </span>
-  );
-}
 
 function GhostButton({ children, onClick, href, title, className = '' }) {
   const classes =
@@ -238,85 +229,6 @@ function Header({ theme, onToggleTheme, onOpenNav, componentCount, onNavigate })
 }
 
 /* ──────────────────────────────── left nav ──────────────────────────────── */
-
-function SidebarNav({ activeSlug, onSelect, query, setQuery, groups, componentCount }) {
-  const activeRef = useRef(null);
-
-  useEffect(() => {
-    activeRef.current?.scrollIntoView({ block: 'nearest' });
-  }, [activeSlug]);
-
-  return (
-    <div className="flex h-full flex-col gap-4 px-3 pb-10 pt-5">
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-subtle)]" />
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={`Search ${componentCount} components…`}
-          className="w-full rounded-xl border border-[var(--border)] bg-[var(--elevated)] py-1.5 pl-8 pr-7 text-[12.5px] text-[var(--text-primary)] outline-none transition-colors placeholder:text-[var(--text-subtle)] focus:border-[var(--border-strong)]"
-        />
-        {query && (
-          <button
-            type="button"
-            onClick={() => setQuery('')}
-            className="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--text-subtle)] transition-colors hover:text-[var(--text-primary)] cursor-pointer"
-            aria-label="Clear search"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
-        )}
-      </div>
-
-      <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto no-scrollbar">
-        <div>
-          <h4 className="mb-1.5 px-2 text-[11px] font-semibold uppercase tracking-[0.09em] text-[var(--text-subtle)]">Get started</h4>
-          <NavLink label="Introduction" active={activeSlug === DOCS_SLUG} onClick={() => onSelect(DOCS_SLUG)} />
-          <NavLink label="All components" active={activeSlug === null} onClick={() => onSelect(null)} />
-        </div>
-
-        {groups.map((group) => (
-          <div key={group.id}>
-            <h4 className="mb-1.5 px-2 text-[11px] font-semibold uppercase tracking-[0.09em] text-[var(--text-subtle)]">{group.name}</h4>
-            {group.components.map((comp) => (
-              <NavLink
-                key={comp.slug}
-                label={comp.title}
-                tag={comp.isNew ? 'New' : null}
-                active={comp.slug === activeSlug}
-                onClick={() => onSelect(comp.slug)}
-                innerRef={comp.slug === activeSlug ? activeRef : undefined}
-              />
-            ))}
-          </div>
-        ))}
-
-        {groups.length === 0 && (
-          <p className="px-2 text-[12.5px] text-[var(--text-subtle)]">Nothing matches “{query}”.</p>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function NavLink({ label, tag, active, onClick, innerRef }) {
-  return (
-    <button
-      ref={innerRef}
-      type="button"
-      onClick={onClick}
-      className={`flex w-full items-center gap-2 rounded-lg px-2 py-[6px] text-left text-[13px] transition-colors cursor-pointer ${
-        active
-          ? 'bg-[var(--elevated)] font-semibold text-[var(--text-primary)]'
-          : 'font-normal text-[var(--text-secondary)] hover:bg-[var(--elevated)] hover:text-[var(--text-primary)]'
-      }`}
-    >
-      <span className="min-w-0 truncate">{label}</span>
-      {tag && <Tag>{tag}</Tag>}
-    </button>
-  );
-}
 
 /* ───────────────────────────── on this page ───────────────────────────── */
 

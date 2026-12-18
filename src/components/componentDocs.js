@@ -34,39 +34,9 @@ export const componentDocs = {
     props: [],
   },
 
-  'liquid-cursor-gradient': {
-    description: 'A full-bleed hero background of huge, heavily blurred color orbs. One orb follows the cursor with spring physics while two others drift on their own slow loop, giving a soft, premium SaaS-style glow.',
-    interaction: 'Move the cursor anywhere over the panel and the tracking orb eases toward it. No click targets - it is a passive background.',
-    props: [],
-  },
-  'ascii-matrix-hover': {
-    description: 'A grid of monospace characters that sits dim until the cursor gets close, then randomizes into bright, glowing glyphs inside a soft circular mask that follows the pointer.',
-    interaction: 'Move the cursor over the grid to scramble nearby characters and light them up in lilac; moving away lets that patch fade back to its dim base state.',
-    props: [],
-  },
-  'elastic-line-grid': {
-    description: 'A canvas grid of straight lines whose intersection points behave like a mesh of springs, physically stretching and snapping back as the cursor drags through them.',
-    interaction: 'Move the cursor through the grid to displace nearby points based on your movement speed; release focus and the grid eases back to its resting shape.',
-    props: [],
-  },
-  'spotlight-grid': {
-    description: 'A near-black grid of faint lines that stays almost invisible until a soft radial spotlight, centered on the cursor, reveals a brighter version of the grid underneath.',
-    interaction: 'Move the cursor over the panel to sweep the spotlight across the grid; the reveal fades out entirely once the cursor leaves the panel.',
-    props: [],
-  },
-  'ripple-grid': {
-    description: 'A dense field of small dots rendered on canvas that scale up in a rippling wave as the cursor passes through them, like disturbing the surface of water.',
-    interaction: 'Move the cursor across the panel; dots near the pointer path swell and settle back down shortly after, creating a trailing ripple effect.',
-    props: [],
-  },
   'soft-aurora': {
     description: 'A WebGL fragment-shader background of slow, translucent aurora-like ribbons blending across a dark canvas for an ambient, luxury feel.',
     interaction: 'Fully ambient - the aurora animates continuously with no cursor or click interaction.',
-    props: [],
-  },
-  'plexus-engine': {
-    description: 'A field of small particles drifting freely on canvas, with thin lines drawn between any two particles that come within a set distance of each other, forming a shifting constellation network.',
-    interaction: 'Ambient by default; particles bounce off the panel edges on their own. No pointer interaction is required to see the effect.',
     props: [],
   },
   'particle-wave': {
@@ -186,6 +156,53 @@ export const componentDocs = {
       { name: 'onChange', type: '(city: City) => void', description: 'Fired with the city that has been selected.' },
     ],
   },
+  'liquid-todo': {
+    description: 'A glass task list where ticking a row sends it to the bottom. The reorder is a FLIP: every row\u2019s position is taken before the change and animated from there afterwards, so the rows slide past each other instead of jumping, and the one you ticked travels with them. Done rows keep the order they were completed in, so the list reads as a record rather than a reshuffle.',
+    interaction: 'Click a row to tick it; it settles for a moment before moving, so the tick is seen before the list reorders. Each row is a real checkbox with aria-checked, reachable by keyboard, and the whole list is reported through onChange. The settle delay and the accent are both configurable.',
+    props: [
+      { name: 'items', type: 'Todo[]', description: 'The tasks, each { id, label, done? }. Defaults to three sample tasks.' },
+      { name: 'accent', type: 'string', description: 'Colour of the tick and the focus ring.' },
+      { name: 'settleDelay', type: 'number', description: 'How long a ticked row holds before it travels, in ms. Defaults to 650.' },
+      { name: 'onChange', type: '(items: Todo[]) => void', description: 'Fired with the list in its new order whenever a task is ticked.' },
+      { name: 'className', type: 'string', description: 'Extra classes merged onto the list.' },
+    ],
+  },
+  'dither-reveal': {
+    description: 'An image that arrives through an ordered dither: an 8x8 Bayer threshold over a canvas laid on top of the picture, clearing cell by cell as the reveal runs, so the photograph resolves out of the grid rather than fading in. Give it a progress value and it follows your real loading; give it none and it paces itself over estimatedDuration.',
+    interaction: 'Passive - it plays once when the image decodes. A caption sits in the corner while it runs and leaves when it finishes, announced through role="status". A failed image says "Image unavailable" rather than leaving an empty frame, and onError and onRevealComplete report both outcomes.',
+    props: [
+      { name: 'src', type: 'string | null', description: 'The image to reveal.' },
+      { name: 'alt', type: 'string', description: 'Alternative text for the image.' },
+      { name: 'progress', type: 'number', description: 'Drive the reveal yourself, 0 to 1. Leave it out and it runs on its own clock.' },
+      { name: 'aspect', type: 'number', description: 'Width over height of the frame. Defaults to 1.' },
+      { name: 'caption', type: 'string', description: 'Text shown in the corner while the reveal runs.' },
+      { name: 'estimatedDuration', type: 'number', description: 'How long the self-paced reveal takes, in ms. Defaults to 6000.' },
+      { name: 'onRevealComplete', type: '() => void', description: 'Fired once the last cell clears.' },
+      { name: 'onError', type: '() => void', description: 'Fired if the image cannot be loaded.' },
+    ],
+  },
+  'liquid-faq': {
+    description: 'Five frosted rows, each an icon, a question and a chevron, over a glass panel. The row that is open lifts a lit capsule behind itself and the hairline rules either side of it fade out, so the open row reads as one raised piece rather than a cell in a list. The answer region expands under it, and the chevron turns.',
+    interaction: 'Hovering a row previews it after a short delay; clicking pins it, so moving the pointer away no longer closes it. Escape dismisses the preview and releases the pin, and leaving the panel dismisses an unpinned preview. Each header is a real button with aria-expanded and aria-controls, and the answer is a labelled region, so the whole thing is reachable by keyboard.',
+    props: [],
+  },
+  'liquid-message': {
+    description: 'A glass composer: a text field, a row of attachment triggers, and a send button that reports busy while it works. Each trigger opens its own popup group - photos, files, media - over the bar, and attachments arrive as chips above the field, each removable. It falls back honestly: without a pickDrive handler, Drive opens the file picker and says so rather than pretending.',
+    interaction: 'Type and press Enter, or the send button. A trigger opens its group on hover and pins it on click; pointing outside closes it. Attachments can be removed from their chips. While a send is in flight the bar is disabled, and a failure leaves a note under it rather than throwing the message away. Recent files are kept for the session and can be reattached.',
+    props: [
+      { name: 'onSend', type: '(message: Message) => void | Promise<void>', description: 'Called with { text, files }. Return a promise and the bar reports busy until it settles. Omit it and the composer keeps the message to itself.' },
+      { name: 'pickDrive', type: '() => Promise<File[]>', description: 'Opens your own Drive picker and resolves with the chosen files. Without it, the Drive action falls back to the file picker.' },
+    ],
+  },
+  'liquid-boost': {
+    description: 'A glass pill that reads "Boost" with a bolt and a number, and widens into the slider that sets it. Open, the status line crossfades out as the track, a lens-shaped thumb carrying the bolt and the live value, and an estimate in minutes fade in; the panel animates its own width and height between the two states on one shared easing curve.',
+    interaction: 'Hover opens it; on touch, tapping the closed pill opens it and the next drag sets the value. The thumb takes pointer capture, so a drag survives leaving the panel, and the lens swells while it is held. Focus opens it too: it is a real range input, so arrows step one, Shift and an arrow steps five, and Escape closes it. Every change is reported through onValueChange. Respects prefers-reduced-motion by dropping the transitions.',
+    props: [
+      { name: 'defaultValue', type: 'number', description: 'Starting level, clamped to 1-60. Defaults to 10.' },
+      { name: 'initiallyOpen', type: 'boolean', description: 'Render the panel already open. Off by default.' },
+      { name: 'onValueChange', type: '(level: number) => void', description: 'Fired with the new level on every change.' },
+    ],
+  },
   'health-stack': {
     description: 'A stack of five health cards - heart rate, steps, sleep, hydration, respiration - with the front one open to a full chart and the rest tucked behind it, each carrying its own accent, icon and unit. The open card plots up to 30 daily readings as a line or bars with a 7D/30D switch; the cards behind it show a compact sparkline of the last twelve. Sized in container query units, so the whole stack scales from one width.',
     interaction: 'Swipe up or down over the stack, or press the arrow keys, to bring the next card forward. The 7D/30D buttons change the window on the open card. With autoPlay on it advances itself and pauses on hover, on any interaction, and on Space; prefers-reduced-motion stops the auto-advance entirely.',
@@ -233,24 +250,9 @@ export const componentDocs = {
       { name: 'style', type: 'CSSProperties', description: 'Inline styles merged onto the canvas.' },
     ],
   },
-  'googly-eyes-button': {
-    description: 'A button with two cartoon eyes that track the cursor around the screen; the eyes go smirky and the label swaps text when clicked.',
-    interaction: 'Move the cursor anywhere near the button to make both pupils follow it. Click the button to trigger the smirk expression and swap the label text.',
-    props: [],
-  },
   'gloss-button': {
     description: 'A rounded pill button with a marbled, iridescent oil-slick surface that drifts slowly on its own, topped with a fixed glossy highlight arc.',
     interaction: 'Ambient by default - the marbled surface keeps drifting continuously; hovering adds a subtle lift.',
-    props: [],
-  },
-  'slide-to-confirm-button': {
-    description: 'A dark pill-shaped order button where clicking sends a small truck animation sliding across the track before the label crossfades to a confirmed state.',
-    interaction: 'Click the button to play the slide animation once; the label changes to a confirmation message with a checkmark when the truck reaches the end.',
-    props: [],
-  },
-  'chrome-border-button': {
-    description: 'A rounded white pill button with a thin rotating conic-gradient ring styled to look like polished chrome, and metallic-gradient text that shimmers left to right on a loop.',
-    interaction: 'Ambient by default - the chrome ring and text shimmer keep animating continuously with no interaction required.',
     props: [],
   },
   'copy-code-button': {
@@ -287,11 +289,6 @@ export const componentDocs = {
       { name: 'className', type: 'string', description: 'Extra classes merged onto the button.' },
       { name: 'style', type: 'CSSProperties', description: 'Inline styles merged onto the button.' },
     ],
-  },
-  'shimmer-button': {
-    description: 'A clean white pill button with a subtle grey border and a narrow light streak that periodically sweeps diagonally across the surface.',
-    interaction: 'The shimmer sweeps on a repeating timer by itself; hovering lifts the button slightly and clicking speeds up the next sweep.',
-    props: [],
   },
   'glass-status': {
     description: 'A status badge built as one frosted glass pill: a liquid-glass orb with a little face on the left, the state’s name on the right, and a sheen that sweeps across on hover. Nine states - draft, to do, in progress, in review, completed, shipped, canceled, paused, blocked - each carrying its own colour triple and its own expression, drawn as two SVG paths that share commands so the eyes and mouth tween between states rather than cutting. In progress adds a ring orbiting the orb. All of it is plain CSS, scoped to the badge, with no dependencies.',
@@ -394,6 +391,30 @@ export const componentDocs = {
       { name: 'size', type: "'sm' | 'md' | 'lg'", description: 'Scales font, padding and the sprite together (1x, 1.5x, 2x per sprite pixel).' },
       { name: 'className', type: 'string', description: 'Extra classes merged onto the badge.' },
       { name: 'style', type: 'CSSProperties', description: 'Inline styles merged onto the badge.' },
+    ],
+  },
+  'liquid-glass-nav': {
+    description: 'A floating pill of refracted glass with a theme switch at the end. The current page sits raised on a disc of its own, and every button names itself in a small tooltip on hover and on keyboard focus.',
+    interaction: 'Hover or tab through the icons: each names itself under the pill, and the one you pick rises onto its disc. The switch at the end flips the stage behind it, so you can see the glass against both tones. Drag the page behind it and the rim bends what passes under.',
+    props: [
+      { name: 'items', type: 'LiquidGlassNavItem[]', description: 'Label, optional id, icon and href per button. Defaults to four pages.' },
+      { name: 'active', type: 'string', description: 'The id (or label) of the current page. Leave it out and the nav holds its own.' },
+      { name: 'onSelect', type: '(id: string) => void', description: 'Called with the id of the button that was picked.' },
+      { name: 'theme', type: "'light' | 'dark'", description: 'Which tone the pill is drawn for. Leave it out and the switch holds its own.' },
+      { name: 'onToggleTheme', type: "(next: 'light' | 'dark') => void", description: 'Called with the tone the switch moved to.' },
+      { name: 'showThemeToggle', type: 'boolean', description: 'Drop the switch and the divider before it. Default true.' },
+    ],
+  },
+  'reading-progress-pill': {
+    description: 'A reading pill of refracted glass: a ring that fills as you read, a label that follows the section you are in, and a click that takes you back to the top. The label is read off the page, so a long article needs no table of contents to feed it.',
+    interaction: 'Scroll the article. The ring fills with how far through you are, and the label changes to the last heading that has passed the reading line. Click the pill to go back to the top - smoothly, unless the reader asked for reduced motion.',
+    props: [
+      { name: 'scrollRef', type: 'RefObject<HTMLElement>', description: 'The scrolling element to measure. Leave it out and the pill measures the window.' },
+      { name: 'contentRef', type: 'RefObject<HTMLElement>', description: 'Where the headings live. Defaults to the scrolling element.' },
+      { name: 'headingSelector', type: 'string', description: "Which headings name a section. Default 'h2'." },
+      { name: 'fallbackLabel', type: 'string', description: 'Shown before the first heading has passed the line.' },
+      { name: 'line', type: 'number', description: 'How far down the viewport a heading counts as current, 0 to 1. Default 0.4.' },
+      { name: 'theme', type: "'light' | 'dark'", description: 'Which tone the pill is drawn for.' },
     ],
   },
 };
