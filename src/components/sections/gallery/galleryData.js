@@ -17,10 +17,6 @@ export const SPONSOR_URL = REPO_URL;
 
 export const COMPONENT_COUNT = categories.reduce((n, c) => n + c.components.length, 0);
 export const CATEGORY_COUNT = categories.length;
-export const NEW_COUNT = categories.reduce(
-  (n, c) => n + c.components.filter((x) => x.isNew).length,
-  0
-);
 
 /* Short labels for the filter rail: the registry's names are written for
    the docs sidebar and are too long for a 30px pill. */

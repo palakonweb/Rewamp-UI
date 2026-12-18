@@ -252,15 +252,6 @@ function Card({ entry, theme, onOpen, categoryName }) {
           >
             {categoryName}
           </li>
-          {entry.isNew ? (
-            <li
-              className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
-                dark ? 'border-white/25 text-neutral-200' : 'border-neutral-400 text-neutral-700'
-              }`}
-            >
-              New
-            </li>
-          ) : null}
         </ul>
       </div>
     </article>
@@ -320,7 +311,7 @@ export default function ComponentGallery({ theme = 'dark', onOpen, query = '', e
           <section key={cat.id} className="mb-12">
             <div className="mb-4 flex items-baseline gap-3">
               <h2
-                className={`g-gal-name text-[13px] font-bold uppercase tracking-[0.1em] ${
+                className={`g-gal-name text-[15px] font-bold uppercase tracking-[0.1em] ${
                   dark ? 'text-neutral-300' : 'text-neutral-600'
                 }`}
               >

@@ -1001,11 +1001,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.g-cb-tag-new {
-  border-color: var(--g-ac-400);
-  color: var(--g-ac-700);
-}
-
 /* The open control repeats the name's destination, so it is out of
    the tab order - a keyboard user should not stop twice on one
    link. The name carries the accessible name for both. */

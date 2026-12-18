@@ -81,7 +81,6 @@ function Card({ item }) {
 
         <ul className="g-cb-tags">
           <li className="g-cb-tag">{item.categoryName}</li>
-          {item.isNew ? <li className="g-cb-tag g-cb-tag-new">New</li> : null}
         </ul>
       </div>
 
