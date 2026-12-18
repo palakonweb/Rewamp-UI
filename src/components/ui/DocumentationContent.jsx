@@ -25,15 +25,23 @@ function CodeCard({ label, footerRight, copyText, className = '', children }) {
   const isLight = theme !== 'dark';
   return (
     <div className={`rounded-[26px] p-2 pb-0 shadow-sm ${isLight ? 'bg-neutral-200' : 'bg-[#0C0C0C]'} ${className}`}>
-      <div className={`rounded-2xl p-4 overflow-x-auto no-scrollbar ${isLight ? 'bg-white' : 'bg-[#181818]'}`}>
-        {children}
+      {/* Copy sits on the code, not under it. In the footer tray it was
+          below the snippet and past the filename, which is not where
+          anyone looks for it. The scroll is on the inner element so the
+          button stays put when a long line scrolls sideways. */}
+      <div className={`relative rounded-2xl ${isLight ? 'bg-white' : 'bg-[#181818]'}`}>
+        {copyText && (
+          <div className="absolute right-2.5 top-2.5 z-10">
+            <CopyButton text={copyText} highlighted />
+          </div>
+        )}
+        <div className={`p-4 overflow-x-auto no-scrollbar ${copyText ? 'pr-24' : ''}`}>
+          {children}
+        </div>
       </div>
       <div className="flex items-center justify-between flex-wrap gap-y-2 gap-x-3 px-3 py-3">
         <span className={`text-[11px] font-mono ${isLight ? 'text-neutral-500' : 'text-neutral-400'}`}>{label}</span>
-        <div className="flex items-center gap-2 flex-wrap">
-          {footerRight}
-          {copyText && <CopyButton text={copyText} highlighted />}
-        </div>
+        {footerRight ? <div className="flex items-center gap-2 flex-wrap">{footerRight}</div> : null}
       </div>
     </div>
   );
@@ -152,7 +160,7 @@ export function cn(...inputs) {
         <CodeCard
           label="Terminal"
           className="mb-6"
-          copyText={`${activeCliRunner} rewampui add theme-toggle\n${activeCliRunner} rewampui add arch-card-carousel theme-toggle\n${activeCliRunner} rewampui add --all`}
+          copyText={`${activeCliRunner} rewampui add liquid-boost\n${activeCliRunner} rewampui add liquid-faq liquid-todo\n${activeCliRunner} rewampui add --all`}
           footerRight={
             <div className="flex items-center gap-1">
               {CLI_RUNNERS.map((p) => (
@@ -160,9 +168,11 @@ export function cn(...inputs) {
                   key={p.id}
                   onClick={() => setCliPm(p.id)}
                   className={`px-2 py-0.5 rounded text-[10px] font-mono transition-colors ${
-                    cliPm === p.id ? 'text-white' : 'text-neutral-500 hover:text-neutral-700'
+                    cliPm === p.id ? '' : 'text-[var(--text-2)] hover:text-[var(--text)]'
                   }`}
-                  style={cliPm === p.id ? { background: 'var(--accent)' } : undefined}
+                  style={cliPm === p.id
+                    ? { background: 'var(--accent)', color: 'var(--accent-contrast)' }
+                    : undefined}
                 >
                   {p.label}
                 </button>
@@ -171,8 +181,8 @@ export function cn(...inputs) {
           }
         >
           <pre className="text-[13px] font-mono leading-[1.9] whitespace-pre">{highlightCode(
-`${activeCliRunner} rewampui add theme-toggle
-${activeCliRunner} rewampui add arch-card-carousel theme-toggle
+`${activeCliRunner} rewampui add liquid-boost
+${activeCliRunner} rewampui add liquid-faq liquid-todo
 ${activeCliRunner} rewampui add --all`, codeTheme)}</pre>
         </CodeCard>
 

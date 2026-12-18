@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, X, Sun, Moon } from "lucide-react";
+import { Search, X } from "lucide-react";
 
 export default function AnimatedSearchDemo({
   mode = null, // 'light' | 'dark' | null (auto-detects)
@@ -19,14 +19,12 @@ export default function AnimatedSearchDemo({
     }
     return "light";
   });
-  const [overrideMode, setOverrideMode] = useState(null);
 
   useEffect(() => {
     if (mode) return;
     const checkTheme = () => {
       const current = document.documentElement.classList.contains("dark") ? "dark" : "light";
       setDetectedMode(current);
-      setOverrideMode(null);
     };
     checkTheme();
     const observer = new MutationObserver(checkTheme);
@@ -34,7 +32,7 @@ export default function AnimatedSearchDemo({
     return () => observer.disconnect();
   }, [mode]);
 
-  const activeMode = overrideMode || mode || detectedMode;
+  const activeMode = mode || detectedMode;
   const isDark = activeMode === "dark";
 
   const isExpanded = isHovered || isFocused || query.length > 0;
@@ -52,32 +50,6 @@ export default function AnimatedSearchDemo({
 
   return (
     <div className={`w-full flex flex-col items-center justify-center p-6 sm:p-12 select-none ${className}`}>
-      {/* Interactive Light / Dark Mode Switcher */}
-      <div className="flex items-center gap-1.5 p-1 rounded-full bg-black/5 dark:bg-white/10 backdrop-blur-md mb-8 transition-colors">
-        <button
-          onClick={() => setOverrideMode("light")}
-          className={`flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer ${
-            !isDark
-              ? "bg-white text-neutral-900 shadow-xs"
-              : "text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200"
-          }`}
-        >
-          <Sun size={13} />
-          <span>Light</span>
-        </button>
-        <button
-          onClick={() => setOverrideMode("dark")}
-          className={`flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer ${
-            isDark
-              ? "bg-[#212121] text-white shadow-xs"
-              : "text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200"
-          }`}
-        >
-          <Moon size={13} />
-          <span>Dark</span>
-        </button>
-      </div>
-
       {/* Expandable Search Capsule */}
       <div className="flex items-center justify-center">
         <motion.div

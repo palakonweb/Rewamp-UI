@@ -47,8 +47,8 @@ export function CopyButton({ text, theme, highlighted = false }) {
       <button
         onClick={onCopy}
         title="Copy"
-        className="flex items-center gap-1.5 pl-3 pr-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors text-white"
-        style={{ background: 'var(--accent)' }}
+        className="flex items-center gap-1.5 pl-3 pr-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors"
+        style={{ background: 'var(--accent)', color: 'var(--accent-contrast)' }}
         onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--accent-strong)')}
         onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--accent)')}
       >

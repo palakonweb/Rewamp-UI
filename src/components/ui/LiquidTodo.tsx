@@ -198,13 +198,17 @@ const css=`
 :is(.dark,[data-theme=dark]) .lt-list{color:#ededed}
 :is(.dark,[data-theme=dark]) .lt-list button{background:linear-gradient(155deg,#ffffff21,#ffffff0d 58%,#ffffff17);box-shadow:inset 0 1.5px 1px #ffffff33,inset 1px 0 1px #ffffff1f,inset -1px -1px 1px #ffffff17,inset 0 -3px 6px #0000003d,0 10px 24px -12px #0000008a}
 :is(.dark,[data-theme=dark]) .lt-list button[aria-checked=true]{background-color:#ffffff14}
-:is(.dark,[data-theme=dark]) .lt-check{background:#ffffff1f}
+:is(.dark,[data-theme=dark]) .lt-check{box-shadow:inset 0 0 0 1.5px #ffffff3d,inset 0 2px 3px #00000040,0 1px 1px #ffffff0f;background:#ffffff14}
+:is(.dark,[data-theme=dark]) .lt-list button::before{background:radial-gradient(115px 50px at var(--lt-x,50%) 0%,#ffffff26,transparent)}
+:is(.dark,[data-theme=dark]) .lt-list [aria-checked=true] .lt-label{color:#8d8d8d}
 
 @media(prefers-color-scheme:dark){
 :root:not([data-theme]) .lt-list{color:#ededed}
 :root:not([data-theme]) .lt-list button{background:linear-gradient(155deg,#ffffff21,#ffffff0d 58%,#ffffff17);box-shadow:inset 0 1.5px 1px #ffffff33,inset 1px 0 1px #ffffff1f,inset -1px -1px 1px #ffffff17,inset 0 -3px 6px #0000003d,0 10px 24px -12px #0000008a}
 :root:not([data-theme]) .lt-list button[aria-checked=true]{background-color:#ffffff14}
-:root:not([data-theme]) .lt-check{background:#ffffff1f}
+:root:not([data-theme]) .lt-check{box-shadow:inset 0 0 0 1.5px #ffffff3d,inset 0 2px 3px #00000040,0 1px 1px #ffffff0f;background:#ffffff14}
+:root:not([data-theme]) .lt-list button::before{background:radial-gradient(115px 50px at var(--lt-x,50%) 0%,#ffffff26,transparent)}
+:root:not([data-theme]) .lt-list [aria-checked=true] .lt-label{color:#8d8d8d}
 }
 
 @media(prefers-reduced-motion:reduce){

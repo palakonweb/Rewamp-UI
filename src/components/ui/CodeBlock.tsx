@@ -84,9 +84,6 @@ export default function CodeBlock({
     <div className="acb-top">
       <span className="acb-app"><CodeXml/></span>
       <strong title={filename}>{filename}</strong>
-      <button type="button" className="acb-copy" onClick={copy} aria-label={"Copy "+current.name}>
-        {notice==="Copied"?<Check/>:<Copy/>}<span aria-live="polite">{notice||"Copy"}</span>
-      </button>
       {onClose&&<button type="button" className="acb-close" onClick={onClose} aria-label="Close code block"><X/></button>}
     </div>
     <div role="tablist" aria-label="Code sections" className="acb-tabs">
@@ -108,8 +105,15 @@ export default function CodeBlock({
         <div>{["npm","pnpm","yarn","bun"].map((m,i)=><button key={m} type="button" aria-pressed={i===manager}
           onClick={()=>{setManager(i);setNotice("")}}>{m}</button>)}</div>
       </div>}
-      {current.kind==="packages"?<div className="acb-pkgs">{packages.map(p=><div key={p}><Package/>{p}</div>)}</div>:
-        <pre data-wrap={wrap}><code><CodeLines text={text}/></code></pre>}
+      <div className="acb-card">
+        {current.kind==="packages"?<div className="acb-pkgs">{packages.map(p=><div key={p}><Package/>{p}</div>)}</div>:
+          <pre data-wrap={wrap}><code><CodeLines text={text}/></code></pre>}
+      </div>
+      <div className="acb-under">
+        <button type="button" className="acb-copy" onClick={copy} aria-label={"Copy "+current.name}>
+          {notice==="Copied"?<Check/>:<Copy/>}<span aria-live="polite">{notice||"Copy"}</span>
+        </button>
+      </div>
     </div>
     <div className="acb-foot">
       {current.kind==="install"?<Terminal/>:current.kind==="packages"?<Package/>:<b>TS</b>}
@@ -149,14 +153,21 @@ const css=`
 .acb .acb-copy:hover{background:color-mix(in srgb,var(--accent) 19%,transparent);color:var(--accent)}
 .acb-copy svg{width:15px}
 .acb-close{background:var(--track)!important}
+.acb-tools{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;height:0;overflow:visible;padding-right:14px}
+.acb-tools .acb-copy{transform:translateY(9px);background:var(--pill);box-shadow:0 2px 6px #0000001f,0 0 0 .5px #00000012}
+.acb-tools .acb-copy:hover{background:var(--pill)}
 .acb-tabs{position:relative;background:var(--track);border-radius:14px;padding:4px;margin:0 17px 15px;flex:none}
 .acb-tabs i{position:absolute;inset:4px auto 4px 4px;width:calc(25% - 2px);border-radius:10px;
  background:var(--pill);box-shadow:0 1px 4px #0002,0 0 0 .5px #00000009,inset 0 1px 1px #fff2;transition:transform .39s cubic-bezier(.22,.9,.25,1.07),background .28s}
-.acb-tabs button{position:relative;min-width:0;width:25%;font-weight:500;font-size:13px;border-radius:10px;padding:0}
+.acb-tabs button{position:relative;min-width:0;flex:1;font-weight:500;font-size:13px;border-radius:10px;padding:0}
 .acb-tabs button:hover{background:none}
 .acb-tabs button[aria-selected=true]{color:var(--ink);font-weight:600}
-.acb-screen{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--track) transparent;
- background:var(--panel);border-block:1px solid var(--rim);transition:background .28s}
+.acb-screen{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;
+ background:var(--bar);border-block:1px solid var(--rim);transition:background .28s}
+.acb-card{flex:1;min-height:0;margin:0 17px;overflow:auto;overscroll-behavior:contain;
+ scrollbar-width:thin;scrollbar-color:var(--track) transparent;
+ background:var(--panel);border:1px solid var(--rim);border-radius:16px;transition:background .28s}
+.acb-under{flex:none;display:flex;justify-content:flex-end;padding:12px 17px 15px}
 .acb pre{margin:0;padding:18px 0;tab-size:2}
 .acb code{display:block;width:max-content;min-width:100%;font:400 13px/1.85 "SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.018em}
 .acb pre[data-wrap=true] code{width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -169,7 +180,8 @@ const css=`
 .acb-foot b{background:var(--accent);color:var(--panel);padding:2px 3px;font:700 10px/1.15 Arial;border-radius:4px}
 .acb-foot button{margin-left:auto;padding:0 5px}.acb-foot button[aria-pressed=true] svg{color:var(--accent)}
 .acb-foot svg{width:15px}
-.acb-install,.acb-pkgs{padding:20px 24px}
+.acb-install{flex:none;padding:18px 20px 14px}
+.acb-pkgs{padding:20px 24px}
 .acb-install h3{margin:0;font-size:17px}
 .acb-install p{color:var(--sub);font-weight:400;line-height:1.6}
 .acb-install button{padding:0 14px;font-size:13px}

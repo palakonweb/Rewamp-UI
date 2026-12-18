@@ -511,25 +511,31 @@ const css = `
 :is(.dark,[data-theme=dark]) .hv-stack{color:#e8eaee}
 :is(.dark,[data-theme=dark]) .hv-stack article{background:#1b1c20;box-shadow:0 0 0 1px #ffffff14,0 2px 3px #00000040,0 7px 18px -8px #00000073}
 :is(.dark,[data-theme=dark]) .hv-icon{background:color-mix(in srgb,var(--hue) 22%,#1b1c20)}
-:is(.dark,[data-theme=dark]) .hv-read small,.hv-unit{color:#9a9fa9}
+:is(.dark,[data-theme=dark]) .hv-read small,:is(.dark,[data-theme=dark]) .hv-unit{color:#9a9fa9}
 :is(.dark,[data-theme=dark]) .hv-stack .hv-switch{color:#8d939d}
 :is(.dark,[data-theme=dark]) .hv-period{background:#2a2c31}
 :is(.dark,[data-theme=dark]) .hv-period button{color:#9a9fa9}
 :is(.dark,[data-theme=dark]) .hv-period button[aria-pressed=true]{background:#3a3d44;color:#f3f4f6;box-shadow:0 1px 4px #00000059}
 :is(.dark,[data-theme=dark]) .hv-value>span{color:#9a9fa9}
 :is(.dark,[data-theme=dark]) .hv-value>span:before{box-shadow:0 0 0 .76cqw color-mix(in srgb,var(--hue) 26%,#1b1c20)}
+:is(.dark,[data-theme=dark]) .hv-axis{color:#8d939d}
+:is(.dark,[data-theme=dark]) .hv-detail footer div{color:#9a9fa9}
+:is(.dark,[data-theme=dark]) .hv-detail footer b{color:#f1f2f4}
 
 @media(prefers-color-scheme:dark){
 :root:not([data-theme]) .hv-stack{color:#e8eaee}
 :root:not([data-theme]) .hv-stack article{background:#1b1c20;box-shadow:0 0 0 1px #ffffff14,0 2px 3px #00000040,0 7px 18px -8px #00000073}
 :root:not([data-theme]) .hv-icon{background:color-mix(in srgb,var(--hue) 22%,#1b1c20)}
-:root:not([data-theme]) .hv-read small,.hv-unit{color:#9a9fa9}
+:root:not([data-theme]) .hv-read small,:root:not([data-theme]) .hv-unit{color:#9a9fa9}
 :root:not([data-theme]) .hv-stack .hv-switch{color:#8d939d}
 :root:not([data-theme]) .hv-period{background:#2a2c31}
 :root:not([data-theme]) .hv-period button{color:#9a9fa9}
 :root:not([data-theme]) .hv-period button[aria-pressed=true]{background:#3a3d44;color:#f3f4f6;box-shadow:0 1px 4px #00000059}
 :root:not([data-theme]) .hv-value>span{color:#9a9fa9}
 :root:not([data-theme]) .hv-value>span:before{box-shadow:0 0 0 .76cqw color-mix(in srgb,var(--hue) 26%,#1b1c20)}
+:root:not([data-theme]) .hv-axis{color:#8d939d}
+:root:not([data-theme]) .hv-detail footer div{color:#9a9fa9}
+:root:not([data-theme]) .hv-detail footer b{color:#f1f2f4}
 }
 
 @media(prefers-reduced-motion:reduce){.hv-stack *{transition:none!important;animation:none!important}}

@@ -57,6 +57,15 @@ export default function ReadingProgressPillShowcase() {
       </div>
 
       {/* The fade the pill rests on, and the pill. */}
+      {/* The fade the pill rests on, so the article does not run into it
+          on its way past. It is the stage's own colour, not a paper tint:
+          the sheet this demo used to sit on is gone, and a fade to any
+          other colour would put that sheet back one band at a time. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white via-white/70 to-transparent dark:from-[#1A1A1A] dark:via-[#1A1A1A]/70"
+      />
+
       <div className="absolute inset-x-0 bottom-5 flex justify-center px-6">
         <ReadingProgressPill scrollRef={scroller} fallbackLabel="A thousand meows" />
       </div>
