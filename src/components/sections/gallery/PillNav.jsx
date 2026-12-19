@@ -61,12 +61,23 @@ export function PillNav() {
         aria-label="Primary"
         className="g-nav-skin pointer-events-auto flex h-14 max-w-full items-center gap-1 rounded-full px-2"
       >
-        {/* Mark */}
+        {/* Mark: the butterfly and the name. The capsule is black, so
+            the white cut of the mark is the one that belongs on it -
+            public/logos/White-Butterfly.svg. It is decorative here;
+            the link already names itself for a screen reader. */}
         <Link
           to="/"
           aria-label="RewampUI home"
-          className="relative z-10 mr-1 flex h-10 items-center rounded-full bg-white/15 px-3.5 text-[14px] font-black lowercase tracking-[-0.04em] text-white"
+          className="relative z-10 mr-1 flex h-10 items-center gap-1.5 rounded-full bg-white/15 pl-2.5 pr-3.5 text-[14px] font-black lowercase tracking-[-0.04em] text-white"
         >
+          <img
+            src="/logos/White-Butterfly.svg"
+            alt=""
+            aria-hidden="true"
+            width={20}
+            height={20}
+            className="h-5 w-5 shrink-0"
+          />
           rewampui
         </Link>
 

@@ -106,17 +106,6 @@ export const componentPrompts = {
   // ──────────────────────────────────────────────────────────────────────────
   // 4. CURSORS (cursors)
   // ──────────────────────────────────────────────────────────────────────────
-  "pill-trail-cursor": `Create a Custom Animated Cursor Trail of Biotech Pill Tags in React:
-- Mechanics: Cursor leaves an overlapping ribbon trail of ~16 compact biotech pills ("biotech", "health", "science", "dna", "cells", "future") following an elastic inverse-kinematics spring chain.
-- Constraints: Pills remain strictly 0° horizontal (never tilt), newer pills render above older pills, velocity expands/clusters spacing, executed at locked 60fps.
-- Tech Stack: React, TypeScript, HTML5 Canvas / DOM, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install framer-motion lucide-react clsx tailwind-merge`,
-
-  "halftone-dot-cursor": `Create an interactive Halftone Dot Matrix Cursor in React:
-- Mechanics: Canvas grid of halftone dots that dynamically scale up and bloom into an organic fluid wake following cursor trajectory with smooth exponential dissipation decay.
-- Tech Stack: React, HTML5 Canvas 2D, Tailwind CSS, Lucide Icons.
-- Dependencies: npm install lucide-react clsx tailwind-merge`,
-
   // ──────────────────────────────────────────────────────────────────────────
   // 5. NAVBARS (navbars)
   // ──────────────────────────────────────────────────────────────────────────

@@ -3,8 +3,14 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/logos/butterfly.svg" />
-  <link rel="apple-touch-icon" href="/logos/butterfly.svg" />
+  <!-- The tab icon is the white mark: browser tab strips are dark
+       as often as they are light, and a white-on-transparent SVG
+       picks up whatever is behind it. The touch icon cannot be
+       transparent - iOS and Android composite it onto a tile of
+       their own - so that one is the same mark plated on the brand
+       blue. See public/logos/butterfly-plate.svg. -->
+  <link rel="icon" type="image/svg+xml" href="/logos/White-Butterfly.svg" />
+  <link rel="apple-touch-icon" href="/logos/butterfly-plate.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>RewampUI - Free Animated React Component Library</title>
   <meta

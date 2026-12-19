@@ -1,0 +1,12 @@
+{
+  "name": "long-press-react",
+  "category": "ai-ui",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/LongPressReact.tsx",
+      "target": "LongPressReact.tsx"
+    }
+  ]
+}

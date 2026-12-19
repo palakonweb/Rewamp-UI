@@ -46,20 +46,15 @@ const COLOUR_BY_SUBJECT = [
   'src/components/ui/AuroraBackgroundShowcase.jsx',
   'src/components/ui/SoftAuroraShowcase.jsx',
   'src/components/ui/HalftonePixelBackground.jsx',
-  'src/components/ui/HalftoneDotCursor.jsx',
-  'src/components/ui/HalftoneDotCursorShowcase.jsx',
   'src/components/ui/MarbledFluidOrb.tsx',
   'src/components/ui/MarbledFluidOrbShowcase.jsx',
   'src/components/ui/ParticleMorphOrb.tsx',
   'src/components/ui/ParticleMorphOrbShowcase.jsx',
   'src/components/ui/ParticleWaveShowcase.jsx',
-  'src/components/ui/PillTrailCursor.tsx',
-  'src/components/ui/PillTrailCursorShowcase.jsx',
   'src/components/ui/pixelCloudSource.js',
   'src/components/ui/gradientWaveSource.js',
   'src/components/ui/marbledFluidOrbSource.ts',
   'src/components/ui/particleMorphOrbSource.ts',
-  'src/components/ui/pillTrailSource.ts',
 ];
 
 const ALLOWLIST = new Map([
@@ -130,6 +125,10 @@ const ALLOWLIST = new Map([
   [
     'src/components/dashboard/SidebarNav.jsx',
     "the rail's cursor, blue by the owner's instruction (2026-12-18); the links and their pills stay ink",
+  ],
+  [
+    'src/components/ui/EmojiBoard.tsx',
+    "accent blue on the focus ring and the live category - owner's instruction (2026-12-18)",
   ],
   [
     'src/styles/gallery.css',

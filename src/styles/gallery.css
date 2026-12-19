@@ -90,8 +90,14 @@
   --g-v-dusk: #e58aa8;
   --g-v-cloud: #f9d7a6;
   --g-v-sun: #dcd95c;
+  /* The mark's blue - #094CCD, off public/logos/butterfly.svg - lifted
+     one step towards the valley's sky so a grid of it at a tenth
+     strength reads as a tint rather than as pigment. Every card's dot
+     wash is this and nothing else (owner's instruction, 2026-12-19).
+     The page's type, actions and nav are untouched: they stay ink. */
+  --g-v-blue: #1b5acf;
   /* What a surface falls back to where no ink is assigned. */
-  --g-v: var(--g-v-sky);
+  --g-v: var(--g-v-blue);
 
   /* ── Geometry, measured off the reference ── */
   --g-tile-radius: 16px;
@@ -1394,14 +1400,11 @@
 }
 
 /* The grid is a layer of its own, not the card's background: masking
-   the card itself would take its placeholder type down with it. Each
-   card takes one valley ink in turn, filled and open alike, so the
-   wall carries the same weather the bento does. */
-.g-tm:nth-child(5n + 1) { --g-v: var(--g-v-sky); }
-.g-tm:nth-child(5n + 2) { --g-v: var(--g-v-meadow); }
-.g-tm:nth-child(5n + 3) { --g-v: var(--g-v-dusk); }
-.g-tm:nth-child(5n + 4) { --g-v: var(--g-v-gold); }
-.g-tm:nth-child(5n) { --g-v: var(--g-v-pine); }
+   the card itself would take its placeholder type down with it. Every
+   card takes the same blue, filled and open alike. The cards used to
+   cycle five valley inks between them, which read as five coloured
+   cards rather than one wall wearing one wash. */
+.g-tm { --g-v: var(--g-v-blue); }
 
 .g-tm::before {
   content: '';
@@ -1435,9 +1438,9 @@
 
 /* A bento card's preview recess gets the grid under whatever the
    component draws, so an empty or transparent demo still reads as
-   part of this page - and the dots are tinted, each card taking one
-   ink from the valley in turn. At this strength it reads as warmth
-   in the grey rather than as six coloured cards. */
+   part of this page. Every recess carries the same blue; the dots
+   used to cycle six valley inks, one per card, which read as six
+   coloured cards rather than one surface. */
 .g-cb-view::before {
   content: '';
   position: absolute;
@@ -1450,12 +1453,7 @@
   background-size: var(--g-dither-cell) var(--g-dither-cell);
 }
 
-.g-cb-card:nth-child(6n + 1) { --g-v: var(--g-v-sky); }
-.g-cb-card:nth-child(6n + 2) { --g-v: var(--g-v-meadow); }
-.g-cb-card:nth-child(6n + 3) { --g-v: var(--g-v-dusk); }
-.g-cb-card:nth-child(6n + 4) { --g-v: var(--g-v-gold); }
-.g-cb-card:nth-child(6n + 5) { --g-v: var(--g-v-pine); }
-.g-cb-card:nth-child(6n) { --g-v: var(--g-v-cloud); }
+.g-cb-card { --g-v: var(--g-v-blue); }
 
 @media (max-width: 599px) {
   .rw-gallery {
@@ -1750,11 +1748,7 @@
   mask-image: linear-gradient(145deg, #000 0 40%, rgba(0, 0, 0, 0.3) 100%);
 }
 
-.g-wall-card:nth-child(5n + 1) { --g-v: var(--g-v-sky); }
-.g-wall-card:nth-child(5n + 2) { --g-v: var(--g-v-meadow); }
-.g-wall-card:nth-child(5n + 3) { --g-v: var(--g-v-dusk); }
-.g-wall-card:nth-child(5n + 4) { --g-v: var(--g-v-gold); }
-.g-wall-card:nth-child(5n) { --g-v: var(--g-v-pine); }
+.g-wall-card { --g-v: var(--g-v-blue); }
 
 @media (hover: hover) and (pointer: fine) {
   a.g-wall-card:hover {
@@ -1904,7 +1898,7 @@
 
 a.g-tm--filled:hover {
   transform: translateY(-3px);
-  box-shadow: 0 14px 26px -16px color-mix(in srgb, var(--g-v-sky) 55%, rgba(10, 10, 10, 0.5));
+  box-shadow: 0 14px 26px -16px color-mix(in srgb, var(--g-v-blue) 55%, rgba(10, 10, 10, 0.5));
 }
 
 .g-tm--open {

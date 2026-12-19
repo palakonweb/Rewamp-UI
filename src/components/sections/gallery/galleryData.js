@@ -21,14 +21,15 @@ export const CATEGORY_COUNT = categories.length;
 /* Short labels for the filter rail: the registry's names are written for
    the docs sidebar and are too long for a 30px pill. */
 const SHORT_LABEL = {
+  'ai-ui': 'UI for AI',
   bgs: 'Backgrounds',
   buttons: 'Buttons',
   toggles: 'Toggles',
-  cursors: 'Cursors',
+  charts: 'Charts',
+  loaders: 'Loaders',
   navbars: 'Navbars',
   'search-bars': 'Search',
   cards: 'Cards',
-  'ai-ui': 'UI for AI',
 };
 
 /* One entry per category: pill label, index anchor, count, and the

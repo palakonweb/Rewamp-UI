@@ -379,6 +379,7 @@ export default function RewampShowcase() {
   // component, if it's been written yet - null falls back to the older
   // auto-generated prompt text in the Description drawer.
   const activeDoc = useMemo(() => getComponentDoc(activeSlug), [activeSlug]);
+  const hint = isDocsView ? null : activeDoc?.hint ?? null;
 
   // Load real source (+ any CSS + dependency list) for active component
   useEffect(() => {
@@ -875,6 +876,18 @@ export default function RewampShowcase() {
                   </Suspense>
                 </ErrorBoundary>
               </motion.div>
+
+              {/* One line, for a component whose interaction you cannot
+                  see: a hold, a drag, a hover. Components that explain
+                  themselves carry none - a hint under everything is a
+                  hint under nothing. */}
+              {hint && (
+                <p className={`pointer-events-none absolute inset-x-0 bottom-1 px-6 text-center text-[12px] sm:bottom-2 ${
+                  theme === 'light' ? 'text-neutral-400' : 'text-neutral-500'
+                }`}>
+                  {hint}
+                </p>
+              )}
             </div>
           )}
         </div>

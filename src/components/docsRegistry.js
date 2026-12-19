@@ -4,7 +4,6 @@ import {
     Image as ImageIcon,
     MousePointerClick,
     ToggleLeft,
-    MousePointer2,
     PanelTop,
     Search as SearchIcon,
     CreditCard,
@@ -51,6 +50,24 @@ export function slugify(title) {
 // ---------------------------------------------------------------------------
 export const categories = [
     {
+        id: 'ai-ui',
+        name: 'UI for AI',
+        icon: Bot,
+        size: 'md',
+        description: 'Interactive AI interfaces, Claude-style reasoning streams, thinking indicators, and 3D assistant companions. Not original work - inspired by the goats of the internet, made with love by Palak aka palakonweb (GitHub: palakonweb · X: @palakonweb).',
+        components: [
+            makeLazy('Marbled Fluid Orb', 'marbled-fluid-orb', () => import('./ui/MarbledFluidOrbShowcase'), 'MarbledFluidOrbShowcase'),
+            makeLazy('Particle Morph Orb', 'particle-morph-orb', () => import('./ui/ParticleMorphOrbShowcase'), 'ParticleMorphOrbShowcase'),
+            { ...makeLazy('Dither Effort', 'dither-effort', () => import('./ui/DitherEffortShowcase'), 'DitherEffortShowcase'), isNew: true },
+            { ...makeLazy('Liquid Effort', 'liquid-effort', () => import('./ui/LiquidEffortShowcase'), 'LiquidEffortShowcase'), isNew: true },
+            { ...makeLazy('Long Press React', 'long-press-react', () => import('./ui/LongPressReactShowcase'), 'LongPressReactShowcase'), isNew: true },
+            { ...makeLazy('Liquid Message', 'liquid-message', () => import('./ui/LiquidMessageShowcase'), 'LiquidMessageShowcase'), isNew: true },
+            { ...makeLazy('Glass Status', 'glass-status', () => import('./ui/GlassStatusShowcase'), 'GlassStatusShowcase'), isNew: true },
+            { ...makeLazy('Dither Status', 'dither-status', () => import('./ui/DitherStatusShowcase'), 'DitherStatusShowcase'), isNew: true },
+            { ...makeLazy('Cat Badge', 'cat-badge', () => import('./ui/CatBadgeShowcase'), 'CatBadgeShowcase'), isNew: true },
+        ],
+    },
+    {
         id: 'bgs',
         name: 'Animated Backgrounds',
         icon: ImageIcon,
@@ -87,6 +104,7 @@ export const categories = [
         size: 'sm',
         description: 'Switches and toggles with elastic, skeuomorphic, and ambient motion. Not original work - inspired by the goats of the internet, made with love by Palak aka palakonweb (GitHub: palakonweb · X: @palakonweb).',
         components: [
+            { ...makeLazy('Emoji Board', 'emoji-board', () => import('./ui/EmojiBoardShowcase'), 'EmojiBoardShowcase'), isNew: true },
             { ...makeLazy('Liquid Color Picker', 'liquid-color-picker', () => import('./ui/LiquidColorPickerShowcase'), 'LiquidColorPickerShowcase'), isNew: true },
             { ...makeLazy('Theme Sweep Toggle', 'theme-sweep-toggle', () => import('./ui/ThemeSweepToggleShowcase'), 'ThemeSweepToggleShowcase'), isNew: true },
             { ...makeLazy('Dither Theme Toggle', 'dither-theme-toggle', () => import('./ui/DitherThemeToggleShowcase'), 'DitherThemeToggleShowcase'), isNew: true },
@@ -117,17 +135,6 @@ export const categories = [
             { ...makeLazy('Dither Reveal', 'dither-reveal', () => import('./ui/DitherRevealShowcase'), 'DitherRevealShowcase'), isNew: true },
             { ...makeLazy('Glass Loader', 'glass-loader', () => import('./ui/GlassLoaderShowcase'), 'GlassLoaderShowcase'), isNew: true },
             { ...makeLazy('Dither Loader', 'dither-loader', () => import('./ui/DitherLoaderShowcase'), 'DitherLoaderShowcase'), isNew: true },
-        ],
-    },
-    {
-        id: 'cursors',
-        name: 'Cursors',
-        icon: MousePointer2,
-        size: 'sm',
-        description: 'Custom cursor replacements - trails, lenses, and magnetic effects. Not original work - inspired by the goats of the internet, made with love by Palak aka palakonweb (GitHub: palakonweb · X: @palakonweb).',
-        components: [
-            makeLazy('Pill Trail Cursor', 'pill-trail-cursor', () => import('./ui/PillTrailCursorShowcase'), 'PillTrailCursorShowcase'),
-            makeLazy('Halftone Dot Cursor', 'halftone-dot-cursor', () => import('./ui/HalftoneDotCursorShowcase'), 'HalftoneDotCursorShowcase'),
         ],
     },
     {
@@ -170,23 +177,6 @@ export const categories = [
             { ...makeLazy('Liquid FAQ', 'liquid-faq', () => import('./ui/LiquidFAQShowcase'), 'LiquidFAQShowcase'), isNew: true },
             { ...makeLazy('Liquid Todo', 'liquid-todo', () => import('./ui/LiquidTodoShowcase'), 'LiquidTodoShowcase'), isNew: true },
             { ...makeLazy('Receipt Printer', 'receipt-printer', () => import('./ui/ReceiptPrinterShowcase'), 'ReceiptPrinterShowcase'), isNew: true },
-        ],
-    },
-    {
-        id: 'ai-ui',
-        name: 'UI for AI',
-        icon: Bot,
-        size: 'md',
-        description: 'Interactive AI interfaces, Claude-style reasoning streams, thinking indicators, and 3D assistant companions. Not original work - inspired by the goats of the internet, made with love by Palak aka palakonweb (GitHub: palakonweb · X: @palakonweb).',
-        components: [
-            makeLazy('Marbled Fluid Orb', 'marbled-fluid-orb', () => import('./ui/MarbledFluidOrbShowcase'), 'MarbledFluidOrbShowcase'),
-            makeLazy('Particle Morph Orb', 'particle-morph-orb', () => import('./ui/ParticleMorphOrbShowcase'), 'ParticleMorphOrbShowcase'),
-            { ...makeLazy('Dither Effort', 'dither-effort', () => import('./ui/DitherEffortShowcase'), 'DitherEffortShowcase'), isNew: true },
-            { ...makeLazy('Liquid Effort', 'liquid-effort', () => import('./ui/LiquidEffortShowcase'), 'LiquidEffortShowcase'), isNew: true },
-            { ...makeLazy('Liquid Message', 'liquid-message', () => import('./ui/LiquidMessageShowcase'), 'LiquidMessageShowcase'), isNew: true },
-            { ...makeLazy('Glass Status', 'glass-status', () => import('./ui/GlassStatusShowcase'), 'GlassStatusShowcase'), isNew: true },
-            { ...makeLazy('Dither Status', 'dither-status', () => import('./ui/DitherStatusShowcase'), 'DitherStatusShowcase'), isNew: true },
-            { ...makeLazy('Cat Badge', 'cat-badge', () => import('./ui/CatBadgeShowcase'), 'CatBadgeShowcase'), isNew: true },
         ],
     },
 ];

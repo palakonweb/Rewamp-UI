@@ -266,33 +266,6 @@ export default function Example() {
 }`,
 
   // ── Cursors ──────────────────────────────────────────────────────────────
-  'pill-trail-cursor': `import PillTrailCursor from "@/components/ui/PillTrailCursor";
-
-export default function Example() {
-  return (
-    <PillTrailCursor
-      words={["biotech", "health", "science", "dna", "cells", "future"]}
-      trailLength={16}
-      spacing={26}
-      className="relative h-[420px] rounded-3xl bg-neutral-950"
-    >
-      <div className="grid h-full place-items-center text-white">Move your cursor</div>
-    </PillTrailCursor>
-  );
-}`,
-  'halftone-dot-cursor': `import HalftoneDotCursor from "@/components/ui/HalftoneDotCursor";
-
-export default function Example() {
-  return (
-    <HalftoneDotCursor spacing={8} influenceRadius={76} darkColor="#ffffff" className="h-[420px]">
-      <div className="grid h-full place-items-center text-white">Move your cursor</div>
-    </HalftoneDotCursor>
-  );
-}
-
-// Cover the whole page instead of a box:
-// <HalftoneDotCursor fullscreen />`,
-
   // ── Navbars ──────────────────────────────────────────────────────────────
   'pill-expand-navbar': `import PillExpandNavbarShowcase from "@/components/ui/PillExpandNavbarShowcase";
 

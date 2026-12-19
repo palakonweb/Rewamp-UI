@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, User, FolderKanban, Mail, Sun, Moon } from 'lucide-react';
+import { Home, User, FolderKanban, Mail } from 'lucide-react';
 
 const navItems = [
     { id: 'home', label: 'Home', icon: Home },
@@ -13,57 +13,30 @@ export default function PillExpandNavbarShowcase() {
     const [active, setActive] = useState('home');
     const [hovered, setHovered] = useState(null);
 
-    const [detectedMode, setDetectedMode] = useState(() => {
+    /* The navbar follows the page's theme and nothing else. It used to
+       carry its own Light/Dark switcher above it, which was a second
+       theme control on a page that already has one in the stage's dock
+       - and the demo's own control could disagree with the page it was
+       sitting on. Removed (owner's instruction, 2026-12-19); the
+       observer stays, so the navbar still repaints when the real
+       toggle is used. */
+    const [isDark, setIsDark] = useState(() => {
         if (typeof document !== 'undefined') {
-            return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+            return document.documentElement.classList.contains('dark');
         }
-        return 'light';
+        return false;
     });
-    const [overrideMode, setOverrideMode] = useState(null);
 
     useEffect(() => {
-        const checkTheme = () => {
-            const current = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-            setDetectedMode(current);
-            setOverrideMode(null);
-        };
+        const checkTheme = () => setIsDark(document.documentElement.classList.contains('dark'));
         checkTheme();
         const observer = new MutationObserver(checkTheme);
         observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
         return () => observer.disconnect();
     }, []);
 
-    const activeMode = overrideMode || detectedMode;
-    const isDark = activeMode === 'dark';
-
     return (
         <div className="w-full flex flex-col items-center justify-center p-6 sm:p-12 select-none">
-            {/* Interactive Light / Dark Mode Switcher */}
-            <div className="flex items-center gap-1.5 p-1 rounded-full bg-black/5 dark:bg-white/10 backdrop-blur-md mb-8 transition-colors">
-                <button
-                    onClick={() => setOverrideMode('light')}
-                    className={`flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                        !isDark
-                            ? 'bg-white text-neutral-900 shadow-xs'
-                            : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
-                    }`}
-                >
-                    <Sun size={13} />
-                    <span>Light</span>
-                </button>
-                <button
-                    onClick={() => setOverrideMode('dark')}
-                    className={`flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                        isDark
-                            ? 'bg-[#212121] text-white shadow-xs'
-                            : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
-                    }`}
-                >
-                    <Moon size={13} />
-                    <span>Dark</span>
-                </button>
-            </div>
-
             {/* THE EXPANDING PILL NAVBAR */}
             <div className="relative flex items-center justify-center">
                 <nav

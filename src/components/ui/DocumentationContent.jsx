@@ -25,23 +25,23 @@ function CodeCard({ label, footerRight, copyText, className = '', children }) {
   const isLight = theme !== 'dark';
   return (
     <div className={`rounded-[26px] p-2 pb-0 shadow-sm ${isLight ? 'bg-neutral-200' : 'bg-[#0C0C0C]'} ${className}`}>
-      {/* Copy sits on the code, not under it. In the footer tray it was
-          below the snippet and past the filename, which is not where
-          anyone looks for it. The scroll is on the inner element so the
-          button stays put when a long line scrolls sideways. */}
+      {/* Copy sits in the frame's own footer, at the far right, across
+          from the filename (owner's instruction, 2026-12-19). It used
+          to float on the code itself at the top right, which put a
+          solid pill over the first line of every snippet and cost the
+          code a 96px right inset to clear it. The card has a tray
+          under the code already; the button belongs in it. */}
       <div className={`relative rounded-2xl ${isLight ? 'bg-white' : 'bg-[#181818]'}`}>
-        {copyText && (
-          <div className="absolute right-2.5 top-2.5 z-10">
-            <CopyButton text={copyText} highlighted />
-          </div>
-        )}
-        <div className={`p-4 overflow-x-auto no-scrollbar ${copyText ? 'pr-24' : ''}`}>
+        <div className="p-4 overflow-x-auto no-scrollbar">
           {children}
         </div>
       </div>
-      <div className="flex items-center justify-between flex-wrap gap-y-2 gap-x-3 px-3 py-3">
+      <div className="flex items-center justify-between flex-wrap gap-y-2 gap-x-3 px-3 py-2.5">
         <span className={`text-[11px] font-mono ${isLight ? 'text-neutral-500' : 'text-neutral-400'}`}>{label}</span>
-        {footerRight ? <div className="flex items-center gap-2 flex-wrap">{footerRight}</div> : null}
+        <div className="flex items-center gap-2 flex-wrap">
+          {footerRight}
+          {copyText && <CopyButton text={copyText} highlighted />}
+        </div>
       </div>
     </div>
   );

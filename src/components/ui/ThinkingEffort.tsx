@@ -194,5 +194,17 @@ const css=`
   box-shadow:inset 0 2px 2px #fffb,inset 0 -2px 3px #2e2e2e44;opacity:.92}
 .te[data-look=glass] .te-thumb svg{filter:drop-shadow(0 2px 3px #25252542)}
 .te[data-look=glass] .te-thumb svg>path{fill:#fcfcfcf0;stroke:#fff;stroke-width:1.4}
+
+/* Dark mode. The component was built against a white page: its type
+   is #1c1c1c with a #747474 sub, which on the docs page's near-black
+   stage left the title, the level and the four labels unreadable -
+   dark grey on dark grey. The track and the thumb are glass and
+   already read on either ground, so only the type is flipped here.
+   The site sets both .dark and [data-theme=dark] (src/lib/siteTheme.js),
+   so both are matched. */
+.dark .te,[data-theme=dark] .te{color:#f4f4f5;--sub:#a6a6ad}
+.dark .te[data-look=glass],[data-theme=dark] .te[data-look=glass]{color:#f8f8f9;--sub:#b0b0b8}
+.dark .te-marks i:before,[data-theme=dark] .te-marks i:before{background:#ffffff38}
+
 @media(prefers-reduced-motion:reduce){.te *{animation:none!important;transition:none!important}}
 `;

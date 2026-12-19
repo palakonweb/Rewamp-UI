@@ -1,0 +1,14 @@
+{
+  "name": "emoji-board",
+  "category": "toggles",
+  "npmDependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/EmojiBoard.tsx",
+      "target": "EmojiBoard.tsx"
+    }
+  ]
+}
