@@ -1,0 +1,12 @@
+{
+  "name": "dither-toggle",
+  "category": "toggles",
+  "npmDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "source": "src/components/ui/DitherToggle.tsx",
+      "target": "DitherToggle.tsx"
+    }
+  ]
+}

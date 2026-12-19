@@ -186,18 +186,18 @@ export default function Example() {
 export default function Example() {
   return <LiquidBoost defaultValue={10} onValueChange={(v) => console.log(v)} />;
 }`,
-  'glow-toggle': `"use client";
+  'dither-toggle': `"use client";
 
 import { useState } from "react";
-import GlowToggle from "@/components/ui/GlowToggle";
+import DitherToggle from "@/components/ui/DitherToggle";
 
 export default function Example() {
   const [day, setDay] = useState(true);
 
   return (
-    <GlowToggle
+    <DitherToggle
       checked={day}
-      width={300}
+      width={200}
       onCheckedChange={(next) => {
         setDay(next);
         document.documentElement.classList.toggle("dark", !next);

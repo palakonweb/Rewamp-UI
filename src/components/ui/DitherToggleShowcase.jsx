@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from 'react';
 
-import GlowToggle from './GlowToggle';
+import DitherToggle from './DitherToggle';
 import { getSiteTheme, setSiteTheme, SITE_THEME_EVENT } from '../../lib/siteTheme';
 
 /* ═══════════════════════════════════════════════════════════════════
-   Glow Toggle - the demo: the switch, and nothing else.
+   Dither Toggle - the demo: the switch, and nothing else.
 
    Checked means daylight, so it reads the site's own theme inverted and
    writes it back; the page around it is the demo.
    ═══════════════════════════════════════════════════════════════════ */
 
-export default function GlowToggleShowcase() {
+export default function DitherToggleShowcase() {
   const [day, setDay] = useState(() => getSiteTheme() !== 'dark');
 
   useEffect(() => {
@@ -21,8 +21,8 @@ export default function GlowToggleShowcase() {
 
   return (
     <div className="flex h-full w-full items-center justify-center p-6">
-      <GlowToggle
-        width={380}
+      <DitherToggle
+        width={240}
         checked={day}
         onCheckedChange={(next) => {
           setDay(next);

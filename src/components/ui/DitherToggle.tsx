@@ -97,7 +97,7 @@ function mount(canvas: HTMLCanvasElement, initial: boolean) {
 }
 
 /** Checked means daylight. Use onCheckedChange to update the surrounding theme. */
-export default function GlowToggle({checked,defaultChecked=true,onCheckedChange,width=300,disabled=false,label="Light mode"}:Props) {
+export default function DitherToggle({checked,defaultChecked=true,onCheckedChange,width=200,disabled=false,label="Light mode"}:Props) {
   const [local,setLocal]=React.useState(defaultChecked);
   const day=checked??local;
   const canvas=React.useRef<HTMLCanvasElement>(null);
