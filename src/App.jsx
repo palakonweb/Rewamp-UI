@@ -13,6 +13,7 @@ import { PackageManagerProvider } from './components/ui/InstallSection'
 // Each page now loads only when its route is actually visited.
 const LandingPage = lazy(() => import('./pages/LandingPage').then((m) => ({ default: m.LandingPage })))
 const ComponentsPage = lazy(() => import('./pages/ComponentsPage').then((m) => ({ default: m.ComponentsPage })))
+const SponsorPage = lazy(() => import('./pages/SponsorPage').then((m) => ({ default: m.SponsorPage })))
 
 // SVG noise filter for grain overlay
 function GrainOverlay() {
@@ -42,6 +43,8 @@ function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/components" element={<ComponentsPage />} />
           <Route path="/components/:slug" element={<ComponentsPage />} />
+          <Route path="/sponsor" element={<SponsorPage />} />
+          <Route path="/sponsors" element={<Navigate to="/sponsor" replace />} />
           <Route path="/documentation" element={<Navigate to="/components/documentation" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

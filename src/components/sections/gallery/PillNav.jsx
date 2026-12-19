@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
-import { REPO_URL } from './galleryData';
+import { SPONSOR_URL, SPONSOR_PRICE_LABEL } from './galleryData';
 import { GitHubStars } from './GitHubStars';
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -24,10 +24,9 @@ const LINKS = [
   { label: 'Gallery', href: '#gallery', hint: 'Six, running live' },
   { label: 'Components', to: '/components', hint: 'The whole archive' },
   { label: 'Docs', to: '/components/documentation', hint: 'Install and usage' },
-  /* The sponsor band is not on the page; the repo is where sponsoring
-     actually happens, so the link goes there rather than to a dead
-     anchor. */
-  { label: 'Sponsor', href: REPO_URL, hint: 'Back the archive' },
+  /* The sponsor band is not on this page: the link goes to /sponsor,
+     which is the whole offer written out. Never to the checkout. */
+  { label: 'Sponsor', to: SPONSOR_URL, hint: `Back the archive - ${SPONSOR_PRICE_LABEL}` },
 ];
 
 function PanelLink({ item }) {

@@ -10,10 +10,25 @@ export const REPO_URL = 'https://github.com/palakonweb/Rewamp-UI';
 export const X_URL = 'https://x.com/palakonweb';
 export const GITHUB_USER_URL = 'https://github.com/palakonweb';
 
-/* Where "become a sponsor" points. Swap for a GitHub Sponsors / Polar /
-   Open Collective URL once one exists - until then it goes to the repo,
-   which is the honest destination. */
-export const SPONSOR_URL = REPO_URL;
+/* ── Sponsorship ────────────────────────────────────────────────────
+   Five slots, $50 a month each, billed through Dodo Payments.
+
+   Nothing on the site links to the checkout directly. Every "become a
+   sponsor" action goes to /sponsor (SPONSOR_PATH), the page that says
+   what a slot is, what it costs and where the money goes; the payment
+   page is one deliberate click further on, from that page only. A
+   reader who clicks "Sponsor" in the nav should land on a page, not on
+   somebody's card form. */
+export const SPONSOR_PRODUCT_ID = 'pdt_0NuR3vfXDyJIA8OSp0u6k';
+export const SPONSOR_SLOT_COUNT = 5;
+export const SPONSOR_PRICE = 50;
+export const SPONSOR_PRICE_LABEL = `$${SPONSOR_PRICE}/month`;
+export const SPONSOR_PATH = '/sponsor';
+export const SPONSOR_CHECKOUT_URL = `https://checkout.dodopayments.com/buy/${SPONSOR_PRODUCT_ID}?quantity=1`;
+
+/* What the rest of the site points at. Kept under the old name so every
+   existing sponsor action moved to the page in one edit. */
+export const SPONSOR_URL = SPONSOR_PATH;
 
 export const COMPONENT_COUNT = categories.reduce((n, c) => n + c.components.length, 0);
 export const CATEGORY_COUNT = categories.length;

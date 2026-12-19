@@ -14,6 +14,7 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
+  ArrowRight,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -29,7 +30,7 @@ import {
   Sun,
   X,
 } from 'lucide-react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import ComponentGallery from './ComponentGallery';
 import SidebarNav, { DOCS_SLUG, Tag } from './SidebarNav';
 import { categories, findComponentBySlug } from '../docsRegistry';
@@ -43,6 +44,7 @@ import { getComponentUsage } from '../componentUsage';
 import { highlightCode } from '../ui/CodeHighlight';
 import { useComponentSource } from './componentSource';
 import { DitherSurface } from '../sections/gallery/DitherSurface';
+import { SPONSOR_URL, SPONSOR_SLOT_COUNT, SPONSOR_PRICE_LABEL } from '../sections/gallery/galleryData';
 /* gallery.css is the landing page's stylesheet; the docs shell loads it for one
    thing only - the `.rw-tokens` scope, which carries the --g-dither-* palettes
    the Get started action reads. Nothing here wears `.rw-gallery`, so none of
@@ -283,13 +285,14 @@ function OnThisPage({ sections }) {
 /* ────────────────────────────── sponsors ────────────────────────────── */
 
 /**
- * The sponsor block in the archive's right corner: open slots, labelled as
- * open. The same rule the landing page's sponsor band follows - no invented
+ * The sponsor block in the archive's right corner: five slots at $50 a month
+ * each, open and labelled as open, all pointing at the same Dodo Payments
+ * checkout as the landing page's band. No invented
  * logos and no borrowed credibility. Fill a slot by giving it a name, an href
  * and optionally a logo under /public/logos, and it renders that instead of
  * the plus.
  */
-const SPONSOR_SLOTS = [{ id: 1 }, { id: 2 }, { id: 3 }];
+const SPONSOR_SLOTS = Array.from({ length: SPONSOR_SLOT_COUNT }, (_, i) => ({ id: i + 1 }));
 
 function SponsorRail() {
   const open = SPONSOR_SLOTS.filter((s) => !s.name).length;
@@ -300,11 +303,11 @@ function SponsorRail() {
         <h4 className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[var(--text-subtle)]">Sponsors</h4>
         <p className="mt-2 text-[12.5px] leading-relaxed text-[var(--text-secondary)]">
           {open === SPONSOR_SLOTS.length
-            ? 'Every slot is open. Put your brand beside the archive and help keep it free.'
-            : 'Thanks to the people keeping this library free.'}
+            ? `${SPONSOR_SLOT_COUNT} slots, ${SPONSOR_PRICE_LABEL} each. Put your brand beside the archive and help keep it free.`
+            : `Thanks to the people keeping this library free. ${open} of ${SPONSOR_SLOTS.length} slots open at ${SPONSOR_PRICE_LABEL}.`}
         </p>
 
-        <div className="mt-3 grid grid-cols-3 gap-1.5">
+        <div className="mt-3 grid grid-cols-5 gap-1.5">
           {SPONSOR_SLOTS.map((slot) =>
             slot.name ? (
               <a
@@ -318,28 +321,24 @@ function SponsorRail() {
                 {slot.logo ? <img src={slot.logo} alt={slot.name} className="h-5 w-auto object-contain" /> : slot.name}
               </a>
             ) : (
-              <a
+              <Link
                 key={slot.id}
-                href={REPO_URL}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Open sponsor slot"
+                to={SPONSOR_URL}
+                aria-label={`Open sponsor slot - ${SPONSOR_PRICE_LABEL}`}
                 className="grid h-11 place-items-center rounded-lg border border-dashed border-[var(--border-strong)] text-[var(--text-subtle)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
               >
                 <Plus className="h-3.5 w-3.5" />
-              </a>
+              </Link>
             )
           )}
         </div>
 
-        <a
-          href={REPO_URL}
-          target="_blank"
-          rel="noreferrer"
+        <Link
+          to={SPONSOR_URL}
           className="mt-3 inline-flex items-center gap-1 text-[12px] font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-2 hover:decoration-[var(--accent)]"
         >
-          Become a sponsor <ExternalLink className="h-3 w-3" />
-        </a>
+          Become a sponsor · {SPONSOR_PRICE_LABEL} <ArrowRight className="h-3 w-3" />
+        </Link>
       </div>
     </div>
   );

@@ -1,11 +1,14 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Plus } from 'lucide-react';
 
-import { SPONSOR_URL } from './galleryData';
+import { SPONSOR_URL, SPONSOR_SLOT_COUNT, SPONSOR_PRICE_LABEL } from './galleryData';
 import { Reveal } from './galleryBits';
 
 /* ═══════════════════════════════════════════════════════════════════
-   Sponsors - six slots, empty and labelled as empty.
+   Sponsors - five slots at $50 a month each, empty and labelled as
+   empty. Every slot and the button go to /sponsor, where the offer is
+   written out; the checkout is reached from that page alone.
 
    Built to the supplied reference: everything on the centre line, on
    faint graph paper that fades out before it reaches the band's
@@ -17,31 +20,37 @@ import { Reveal } from './galleryBits';
    /public/logos) and the tile renders it instead of the plus.
    ═══════════════════════════════════════════════════════════════════ */
 
-const SLOTS = [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }, { id: 6 }];
+const SLOTS = Array.from({ length: SPONSOR_SLOT_COUNT }, (_, i) => ({ id: i + 1 }));
 
 const OPEN_COUNT = SLOTS.filter((s) => !s.name).length;
 
 function Slot({ slot }) {
   const filled = Boolean(slot.name);
 
-  return (
-    <a
-      href={filled ? slot.href : SPONSOR_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={filled ? 'g-sp-slot g-sp-slot--filled' : 'g-sp-slot'}
-      aria-label={filled ? slot.name : 'Open sponsor slot'}
-    >
-      {filled ? (
-        slot.logo ? (
+  /* A taken slot links out to the sponsor's own site; an open one goes
+     to the sponsor page, in-app, no new tab. */
+  if (filled) {
+    return (
+      <a
+        href={slot.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="g-sp-slot g-sp-slot--filled"
+        aria-label={slot.name}
+      >
+        {slot.logo ? (
           <img src={slot.logo} alt={slot.name} className="h-7 w-auto object-contain" />
         ) : (
           <span className="text-[15px] font-bold text-[var(--g-ink)]">{slot.name}</span>
-        )
-      ) : (
-        <Plus size={19} strokeWidth={1.6} aria-hidden="true" />
-      )}
-    </a>
+        )}
+      </a>
+    );
+  }
+
+  return (
+    <Link to={SPONSOR_URL} className="g-sp-slot" aria-label={`Open sponsor slot - ${SPONSOR_PRICE_LABEL}`}>
+      <Plus size={19} strokeWidth={1.6} aria-hidden="true" />
+    </Link>
   );
 }
 
@@ -68,7 +77,8 @@ export function SponsorSlots() {
 
         <Reveal delay={100}>
           <p className="g-sp-terms">
-            {OPEN_COUNT} of {SLOTS.length} slots open, every placement on the site.
+            {SPONSOR_PRICE_LABEL} per slot. {OPEN_COUNT} of {SLOTS.length} slots open, every
+            placement on the site. Cancel any time.
           </p>
         </Reveal>
 
@@ -82,14 +92,9 @@ export function SponsorSlots() {
 
         <Reveal delay={180}>
           <div className="g-sp-act">
-            <a
-              href={SPONSOR_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="g-sp-cta"
-            >
-              Become a sponsor
-            </a>
+            <Link to={SPONSOR_URL} className="g-sp-cta">
+              Become a sponsor &middot; {SPONSOR_PRICE_LABEL}
+            </Link>
           </div>
         </Reveal>
 

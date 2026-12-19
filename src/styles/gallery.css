@@ -1998,3 +1998,343 @@ a.g-tm--filled:hover {
     column-count: 1;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   Sponsors - the row of slots, and the /sponsor page.
+
+   The row (.g-sp-*) is shared: the landing band and the sponsor page
+   draw the same five tiles, so a slot looks the same wherever it is
+   offered. The page's own pieces are .g-spn-*.
+
+   Everything stays on the centre line, on faint graph paper that
+   fades out before it reaches the band's edges.
+   ═══════════════════════════════════════════════════════════════════ */
+
+.g-sp {
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--g-rhythm, 96px);
+  padding-bottom: var(--g-rhythm, 96px);
+  text-align: center;
+}
+
+/* Graph paper: two hairline grids, masked to nothing at the edges so
+   the band has no visible seam. */
+.g-sp-paper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, var(--g-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--g-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 50%, #000 35%, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 62% at 50% 50%, #000 35%, transparent 78%);
+  opacity: 0.85;
+}
+
+.g-sp-title {
+  max-width: 18ch;
+  margin-inline: auto;
+  font-size: clamp(1.9rem, 3.4vw, 3.1rem);
+  color: var(--g-ink);
+}
+
+.g-sp-lede {
+  max-width: 52ch;
+  margin: 16px auto 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--g-ink-2);
+}
+
+.g-sp-terms {
+  margin-top: 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--g-ink-3);
+}
+
+/* Five across, wrapping rather than shrinking below a legible tile. */
+.g-sp-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: clamp(26px, 3vw, 38px);
+}
+
+.g-sp-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 86px;
+  border-radius: 14px;
+  background: var(--g-bg);
+  box-shadow: inset 0 0 0 1.5px var(--g-line-2);
+  color: var(--g-ink-4);
+  transition:
+    color 200ms ease,
+    box-shadow 200ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a.g-sp-slot:hover,
+a.g-sp-slot:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1.5px var(--g-ac-400);
+  color: var(--g-ink-2);
+}
+
+.g-sp-slot--filled {
+  box-shadow: inset 0 0 0 1.5px var(--g-line);
+  background: var(--g-bg-2);
+}
+
+.g-sp-act {
+  margin-top: clamp(26px, 3vw, 36px);
+}
+
+.g-sp-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding-inline: 22px;
+  border-radius: 999px;
+  background: var(--g-ink);
+  color: var(--g-ink-inverse);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 24px -14px rgba(10, 10, 10, 0.7);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.g-sp-cta:hover {
+  transform: translateY(-2px);
+}
+
+/* ── The page ─────────────────────────────────────────────────── */
+
+.g-spn-head {
+  padding-top: clamp(130px, 13vw, 180px);
+  padding-bottom: clamp(16px, 2vw, 26px);
+  text-align: center;
+}
+
+.g-spn-head .g-eyebrow {
+  justify-content: center;
+}
+
+.g-spn-title {
+  margin-top: 16px;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  color: var(--g-ink);
+}
+
+.g-spn-lede {
+  max-width: 56ch;
+  margin: 18px auto 0;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--g-ink-2);
+}
+
+.g-spn-act {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: clamp(24px, 3vw, 34px);
+}
+
+/* The one line that says where the next click goes. Quiet, but it is
+   there before the button is pressed, not after. */
+.g-spn-note {
+  max-width: 46ch;
+  margin: 16px auto 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--g-ink-3);
+}
+
+.g-spn-note--tight {
+  margin-top: 12px;
+  margin-inline: 0;
+  text-align: left;
+}
+
+.g-spn-band {
+  padding-top: calc(var(--g-rhythm, 96px) / 2);
+  padding-bottom: calc(var(--g-rhythm, 96px) / 2);
+}
+
+.g-spn-band--last {
+  padding-bottom: var(--g-rhythm, 96px);
+}
+
+.g-spn-rowhead {
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--g-ink-3);
+}
+
+.g-spn-slot {
+  flex-direction: column;
+  gap: 6px;
+}
+
+.g-spn-slot-n {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: var(--g-ink-4);
+}
+
+/* Price on the left, what it includes on the right. */
+.g-spn-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(22px, 3vw, 44px);
+  padding: clamp(22px, 3vw, 38px);
+  border-radius: 22px;
+  background: var(--g-bg-2);
+  box-shadow: inset 0 0 0 1.5px var(--g-line);
+}
+
+.g-spn-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.g-spn-fig {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.g-spn-fig b {
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--g-ink);
+}
+
+.g-spn-fig i {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--g-ink-3);
+}
+
+.g-spn-price-sub {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--g-ink-2);
+}
+
+.g-spn-buy {
+  margin-top: 20px;
+}
+
+.g-spn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.g-spn-list li {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--g-ink-2);
+}
+
+.g-spn-list svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--g-ac-700);
+}
+
+.g-spn-faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.g-spn-qa {
+  height: 100%;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--g-bg);
+  box-shadow: inset 0 0 0 1.5px var(--g-line);
+}
+
+.g-spn-qa h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--g-ink);
+}
+
+.g-spn-qa p {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--g-ink-2);
+}
+
+.g-spn-tail {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--g-ink-3);
+}
+
+.g-spn-tail a {
+  font-weight: 600;
+  color: var(--g-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--g-line-2);
+  text-underline-offset: 3px;
+}
+
+.g-spn-tail a:hover {
+  text-decoration-color: var(--g-ac-500);
+}
+
+@media (max-width: 899px) {
+  .g-sp-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .g-spn-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .g-spn-faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 519px) {
+  .g-sp-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
