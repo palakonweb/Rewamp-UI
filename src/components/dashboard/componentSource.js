@@ -177,7 +177,7 @@ export function useComponentSource(entry, slug, enabled = true) {
       css: '',
       usage: fallbackUsage(title.replace(/\s+/g, '')),
       prompt: '',
-      dependencies: ['lucide-react', 'framer-motion'],
+      dependencies: [],
       fileName: '',
       loading: false,
     };
@@ -248,8 +248,11 @@ export function useComponentSource(entry, slug, enabled = true) {
 
         if (!sourceUsage) sourceUsage = fallbackUsage(componentName);
 
+        /* No guessed dependencies: plenty of these components are plain
+           React and canvas, and listing lucide-react/framer-motion for them
+           told readers to install packages the component never imports. An
+           empty list renders as "none", which is the truth. */
         const deps = extractDependencies(allRawSources);
-        if (deps.length === 0) deps.push('lucide-react', 'framer-motion');
 
         if (!cancelled) {
           setLoaded({

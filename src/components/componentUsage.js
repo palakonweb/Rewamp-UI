@@ -186,6 +186,49 @@ export default function Example() {
 export default function Example() {
   return <LiquidBoost defaultValue={10} onValueChange={(v) => console.log(v)} />;
 }`,
+  'glow-toggle': `"use client";
+
+import { useState } from "react";
+import GlowToggle from "@/components/ui/GlowToggle";
+
+export default function Example() {
+  const [day, setDay] = useState(true);
+
+  return (
+    <GlowToggle
+      checked={day}
+      width={300}
+      onCheckedChange={(next) => {
+        setDay(next);
+        document.documentElement.classList.toggle("dark", !next);
+      }}
+    />
+  );
+}`,
+  'long-press-react': `import LongPressReact from "@/components/ui/LongPressReact";
+
+export default function Example() {
+  return (
+    <LongPressReact holdMs={380} onReact={(emoji) => console.log("reacted:", emoji)}>
+      Are we still on for coffee?
+    </LongPressReact>
+  );
+}
+
+// Pick your own reactions:
+// <LongPressReact emojis={["\u2764\ufe0f", "\ud83d\ude02", "\ud83d\udc4d"]}>...</LongPressReact>`,
+  'emoji-board': `import EmojiBoard from "@/components/ui/EmojiBoard";
+
+export default function Example() {
+  return (
+    <EmojiBoard
+      holdMs={380}
+      storageKey="emoji-board.recent"
+      onSelect={(emoji) => console.log("picked:", emoji)}
+      onClose={() => console.log("closed")}
+    />
+  );
+}`,
 
   // ── Charts (all five are named exports of one GraphKit.tsx) ──────────────
   'dot-plan-chart': `import { DotPlanChart } from "@/components/ui/GraphKit";

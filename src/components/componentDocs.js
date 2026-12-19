@@ -542,6 +542,19 @@ export const componentDocs = {
       { name: 'className', type: 'string', description: 'Extra classes merged onto the canvas wrapper.' },
     ],
   },
+
+  'glow-toggle': {
+    description: 'A wide, soft-shouldered day/night switch drawn entirely on canvas. The icon on the knob is a lattice of dots: the sun grows as a disc with eight spokes of three dots each, and night arrives as a second circular shadow sliding in from the upper right to bite a crescent out of it. Every dot keeps its own grid point and only changes size, so the sun does not travel into a moon - it is eaten into one.',
+    interaction: 'Click or press the switch. The knob slides with zero velocity at both ends over a long deceleration, while the icon morphs on its own slower clock, so the dots are still resolving after the knob has landed. The track colour crossfades between night and day with it. With prefers-reduced-motion the change lands at once.',
+    props: [
+      { name: 'checked', type: 'boolean', description: 'Controlled state, where true is daylight. Leave it out and the switch holds its own.' },
+      { name: 'defaultChecked', type: 'boolean', description: 'Starting state when uncontrolled. Default true.' },
+      { name: 'onCheckedChange', type: '(day: boolean) => void', description: 'Called with the state the switch moved to. Use it to drive the surrounding theme.' },
+      { name: 'width', type: 'number | string', description: 'Rendered width; height follows a fixed 386:200 ratio and the artwork scales with it. Default 300.' },
+      { name: 'disabled', type: 'boolean', description: 'Dims the switch and stops it responding.' },
+      { name: 'label', type: 'string', description: "Accessible name for the switch. Default 'Light mode'." },
+    ],
+  },
 };
 
 export function getComponentDoc(slug) {

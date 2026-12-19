@@ -109,6 +109,7 @@ export const categories = [
             { ...makeLazy('Theme Sweep Toggle', 'theme-sweep-toggle', () => import('./ui/ThemeSweepToggleShowcase'), 'ThemeSweepToggleShowcase'), isNew: true },
             { ...makeLazy('Dither Theme Toggle', 'dither-theme-toggle', () => import('./ui/DitherThemeToggleShowcase'), 'DitherThemeToggleShowcase'), isNew: true },
             { ...makeLazy('Liquid Boost', 'liquid-boost', () => import('./ui/LiquidBoostShowcase'), 'LiquidBoostShowcase'), isNew: true },
+            { ...makeLazy('Glow Toggle', 'glow-toggle', () => import('./ui/GlowToggleShowcase'), 'GlowToggleShowcase'), isNew: true },
         ],
     },
     {

@@ -400,7 +400,7 @@ export default function RewampShowcase() {
           getComponentUsage(activeSlug) ||
           `import ${componentName} from './${componentName}';\n\nexport default function Example() {\n  return (\n    <div className="w-full h-full flex items-center justify-center p-8">\n      <${componentName} />\n    </div>\n  );\n}`,
         prompt: '',
-        dependencies: ['lucide-react', 'framer-motion'],
+        dependencies: [],
         loading: false,
       });
       return;
@@ -488,10 +488,11 @@ export default function RewampShowcase() {
           sourceUsage = `import ${componentName} from './${componentName}';\n\nexport default function Example() {\n  return (\n    <div className="w-full h-full flex items-center justify-center p-8">\n      <${componentName} />\n    </div>\n  );\n}`;
         }
 
+        /* No guessed dependencies: plenty of these components are plain
+           React and canvas, and listing lucide-react/framer-motion for them
+           told readers to install packages the component never imports. An
+           empty list renders as "none", which is the truth. */
         const deps = extractDependencies(allRawSources);
-        if (deps.length === 0) {
-          deps.push('lucide-react', 'framer-motion');
-        }
 
         if (!cancelled) {
           setSourceInfo({
