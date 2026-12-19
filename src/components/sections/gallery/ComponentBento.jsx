@@ -75,13 +75,8 @@ function Card({ item }) {
           </Link>
         </div>
 
-        {item.description ? (
-          <p className="g-cb-desc">{item.description}</p>
-        ) : null}
-
-        <ul className="g-cb-tags">
-          <li className="g-cb-tag">{item.categoryName}</li>
-        </ul>
+        {/* Name only. The description and the category tag used to sit here;
+            the tile now carries the live component and its name, nothing else. */}
       </div>
 
     </article>

@@ -32,6 +32,7 @@ import LoadingDots from '../ui/LoadingDots';
 import DocumentationContent from '../ui/DocumentationContent';
 import ReadingProgressPill from '../ui/ReadingProgressPill';
 import { getComponentDoc } from '../componentDocs';
+import { getComponentUsage } from '../componentUsage';
 import {
   GlowTextChipSkeleton,
   FolderCardSkeleton,
@@ -118,7 +119,10 @@ function extractLocalImportPaths(source, currentPath) {
   if (!source || typeof source !== 'string') return [];
   const dir = currentPath.slice(0, currentPath.lastIndexOf('/'));
   const matches = [...source.matchAll(/from\s+['"](\.\/[^'"]+)['"]/g)];
-  const ignoreList = ['Source', 'Prompt', 'BackgroundHeroOverlay', 'Skeleton', 'ErrorBoundary', 'Preloader', 'ThemeToggle', 'CanvasShimmerSkeleton'];
+  /* GraphKitFrame and StatusDemoFrame are docs-only staging around the real
+     component - the registry never installs them - so keep them out of the
+     code view, or the first thing a reader copies is scaffolding. */
+  const ignoreList = ['Source', 'Prompt', 'BackgroundHeroOverlay', 'Skeleton', 'ErrorBoundary', 'Preloader', 'ThemeToggle', 'CanvasShimmerSkeleton', 'GraphKitFrame', 'StatusDemoFrame'];
   const paths = matches
     .map((m) => m[1])
     .filter((p) => !ignoreList.some((ign) => p.includes(ign)))
@@ -242,7 +246,7 @@ export default function RewampShowcase() {
   const [copiedCode, setCopiedCode] = useState(false);
   const [codeDrawerOpen, setCodeDrawerOpen] = useState(false);
   const [descDrawerOpen, setDescDrawerOpen] = useState(false);
-  const [sourceInfo, setSourceInfo] = useState({ code: '', css: '', usage: '', prompt: '', dependencies: [], loading: false });
+  const [sourceInfo, setSourceInfo] = useState({ code: '', css: '', usage: '', prompt: '', dependencies: [], fileName: '', loading: false });
   const [codeTab, setCodeTab] = useState('component'); // 'component' | 'css' | 'usage' | 'deps'
   const [windowWidth, setWindowWidth] = useState(() => (typeof window !== 'undefined' ? window.innerWidth : 1200));
 
@@ -379,7 +383,7 @@ export default function RewampShowcase() {
   // Load real source (+ any CSS + dependency list) for active component
   useEffect(() => {
     if (isDocsView) {
-      setSourceInfo({ code: '', css: '', usage: '', prompt: '', dependencies: [], loading: false });
+      setSourceInfo({ code: '', css: '', usage: '', prompt: '', dependencies: [], fileName: '', loading: false });
       return;
     }
     const entry = currentFound?.entry;
@@ -391,7 +395,9 @@ export default function RewampShowcase() {
       setSourceInfo({
         code: `// Source for ${title}\n// Please see documentation for full props and configuration.`,
         css: '',
-        usage: `import ${componentName} from './${componentName}';\n\nexport default function Example() {\n  return (\n    <div className="w-full h-full flex items-center justify-center p-8">\n      <${componentName} />\n    </div>\n  );\n}`,
+        usage:
+          getComponentUsage(activeSlug) ||
+          `import ${componentName} from './${componentName}';\n\nexport default function Example() {\n  return (\n    <div className="w-full h-full flex items-center justify-center p-8">\n      <${componentName} />\n    </div>\n  );\n}`,
         prompt: '',
         dependencies: ['lucide-react', 'framer-motion'],
         loading: false,
@@ -466,10 +472,18 @@ export default function RewampShowcase() {
           finalCode = mainSource;
         }
 
-        // 5. If no explicit usage was found, generate a clean usage snippet
+        // 5. The hand-written snippet wins: the generated fallback below
+        //    derives its import from the gallery title, which does not match
+        //    the installed filename wherever the two differ (the charts all
+        //    live in GraphKit.tsx, Health Stack in HealthStackV2.tsx, the
+        //    Effort pair in ThinkingEffort.tsx, the backgrounds under
+        //    ui/backgrounds/), so that code would not run if copied.
+        const authoredUsage = getComponentUsage(activeSlug);
         const title = entry?.title || 'Component';
         const componentName = title.replace(/\s+/g, '');
-        if (!sourceUsage) {
+        if (authoredUsage) {
+          sourceUsage = authoredUsage;
+        } else if (!sourceUsage) {
           sourceUsage = `import ${componentName} from './${componentName}';\n\nexport default function Example() {\n  return (\n    <div className="w-full h-full flex items-center justify-center p-8">\n      <${componentName} />\n    </div>\n  );\n}`;
         }
 
@@ -485,6 +499,9 @@ export default function RewampShowcase() {
             usage: sourceUsage,
             prompt: sourcePrompt,
             dependencies: deps,
+            // The file the shown code really came from, so the drawer's label
+            // is not a filename guessed from the gallery title.
+            fileName: (localPaths.length && localSources.length ? localPaths[0] : mainPath).split('/').pop(),
             loading: false,
           });
         }
@@ -526,6 +543,7 @@ export default function RewampShowcase() {
             className="flex items-center gap-2 cursor-pointer"
             title="Back to landing page"
           >
+            <img src="/logos/butterfly.svg" alt="" className="h-7 w-7 shrink-0 object-contain" />
             <span className="text-[17px] font-black lowercase tracking-[-0.04em] text-[var(--text-primary)]">
               rewampui
             </span>
@@ -639,6 +657,7 @@ export default function RewampShowcase() {
       <header className="md:hidden absolute top-3 inset-x-3 z-30 flex items-center justify-between pointer-events-none">
         {/* Brand & Active Component Badge */}
         <div className="pointer-events-auto flex items-center gap-2 bg-[var(--surface)]/95 backdrop-blur-xl border border-[var(--border)] px-3 py-1.5 rounded-2xl shadow-md">
+          <img src="/logos/butterfly.svg" alt="" className="h-5 w-5 shrink-0 object-contain" />
           <div className="flex flex-col">
             <span className="text-[12px] font-black lowercase tracking-[-0.04em] text-[var(--text-primary)] leading-tight">
               rewampui
@@ -894,7 +913,7 @@ export default function RewampShowcase() {
                   of panel here doing the same job less well. Styles only
                   appears for a component that ships CSS. */}
               <CodeBlock
-                filename={`${(currentFound?.entry?.title || 'Component').replace(/\s+/g, '')}.tsx`}
+                filename={sourceInfo.fileName || `${(currentFound?.entry?.title || 'Component').replace(/\s+/g, '')}.tsx`}
                 source={sourceInfo.code || '// Source unavailable for this component'}
                 usage={sourceInfo.usage}
                 styles={sourceInfo.css || undefined}

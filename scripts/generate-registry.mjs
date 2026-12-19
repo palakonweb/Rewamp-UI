@@ -33,15 +33,28 @@ const IMPLEMENTATION_ALIAS = {
 
 const EXTS = ['.tsx', '.jsx', '.ts', '.js'];
 
-function findFile(baseName) {
+function findFile(baseName, fromDir = UI_DIR) {
   for (const ext of EXTS) {
-    const p = path.join(UI_DIR, `${baseName}${ext}`);
+    const p = path.resolve(fromDir, `${baseName}${ext}`);
     if (fs.existsSync(p)) return p;
   }
+  const direct = path.resolve(fromDir, baseName);
+  if (fs.existsSync(direct) && fs.statSync(direct).isFile()) return direct;
   return null;
 }
 
-function extractDependencies(source) {
+/** Path of a file inside src/components/ui, keeping any subdirectory (e.g. "backgrounds/PixelSnow.jsx"). */
+function uiRelative(absPath) {
+  return path.relative(UI_DIR, absPath).split(path.sep).join('/');
+}
+
+/** A stylesheet sitting beside a component file ships with it, or the component lands unstyled. */
+function siblingCss(absPath) {
+  const css = absPath.replace(/\.(tsx|jsx|ts|js)$/, '.css');
+  return fs.existsSync(css) ? css : null;
+}
+
+function extractDependencies(source, fromDir = UI_DIR) {
   const deps = new Set();
   const registryDeps = new Set();
   // Local helper modules the implementation imports (e.g. status-core). They
@@ -58,8 +71,32 @@ function extractDependencies(source) {
       if (SHARED_FILE_TO_SLUG[base]) {
         registryDeps.add(SHARED_FILE_TO_SLUG[base]);
       } else {
-        const resolved = findFile(base);
-        if (resolved) localFiles.add(path.basename(resolved));
+        // Resolve relative to the importing file, so imports that reach into a
+        // subdirectory (e.g. "./backgrounds/PixelSnow") are found and shipped.
+        const resolved = findFile(spec.replace(/\.(tsx|jsx|ts|js)$/, ''), fromDir);
+        if (resolved) {
+          localFiles.add(uiRelative(resolved));
+          const css = siblingCss(resolved);
+          if (css) localFiles.add(uiRelative(css));
+          // One level of transitive local imports, so a helper that itself
+          // pulls in a sibling does not install broken.
+          const nested = fs.readFileSync(resolved, 'utf8');
+          const nestedRegex = /(?:^|\n)\s*import[^'"]*from\s+['"](\.[^'"]+)['"]/g;
+          let n;
+          while ((n = nestedRegex.exec(nested)) !== null) {
+            const nBase = path.basename(n[1]).replace(/\.(tsx|jsx|ts|js)$/, '');
+            if (SHARED_FILE_TO_SLUG[nBase]) {
+              registryDeps.add(SHARED_FILE_TO_SLUG[nBase]);
+              continue;
+            }
+            const nResolved = findFile(n[1].replace(/\.(tsx|jsx|ts|js)$/, ''), path.dirname(resolved));
+            if (nResolved) {
+              localFiles.add(uiRelative(nResolved));
+              const nCss = siblingCss(nResolved);
+              if (nCss) localFiles.add(uiRelative(nCss));
+            }
+          }
+        }
       }
       continue;
     }
@@ -116,8 +153,18 @@ function main() {
 
     const source = fs.readFileSync(sourceFile, 'utf8');
     const { npmDependencies, registryDependencies, localFiles } =
-      extractDependencies(source);
-    const targetName = path.basename(sourceFile);
+      extractDependencies(source, path.dirname(sourceFile));
+    // Packages a shipped helper imports are packages the consumer needs too,
+    // so scan every file this manifest installs, not just the entry file.
+    for (const rel of localFiles) {
+      const abs = path.join(UI_DIR, rel);
+      if (!fs.existsSync(abs) || !/\.(tsx|jsx|ts|js)$/.test(abs)) continue;
+      for (const dep of extractDependencies(fs.readFileSync(abs, 'utf8'), path.dirname(abs)).npmDependencies) {
+        if (!npmDependencies.includes(dep)) npmDependencies.push(dep);
+      }
+    }
+    const targetName = uiRelative(sourceFile);
+    const ownCss = siblingCss(sourceFile);
 
     const manifest = {
       name: slug,
@@ -129,8 +176,9 @@ function main() {
           source: `src/components/ui/${targetName}`,
           target: targetName,
         },
+        ...(ownCss ? [{ source: `src/components/ui/${uiRelative(ownCss)}`, target: uiRelative(ownCss) }] : []),
         ...localFiles
-          .filter((f) => f !== targetName)
+          .filter((f) => f !== targetName && !(ownCss && f === uiRelative(ownCss)))
           .map((f) => ({ source: `src/components/ui/${f}`, target: f })),
       ],
     };

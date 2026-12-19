@@ -89,7 +89,10 @@ export function extractLocalImportPaths(source, currentPath) {
   if (!source || typeof source !== 'string') return [];
   const dir = currentPath.slice(0, currentPath.lastIndexOf('/'));
   const matches = [...source.matchAll(/from\s+['"](\.\/[^'"]+)['"]/g)];
-  const ignoreList = ['Source', 'Prompt', 'BackgroundHeroOverlay', 'Skeleton', 'ErrorBoundary', 'Preloader', 'ThemeToggle', 'CanvasShimmerSkeleton'];
+  /* GraphKitFrame and StatusDemoFrame are docs-only staging around the real
+     component - the registry never installs them - so keep them out of the
+     code view, or the first thing a reader copies is scaffolding. */
+  const ignoreList = ['Source', 'Prompt', 'BackgroundHeroOverlay', 'Skeleton', 'ErrorBoundary', 'Preloader', 'ThemeToggle', 'CanvasShimmerSkeleton', 'GraphKitFrame', 'StatusDemoFrame'];
   return matches
     .map((m) => m[1])
     .filter((p) => !ignoreList.some((ign) => p.includes(ign)))
@@ -147,7 +150,7 @@ export function extractDependencies(sources) {
   return [...deps];
 }
 
-export const EMPTY_SOURCE = { code: '', css: '', usage: '', prompt: '', dependencies: [], loading: false };
+export const EMPTY_SOURCE = { code: '', css: '', usage: '', prompt: '', dependencies: [], fileName: '', loading: false };
 
 function fallbackUsage(componentName) {
   return `import ${componentName} from './${componentName}';\n\nexport default function Example() {\n  return (\n    <div className="w-full h-full flex items-center justify-center p-8">\n      <${componentName} />\n    </div>\n  );\n}`;
@@ -175,6 +178,7 @@ export function useComponentSource(entry, slug, enabled = true) {
       usage: fallbackUsage(title.replace(/\s+/g, '')),
       prompt: '',
       dependencies: ['lucide-react', 'framer-motion'],
+      fileName: '',
       loading: false,
     };
   }, [entry]);
@@ -250,7 +254,17 @@ export function useComponentSource(entry, slug, enabled = true) {
         if (!cancelled) {
           setLoaded({
             slug,
-            data: { code: finalCode, css: cssText, usage: sourceUsage, prompt: sourcePrompt, dependencies: deps, loading: false },
+            data: {
+              code: finalCode,
+              css: cssText,
+              usage: sourceUsage,
+              prompt: sourcePrompt,
+              dependencies: deps,
+              // The file the code actually came from, so the viewer's label is
+              // the real filename rather than one guessed from the title.
+              fileName: (localPaths.length && localSources.length ? localPaths[0] : mainPath).split('/').pop(),
+              loading: false,
+            },
           });
         }
       } catch (err) {

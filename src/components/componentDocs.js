@@ -435,6 +435,93 @@ export const componentDocs = {
       { name: 'theme', type: "'light' | 'dark'", description: 'Which tone the pill is drawn for.' },
     ],
   },
+
+  'pill-trail-cursor': {
+    description: 'A cursor trail of small word pills. Sixteen tags follow the pointer down an elastic spring chain, newer ones drawn over older ones, every pill kept strictly horizontal so the ribbon reads as a sentence rather than a swarm.',
+    interaction: 'Move the pointer across the area. Moving fast stretches the chain and spreads the pills apart; slowing down lets them gather back over one another. Leave the area and the trail settles and fades.',
+    props: [
+      { name: 'words', type: 'string[]', description: 'The labels cycled through the trail. Defaults to the biotech set.' },
+      { name: 'colors', type: 'string[]', description: 'Pill fill colours, cycled alongside the words.' },
+      { name: 'trailLength', type: 'number', description: 'How many pills are in the chain. Default 16.' },
+      { name: 'spacing', type: 'number', description: 'Resting gap between pills in px. Default 26.' },
+      { name: 'followEase', type: 'number', description: 'How tightly each pill chases the one ahead, 0 to 1. Default 0.32.' },
+      { name: 'pillHeight', type: 'number', description: 'Pill height in px. Default 26.' },
+      { name: 'fontSize', type: 'number', description: 'Label size in px. Default 11.5.' },
+      { name: 'containerRef', type: 'RefObject<HTMLElement>', description: 'Track the pointer inside this element instead of the wrapper.' },
+      { name: 'children', type: 'ReactNode', description: 'What the trail is drawn over.' },
+      { name: 'className', type: 'string', description: 'Extra classes merged onto the wrapper.' },
+    ],
+  },
+  'pill-expand-navbar': {
+    description: 'A dark rounded bar of five icon-only tabs that widen to show their label. Only the tab under the pointer, or the one that is current, opens; the rest stay collapsed, so the bar keeps its compact shape.',
+    interaction: 'Hover or focus a tab and it springs open to reveal its label beside the icon, pushing the others along. Click to make it the current tab, which stays open once the pointer leaves.',
+    props: [],
+  },
+  'dark-mode-mobile-navbar': {
+    description: 'A floating white capsule toolbar of five round icon buttons sized for a phone. The current item sits on a solid dark disc that glides between buttons as one shared element rather than fading in and out per button.',
+    interaction: 'Tap or click any icon and the dark disc springs across to it, the icon beneath flipping to its light treatment as the disc arrives. The theme button swaps the stage behind the bar.',
+    props: [],
+  },
+  'glass-action-dock': {
+    description: 'A dark pill of blurred glass holding six round icon buttons, two of them carrying a small blue notification dot. One tooltip and one circular highlight are shared by the whole dock, so both travel between icons instead of appearing and disappearing.',
+    interaction: 'Hover an icon: the highlight slides under it and the tooltip glides over to it, cross-fading its label on the way. Move off the dock and both retire together.',
+    props: [],
+  },
+  'skeleton-nav-reveal': {
+    description: 'A nav caught mid-load: four pill placeholders under a lilac shimmer sweep, each hiding a real destination. The labels are not gone, only waiting, and hovering is what reveals them.',
+    interaction: 'Hover a placeholder and a black pill floats above it with the icon and label it stands for. The tooltip is one shared element, so it travels between placeholders on the same spring rather than popping in at each.',
+    props: [],
+  },
+  'share-sheet-toolbar': {
+    description: 'A light pill toolbar of five actions - send, delete, share, invite and save - where every icon, not just the highlighted one, owns a small popover of its own two or three choices.',
+    interaction: 'Hover any icon to float its card above the bar, pointed at the button it belongs to. Move sideways to another icon and the card follows to it; move away and it closes.',
+    props: [],
+  },
+  'animated-search-demo': {
+    description: 'A search capsule that idles as a 64px circle holding nothing but the magnifier, and springs open into a full 420px field with placeholder text and a ⌘K badge when it is wanted.',
+    interaction: 'Hover or focus the circle and it stretches open, the placeholder and shortcut badge arriving a beat behind the width. Type to search; move away and it closes back to the circle.',
+    props: [
+      { name: 'mode', type: "'light' | 'dark'", description: 'Which tone to draw. Leave it out and it reads the surrounding theme.' },
+      { name: 'placeholder', type: 'string', description: "Placeholder text in the open state. Default 'Search for something...'." },
+      { name: 'onSearch', type: '(query: string) => void', description: 'Called with the current query as it is typed.' },
+      { name: 'className', type: 'string', description: 'Extra classes merged onto the capsule.' },
+    ],
+  },
+  'receipt-printer': {
+    description: 'A thermal printer rendered in WebGL: cream paper with its own grain and lighting feeds out of the slot a line at a time, simulated as a mass-spring cloth sheet under a custom shader rather than animated as a picture of paper.',
+    interaction: 'Press Print receipt and the sheet feeds out line by line while the LED blinks red, turning green with a burst of confetti when it finishes. Drag the sheet to bend it; pull down firmly and it tears off at the slot along a serrated edge, flutters away, and the printer runs a duplicate copy.',
+    props: [
+      { name: 'invoice', type: 'Invoice', description: 'The lines printed on the receipt. Defaults to the demo invoice.' },
+      { name: 'paperWidth', type: 'number', description: 'Paper width in px. Default 300.' },
+      { name: 'autoPrint', type: 'boolean', description: 'Start printing on mount instead of waiting for the button.' },
+      { name: 'printLabel', type: 'string', description: "Text on the print button. Default 'Print receipt'." },
+      { name: 'confetti', type: 'boolean', description: 'Pop confetti when the print finishes. Default true.' },
+      { name: 'printCopyAfterTear', type: 'boolean', description: 'Print a duplicate once a sheet is torn off. Default true.' },
+      { name: 'lineMs', type: 'number', description: 'Milliseconds per printed line. Default 60.' },
+      { name: 'onPrinted', type: '() => void', description: 'Called when the receipt has finished feeding out.' },
+      { name: 'onTear', type: '() => void', description: 'Called when the sheet is torn off at the slot.' },
+      { name: 'className', type: 'string', description: 'Extra classes merged onto the root element.' },
+    ],
+  },
+  'marbled-fluid-orb': {
+    description: 'A thinking indicator whose orb is a WebGL sphere of marbled silk - coral, rose, apricot and lilac folded through domain-warped 3D noise, lit so the colour appears to come from under the surface rather than off it.',
+    interaction: 'Ambient. The fluid keeps turning on its own; nothing responds to the cursor. Pair it with your own status text and hide it when the answer arrives.',
+    props: [
+      { name: 'size', type: 'number', description: 'Orb diameter in px. Default 40.' },
+      { name: 'speed', type: 'number', description: 'How fast the fluid turns. Default 1.' },
+      { name: 'className', type: 'string', description: 'Extra classes merged onto the canvas wrapper.' },
+    ],
+  },
+  'particle-morph-orb': {
+    description: 'A reasoning indicator built from points rather than a surface: around 1,800 luminous particles held in a sphere and pushed around by 3D noise harmonics, bright where the mesh folds over itself.',
+    interaction: 'Ambient. The particle field keeps morphing on its own with no cursor interaction. Pair it with your own status text and hide it when the answer arrives.',
+    props: [
+      { name: 'size', type: 'number', description: 'Orb diameter in px. Default 56.' },
+      { name: 'speed', type: 'number', description: 'How fast the mesh morphs. Default 1.' },
+      { name: 'pointCount', type: 'number', description: 'How many particles make up the orb. Default 1800.' },
+      { name: 'className', type: 'string', description: 'Extra classes merged onto the canvas wrapper.' },
+    ],
+  },
 };
 
 export function getComponentDoc(slug) {

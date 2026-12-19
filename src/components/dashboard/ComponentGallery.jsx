@@ -2,7 +2,6 @@ import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
 import { categories } from '../docsRegistry';
-import { getComponentDoc } from '../componentDocs';
 
 /* ═══════════════════════════════════════════════════════════════════
    ComponentGallery - every component, running, on one page.
@@ -55,8 +54,7 @@ function WhenNear({ children, placeholder }) {
   );
 }
 
-function Card({ entry, theme, onOpen, categoryName }) {
-  const doc = getComponentDoc(entry.slug);
+function Card({ entry, theme, onOpen }) {
   const dark = theme !== 'light';
 
   /* The fit has to be measured. A container query cannot do it: scale()
@@ -217,15 +215,6 @@ function Card({ entry, theme, onOpen, categoryName }) {
             >
               {entry.title}
             </h3>
-            {doc?.description ? (
-              <p
-                className={`mt-2 text-[15px] leading-[1.55] line-clamp-2 ${
-                  dark ? 'text-neutral-400' : 'text-neutral-500'
-                }`}
-              >
-                {doc.description}
-              </p>
-            ) : null}
           </div>
 
           <button
@@ -243,16 +232,6 @@ function Card({ entry, theme, onOpen, categoryName }) {
           </button>
         </div>
 
-        {/* The foot of the writing card: small outlined pills. */}
-        <ul className="mt-auto flex flex-wrap gap-1.5 pt-4">
-          <li
-            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
-              dark ? 'border-white/[0.12] text-neutral-400' : 'border-black/[0.09] text-neutral-500'
-            }`}
-          >
-            {categoryName}
-          </li>
-        </ul>
       </div>
     </article>
   );
@@ -329,7 +308,6 @@ export default function ComponentGallery({ theme = 'dark', onOpen, query = '', e
                   entry={entry}
                   theme={theme}
                   onOpen={onOpen}
-                  categoryName={cat.name}
                 />
               ))}
             </div>

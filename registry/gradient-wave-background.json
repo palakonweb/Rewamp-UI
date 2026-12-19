@@ -1,12 +1,18 @@
 {
   "name": "gradient-wave-background",
   "category": "bgs",
-  "npmDependencies": [],
+  "npmDependencies": [
+    "three"
+  ],
   "registryDependencies": [],
   "files": [
     {
       "source": "src/components/ui/GradientWaveBackgroundShowcase.jsx",
       "target": "GradientWaveBackgroundShowcase.jsx"
+    },
+    {
+      "source": "src/components/ui/backgrounds/GradientWaveBackground.jsx",
+      "target": "backgrounds/GradientWaveBackground.jsx"
     }
   ]
 }

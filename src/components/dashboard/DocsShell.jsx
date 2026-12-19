@@ -39,6 +39,7 @@ import LoadingDots from '../ui/LoadingDots';
 import InstallSection, { CopyButton } from '../ui/InstallSection';
 import DocumentationContent from '../ui/DocumentationContent';
 import { getComponentDoc } from '../componentDocs';
+import { getComponentUsage } from '../componentUsage';
 import { highlightCode } from '../ui/CodeHighlight';
 import { useComponentSource } from './componentSource';
 import { DitherSurface } from '../sections/gallery/DitherSurface';
@@ -669,6 +670,15 @@ export default function DocsShell() {
   const doc = useMemo(() => (activeSlug ? getComponentDoc(activeSlug) : null), [activeSlug]);
   const sourceInfo = useComponentSource(entry, activeSlug, Boolean(entry));
 
+  /* The hand-written snippet wins over the generated one: the generated
+     fallback derives its import from the gallery title, which is wrong
+     wherever the file is not named after it (the charts, Health Stack,
+     the Effort pair, Receipt Printer, the backgrounds). */
+  const usageSnippet = useMemo(
+    () => getComponentUsage(activeSlug) || sourceInfo.usage,
+    [activeSlug, sourceInfo.usage]
+  );
+
   const categoryName = found?.category?.name || 'Components';
 
   const onSelect = useCallback(
@@ -692,9 +702,10 @@ export default function DocsShell() {
   }, [isIndex, isDocsView, doc, sourceInfo.prompt, sourceInfo.css]);
 
   const fileName = useMemo(() => {
+    if (sourceInfo.fileName) return sourceInfo.fileName;
     const base = (entry?.title || 'component').replace(/\s+/g, '');
     return `${base.charAt(0).toLowerCase()}${base.slice(1)}.tsx`;
-  }, [entry]);
+  }, [entry, sourceInfo.fileName]);
 
   /** What "Copy page" hands over: the page as markdown, for pasting at an agent. */
   const pageMarkdown = useMemo(() => {
@@ -703,7 +714,7 @@ export default function DocsShell() {
     if (doc?.description) lines.push(doc.description, '');
     if (doc?.interaction) lines.push(`## How it works`, doc.interaction, '');
     lines.push('## Installation', '```sh', `npx rewampui@latest add ${activeSlug}`, '```', '');
-    if (sourceInfo.usage) lines.push('## Usage', '```tsx', sourceInfo.usage, '```', '');
+    if (usageSnippet) lines.push('## Usage', '```tsx', usageSnippet, '```', '');
     if (doc?.props?.length) {
       lines.push('## Props', '', '| Prop | Type | Description |', '| --- | --- | --- |');
       for (const p of doc.props) lines.push(`| \`${p.name}\` | \`${p.type}\` | ${p.description} |`);
@@ -711,7 +722,7 @@ export default function DocsShell() {
     }
     if (sourceInfo.code) lines.push('## Source', '```tsx', sourceInfo.code, '```');
     return lines.join('\n');
-  }, [entry, doc, activeSlug, sourceInfo.usage, sourceInfo.code]);
+  }, [entry, doc, activeSlug, usageSnippet, sourceInfo.code]);
 
   const sidebar = (
     <SidebarNav
@@ -868,7 +879,7 @@ export default function DocsShell() {
                     componentName={activeSlug}
                     npmDependencies={sourceInfo.dependencies}
                     sourceCode={sourceInfo.code}
-                    usageSnippet={sourceInfo.usage}
+                    usageSnippet={usageSnippet}
                     theme={theme}
                   />
                 </section>
@@ -876,7 +887,7 @@ export default function DocsShell() {
                 {/* Usage */}
                 <section className="mt-14">
                   <SectionHeading id="usage">Usage</SectionHeading>
-                  <CodeCard code={sourceInfo.usage} label="app.tsx" theme={theme} maxHeight={360} />
+                  <CodeCard code={usageSnippet} label="app.tsx" theme={theme} maxHeight={360} />
                 </section>
 
                 {/* Styles */}
