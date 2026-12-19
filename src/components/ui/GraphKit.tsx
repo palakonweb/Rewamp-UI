@@ -481,8 +481,8 @@ const css = `
 @keyframes gk-enter{from{opacity:0;translate:0 3px}}
 @media(hover:hover){.gk:hover{box-shadow:0 14px 40px -16px #12172a26,inset 0 0 0 1px #9296b532}}
 
-.gk{--ink:#191b24;--muted:#717682;--paper:#fff;--soft:#f3f4f7;--line:#1720360c;color:var(--ink);background:var(--paper);border-radius:26px;box-shadow:0 2px 3px #12234003,0 10px 36px -14px #30395812,inset 0 0 0 1px var(--line);width:100%;box-sizing:border-box;container-type:inline-size;font:500 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;user-select:none}
-.gk[data-theme=dark]{--ink:#f6f6fa;--muted:#a1a2b2;--paper:#101016;--soft:#202029;--line:#ffffff12}
+.gk{color-scheme:light;--ink:#191b24;--muted:#717682;--paper:#fff;--soft:#f3f4f7;--line:#1720360c;color:var(--ink);background:var(--paper);border-radius:26px;box-shadow:0 2px 3px #12234003,0 10px 36px -14px #30395812,inset 0 0 0 1px var(--line);width:100%;box-sizing:border-box;container-type:inline-size;font:500 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;user-select:none}
+.gk[data-theme=dark]{color-scheme:dark;--ink:#f6f6fa;--muted:#a1a2b2;--paper:#101016;--soft:#202029;--line:#ffffff12}
 .gk header,.gk footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .gk header{padding:5.8cqw 6cqw 1.8cqw}
 .gk h3{margin:0;font-size:3.55cqw;line-height:1.4;font-weight:500;color:var(--muted);letter-spacing:-.02em}
@@ -1158,5 +1158,17 @@ const geo = `
 .geo-map span:after{content:"";position:absolute;width:9px;height:9px;background:#31ed96;border:2px solid white;box-shadow:0 0 0 7px #2bff8a44,0 0 21px #2cff89;top:145%;left:50%;transform:translate(-50%,-50%);border-radius:100%}
 .geo .geo-choices{display:flex;gap:4px;align-items:center}
 .geo .geo-choices button,.geo select{border:1px solid #8883;border-radius:40px;background:var(--soft);color:var(--ink);font:inherit;font-size:clamp(11px,2.7cqw,14px);padding:8px;cursor:pointer}
+/* The city select drew the platform's own caret inside a 40px pill with
+   8px of padding all round, so the arrow sat on the last letter and a
+   long city name pushed the two arrow buttons out of the header. It
+   draws its own caret now, keeps the room for it, and truncates rather
+   than growing. The popup list follows the card because .gk declares
+   color-scheme - without it a dark card handed the browser a light
+   menu and painted #f6f6fa text onto it. */
+.geo select{appearance:none;-webkit-appearance:none;padding:8px 30px 8px 14px;max-width:clamp(104px,30cqw,190px);text-overflow:ellipsis;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.geo select option{background:var(--paper);color:var(--ink)}
 .geo .geo-choices button{height:32px;width:32px;display:grid;place-content:center;font-size:21px}
 `;

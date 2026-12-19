@@ -147,9 +147,13 @@ export default function LiquidColorPicker({
   function hue(x: number) {
     x = clamp(x);
     setEnd(x === 1);
-    setOpen(true);
     change([(180 + 360 * x) % 360, s, v]);
   }
+  /* The rail used to call setOpen(true) here, so dragging the hue
+     re-opened a palette the toggle had just closed and the toggle
+     looked like it did not control the panel. The toggle, the Done
+     button, Escape and a click outside are the only things that move
+     it now; the rail only changes the hue. */
   function close() {
     setOpen(false);
     setDraft(null);
