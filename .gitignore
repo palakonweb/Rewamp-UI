@@ -12,6 +12,14 @@ dist
 dist-ssr
 *.local
 
+# Secrets. Nothing in this repo needs an env file today: the only paid
+# surface is a hosted Dodo Payments checkout link, whose product id is a
+# public identifier. Any API key (Dodo, GitHub) belongs server-side and must
+# never be a VITE_* var — Vite inlines those into the client bundle.
+.env
+.env.*
+!.env.example
+
 # Editor and tool directories
 .vscode/*
 !.vscode/extensions.json
