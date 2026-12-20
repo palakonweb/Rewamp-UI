@@ -874,6 +874,17 @@ const fx = `
 .fx .fx-options{display:flex;gap:1cqw}
 .fx .fx-options button,.fx select{font:inherit;font-size:2.95cqw;cursor:pointer;border:1px solid #8e8e922f;background:var(--soft);color:var(--ink);border-radius:50px;padding:1.4cqw 2.6cqw}
 .fx .fx-options button[aria-pressed=true]{background:#fe5618;color:white}
+/* The metric select was the one raw control on the card: the platform's
+   own caret and focus ring inside a pill the rest of the kit draws by
+   hand, and on a dark card the popup menu is only legible because .gk
+   declares color-scheme. It draws its own caret now, in ink, with the
+   room kept for it, and sizes in cqw like everything else here so it
+   stays a pill at every card width. The option list is painted too:
+   some platforms ignore the scheme for the popup. */
+.fx select{appearance:none;-webkit-appearance:none;padding:1.4cqw 6.6cqw 1.4cqw 3.2cqw;max-width:42cqw;text-overflow:ellipsis;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23191b24' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-position:calc(100% - 2.9cqw) 52%;background-size:2.2cqw auto;background-repeat:no-repeat}
+.fx[data-theme=dark] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23f6f6fa' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.fx select option{background:var(--paper);color:var(--ink)}
 .fx .fx-tip{position:absolute;width:34%;pointer-events:none;color:var(--ink);background:color-mix(in srgb,var(--soft) 76%,transparent);border:1px solid #98989e33;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:2.5cqw;padding:2.25cqw;box-shadow:0 6px 16px #0001;font-size:2.52cqw}
 .fx .fx-tip strong{font-weight:500;opacity:.7}
 .fx .fx-tip span{display:flex;justify-content:space-between;margin-top:.7cqw}
