@@ -525,7 +525,7 @@ export default function RewampShowcase() {
           {!isMobile && (
             <button
               onClick={() => setSidebarCollapsed(true)}
-              className="w-8 h-8 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors shadow-2xs cursor-pointer shrink-0"
+              className="w-8 h-8 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors shadow-2xs cursor-pointer shrink-0"
               title="Collapse sidebar"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -550,7 +550,7 @@ export default function RewampShowcase() {
         {isMobile && (
           <button
             onClick={() => setSidebarCollapsed(true)}
-            className="w-8 h-8 rounded-xl bg-[var(--elevated)] border border-[var(--border)] flex items-center justify-center text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-2xl bg-[var(--elevated)] border border-[var(--border)] flex items-center justify-center text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer"
             title="Close navigation"
           >
             <X className="w-4 h-4" />
@@ -566,7 +566,7 @@ export default function RewampShowcase() {
               navigate('/');
               setSidebarCollapsed(true);
             }}
-            className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-[var(--elevated)] hover:bg-[var(--surface)] border border-[var(--border)] text-xs font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
+            className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-2xl bg-[var(--elevated)] hover:bg-[var(--surface)] border border-[var(--border)] text-xs font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
           >
             <Home className="w-3.5 h-3.5 text-neutral-400" />
             <span>Home</span>
@@ -576,7 +576,7 @@ export default function RewampShowcase() {
               navigate('/components/documentation');
               setSidebarCollapsed(true);
             }}
-            className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-[var(--elevated)] hover:bg-[var(--surface)] border border-[var(--border)] text-xs font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
+            className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-2xl bg-[var(--elevated)] hover:bg-[var(--surface)] border border-[var(--border)] text-xs font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
           >
             <FileText className="w-3.5 h-3.5 text-neutral-400" />
             <span>Docs</span>
@@ -705,7 +705,7 @@ export default function RewampShowcase() {
             exit={{ opacity: 0, scale: 0.85, x: -6 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
             onClick={() => setSidebarCollapsed(false)}
-            className="hidden md:flex absolute top-[39px] left-[39px] z-30 w-8 h-8 rounded-lg bg-[var(--surface)] border border-[var(--border)] items-center justify-center text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors shadow-md cursor-pointer"
+            className="hidden md:flex absolute top-[39px] left-[39px] z-30 w-8 h-8 rounded-xl bg-[var(--surface)] border border-[var(--border)] items-center justify-center text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors shadow-md cursor-pointer"
             title="Open sidebar"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -981,7 +981,7 @@ export default function RewampShowcase() {
                         setCopiedCode(true);
                         setTimeout(() => setCopiedCode(false), 2000);
                       }}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer transition-colors ${
                         theme === 'light'
                           ? 'bg-neutral-100 hover:bg-neutral-200 text-neutral-700'
                           : 'bg-white/[0.06] hover:bg-white/[0.12] text-neutral-300'
@@ -994,7 +994,7 @@ export default function RewampShowcase() {
                   )}
                   <button
                     onClick={() => setDescDrawerOpen(false)}
-                    className={`w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition-colors ${
+                    className={`w-7 h-7 rounded-xl flex items-center justify-center cursor-pointer transition-colors ${
                       theme === 'light' ? 'hover:bg-neutral-100 text-neutral-500' : 'hover:bg-[#222222] text-neutral-400'
                     }`}
                     title="Close"

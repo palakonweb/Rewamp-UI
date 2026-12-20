@@ -95,7 +95,7 @@ export function NavLink({ label, active, onClick, innerRef }) {
       ref={innerRef}
       type="button"
       onClick={onClick}
-      className={`flex w-full items-center gap-2 rounded-lg py-[7px] pl-[26px] pr-2 text-left text-[14px] transition-colors cursor-pointer ${
+      className={`flex w-full items-center gap-2 rounded-xl py-[7px] pl-[26px] pr-2 text-left text-[14px] transition-colors cursor-pointer ${
         active
           ? 'font-semibold text-[var(--text-primary)]'
           : 'font-normal text-[var(--text-secondary)] hover:bg-[var(--elevated)] hover:text-[var(--text-primary)]'
