@@ -194,8 +194,12 @@ export default function PixelCloud({
   const rendererRef = useRef(null);
   const materialRef = useRef(null);
   const resizeTimeoutRef = useRef(null);
+  // The render loop reads `speed` without being torn down when it changes, so
+  // it is mirrored into a ref — written in an effect, never during render.
   const speedRef = useRef(speed);
-  speedRef.current = speed;
+  useEffect(() => {
+    speedRef.current = speed;
+  }, [speed]);
 
   const cloudColorVector = useMemo(() => hexToVector3(cloudColor), [cloudColor]);
   const skyTopColorVector = useMemo(() => hexToVector3(skyTopColor), [skyTopColor]);
@@ -304,6 +308,10 @@ export default function PixelCloud({
       rendererRef.current = null;
       materialRef.current = null;
     };
+    // Scene setup runs once: the colour/count/pixelSize props are read for the
+    // initial uniforms only, and the effect below pushes every later change
+    // into the live material. Adding them here would rebuild the renderer.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [handleResize]);
 
   useEffect(() => {

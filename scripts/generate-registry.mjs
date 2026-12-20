@@ -14,7 +14,6 @@ const DOCS_REGISTRY = path.join(ROOT, 'src/components/docsRegistry.js');
 const SHARED_FILE_TO_SLUG = {
   Skeleton: 'skeleton',
   ErrorBoundary: 'error-boundary',
-  CanvasShimmerSkeleton: 'canvas-shimmer-skeleton',
 };
 
 // Showcases whose implementation is not a file named after them. The GraphKit

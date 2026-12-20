@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Copy, Check } from 'lucide-react';
 import ParticleMorphOrb from './ParticleMorphOrb';
-import { particleMorphOrbPrompt } from './particleMorphOrbSource';
 
 const PHRASES = [
     'deep thinking...',
@@ -14,7 +12,6 @@ const PHRASES = [
 ];
 
 export default function ParticleMorphOrbShowcase() {
-    const [copied, setCopied] = useState(false);
     const [currentIndex, setCurrentIndex] = useState(0);
 
     useEffect(() => {
@@ -24,12 +21,6 @@ export default function ParticleMorphOrbShowcase() {
 
         return () => clearInterval(interval);
     }, []);
-
-    const handleCopy = () => {
-        navigator.clipboard.writeText(particleMorphOrbPrompt);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-    };
 
     const currentPhrase = PHRASES[currentIndex];
 

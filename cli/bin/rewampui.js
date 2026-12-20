@@ -24,14 +24,16 @@ Commands:
 
 Examples:
   npx rewampui init
-  npx rewampui add theme-toggle
-  npx rewampui add arch-card-carousel theme-toggle
+  npx rewampui add soft-aurora
+  npx rewampui add liquid-todo growth-chart
   npx rewampui add --all
 
-  pnpm dlx rewampui add theme-toggle
-  bunx rewampui add theme-toggle
-  yarn dlx rewampui add theme-toggle`);
-  process.exit(command ? 1 : 0);
+  pnpm dlx rewampui add soft-aurora
+  bunx rewampui add soft-aurora
+  yarn dlx rewampui add soft-aurora`);
+  // No command, or help asked for, is success; an unknown command is not.
+  const askedForHelp = !command || command === '--help' || command === '-h' || command === 'help';
+  process.exit(askedForHelp ? 0 : 1);
 }
 
 main().catch((err) => {

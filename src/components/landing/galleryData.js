@@ -1,5 +1,5 @@
-import { categories, findComponentBySlug } from '../../docsRegistry';
-import { getComponentDoc } from '../../componentDocs';
+import { categories, findComponentBySlug } from '../docsRegistry';
+import { getComponentDoc } from '../componentDocs';
 
 /* ═══════════════════════════════════════════════════════════════════
    Landing-page data, all of it derived from the real registry so the
@@ -141,7 +141,7 @@ export const STACK = [
    Every one is a real reply to the launch post, quoted as written
    and linked to the post it came from, so a reader can check any of
    them in one click. The only edit is that emoji are dropped: this
-   project does not render them anywhere (src/Agent.md).
+   project does not render them anywhere (AGENTS.md).
 
    The avatars are the posters' own, reduced to the valley's sixteen
    inks on a three-pixel grid - the page's dither, applied to a face.

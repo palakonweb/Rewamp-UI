@@ -5,7 +5,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Monochrome is the entire palette - see src/Agent.md.
+  /* Monochrome is the entire palette - see AGENTS.md.
      Greys come from Tailwind's built-in neutral-* scale (pure R=G=B);
      the only extra utility colors are pure black and pure white.
      No hue is defined anywhere in this project on purpose. */
@@ -17,7 +17,7 @@
   :root {
     color-scheme: light;
 
-    /* ── Grey ramp: the one and only palette (see src/Agent.md) ──────────
+    /* ── Grey ramp: the one and only palette (see AGENTS.md) ──────────
        Every step is a pure neutral (R=G=B) so nothing in the UI can carry
        a hue. There is no brand color: the accent is black in light mode and
        white in dark mode. Never introduce a saturated value here. */
@@ -80,7 +80,7 @@
     --text-2: var(--text-secondary);
     --text-3: var(--text-subtle);
 
-    /* Brand typeface: SF Pro (src/Agent.md). SF Pro is an Apple system font
+    /* Brand typeface: SF Pro (AGENTS.md). SF Pro is an Apple system font
        and cannot be webfont-loaded via CDN/@font-face in this environment  - 
        it resolves via -apple-system on Mac/iOS/Safari. Per Agent.md, no other
        typeface (Inter, Geist, etc.) is mixed into the fallback stack. */

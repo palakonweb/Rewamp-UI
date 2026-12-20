@@ -14,7 +14,7 @@
  * that field into pixels - ordered (Bayer) threshold, chunky LED cells, or
  * re-rolled film grain - so the motion vocabulary stays identical across them.
  *
- * Palette: monochrome only (src/Agent.md). Dithering is a monochrome technique
+ * Palette: monochrome only (AGENTS.md). Dithering is a monochrome technique
  * by nature, so the "two inks" are a bright ink for highlights and a mid-grey
  * for the lower tones, read from the theme rather than from a hue.
  */

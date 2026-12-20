@@ -6,7 +6,7 @@
  * results with skeletons, and matching tools. Full keyboard support, "/" to
  * focus, click-outside to close, and a height-animated panel.
  *
- * Monochrome (src/Agent.md): swatches are told apart by tone, not hue - tool
+ * Monochrome (AGENTS.md): swatches are told apart by tone, not hue - tool
  * marks step down the dark end of the grey ramp with white initials, project
  * thumbnails sit at the light end with a hairline ring so they stay visible
  * on a white surface.

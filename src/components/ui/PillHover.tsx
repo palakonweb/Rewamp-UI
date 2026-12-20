@@ -15,7 +15,7 @@ type PillHoverProps = {
  *  - a sheen passes over the label, the arrow swaps out/in
  * On leave everything eases back out to the right.
  *
- * Monochrome (src/Agent.md): the original's steel-blue specular system is
+ * Monochrome (AGENTS.md): the original's steel-blue specular system is
  * mapped to greys at matched perceptual luminance, so every highlight,
  * refraction band and rim light keeps its exact brightness and loses only the
  * hue. Specular light is the effect here, and light has no colour of its own.

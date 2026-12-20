@@ -1,13 +1,29 @@
 {
   "name": "rewampui",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
   "type": "module",
+  "description": "A copy-paste React component library: interactive, physics-driven components you own the source of.",
+  "license": "MIT",
+  "author": "palakonweb",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/palakonweb/Rewamp-UI.git"
+  },
+  "homepage": "https://github.com/palakonweb/Rewamp-UI#readme",
+  "bugs": {
+    "url": "https://github.com/palakonweb/Rewamp-UI/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "preview": "vite preview",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "registry": "node scripts/generate-registry.mjs",
+    "check:colour": "node scripts/check-monochrome.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.1",
@@ -26,6 +42,7 @@
     "@vitejs/plugin-react": "^5.1.1",
     "autoprefixer": "^10.4.27",
     "eslint": "^9.39.1",
+    "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
@@ -33,6 +50,5 @@
     "tailwindcss": "^4.2.1",
     "vite": "^7.3.1",
     "wrangler": "^4.147.0"
-  },
-  "packageManager": "pnpm@10.28.1+sha512.7d7dbbca9e99447b7c3bf7a73286afaaf6be99251eb9498baefa7d406892f67b879adb3a1d7e687fc4ccc1a388c7175fbaae567a26ab44d1067b54fcb0d6a316"
+  }
 }

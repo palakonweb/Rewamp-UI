@@ -1,7 +1,7 @@
 import React, { useState, createContext, useContext } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Copy, Check } from 'lucide-react';
-import { highlightCode } from './CodeHighlight';
+import { highlightCode } from '../../lib/highlightCode';
 
 const SPRING = { type: 'spring', stiffness: 500, damping: 32, mass: 0.9 };
 

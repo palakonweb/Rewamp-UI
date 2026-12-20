@@ -4,7 +4,7 @@
  * DitherStatus — ordered (Bayer) dither, two inks: bright highlights and
  * mid-grey lower tones. The label carries a shimmer sweep and animated dots.
  *
- * Monochrome (src/Agent.md): the second ink is a grey step from the theme, not
+ * Monochrome (AGENTS.md): the second ink is a grey step from the theme, not
  * a hue. Dither is a monochrome technique to begin with - tone is carried by
  * how densely cells are lit, so nothing is lost by dropping color.
  */

@@ -2,8 +2,6 @@
   "name": "pixel-cloud-background",
   "category": "bgs",
   "npmDependencies": [
-    "framer-motion",
-    "lucide-react",
     "three"
   ],
   "registryDependencies": [],
@@ -19,10 +17,6 @@
     {
       "source": "src/components/ui/backgrounds/PixelCloud.css",
       "target": "backgrounds/PixelCloud.css"
-    },
-    {
-      "source": "src/components/ui/pixelCloudSource.js",
-      "target": "pixelCloudSource.js"
     }
   ]
 }

@@ -1,13 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Copy, Check } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
 
-const promptContent = `thousands of glowing data points mathematically bound to a 3D oscillating sine wave generating an ocean-like data surface`;
 
 export default function ParticleWaveShowcase() {
     const canvasRef = useRef(null);
     const containerRef = useRef(null);
-    const [copied, setCopied] = useState(false);
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -85,12 +81,6 @@ export default function ParticleWaveShowcase() {
             observer.disconnect();
         };
     }, []);
-
-    const handleCopy = () => {
-        navigator.clipboard.writeText(promptContent);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-    };
 
     return (
         <div ref={containerRef} className="w-full h-full flex flex-col">

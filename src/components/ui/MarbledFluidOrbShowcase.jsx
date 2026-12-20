@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Copy, Check } from 'lucide-react';
 import MarbledFluidOrb from './MarbledFluidOrb';
-import { marbledFluidOrbPrompt } from './marbledFluidOrbSource';
 
 const PHRASES = [
   'thinking...',
@@ -14,7 +12,6 @@ const PHRASES = [
 ];
 
 export default function MarbledFluidOrbShowcase() {
-  const [copied, setCopied] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
@@ -24,12 +21,6 @@ export default function MarbledFluidOrbShowcase() {
 
     return () => clearInterval(interval);
   }, []);
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(marbledFluidOrbPrompt);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   const currentPhrase = PHRASES[currentIndex];
 

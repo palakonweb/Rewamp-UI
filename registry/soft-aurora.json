@@ -1,10 +1,7 @@
 {
   "name": "soft-aurora",
   "category": "bgs",
-  "npmDependencies": [
-    "framer-motion",
-    "lucide-react"
-  ],
+  "npmDependencies": [],
   "registryDependencies": [],
   "files": [
     {

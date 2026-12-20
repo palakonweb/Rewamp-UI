@@ -10,7 +10,7 @@
      buttons 48px tall, fully round · filter pills 36px
      masonry 4 columns, 24px gutters, 16px tile radius, no borders
 
-   Two deliberate departures from the reference and from src/Agent.md,
+   Two deliberate departures from the reference and from AGENTS.md,
    both at the owner's explicit instruction (2026-12-10):
 
      1. Light mode. The reference is pure black; this is its inverse,
@@ -708,7 +708,7 @@
    veil, same ramp, so the one dithered action over there speaks this
    page's language. The two inks live here with the rest of the
    dither rather than in the shell, which is monochrome by rule - see
-   src/Agent.md and scripts/check-monochrome.mjs. */
+   AGENTS.md and scripts/check-monochrome.mjs. */
 .g-cta-dither {
   background: #2d4f74;
 }

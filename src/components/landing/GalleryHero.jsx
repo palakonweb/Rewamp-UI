@@ -9,7 +9,7 @@ import { DitherSurface } from './DitherSurface';
    the glass button's stylesheet is not in the first bundle. The page
    keeps its shape and its glass, and swaps its light sweep for the
    dither every other action carries - see .g-hero-cta. */
-const PillHover = lazy(() => import('../../ui/PillHover'));
+const PillHover = lazy(() => import('../ui/PillHover'));
 
 /* ═══════════════════════════════════════════════════════════════════
    Hero - a two-line statement with one word drawn as a text

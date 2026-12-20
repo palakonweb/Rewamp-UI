@@ -9,7 +9,7 @@
  *   <CatBadge tone="blue" mood="happy" label="Deployed" />
  *
  * NOTE ON COLOUR: this component is the one sanctioned exception to the
- * monochrome rule in src/Agent.md, by the owner's explicit decision. Status
+ * monochrome rule in AGENTS.md, by the owner's explicit decision. Status
  * badges are the one place where hue does real work - amber/green/red carry
  * meaning at a glance that tone alone cannot - so the eleven tones are kept
  * as designed. `tone="gray"` is available wherever a badge should stay

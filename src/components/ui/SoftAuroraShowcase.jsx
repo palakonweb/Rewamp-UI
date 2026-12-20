@@ -1,8 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Copy, Check } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
 
-const promptContent = `soft aurora glowing waves, premium canvas fragment shader for deep fluid color transition`;
 
 const vertexShaderSource = `
   attribute vec2 position;
@@ -52,7 +49,6 @@ const fragmentShaderSource = `
 
 export default function SoftAuroraShowcase() {
     const canvasRef = useRef(null);
-    const [copied, setCopied] = useState(false);
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -119,12 +115,6 @@ export default function SoftAuroraShowcase() {
             cancelAnimationFrame(animationFrameId);
         };
     }, []);
-
-    const handleCopy = () => {
-        navigator.clipboard.writeText(promptContent);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-    };
 
     return (
         <div className="w-full h-full flex flex-col">

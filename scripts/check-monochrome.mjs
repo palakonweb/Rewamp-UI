@@ -2,7 +2,7 @@
 /**
  * Monochrome guard.
  *
- * src/Agent.md defines the project palette as black, white and pure grey:
+ * AGENTS.md defines the project palette as black, white and pure grey:
  * every color must have equal R/G/B channels. This script walks the source
  * tree and reports anything that carries a hue - hex literals, rgb()/hsl()
  * values, Tailwind color utilities and GLSL vec3/vec4 constants.
@@ -43,18 +43,12 @@ const COLOUR_BY_SUBJECT = [
   'src/components/ui/PixelCloudBackgroundShowcase.jsx',
   'src/components/ui/PixelSnowBackgroundShowcase.jsx',
   'src/components/ui/GradientWaveBackgroundShowcase.jsx',
-  'src/components/ui/AuroraBackgroundShowcase.jsx',
   'src/components/ui/SoftAuroraShowcase.jsx',
-  'src/components/ui/HalftonePixelBackground.jsx',
   'src/components/ui/MarbledFluidOrb.tsx',
   'src/components/ui/MarbledFluidOrbShowcase.jsx',
   'src/components/ui/ParticleMorphOrb.tsx',
   'src/components/ui/ParticleMorphOrbShowcase.jsx',
   'src/components/ui/ParticleWaveShowcase.jsx',
-  'src/components/ui/pixelCloudSource.js',
-  'src/components/ui/gradientWaveSource.js',
-  'src/components/ui/marbledFluidOrbSource.ts',
-  'src/components/ui/particleMorphOrbSource.ts',
 ];
 
 const ALLOWLIST = new Map([
@@ -65,10 +59,6 @@ const ALLOWLIST = new Map([
   [
     'src/components/ui/CatBadge.tsx',
     "status badge tones kept by the owner's decision: hue carries meaning here",
-  ],
-  [
-    'src/components/componentPrompts.js',
-    'prose describing components, not rendered colour',
   ],
   [
     'src/components/ui/ThemeSweepToggle.tsx',
@@ -132,7 +122,7 @@ const ALLOWLIST = new Map([
   ],
   [
     'src/styles/gallery.css',
-    "landing page's baby-blue accent ramp, scoped to .rw-gallery by the owner's instruction (2026-12-10) - see src/Agent.md",
+    "landing page's baby-blue accent ramp, scoped to .rw-gallery by the owner's instruction (2026-12-10) - see AGENTS.md",
   ],
 ]);
 

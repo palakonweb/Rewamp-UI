@@ -1,7 +1,7 @@
 import React from 'react';
 
 // Lightweight, dependency-free JS/JSX/CSS syntax highlighter. The theme is
-// monochrome (src/Agent.md): tokens are told apart by grey step, weight and
+// monochrome (see AGENTS.md): tokens are told apart by grey step, weight and
 // italics rather than by hue, which keeps code blocks legible without
 // introducing the only color on the page.
 const KEYWORDS = new Set([
@@ -69,8 +69,4 @@ export function highlightCode(code, theme = 'dark') {
     nodes.push(<span key={key++} style={t.plain}>{code.slice(lastIndex)}</span>);
   }
   return nodes;
-}
-
-export function CodeHighlight({ code, theme = 'dark', className = '' }) {
-  return <pre className={className}>{highlightCode(code, theme)}</pre>;
 }

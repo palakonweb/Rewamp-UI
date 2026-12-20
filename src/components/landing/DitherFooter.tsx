@@ -255,7 +255,7 @@ void main() {
      is the near-black the page's buttons are, with the Bayer value
      deciding where it starts, so the edge is still dithered while
      the bed itself is one flat colour. Hardcoded: a shader cannot
-     read a CSS token (src/Agent.md). */
+     read a CSS token (AGENTS.md). */
   if (b < bed) rgb = vec3(0.063, 0.063, 0.071);
 
   frag = vec4(rgb, 1.0);

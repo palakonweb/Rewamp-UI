@@ -122,7 +122,7 @@ function extractLocalImportPaths(source, currentPath) {
   /* GraphKitFrame and StatusDemoFrame are docs-only staging around the real
      component - the registry never installs them - so keep them out of the
      code view, or the first thing a reader copies is scaffolding. */
-  const ignoreList = ['Source', 'Prompt', 'BackgroundHeroOverlay', 'Skeleton', 'ErrorBoundary', 'Preloader', 'ThemeToggle', 'CanvasShimmerSkeleton', 'GraphKitFrame', 'StatusDemoFrame'];
+  const ignoreList = ['Source', 'Prompt', 'Skeleton', 'ErrorBoundary', 'GraphKitFrame', 'StatusDemoFrame'];
   const paths = matches
     .map((m) => m[1])
     .filter((p) => !ignoreList.some((ign) => p.includes(ign)))
@@ -235,19 +235,24 @@ function DockIcon({ children, label, onClick, theme, accent = false, active = fa
   );
 }
 
+const EMPTY_SOURCE = Object.freeze({
+  code: '', css: '', usage: '', prompt: '', dependencies: [], fileName: '', loading: false,
+});
+
 export default function RewampShowcase() {
   const { slug } = useParams();
   const navigate = useNavigate();
 
-  const [activeSlug, setActiveSlug] = useState(slug || 'soft-aurora');
-  const [folderColor, setFolderColor] = useState('black');
+  // Derived from the route, not mirrored in state: every selection navigates,
+  // so the URL is the single source of truth for which component is shown.
+  const activeSlug = slug || 'soft-aurora';
   const [theme, setTheme] = useState(() => getSiteTheme());
-  const [copiedInstall, setCopiedInstall] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
   const [codeDrawerOpen, setCodeDrawerOpen] = useState(false);
   const [descDrawerOpen, setDescDrawerOpen] = useState(false);
-  const [sourceInfo, setSourceInfo] = useState({ code: '', css: '', usage: '', prompt: '', dependencies: [], fileName: '', loading: false });
+  const [loadedSource, setLoadedSource] = useState(EMPTY_SOURCE);
   const [codeTab, setCodeTab] = useState('component'); // 'component' | 'css' | 'usage' | 'deps'
+  const [codeTabSlug, setCodeTabSlug] = useState(slug || 'soft-aurora');
   const [windowWidth, setWindowWidth] = useState(() => (typeof window !== 'undefined' ? window.innerWidth : 1200));
 
   useEffect(() => {
@@ -279,18 +284,6 @@ export default function RewampShowcase() {
     return () => window.removeEventListener(SITE_THEME_EVENT, handleExternalChange);
   }, []);
 
-  useEffect(() => {
-    if (slug) {
-      setActiveSlug(slug);
-    } else {
-      setActiveSlug('soft-aurora');
-    }
-  }, [slug]);
-
-  const toggleTheme = () => {
-    setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
-  };
-
   const totalComponentCount = useMemo(() => {
     return categories.reduce((sum, cat) => sum + cat.components.length, 0);
   }, []);
@@ -314,17 +307,10 @@ export default function RewampShowcase() {
   }, [query]);
 
   const handleSelectComponent = (next) => {
-    setActiveSlug(next);
     navigate(next ? `/components/${next}` : '/components');
     if (typeof window !== 'undefined' && window.innerWidth < 768) {
       setSidebarCollapsed(true);
     }
-  };
-
-  const handleCopyInstall = () => {
-    navigator.clipboard.writeText(`npx rewampui add ${activeSlug}`);
-    setCopiedInstall(true);
-    setTimeout(() => setCopiedInstall(false), 2000);
   };
 
   const handleOpenInstall = () => {
@@ -355,6 +341,16 @@ export default function RewampShowcase() {
   // "documentation" is a pseudo-slug: it renders the docs prose in the canvas
   // instead of a live component, using the same shell/sidebar/dock as everything else.
   const isDocsView = activeSlug === 'documentation';
+  const sourceInfo = isDocsView ? EMPTY_SOURCE : loadedSource;
+
+  // Reset the code drawer's tab when the component changes. Adjusting state
+  // during render (React's documented pattern) rather than in an effect, so
+  // the drawer never paints one frame on the previous component's tab.
+  if (codeTabSlug !== activeSlug) {
+    setCodeTabSlug(activeSlug);
+    setCodeTab('component');
+  }
+
   /* The docs pane scrolls, not the document, so the reading pill is told
      what to measure. */
   const docsScroller = useRef(null);
@@ -381,19 +377,22 @@ export default function RewampShowcase() {
   const activeDoc = useMemo(() => getComponentDoc(activeSlug), [activeSlug]);
   const hint = isDocsView ? null : activeDoc?.hint ?? null;
 
-  // Load real source (+ any CSS + dependency list) for active component
+  // Load real source (+ any CSS + dependency list) for active component.
+  // The no-source fallback below sets state synchronously inside this loader,
+  // which is what the rule flags; it is the loader's own miss branch, not
+  // derived render state, so it stays here.
   useEffect(() => {
-    if (isDocsView) {
-      setSourceInfo({ code: '', css: '', usage: '', prompt: '', dependencies: [], fileName: '', loading: false });
-      return;
-    }
+    // The documentation view has no component source to load; sourceInfo is
+    // derived as EMPTY_SOURCE for it, so there is nothing to reset here.
+    if (isDocsView) return;
     const entry = currentFound?.entry;
     const mainPath = resolveRawPath(entry, activeSlug);
     if (!mainPath) {
       // Fallback usage
       const title = entry?.title || 'Component';
       const componentName = title.replace(/\s+/g, '');
-      setSourceInfo({
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setLoadedSource({
         code: `// Source for ${title}\n// Please see documentation for full props and configuration.`,
         css: '',
         usage:
@@ -407,7 +406,7 @@ export default function RewampShowcase() {
     }
 
     let cancelled = false;
-    setSourceInfo((prev) => ({ ...prev, loading: true }));
+    setLoadedSource((prev) => ({ ...prev, loading: true }));
 
     (async () => {
       try {
@@ -495,7 +494,7 @@ export default function RewampShowcase() {
         const deps = extractDependencies(allRawSources);
 
         if (!cancelled) {
-          setSourceInfo({
+          setLoadedSource({
             code: finalCode,
             css: cssText,
             usage: sourceUsage,
@@ -510,18 +509,13 @@ export default function RewampShowcase() {
       } catch (err) {
         console.error('Failed to load source for component:', err);
         if (!cancelled) {
-          setSourceInfo((prev) => ({ ...prev, loading: false }));
+          setLoadedSource((prev) => ({ ...prev, loading: false }));
         }
       }
     })();
 
     return () => { cancelled = true; };
   }, [activeSlug, currentFound, isDocsView]);
-
-  // Reset code tab when switching components
-  useEffect(() => {
-    setCodeTab('component');
-  }, [activeSlug]);
 
   const renderSidebarInner = (isMobile = false) => (
     <div className="w-[300px] h-full flex flex-col justify-between py-3 pl-3 pr-2 shrink-0 overflow-hidden">
@@ -579,7 +573,6 @@ export default function RewampShowcase() {
           </button>
           <button
             onClick={() => {
-              setActiveSlug('documentation');
               navigate('/components/documentation');
               setSidebarCollapsed(true);
             }}
@@ -812,7 +805,6 @@ export default function RewampShowcase() {
                 theme={theme}
                 query={query}
                 onOpen={(next) => {
-                  setActiveSlug(next);
                   navigate(`/components/${next}`);
                 }}
               />

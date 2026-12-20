@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './PixelSnow.css';
 
 /**
@@ -13,7 +13,6 @@ import './PixelSnow.css';
  * - Seamless theme support: luminous frosty snowfall in dark mode, crisp winter flurries in light mode.
  */
 export default function PixelSnow({
-  color = '#ffffff',
   density = 0.5,
   speed = 1.2,
   wind = 0.4,

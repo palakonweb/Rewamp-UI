@@ -1,17 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Copy, Check } from 'lucide-react';
 
-const promptContent = `"Gloss Button": rounded-full pill with a marbled, iridescent oil-slick surface (soft blush, lilac and gold swirls) that drifts slowly, plus a fixed glossy highlight arc.`;
 
 export default function GlossButtonShowcase() {
-    const [copied, setCopied] = useState(false);
-
-    const handleCopy = () => {
-        navigator.clipboard.writeText(promptContent);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-    };
 
     return (
         <div className="w-full h-full flex items-center justify-center">

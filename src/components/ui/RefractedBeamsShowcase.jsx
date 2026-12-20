@@ -1,8 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Copy, Check } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
 
-const promptContent = `brand-pink meteor streaks - bright falling heads trailing a tapered luminous tail across a dark canvas`;
 
 // Brand pink palette (from index.css --pink-*) used for the meteor heads/tails.
 const METEOR_COLORS = ['29, 86, 207', '74, 119, 214', '118, 151, 221'];
@@ -66,7 +63,6 @@ class Beam {
 export default function RefractedBeamsShowcase() {
     const canvasRef = useRef(null);
     const containerRef = useRef(null);
-    const [copied, setCopied] = useState(false);
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -118,12 +114,6 @@ export default function RefractedBeamsShowcase() {
             observer.disconnect();
         };
     }, []);
-
-    const handleCopy = () => {
-        navigator.clipboard.writeText(promptContent);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-    };
 
     return (
         <div ref={containerRef} className="w-full h-full flex flex-col">

@@ -37,7 +37,7 @@ import {
        than fading in, so the dock reads as one object changing
        shape instead of two swapping over
 
-   Greys only (src/Agent.md): the depth here is light, and light has
+   Greys only (AGENTS.md): the depth here is light, and light has
    no colour of its own.
    ═══════════════════════════════════════════════════════════════════ */
 

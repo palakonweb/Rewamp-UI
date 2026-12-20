@@ -2,8 +2,7 @@
   "name": "gloss-button",
   "category": "buttons",
   "npmDependencies": [
-    "framer-motion",
-    "lucide-react"
+    "framer-motion"
   ],
   "registryDependencies": [],
   "files": [

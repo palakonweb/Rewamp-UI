@@ -4,9 +4,9 @@ import { ArrowRight, Check, Plus } from 'lucide-react';
 
 import '../styles/gallery.css';
 
-import { PillNav } from '../components/sections/gallery/PillNav';
-import { DitherFooter } from '../components/sections/gallery/DitherFooter';
-import { Reveal } from '../components/sections/gallery/galleryBits';
+import { PillNav } from '../components/landing/PillNav';
+import { DitherFooter } from '../components/landing/DitherFooter';
+import { Reveal } from '../components/landing/galleryBits';
 import {
   COMPONENT_COUNT,
   CATEGORY_COUNT,
@@ -16,7 +16,7 @@ import {
   SPONSOR_PRICE,
   SPONSOR_PRICE_LABEL,
   SPONSOR_SLOT_COUNT,
-} from '../components/sections/gallery/galleryData';
+} from '../components/landing/galleryData';
 
 /* ═══════════════════════════════════════════════════════════════════
    /sponsor - the offer, written out.

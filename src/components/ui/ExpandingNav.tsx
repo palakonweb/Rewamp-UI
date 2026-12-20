@@ -6,7 +6,7 @@
  * animation, and the label crossfades in from a slight blur and offset so the
  * growth leads and the text follows rather than both popping at once.
  *
- * Monochrome (src/Agent.md): the active state is carried by the revealed label
+ * Monochrome (AGENTS.md): the active state is carried by the revealed label
  * plus a step up in ink weight, not by a fill color. Light and dark both read
  * from the neutral ramp.
  */

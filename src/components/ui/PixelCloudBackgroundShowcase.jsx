@@ -1,19 +1,7 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Copy, Check } from 'lucide-react';
 import PixelCloud from './backgrounds/PixelCloud';
-import { pixelCloudPrompt } from './pixelCloudSource';
 
-const promptContent = pixelCloudPrompt;
 
 export default function PixelCloudBackgroundShowcase() {
-    const [copied, setCopied] = useState(false);
-
-    const handleCopy = () => {
-        navigator.clipboard.writeText(promptContent);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-    };
 
     return (
         <div className="w-full h-full flex flex-col">

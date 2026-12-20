@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { LayoutTemplate, Zap, Github, Twitter } from 'lucide-react';
-import { highlightCode } from './CodeHighlight';
+import { highlightCode } from '../../lib/highlightCode';
 import { CopyButton } from './InstallSection';
 import { getSiteTheme, SITE_THEME_EVENT } from '../../lib/siteTheme';
 

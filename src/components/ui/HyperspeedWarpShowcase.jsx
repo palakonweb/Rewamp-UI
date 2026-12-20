@@ -1,8 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Copy, Check } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
 
-const promptContent = `hyper-speed 3D starfield warp effect, pushing particles dynamically towards the viewer`;
 
 class WarpStar {
     constructor(canvas) {
@@ -51,7 +48,6 @@ class WarpStar {
 export default function HyperspeedWarpShowcase() {
     const canvasRef = useRef(null);
     const containerRef = useRef(null);
-    const [copied, setCopied] = useState(false);
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -102,12 +98,6 @@ export default function HyperspeedWarpShowcase() {
             observer.disconnect();
         };
     }, []);
-
-    const handleCopy = () => {
-        navigator.clipboard.writeText(promptContent);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-    };
 
     return (
         <div ref={containerRef} className="w-full h-full flex flex-col">

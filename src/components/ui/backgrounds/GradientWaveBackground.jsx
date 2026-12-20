@@ -446,6 +446,10 @@ export default function GradientWaveBackground({
       scenesRef.current = null;
       cameraRef.current = null;
     };
+    // Scene setup runs once: the shader-parameter props are read for the
+    // initial uniforms only, and the effect below pushes every later change
+    // into the live material. Adding them here would rebuild the renderer.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [handleResize, buildTargets]);
 
   useEffect(() => {

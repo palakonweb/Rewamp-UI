@@ -62,7 +62,6 @@ export const componentDocs = {
     description: 'A canvas snowfall simulation where flakes drift downward with wind and can be stirred by the cursor like a realistic air draft.',
     interaction: 'Move the cursor through the falling snow to stir nearby flakes off their path; they settle back into the wind drift shortly after.',
     props: [
-      { name: 'color', type: 'string', description: 'CSS color used for every snowflake.' },
       { name: 'density', type: 'number', description: 'Roughly how many flakes are on screen at once.' },
       { name: 'speed', type: 'number', description: 'Base fall speed multiplier.' },
       { name: 'wind', type: 'number', description: 'Strength of the constant horizontal drift applied to flakes.' },

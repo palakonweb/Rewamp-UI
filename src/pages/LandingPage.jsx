@@ -2,10 +2,10 @@ import React from 'react';
 
 import '../styles/gallery.css';
 
-import { GalleryHero } from '../components/sections/gallery/GalleryHero';
-import { ComponentBento } from '../components/sections/gallery/ComponentBento';
-import { Testimonials } from '../components/sections/gallery/Testimonials';
-import { DitherFooter } from '../components/sections/gallery/DitherFooter';
+import { GalleryHero } from '../components/landing/GalleryHero';
+import { ComponentBento } from '../components/landing/ComponentBento';
+import { Testimonials } from '../components/landing/Testimonials';
+import { DitherFooter } from '../components/landing/DitherFooter';
 
 /* ═══════════════════════════════════════════════════════════════════
    Landing page - three bands and the footer.
