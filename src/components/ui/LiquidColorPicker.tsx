@@ -149,11 +149,11 @@ export default function LiquidColorPicker({
     setEnd(x === 1);
     change([(180 + 360 * x) % 360, s, v]);
   }
-  /* The rail used to call setOpen(true) here, so dragging the hue
-     re-opened a palette the toggle had just closed and the toggle
-     looked like it did not control the panel. The toggle, the Done
-     button, Escape and a click outside are the only things that move
-     it now; the rail only changes the hue. */
+  /* hue() used to call setOpen(true), so dragging the hue re-opened a
+     palette the toggle had just closed and the toggle looked like it
+     did not control the panel. Changing the hue no longer opens
+     anything; a tap on the rail that does not travel does (see
+     onPointerUp in drag), which is the click most people try first. */
   function close() {
     setOpen(false);
     setDraft(null);
@@ -177,7 +177,7 @@ export default function LiquidColorPicker({
     };
   }, [open]);
   React.useEffect(() => () => clearTimeout(timer.current), []);
-  const sample = React.useRef({ x: 0, time: 0, offset: 0 });
+  const sample = React.useRef({ x: 0, time: 0, offset: 0, start: 0, moved: false });
   const relax = React.useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
   );
@@ -208,6 +208,8 @@ export default function LiquidColorPicker({
             x: e.clientX,
             time: e.timeStamp,
             offset: Math.abs(delta) < bounds.width * 0.145 ? delta : 0,
+            start: e.clientX,
+            moved: false,
           };
           el.dataset.dragging = "true";
         }
@@ -221,6 +223,7 @@ export default function LiquidColorPicker({
           const speed =
             Math.abs(e.clientX - prev.x) / Math.max(5, e.timeStamp - prev.time);
           el.style.setProperty("--stretch", String(clamp(speed / 1.35)));
+          if (Math.abs(e.clientX - prev.start) > 3) prev.moved = true;
           prev.x = e.clientX;
           prev.time = e.timeStamp;
           clearTimeout(relax.current);
@@ -230,6 +233,14 @@ export default function LiquidColorPicker({
           );
         }
         update(e);
+      },
+      /* A tap on the rail - pressed and let go without travelling -
+         opens the palette. Dragging the hue never does: that is what
+         made the toggle look like it did not own the panel. The lens
+         is the biggest thing in the control, so clicking it and
+         getting nothing was the whole component looking broken. */
+      onPointerUp(e: React.PointerEvent<HTMLDivElement>) {
+        if (track && !sample.current.moved && e.isPrimary) setOpen(true);
       },
       onLostPointerCapture() {
         if (track) release();
