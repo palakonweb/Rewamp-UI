@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { motion, useSpring, useTransform } from 'framer-motion';
+import { motion, useSpring, useTransform, useVelocity } from 'framer-motion';
 import { Search, X } from 'lucide-react';
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -40,11 +40,20 @@ const CURSOR_X = 5.5;
 const EDGE = 12;
 const LANE = 22;
 
+/* The cursor rests nose-up, the way a real pointer is drawn, and leans
+   into its travel: moving down the list dips the nose, moving up lifts
+   it, and it rights itself as the glide settles. Degrees. */
+const REST_TILT = -14;
+const MAX_LEAN = 22;
+const LEAN_PER_PX_S = 0.018;
+
 function ActiveCursor({ apex, height, bent }) {
   /* The spring carries the cursor. Its first value is set rather than
      animated, so it starts at the live item instead of travelling down
      the whole list to reach it. */
-  const y = useSpring(apex, { stiffness: 300, damping: 32, mass: 0.7 });
+  /* Softer and heavier than a snap: it glides after the selection and
+     eases in, with the faintest overshoot. */
+  const y = useSpring(apex, { stiffness: 150, damping: 20, mass: 1 });
   const settled = useRef(false);
 
   useEffect(() => {
@@ -59,6 +68,14 @@ function ActiveCursor({ apex, height, bent }) {
     Math.min(Math.max(value, EDGE), Math.max(EDGE, height - EDGE))
   );
 
+  /* Lean follows speed, through its own spring so it never twitches. */
+  const velocity = useVelocity(y);
+  const lean = useSpring(
+    useTransform(velocity, (v) => Math.max(-MAX_LEAN, Math.min(MAX_LEAN, v * LEAN_PER_PX_S))),
+    { stiffness: 220, damping: 18 }
+  );
+  const rotate = useTransform(lean, (l) => REST_TILT + l);
+
   return (
     <svg
       aria-hidden="true"
@@ -69,7 +86,7 @@ function ActiveCursor({ apex, height, bent }) {
       {bent && (
         <motion.path
           d="M -4.6 -7.2 L 8 0 L -4.6 7.2 Q -2 0 -4.6 -7.2 Z"
-          style={{ x: CURSOR_X, y: cursorY }}
+          style={{ x: CURSOR_X, y: cursorY, rotate, originX: '35%', originY: '50%' }}
           fill="var(--component-accent,#007aff)"
           stroke="var(--component-accent,#007aff)"
           strokeWidth="2.6"
