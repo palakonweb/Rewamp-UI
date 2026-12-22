@@ -5,6 +5,7 @@ import '../styles/gallery.css';
 import { GalleryHero } from '../components/landing/GalleryHero';
 import { ComponentBento } from '../components/landing/ComponentBento';
 import { Testimonials } from '../components/landing/Testimonials';
+import { Faq } from '../components/landing/Faq';
 import { DitherFooter } from '../components/landing/DitherFooter';
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -15,6 +16,9 @@ import { DitherFooter } from '../components/landing/DitherFooter';
      bento        six components running live on one grid, and the
                   way through to the rest
      testimonials an empty wall of open slots, and honest about it
+     faq          eight short answers to what people search for -
+                  free?, commercial?, npm or copy-paste?, Next.js? -
+                  mirrored into index.html as FAQPage JSON-LD
 
    The bands carry no grey halftone of their own. What ties them to
    the footer is colour: the valley's inks at a wash in the cards,
@@ -33,12 +37,14 @@ import { DitherFooter } from '../components/landing/DitherFooter';
    SponsorSlots.jsx and ClosingBanner.jsx - so either is one import
    and one line away from coming back.
 
-   The page is held to roughly two hundred words of prose, total. A
-   benefits grid, a how-it-works, a tech-stack band and a ten-question
-   FAQ were all built here and then cut: a library whose landing page
+   The page is held to very little prose. A benefits grid, a
+   how-it-works and a tech-stack band were all built here and then
+   cut: a library whose landing page
    is a wall of live components does not need paragraphs explaining
-   that the components are good. The work is the argument. What
-   survived is the shortest line each band can be read by.
+   that the components are good. The work is the argument. The FAQ
+   came back (Dec 2026) for a different reason: search and answer
+   engines quote it, and it is the one band written for them. It is
+   collapsed by default, so to a visitor it is eight lines.
 
    Everything under the hero arrives with one quiet fade-up
    (galleryBits' Reveal).
@@ -63,6 +69,7 @@ export function LandingPage() {
         <GalleryHero />
         <ComponentBento />
         <Testimonials />
+        <Faq />
       </main>
       <DitherFooter />
     </div>

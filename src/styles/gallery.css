@@ -2338,3 +2338,107 @@ a.g-sp-slot:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   FAQ - one column of native <details>, hairline between rows.
+
+   Kept narrow (a reading measure, not the band's full width) and
+   quiet: grey hairlines, ink questions, ink-2 answers. The accent
+   appears in one place only, the open row's plus, as it does
+   everywhere else on this page. The marker is ours; the browser's
+   triangle is hidden on both engines.
+   ═══════════════════════════════════════════════════════════════════ */
+.g-faq {
+  max-width: 760px;
+  margin: clamp(36px, 4vw, 56px) auto 0;
+  border-top: 1px solid var(--g-line);
+}
+
+.g-faq-item {
+  border-bottom: 1px solid var(--g-line);
+}
+
+.g-faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 4px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--g-ink);
+}
+
+.g-faq-q::-webkit-details-marker {
+  display: none;
+}
+
+/* The question is an h3 for the outline, sized as a row label. */
+.rw-gallery .g-faq-q h3 {
+  margin: 0;
+  font-size: clamp(16px, 1.5vw, 18px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.g-faq-icon {
+  flex: none;
+  color: var(--g-ink-3);
+  transition: transform 220ms ease, color 160ms ease;
+}
+
+.g-faq-q:hover .g-faq-icon {
+  color: var(--g-ink);
+}
+
+.g-faq-item[open]:not([data-closing='true']) .g-faq-icon {
+  transform: rotate(45deg);
+  color: var(--g-ac-500);
+}
+
+.g-faq-icon {
+  transition-duration: 380ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The answer drifts up into place as the row opens, and lifts away
+   as it closes, under the height ease set in Faq.jsx. */
+.g-faq-item .g-faq-a {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 260ms ease, transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.g-faq-item[open]:not([data-closing='true']) .g-faq-a {
+  opacity: 1;
+  transform: none;
+  transition-delay: 60ms;
+}
+
+.g-faq-q {
+  border-radius: 10px;
+  transition: background-color 200ms ease;
+}
+
+.g-faq-q:hover {
+  background: color-mix(in srgb, var(--g-ink) 3%, transparent);
+}
+
+.rw-gallery .g-faq-a {
+  max-width: 62ch;
+  padding: 0 4px 24px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--g-ink-2);
+}
+
+.g-faq-code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--g-bg-3);
+  color: var(--g-ink);
+  font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+  font-size: 0.9em;
+}

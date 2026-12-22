@@ -12,12 +12,21 @@
   <link rel="icon" type="image/svg+xml" href="/logos/White-Butterfly.svg" />
   <link rel="apple-touch-icon" href="/logos/butterfly-plate.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>RewampUI - Free Animated React Component Library</title>
+  <title>RewampUI - Free Animated React Components, Copy &amp; Paste</title>
+  <!-- The RW_COUNT-style tokens below are filled at build time from the component registry
+       by scripts/vite-seo.mjs, which also injects the JSON-LD (WebSite,
+       SoftwareSourceCode, FAQPage) at the end of the head and emits robots.txt,
+       sitemap.xml and llms.txt. Do not hardcode the count here. -->
   <meta
     name="description"
-    content="Explore 67 free animated React components, interactive UI elements, motion effects and creative backgrounds. Copy, customize and ship. MIT licensed."
+    content="%RW_COUNT% free animated React components: WebGL backgrounds, AI chat UI, charts and buttons. Tailwind CSS + Framer Motion. Copy, paste, own the code. MIT."
   />
+  <meta name="keywords" content="%RW_KEYWORDS%" />
+  <meta name="author" content="Palak (palakonweb)" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://rewampui.com/" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
   <meta name="theme-color" content="#ffffff" />
 
   <!-- Open Graph / X. No image is declared: a card with a broken or
@@ -25,18 +34,20 @@
        here once an asset exists at a stable URL. -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="RewampUI" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://rewampui.com/" />
   <meta property="og:title" content="RewampUI - Make your interfaces feel alive." />
   <meta
     property="og:description"
-    content="A free collection of 67 animated React components. Live previews, copy-paste code and beautiful interactions."
+    content="A free collection of %RW_COUNT% animated React components. Live previews, copy-paste code and beautiful interactions."
   />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@palakonweb" />
+  <meta name="twitter:creator" content="@palakonweb" />
   <meta name="twitter:title" content="RewampUI - Make your interfaces feel alive." />
   <meta
     name="twitter:description"
-    content="A free collection of 67 animated React components. Live previews, copy-paste code and beautiful interactions."
+    content="A free collection of %RW_COUNT% animated React components. Live previews, copy-paste code and beautiful interactions."
   />
 
   <!-- Brand typeface is SF Pro (see AGENTS.md). SF Pro is an Apple system
@@ -89,6 +100,16 @@
     })();
   </script>
   <div id="root"></div>
+  <!-- For readers that do not run JavaScript. The app replaces none of
+       this; it is simply not shown when scripts run. -->
+  <noscript>
+    <h1>RewampUI - free animated React components</h1>
+    <p>RewampUI is a free, open-source (MIT) library of %RW_COUNT% animated React
+      components in %RW_CATEGORY_COUNT% categories. Copy a component's source from
+      <a href="/components">the component browser</a> or run
+      <code>npx rewampui add &lt;slug&gt;</code>. Source on
+      <a href="https://github.com/palakonweb/Rewamp-UI">GitHub</a>.</p>
+  </noscript>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 
