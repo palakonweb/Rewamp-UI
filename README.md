@@ -87,10 +87,36 @@ public/               fonts, logos and image assets
 Full docs, installation notes and architecture live at `/components/documentation`
 in the running app.
 
+## Deploying
+
+The site is a static single-page app: build it and serve `dist/`, with every
+unknown path falling back to `index.html` so the client router can take it.
+
+**Vercel** — [`vercel.json`](vercel.json) carries the whole configuration:
+framework preset, `npm run build` into `dist/`, the SPA rewrite, and long cache
+headers on hashed assets. Import the repository at
+[vercel.com/new](https://vercel.com/new) and deploy; nothing needs setting in
+the dashboard, and there are no environment variables. Locally:
+
+```bash
+npx vercel        # preview deployment
+npx vercel --prod # production
+```
+
+**Cloudflare Workers** — [`wrangler.jsonc`](wrangler.jsonc) does the same job
+there (`npm run build && npx wrangler deploy`). Either host works; both configs
+are kept in the repo.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Brand, palette and typography rules are
 in [AGENTS.md](AGENTS.md) and apply to every change.
+
+## Support
+
+The library is free and MIT licensed, and stays that way. If it saved you an
+evening: [buy me a coffee](https://buymeacoffee.com/palakonweb). Sponsorship
+slots, for a placement on the site, are at `/sponsor`.
 
 ## License
 

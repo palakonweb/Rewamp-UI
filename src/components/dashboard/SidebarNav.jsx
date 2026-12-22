@@ -1,6 +1,8 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useSpring, useTransform, useVelocity } from 'framer-motion';
-import { Search, X } from 'lucide-react';
+import { Coffee, Search, X } from 'lucide-react';
+
+import { COFFEE_URL } from '../landing/galleryData';
 
 /* ═══════════════════════════════════════════════════════════════════
    SidebarNav - the component rail, shared by both shells.
@@ -222,6 +224,18 @@ export default function SidebarNav({
           <p className="pl-[26px] text-[13px] text-[var(--text-subtle)]">Nothing matches “{query}”.</p>
         )}
       </div>
+
+      {/* The rail's one outbound link. It sits under the list rather than
+          in it: the list is the archive, and this is not a component. */}
+      <a
+        href={COFFEE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex shrink-0 items-center gap-2 rounded-xl border border-[var(--border)] px-3 py-2 text-[12.5px] font-normal text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+      >
+        <Coffee className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <span className="truncate">Buy me a coffee</span>
+      </a>
     </div>
   );
 }

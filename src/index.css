@@ -86,7 +86,11 @@
        typeface (Inter, Geist, etc.) is mixed into the fallback stack. */
     --font-display: 'SF Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-heading: 'SF Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-serif: 'Playfair Display', serif;
+    /* No webfont behind this one. Nothing in the app uses .font-serif,
+       so requesting Playfair Display in six cuts on every page load was
+       a family downloaded for nobody; the token stays, on system
+       serifs, so a future use has somewhere to point. */
+    --font-serif: ui-serif, Georgia, 'Times New Roman', serif;
     --font-sans: 'SF Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-mono: 'Geist Mono', monospace;
 

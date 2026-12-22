@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Coffee, Menu, X } from 'lucide-react';
 
-import { SPONSOR_URL, SPONSOR_PRICE_LABEL } from './galleryData';
+import { COFFEE_URL, SPONSOR_URL, SPONSOR_PRICE_LABEL } from './galleryData';
 import { GitHubStars } from './GitHubStars';
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -29,6 +29,17 @@ const LINKS = [
   { label: 'Sponsor', to: SPONSOR_URL, hint: `Back the archive - ${SPONSOR_PRICE_LABEL}` },
 ];
 
+/* The small way to chip in, and the only item in the bar that leaves
+   the site. On the capsule it is the cup alone, next to the star pill;
+   in the mobile sheet it is spelled out with the rest, since there is
+   room for words there and an unlabelled glyph in a list is a riddle. */
+const COFFEE = {
+  label: 'Buy me a coffee',
+  href: COFFEE_URL,
+  hint: 'One-off, no placement',
+  external: true,
+};
+
 function PanelLink({ item }) {
   const inner = (
     <>
@@ -42,7 +53,11 @@ function PanelLink({ item }) {
       {inner}
     </Link>
   ) : (
-    <a href={item.href} className={cls}>
+    <a
+      href={item.href}
+      className={cls}
+      {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : null)}
+    >
       {inner}
     </a>
   );
@@ -98,8 +113,18 @@ export function PillNav() {
         {/* Actions. The GitHub link is the star pill now: same
             destination, and it says how the repository is doing
             rather than just naming it. */}
-        <div className="relative z-10 ml-1 hidden sm:block">
+        <div className="relative z-10 ml-1 hidden sm:flex sm:items-center sm:gap-1">
           <GitHubStars />
+          <a
+            href={COFFEE.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="g-coffee g-spark"
+            aria-label={COFFEE.label}
+            title={COFFEE.label}
+          >
+            <Coffee size={17} strokeWidth={2} aria-hidden="true" />
+          </a>
         </div>
         <Link
           to="/components"
@@ -126,6 +151,12 @@ export function PillNav() {
           {LINKS.map((item) => (
             <PanelLink key={item.label} item={item} />
           ))}
+          {/* Only where the capsule's own cup is not showing: the pill
+              appears at sm, the sheet stays until md, and between the
+              two the same link should not be offered twice. */}
+          <div className="sm:hidden">
+            <PanelLink item={COFFEE} />
+          </div>
         </div>
       ) : null}
     </div>

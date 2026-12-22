@@ -1,5 +1,4 @@
 import { categories, findComponentBySlug } from '../docsRegistry';
-import { getComponentDoc } from '../componentDocs';
 
 /* ═══════════════════════════════════════════════════════════════════
    Landing-page data, all of it derived from the real registry so the
@@ -9,6 +8,13 @@ import { getComponentDoc } from '../componentDocs';
 export const REPO_URL = 'https://github.com/palakonweb/Rewamp-UI';
 export const X_URL = 'https://x.com/palakonweb';
 export const GITHUB_USER_URL = 'https://github.com/palakonweb';
+
+/* The small way to chip in. A slot is $50 a month and a commitment;
+   this is a one-off coffee, and it is the honest answer for the reader
+   who likes the components but is never going to buy a placement. It
+   goes in the footer, on /sponsor and in the docs rail - never dressed
+   in Buy Me a Coffee's yellow, since the chrome stays monochrome. */
+export const COFFEE_URL = 'https://buymeacoffee.com/palakonweb';
 
 /* ── Sponsorship ────────────────────────────────────────────────────
    Five slots, $50 a month each, billed through Dodo Payments.
@@ -71,15 +77,19 @@ export const CATEGORY_INDEX = categories.map((c) => ({
    /components is the catalogue.
 
    One per category, so six cards show six different kinds of thing:
-   a backdrop, a palette, an orb, a list, a dock and a switch.
+   a backdrop, a button, an orb, a list, a dock and a switch.
 
    Every cell is the same size, so there is nothing to write here but
-   the slug - the title, the New flag and the lazy import all come
-   from docsRegistry, and a rename there cannot leave this page
-   stale. */
+   the slug - the title and the New flag come from docsRegistry, and a
+   rename there cannot leave this page stale.
+
+   The cards play recorded clips, not the live components: change a
+   pick and re-run `npm run clips -- --only bento` to film it (see
+   scripts/record-clips.mjs). A pick with no clip yet falls back to
+   its live component. */
 const BENTO_PICKS = [
   'pixel-cloud-background',
-  'command-search',
+  'book-a-call-button',
   'marbled-fluid-orb',
   'liquid-todo',
   'glass-action-dock',
@@ -94,10 +104,13 @@ export const BENTO = BENTO_PICKS.map((slug) => {
     title: found.entry.title,
     isNew: Boolean(found.entry.isNew),
     category: found.category.id,
-    /* The card now carries a line under its name, the way the writing
-       cards do. It comes from the docs so there is one description per
-       component and this page cannot drift from it. */
-    description: getComponentDoc(slug)?.description ?? '',
+    /* No description here. The card is the live component and its
+       name, and the line that used to sit under the name was cut when
+       the tiles were made equal (see ComponentBento.jsx). Reading it
+       from componentDocs pulled all 62KB of the documentation prose
+       into the landing page's bundle for a string nothing rendered.
+       Put it back with getComponentDoc(slug)?.description if a card
+       ever carries a line again - and accept the weight knowingly. */
     categoryName: SHORT_LABEL[found.category.id] ?? found.category.name,
     load: found.entry.importFn,
   };

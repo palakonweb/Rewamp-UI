@@ -1,2 +1,7 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Recorded component clips (scripts/record-clips.mjs). Stable URLs that a
+# re-shoot overwrites, so cached for a day and revalidated, not immutable.
+/clips/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

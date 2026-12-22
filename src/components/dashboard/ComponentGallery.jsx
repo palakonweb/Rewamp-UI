@@ -2,6 +2,8 @@ import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
 import { categories } from '../docsRegistry';
+import { ClipVideo } from '../clips/ClipVideo';
+import { galleryClip } from '../clips/clips';
 
 /* ═══════════════════════════════════════════════════════════════════
    ComponentGallery - every component, running, on one page.
@@ -25,6 +27,14 @@ import { categories } from '../docsRegistry';
    fit. Scaling rather than reflowing is deliberate: a component
    squeezed into a card lays itself out differently and then the
    card is no longer showing what the component actually is.
+
+   Now a tile plays a recording instead, where one exists: the same
+   stage, filmed in this theme with a pointer using it (see
+   src/components/clips). A tile was always a picture - the component
+   is not clickable in here - so a clip shows more (the hover, the
+   press) for far less: one paused video per tile instead of a
+   canvas and an animation loop each. Everything below still runs for
+   a component with no clip yet.
    ═══════════════════════════════════════════════════════════════════ */
 
 /** The stage every tile renders at, before it is scaled to fit. */
@@ -56,6 +66,7 @@ function WhenNear({ children, placeholder }) {
 
 function Card({ entry, theme, onOpen }) {
   const dark = theme !== 'light';
+  const clip = galleryClip(entry.slug, dark ? 'dark' : 'light');
 
   /* The fit has to be measured. A container query cannot do it: scale()
      takes a number, and calc(100cqw / 680) is a length divided by a
@@ -156,6 +167,25 @@ function Card({ entry, theme, onOpen }) {
             : 'bg-[#F5F5F5] shadow-[inset_0_14px_24px_-18px_rgb(0_0_0/0.18)]'
         }`}
       >
+        {clip ? (
+          <>
+            <ClipVideo
+              src={clip.src}
+              poster={clip.poster}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            {/* The tile's inset shadow paints under its content, and the
+                clip fills the tile; this lays it back over the top. */}
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-0 rounded-[20px] ${
+                dark
+                  ? 'shadow-[inset_0_14px_24px_-18px_rgb(0_0_0/0.9)]'
+                  : 'shadow-[inset_0_14px_24px_-18px_rgb(0_0_0/0.18)]'
+              }`}
+            />
+          </>
+        ) : (
         <WhenNear
           placeholder={
             <div className="w-full h-full animate-pulse"
@@ -192,6 +222,7 @@ function Card({ entry, theme, onOpen }) {
             </div>
           </div>
         </WhenNear>
+        )}
 
         <a
           href={`/components/${entry.slug}`}

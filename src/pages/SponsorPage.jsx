@@ -7,11 +7,13 @@ import '../styles/gallery.css';
 import { PillNav } from '../components/landing/PillNav';
 import { DitherFooter } from '../components/landing/DitherFooter';
 import { Reveal } from '../components/landing/galleryBits';
+import { useLightTheme } from '../lib/siteTheme';
 import {
   COMPONENT_COUNT,
   CATEGORY_COUNT,
   REPO_URL,
   X_URL,
+  COFFEE_URL,
   SPONSOR_CHECKOUT_URL,
   SPONSOR_PRICE,
   SPONSOR_PRICE_LABEL,
@@ -57,6 +59,10 @@ const FAQ = [
     a: 'Honestly: not enough to quote a number at you yet. The library is new. Sponsor it because you want it to exist, and treat the placement as the thank-you rather than the reason.',
   },
   {
+    q: `Is there something smaller than $${SPONSOR_PRICE}?`,
+    a: 'Yes - buy me a coffee instead. It is a one-off, there is no placement attached to it, and it is genuinely welcome.',
+  },
+  {
     q: 'Can I cancel?',
     a: 'Any time, from the receipt email. The slot stays live until the end of the period you have paid for, then it reopens.',
   },
@@ -80,6 +86,9 @@ function Slot({ n }) {
 }
 
 export function SponsorPage() {
+  /* Locked light like the landing page, <html> included. */
+  useLightTheme();
+
   /* Arrived from a link halfway down the landing page: start at the top,
      since scroll restoration is manual app-wide (see App.jsx). */
   React.useEffect(() => {
@@ -225,9 +234,12 @@ export function SponsorPage() {
                 Not ready to pay for it?{' '}
                 <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
                   Star the repository
+                </a>
+                ,{' '}
+                <a href={COFFEE_URL} target="_blank" rel="noopener noreferrer">
+                  buy me a coffee
                 </a>{' '}
-                or{' '}
-                <Link to="/components">use the components</Link>. Both help.
+                or <Link to="/components">use the components</Link>. All three help.
               </p>
             </Reveal>
           </section>

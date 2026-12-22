@@ -7,6 +7,7 @@ import { ComponentBento } from '../components/landing/ComponentBento';
 import { Testimonials } from '../components/landing/Testimonials';
 import { Faq } from '../components/landing/Faq';
 import { DitherFooter } from '../components/landing/DitherFooter';
+import { useLightTheme } from '../lib/siteTheme';
 
 /* ═══════════════════════════════════════════════════════════════════
    Landing page - three bands and the footer.
@@ -63,6 +64,10 @@ import { DitherFooter } from '../components/landing/DitherFooter';
    app, including /components, is untouched by it.
    ═══════════════════════════════════════════════════════════════════ */
 export function LandingPage() {
+  /* Light on <html> too, not only in the page's own tokens: the live
+     demos in the bento read the theme off the root. See siteTheme.js. */
+  useLightTheme();
+
   return (
     <div className="rw-gallery min-h-dvh">
       <main>

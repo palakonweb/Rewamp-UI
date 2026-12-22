@@ -654,6 +654,49 @@
   }
 }
 
+/* ── The coffee pill - PillNav.jsx ────────────────────────────────
+   The small way to chip in, beside the star pill in the capsule: the
+   same white film, square rather than oval, because it carries a
+   glyph and no number. No Buy Me a Coffee yellow - the cup is white
+   like everything else in the bar, and the link says what it is in
+   its label, which is what a screen reader and the mobile sheet read.
+
+   It tips the cup on hover, a couple of degrees, so the thing reads
+   as a cup rather than as another round icon. */
+.g-coffee {
+  position: relative;
+  z-index: 10;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--g-pill);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transition: background-color 180ms ease;
+}
+
+.g-coffee:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.g-coffee svg {
+  transition: transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .g-coffee:hover svg,
+  .g-coffee:focus-visible svg {
+    transform: rotate(-9deg) translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-coffee svg {
+    transition-duration: 1ms;
+  }
+}
+
 /* ── The headline's pill ───────────────────────────────────────────
    The word the library is about, in a pill carrying the valley's
    day sky - the blue the mountains sit against, its lighter run and
@@ -925,7 +968,6 @@
      reads as a recess in the white card rather than as a third
      shade. */
   background: var(--g-bg-2);
-  box-shadow: inset 0 14px 24px -18px rgb(0 0 0 / 0.18);
   overflow: hidden;
   isolation: isolate;
   /* Only the demo inside animates; containment keeps a card's
@@ -933,10 +975,58 @@
   contain: layout paint;
 }
 
+/* The recess's top shadow, laid over whatever the preview holds. An
+   inset box-shadow paints under an element's content, so a clip -
+   which fills the frame edge to edge - covered it; on an overlay it
+   sits on top of the clip and the live demo alike. */
+.g-cb-view::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 14px 24px -18px rgb(0 0 0 / 0.18);
+  pointer-events: none;
+}
+
+.g-cb-view--clip {
+  cursor: pointer;
+}
+
+.g-cb-clip {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* The clips are filmed at 16:10, the recess's own ratio; cover only
+     trims the odd pixel where the grid's rounding disagrees. */
+  object-fit: cover;
+}
+
 .g-cb-view > * {
   width: 100%;
   height: 100%;
+  min-width: 0;
+  min-height: 0;
   max-width: none;
+}
+
+/* ── Demos that do not fit ────────────────────────────────────────
+   Stretching is right for a demo that fills a surface and wrong for
+   one drawn at a fixed pixel size: that one is simply cut off by the
+   recess when the column narrows. Such a card sets --cb-fit (see
+   FIT in ComponentBento.jsx), which lays the demo out in a box
+   1/fit as large as the frame and scales the whole thing back down
+   by the same factor - so the demo covers the recess exactly, keeps
+   the proportions it was designed with, and nothing is clipped.
+
+   Scale, not zoom: zoom is the newer property and Firefox only took
+   it in 2024, and the two do the same job here. The origin is the
+   top left corner because that is where the box starts. */
+.g-cb-view[data-fit] > * {
+  width: calc(100% / var(--cb-fit));
+  height: calc(100% / var(--cb-fit));
+  transform: scale(var(--cb-fit));
+  transform-origin: top left;
 }
 
 /* ── The label block ── */

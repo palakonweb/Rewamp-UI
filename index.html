@@ -56,20 +56,23 @@
        picked up automatically via -apple-system on Mac/iOS/Safari; other
        platforms fall through to the documented fallback stack only
        (no Inter or other typefaces mixed in, per Agent.md). -->
+  <!-- One request, not two: every <link rel=stylesheet> here blocks the
+       first paint, and Google Fonts serves any number of families from
+       a single css2 URL. Geist Mono is the app-wide code face
+       (--font-mono); Outfit is the landing page's display face - its
+       headings, the wordmark and the footer's giant mark - and part of
+       the documented .rw-gallery exception in AGENTS.md. Body text on
+       that page stays Satoshi, below.
+
+       Playfair Display used to be requested here, in six cuts with
+       italics, for a --font-serif token that no component ever used.
+       It was removed; the token now falls back to a system serif, so
+       nothing on screen changed and a whole family stopped loading. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Mono:wght@300;400;500&display=swap"
-  />
-
-  <!-- Outfit, the landing page's display face: a geometric sans with
-       circular bowls, used for headings, the wordmark and the footer's
-       giant mark only. Body text on that page stays Satoshi. Both are
-       part of the documented .rw-gallery exception in AGENTS.md. -->
-  <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500&family=Outfit:wght@400;500;600;700;800;900&display=swap"
   />
 
   <!-- Satoshi, used only by the landing page (.rw-gallery scope) - see the

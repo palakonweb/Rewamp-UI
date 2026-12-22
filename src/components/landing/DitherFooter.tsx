@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Moon, Sun, Sunset } from 'lucide-react';
 
-import { REPO_URL, X_URL } from './galleryData';
+import { COFFEE_URL, REPO_URL, X_URL } from './galleryData';
 
 /* ═══════════════════════════════════════════════════════════════════
    DitherFooter - the valley, the wordmark behind its ridge line, and
@@ -48,6 +48,7 @@ const LINKS: FooterLink[] = [
   { label: 'Documentation', to: '/components/documentation' },
   { label: 'GitHub', href: REPO_URL },
   { label: 'X', href: X_URL },
+  { label: 'Buy me a coffee', href: COFFEE_URL },
 ];
 
 const HOURS = [

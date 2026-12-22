@@ -23,7 +23,8 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "registry": "node scripts/generate-registry.mjs",
-    "check:colour": "node scripts/check-monochrome.mjs"
+    "check:colour": "node scripts/check-monochrome.mjs",
+    "clips": "node scripts/record-clips.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.1",
@@ -46,6 +47,7 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "playwright-core": "^1.66.1",
     "postcss": "^8.5.8",
     "tailwindcss": "^4.2.1",
     "vite": "^7.3.1",
