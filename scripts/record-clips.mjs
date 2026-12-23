@@ -12,7 +12,8 @@
  * installed Google Chrome through playwright-core, runs a short pointer
  * choreography per component while Playwright records the page, then
  * cuts the take with ffmpeg into an H.264 MP4 and a JPEG poster under
- * public/clips/. src/components/clips/manifest.json lists what exists;
+ * clips/ (gitignored; npm run clips:upload sends it to R2, and the dev
+ * server serves it at /clips). src/components/clips/manifest.json lists what exists;
  * a card whose clip is missing falls back to its live component.
  *
  * Needs: Google Chrome, and ffmpeg built with libx264 on PATH.
@@ -34,7 +35,8 @@ import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = join(ROOT, 'public', 'clips');
+// Not public/: clips live in R2 (npm run clips:upload), never in git or the build.
+const OUT = join(ROOT, 'clips');
 const MANIFEST = join(ROOT, 'src', 'components', 'clips', 'manifest.json');
 
 const args = process.argv.slice(2);

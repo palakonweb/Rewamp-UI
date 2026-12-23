@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useRef } from 'react';
+import React, { lazy, Suspense, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Maximize2 } from 'lucide-react';
@@ -69,7 +69,8 @@ function Card({ item }) {
   const inView = useInView(ref, { once: true, margin: '400px 0px' });
   const Demo = LAZY[item.slug];
   const fit = FIT[item.slug];
-  const clip = bentoClip(item.slug);
+  const [clipFailed, setClipFailed] = useState(false);
+  const clip = clipFailed ? null : bentoClip(item.slug);
 
   return (
     <article ref={ref} className="g-cb-card">
@@ -83,7 +84,12 @@ function Card({ item }) {
           tabIndex={-1}
           aria-hidden="true"
         >
-          <ClipVideo src={clip.src} poster={clip.poster} className="g-cb-clip" />
+          <ClipVideo
+            src={clip.src}
+            poster={clip.poster}
+            className="g-cb-clip"
+            onFail={() => setClipFailed(true)}
+          />
         </Link>
       ) : (
         /* preserve-bg: these showcases bring their own surface, and for

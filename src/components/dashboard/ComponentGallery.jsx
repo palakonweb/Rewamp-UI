@@ -66,7 +66,8 @@ function WhenNear({ children, placeholder }) {
 
 function Card({ entry, theme, onOpen }) {
   const dark = theme !== 'light';
-  const clip = galleryClip(entry.slug, dark ? 'dark' : 'light');
+  const [clipFailed, setClipFailed] = useState(false);
+  const clip = clipFailed ? null : galleryClip(entry.slug, dark ? 'dark' : 'light');
 
   /* The fit has to be measured. A container query cannot do it: scale()
      takes a number, and calc(100cqw / 680) is a length divided by a
@@ -92,11 +93,14 @@ function Card({ entry, theme, onOpen }) {
   const stageRef = useRef(null);
   const boxRef = useRef(null);
   const [scale, setScale] = useState(0);
+  /* A tile playing a clip has no stage to measure. Keyed on this, so a
+     clip that fails after mount still gets its live stage fitted. */
+  const live = !clip;
 
   useEffect(() => {
     const tile = stageRef.current;
     const box = boxRef.current;
-    if (!tile || !box) return undefined;
+    if (!live || !tile || !box) return undefined;
 
     const reach = () => {
       let width = STAGE.w;
@@ -141,7 +145,7 @@ function Card({ entry, theme, onOpen }) {
       watch.disconnect();
       mounted.disconnect();
     };
-  }, []);
+  }, [live]);
 
   return (
     /* The writing cards on the portfolio: a thin tray with real padding
@@ -173,6 +177,7 @@ function Card({ entry, theme, onOpen }) {
               src={clip.src}
               poster={clip.poster}
               className="absolute inset-0 h-full w-full object-cover"
+              onFail={() => setClipFailed(true)}
             />
             {/* The tile's inset shadow paints under its content, and the
                 clip fills the tile; this lays it back over the top. */}

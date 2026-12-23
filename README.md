@@ -30,6 +30,8 @@ npm run dev
 | `npm run lint` | ESLint over `src/`, `cli/` and `scripts/` |
 | `npm run registry` | Regenerate `registry/*.json` from the component registry |
 | `npm run check:colour` | Monochrome guard (see [AGENTS.md](AGENTS.md)) |
+| `npm run clips` | Record the component clips (see [Component clips](#component-clips)) |
+| `npm run clips:upload` | Upload the clips to R2 |
 
 ## Using components in your own project
 
@@ -89,23 +91,57 @@ in the running app.
 
 ## Deploying
 
-The site is a static single-page app: build it and serve `dist/`, with every
-unknown path falling back to `index.html` so the client router can take it.
+The site is a single-page app plus one serverless function: build it and serve
+`dist/`, with every unknown path falling back to `index.html` so the client
+router can take it, and `/clips/*` answered by [`api/clip.js`](api/clip.js)
+(see [Component clips](#component-clips)).
 
-**Vercel** — [`vercel.json`](vercel.json) carries the whole configuration:
-framework preset, `npm run build` into `dist/`, the SPA rewrite, and long cache
-headers on hashed assets. Import the repository at
-[vercel.com/new](https://vercel.com/new) and deploy; nothing needs setting in
-the dashboard, and there are no environment variables. Locally:
+**Vercel** — [`vercel.json`](vercel.json) carries the configuration: framework
+preset, `npm run build` into `dist/`, the `/clips` and SPA rewrites, and long
+cache headers on hashed assets. Import the repository at
+[vercel.com/new](https://vercel.com/new), then add the R2 variables from
+[`.env.example`](.env.example) under **Settings → Environment Variables**
+(`R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`,
+`R2_CLIPS_PREFIX`) and deploy. Without them the site still works — every card
+falls back to its live component. Locally:
 
 ```bash
 npx vercel        # preview deployment
 npx vercel --prod # production
 ```
 
-**Cloudflare Workers** — [`wrangler.jsonc`](wrangler.jsonc) does the same job
-there (`npm run build && npx wrangler deploy`). Either host works; both configs
-are kept in the repo.
+**Cloudflare Workers** — [`wrangler.jsonc`](wrangler.jsonc) serves the static
+site there (`npm run build && npx wrangler deploy`). It has no equivalent of
+`api/clip.js`, so on that host the cards run their live components.
+
+### Component clips
+
+The landing bento and the `/components` gallery play short recordings of each
+component in use, instead of mounting fifty live demos. The videos are not in
+git and not in the build:
+
+```bash
+npm run clips                        # film everything (installed Chrome + ffmpeg)
+npm run clips -- --only bento        # just the six landing cards
+npm run clips -- --slug liquid-todo  # one component, wherever it appears
+npm run clips:upload                 # send clips/ to R2 (reads .env.local)
+```
+
+- [`scripts/record-clips.mjs`](scripts/record-clips.mjs) films each component on
+  a dev-only stage ([`capture.html`](capture.html)) and writes MP4s and posters
+  to `clips/` (gitignored), plus the list of what exists to
+  [`src/components/clips/manifest.json`](src/components/clips/manifest.json),
+  which *is* committed.
+- [`scripts/upload-clips.mjs`](scripts/upload-clips.mjs) puts them in the R2
+  bucket under `R2_CLIPS_PREFIX`, skipping files that have not changed.
+- In development the Vite server serves `clips/` at `/clips`; in production
+  `api/clip.js` reads them from the private bucket. It only serves keys that
+  look like a clip, under the prefix, so nothing else in the bucket is
+  reachable.
+- A component with no clip, or whose clip fails to load, runs live.
+
+After adding or changing a component: re-film it, upload, and commit the
+manifest.
 
 ## Contributing
 

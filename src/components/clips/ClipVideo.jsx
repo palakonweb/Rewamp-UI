@@ -15,9 +15,13 @@ import React, { useEffect, useRef } from 'react';
 
    Decorative: the card around it names the component, so the video
    is hidden from assistive tech rather than labelled twice.
+
+   onFail fires if the clip cannot be loaded - not uploaded yet, or
+   the server's R2 credentials missing - so the card can mount the
+   live component instead of showing an empty frame.
    ═══════════════════════════════════════════════════════════════════ */
 
-export function ClipVideo({ src, poster, className = '' }) {
+export function ClipVideo({ src, poster, className = '', onFail }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -70,6 +74,7 @@ export function ClipVideo({ src, poster, className = '' }) {
       aria-hidden="true"
       tabIndex={-1}
       className={className}
+      onError={onFail}
     />
   );
 }

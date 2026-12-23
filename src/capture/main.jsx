@@ -1,3 +1,6 @@
+/* An entry point, not a module: nothing imports these components, so
+   fast refresh has nothing to preserve across an edit. */
+/* eslint-disable react-refresh/only-export-components */
 import React, { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -134,7 +137,10 @@ function Cursor() {
 
 function BentoStage({ Demo }) {
   return (
-    <div className="rw-gallery" style={{ position: 'fixed', inset: 0, background: 'var(--g-bg-2)' }}>
+    <div className="rw-gallery cap-bento" style={{ position: 'fixed', inset: 0, background: 'var(--g-bg-2)' }}>
+      {/* The card draws the recess's shadow over the clip (.g-cb-view::after);
+          filming it here too would put it in twice. */}
+      <style>{'.cap-bento .g-cb-view::after{display:none}'}</style>
       <div
         className="g-cb-view prompt-embed preserve-bg"
         data-fit={fit ? '' : undefined}

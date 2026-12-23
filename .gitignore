@@ -12,13 +12,19 @@ dist
 dist-ssr
 *.local
 
-# Secrets. Nothing in this repo needs an env file today: the only paid
-# surface is a hosted Dodo Payments checkout link, whose product id is a
-# public identifier. Any API key (Dodo, GitHub) belongs server-side and must
+# Secrets. The one env file this repo uses is .env.local, holding the R2
+# credentials for the component clips (see .env.example): read by
+# npm run clips:upload locally, and set in Vercel's environment for
+# api/clip.js. Any API key (R2, Dodo, GitHub) belongs server-side and must
 # never be a VITE_* var — Vite inlines those into the client bundle.
 .env
 .env.*
 !.env.example
+
+# Recorded component clips (npm run clips). They live in R2, not in git:
+# npm run clips:upload sends them to the bucket, the dev server serves
+# this folder at /clips, and production reads them through api/clip.js.
+/clips/
 
 # Editor and tool directories
 .vscode/*

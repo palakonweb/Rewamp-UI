@@ -24,10 +24,12 @@
     "lint": "eslint .",
     "registry": "node scripts/generate-registry.mjs",
     "check:colour": "node scripts/check-monochrome.mjs",
-    "clips": "node scripts/record-clips.mjs"
+    "clips": "node scripts/record-clips.mjs",
+    "clips:upload": "node --env-file-if-exists=.env.local scripts/upload-clips.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.1",
+    "aws4fetch": "^1.0.20",
     "framer-motion": "^12.43.0",
     "lucide-react": "^0.577.0",
     "react": "^19.2.0",

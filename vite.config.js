@@ -3,6 +3,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { seo } from './scripts/vite-seo.mjs'
+import { clips } from './scripts/vite-clips.mjs'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -10,6 +11,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     seo(),
+    clips(),
   ],
   build: {
     rollupOptions: {
