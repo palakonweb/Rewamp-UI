@@ -33,6 +33,7 @@ import DocumentationContent from '../ui/DocumentationContent';
 import ReadingProgressPill from '../ui/ReadingProgressPill';
 import { getComponentDoc } from '../componentDocs';
 import { getComponentUsage } from '../componentUsage';
+import { buildComponentPrompt } from '../componentPrompts';
 import {
   GlowTextChipSkeleton,
   FolderCardSkeleton,
@@ -43,6 +44,32 @@ import {
 // only when the code drawer actually opens (Vite code-splits each glob entry).
 const RAW_JS_MODULES = import.meta.glob('../ui/**/*.{jsx,tsx,js,ts}', { query: '?raw', import: 'default' });
 const RAW_CSS_MODULES = import.meta.glob('../ui/**/*.css', { query: '?raw', import: 'default' });
+// The manifests `rewampui add` installs from. The prompt carries exactly these
+// files, so pasting it into an AI lands what the CLI would have.
+const REGISTRY = import.meta.glob('../../../registry/*.json', { import: 'default' });
+
+// Every file `rewampui add <slug>` writes, registry dependencies included (the
+// CLI resolves them recursively too), with the source text of each, plus the
+// npm packages the lot needs. Null when the slug has no manifest.
+async function loadRegistryFiles(slug, seen = new Set()) {
+  if (seen.has(slug)) return { files: [], packages: [] };
+  seen.add(slug);
+  const load = REGISTRY[`../../../registry/${slug}.json`];
+  if (!load) return null;
+  const item = await load();
+  const files = [];
+  const packages = [...(item.npmDependencies || [])];
+  for (const dep of item.registryDependencies || []) {
+    const sub = await loadRegistryFiles(dep, seen);
+    if (sub) { files.push(...sub.files); packages.push(...sub.packages); }
+  }
+  for (const f of item.files || []) {
+    const key = f.source.replace(/^src\/components\/ui\//, '../ui/');
+    const read = RAW_JS_MODULES[key] || RAW_CSS_MODULES[key];
+    if (read) files.push({ path: `src/components/ui/${f.target}`, code: await read() });
+  }
+  return { files, packages };
+}
 
 // Robust resolver for glob keys in Vite dev and production build
 function resolveRawPath(entry, slug) {
@@ -416,10 +443,17 @@ export default function RewampShowcase() {
 
         // 1. Load the actual reusable component files (not the Showcase wrapper)
         const localSources = [];
+        // The files those imports really resolve to, extension and all: the
+        // import specifiers have none, and both the drawer's filename label
+        // and the sibling-CSS lookup below need it.
+        const localFiles = [];
         for (const rawRel of localPaths) {
           const candidates = [`${rawRel}.jsx`, `${rawRel}.tsx`, `${rawRel}.js`, `${rawRel}.ts`, rawRel];
           const match = candidates.find((p) => RAW_JS_MODULES[p]);
-          if (match) localSources.push(await RAW_JS_MODULES[match]());
+          if (match) {
+            localSources.push(await RAW_JS_MODULES[match]());
+            localFiles.push(match);
+          }
         }
 
         // 2. Load *Source files and parse their *Code/*Usage/*Prompt exports
@@ -445,7 +479,7 @@ export default function RewampShowcase() {
         }
 
         // 3. Load CSS files from both the showcase and component paths
-        const cssCandidates = [mainPath, ...localPaths].map((p) => p.replace(/\.(jsx|tsx|js|ts)$/, '.css'));
+        const cssCandidates = [mainPath, ...localFiles].map((p) => p.replace(/\.(jsx|tsx|js|ts)$/, '.css'));
         let cssText = '';
         for (const cssPath of cssCandidates) {
           if (RAW_CSS_MODULES[cssPath]) {
@@ -492,6 +526,7 @@ export default function RewampShowcase() {
            told readers to install packages the component never imports. An
            empty list renders as "none", which is the truth. */
         const deps = extractDependencies(allRawSources);
+        const registryFiles = await loadRegistryFiles(activeSlug);
 
         if (!cancelled) {
           setLoadedSource({
@@ -500,9 +535,10 @@ export default function RewampShowcase() {
             usage: sourceUsage,
             prompt: sourcePrompt,
             dependencies: deps,
+            registry: registryFiles,
             // The file the shown code really came from, so the drawer's label
             // is not a filename guessed from the gallery title.
-            fileName: (localPaths.length && localSources.length ? localPaths[0] : mainPath).split('/').pop(),
+            fileName: (localFiles.length ? localFiles[0] : mainPath).split('/').pop(),
             loading: false,
           });
         }
@@ -516,6 +552,21 @@ export default function RewampShowcase() {
 
     return () => { cancelled = true; };
   }, [activeSlug, currentFound, isDocsView]);
+
+  // The paste-into-your-AI prompt, built from the same docs, source and
+  // packages the drawers show, so it cannot drift from them. Empty until the
+  // source has loaded: a prompt without the component in it is no use.
+  const prompt = useMemo(() => {
+    if (isDocsView || sourceInfo.loading || !sourceInfo.registry?.files.length) return '';
+    return buildComponentPrompt({
+      slug: activeSlug,
+      title: currentFound?.entry?.title,
+      doc: activeDoc,
+      files: sourceInfo.registry.files,
+      packages: sourceInfo.registry.packages,
+      usage: sourceInfo.usage,
+    });
+  }, [isDocsView, activeSlug, currentFound, activeDoc, sourceInfo]);
 
   const renderSidebarInner = (isMobile = false) => (
     <div className="w-[300px] h-full flex flex-col justify-between py-3 pl-3 pr-2 shrink-0 overflow-hidden">
@@ -923,6 +974,7 @@ export default function RewampShowcase() {
                 source={sourceInfo.code || '// Source unavailable for this component'}
                 usage={sourceInfo.usage}
                 styles={sourceInfo.css || undefined}
+                prompt={prompt || undefined}
                 packages={sourceInfo.dependencies}
                 slug={isDocsView ? undefined : activeSlug}
                 theme={theme}
@@ -974,10 +1026,10 @@ export default function RewampShowcase() {
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  {sourceInfo.prompt && (
+                  {(prompt || sourceInfo.prompt) && (
                     <button
                       onClick={() => {
-                        navigator.clipboard.writeText(sourceInfo.prompt || '');
+                        navigator.clipboard.writeText(prompt || sourceInfo.prompt || '');
                         setCopiedCode(true);
                         setTimeout(() => setCopiedCode(false), 2000);
                       }}
@@ -986,10 +1038,10 @@ export default function RewampShowcase() {
                           ? 'bg-neutral-100 hover:bg-neutral-200 text-neutral-700'
                           : 'bg-white/[0.06] hover:bg-white/[0.12] text-neutral-300'
                       }`}
-                      title="Copy description"
+                      title="Copy an AI prompt that adds this component to your project"
                     >
                       {copiedCode ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                      <span>{copiedCode ? 'Copied' : 'Copy'}</span>
+                      <span>{copiedCode ? 'Copied' : 'Copy prompt'}</span>
                     </button>
                   )}
                   <button

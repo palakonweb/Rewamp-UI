@@ -12,6 +12,8 @@ export type CodeBlockProps = {
   packages?: string[];
   /** A component that ships its own CSS gets a Styles tab; without it, none. */
   styles?: string;
+  /** An AI prompt for the component; with it, a Prompt tab. */
+  prompt?: string;
   /** The registry name, for the CLI line: `npx rewampui@latest add <slug>`. */
   slug?: string;
   defaultTheme?: Theme;
@@ -28,15 +30,15 @@ export default function Hero() {
 const commands = ["npm install","pnpm add","yarn add","bun add"];
 const runners = ["npx","pnpm dlx","yarn dlx","bunx"];
 const tokenPattern = /("[^"]*"|'[^']*'|\/\/.*|\b(?:import|from|export|default|const|let|function|return|type|if|for|new|as|true|false|string|number|boolean|null)\b|\b\d+(?:\.\d+)?\b|\b[A-Z]\w*|\b\w+(?=\())/g;
-const CodeLines = React.memo(function CodeLines({text}:{text:string}){
+const CodeLines = React.memo(function CodeLines({text,plain}:{text:string;plain?:boolean}){
   return <>{text.split("\n").map((line,i)=><span key={i} className="acb-line" data-number={i+1}>
-    {line.split(tokenPattern).map((s,k)=>k%2===0?s:<span key={k}
+    {plain?line:line.split(tokenPattern).map((s,k)=>k%2===0?s:<span key={k}
       className={/^["']/.test(s)?"string":/^\d/.test(s)?"number":/^[A-Z]/.test(s)?"type":/^(import|from|export|default|const|let|function|return|type|if|for|new|as|true|false|string|number|boolean|null)$/.test(s)?"keyword":"call"}>{s}</span>)}
     {"\n"}</span>)}</>;
 });
 
 export default function CodeBlock({
-  filename="HyperspeedWarp.tsx", source=sample, usage=example, styles, slug,
+  filename="HyperspeedWarp.tsx", source=sample, usage=example, styles, prompt, slug,
   packages=["react","react-dom"], defaultTheme="light", theme, onThemeChange, onClose,
   height="min(710px, 90dvh)"
 }:CodeBlockProps){
@@ -56,8 +58,9 @@ export default function CodeBlock({
     {name:"Component",language:"TSX",kind:"code" as const,text:source},
     {name:"Usage",language:"TSX",kind:"code" as const,text:usage},
     ...(styles?[{name:"Styles",language:"CSS",kind:"code" as const,text:styles}]:[]),
+    ...(prompt?[{name:"Prompt",language:"Markdown",kind:"prompt" as const,text:prompt}]:[]),
     {name:"Dependencies",language:"Packages",kind:"packages" as const,text:packages.join("\n")},
-  ],[manager,packages,source,usage,styles]);
+  ],[manager,packages,source,usage,styles,prompt,slug]);
   const current=tabs[Math.min(active,tabs.length-1)];
   const text=current.text;
   const language=current.language;
@@ -105,9 +108,13 @@ export default function CodeBlock({
         <div>{["npm","pnpm","yarn","bun"].map((m,i)=><button key={m} type="button" aria-pressed={i===manager}
           onClick={()=>{setManager(i);setNotice("")}}>{m}</button>)}</div>
       </div>}
+      {current.kind==="prompt"&&<div className="acb-install">
+        <h3>Build it with AI</h3>
+        <p>Paste this into Claude, Cursor, v0 or any coding agent. It carries the component, its props, its packages and the steps to add it.</p>
+      </div>}
       <div className="acb-card">
         {current.kind==="packages"?<div className="acb-pkgs">{packages.map(p=><div key={p}><Package/>{p}</div>)}</div>:
-          <pre data-wrap={wrap}><code><CodeLines text={text}/></code></pre>}
+          <pre data-wrap={wrap}><code><CodeLines text={text} plain={current.kind==="prompt"}/></code></pre>}
       </div>
       <div className="acb-under">
         <button type="button" className="acb-copy" onClick={copy} aria-label={"Copy "+current.name}>
@@ -116,7 +123,7 @@ export default function CodeBlock({
       </div>
     </div>
     <div className="acb-foot">
-      {current.kind==="install"?<Terminal/>:current.kind==="packages"?<Package/>:<b>TS</b>}
+      {current.kind==="install"?<Terminal/>:current.kind==="packages"?<Package/>:<b>{current.kind==="prompt"?"MD":"TS"}</b>}
       {language}<i/>{current.kind==="packages"?packages.length+" required":count+(count===1?" line":" lines")}
       {current.kind!=="packages"&&<button type="button" aria-pressed={wrap} onClick={()=>setWrap(!wrap)}><WrapText/>Wrap lines</button>}
     </div>
