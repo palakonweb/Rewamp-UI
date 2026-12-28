@@ -4,26 +4,24 @@ import '../styles/gallery.css';
 
 import { GalleryHero } from '../components/landing/GalleryHero';
 import { ComponentBento } from '../components/landing/ComponentBento';
-import { Testimonials } from '../components/landing/Testimonials';
 import { Faq } from '../components/landing/Faq';
 import { DitherFooter } from '../components/landing/DitherFooter';
 import { useLightTheme } from '../lib/siteTheme';
 
 /* ═══════════════════════════════════════════════════════════════════
-   Landing page - three bands and the footer.
+   Landing page - two bands, the FAQ and the footer.
 
      hero         pill nav, the statement, one action - Pill Hover,
                   taken from the library itself
      bento        six components running live on one grid, and the
                   way through to the rest
-     testimonials an empty wall of open slots, and honest about it
      faq          eight short answers to what people search for -
                   free?, commercial?, npm or copy-paste?, Next.js? -
                   mirrored into index.html as FAQPage JSON-LD
 
    The bands carry no grey halftone of their own. What ties them to
    the footer is colour: the valley's inks at a wash in the cards,
-   the actions and the testimonial slots, and the same dither at
+   the actions, and the same dither at
    full strength on the nav capsule and the headline's pill.
      footer       a dithered valley with the wordmark behind its ridge,
                   over one legal row
@@ -33,10 +31,10 @@ import { useLightTheme } from '../lib/siteTheme';
    wall's filter rail was a catalogue growing inside a landing page.
    The bento is the invitation; /components is the catalogue.
 
-   The sponsor band and the dark closing block are not in this order
-   and are no longer mounted. Both components still exist untouched -
-   SponsorSlots.jsx and ClosingBanner.jsx - so either is one import
-   and one line away from coming back.
+   Testimonials are off the page for now (Dec 2026, owner's call).
+   Testimonials.jsx, its data in galleryData.js and its styles all
+   stay, so bringing the band back is one import and one line, between
+   the bento and the FAQ.
 
    The page is held to very little prose. A benefits grid, a
    how-it-works and a tech-stack band were all built here and then
@@ -73,7 +71,6 @@ export function LandingPage() {
       <main>
         <GalleryHero />
         <ComponentBento />
-        <Testimonials />
         <Faq />
       </main>
       <DitherFooter />

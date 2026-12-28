@@ -7,7 +7,7 @@ const STORAGE_KEY = 'rewamp-theme';
 export const SITE_THEME_EVENT = 'rewampui:themechange';
 
 /* ── The light hold ──────────────────────────────────────────────────
-   The landing page and /sponsor are locked to light mode (AGENTS.md).
+   The landing page is locked to light mode (AGENTS.md).
    Their own tokens already were, but the live demos inside them read
    the theme off <html> - Tailwind's dark: variant, and component CSS
    keyed on [data-theme=dark] or .dark - so a visitor in dark mode saw

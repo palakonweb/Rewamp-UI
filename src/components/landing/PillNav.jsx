@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Coffee, Menu, X } from 'lucide-react';
 
-import { COFFEE_URL, SPONSOR_URL, SPONSOR_PRICE_LABEL } from './galleryData';
+import { COFFEE_URL } from './galleryData';
 import { GitHubStars } from './GitHubStars';
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -14,7 +14,7 @@ import { GitHubStars } from './GitHubStars';
    a word in it should win. The dither still answers the pointer on
    the capsule's own button.
 
-   Flat, four items, no dropdowns: the page is now five bands, and a
+   Flat, three links and the coffee cup, no dropdowns: the page is now five bands, and a
    menu that opens a panel to list them would be more navigation than
    there is page. On small screens the capsule collapses to the mark
    plus a disclosure button.
@@ -24,19 +24,16 @@ const LINKS = [
   { label: 'Gallery', href: '#gallery', hint: 'Six, running live' },
   { label: 'Components', to: '/components', hint: 'The whole archive' },
   { label: 'Docs', to: '/components/documentation', hint: 'Install and usage' },
-  /* The sponsor band is not on this page: the link goes to /sponsor,
-     which is the whole offer written out. Never to the checkout. */
-  { label: 'Sponsor', to: SPONSOR_URL, hint: `Back the archive - ${SPONSOR_PRICE_LABEL}` },
 ];
 
-/* The small way to chip in, and the only item in the bar that leaves
+/* The way to chip in, and the only item in the bar that leaves
    the site. On the capsule it is the cup alone, next to the star pill;
    in the mobile sheet it is spelled out with the rest, since there is
    room for words there and an unlabelled glyph in a list is a riddle. */
 const COFFEE = {
   label: 'Buy me a coffee',
   href: COFFEE_URL,
-  hint: 'One-off, no placement',
+  hint: 'If it saved you an evening',
   external: true,
 };
 

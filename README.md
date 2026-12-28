@@ -74,7 +74,7 @@ src/
     ui/               the component library itself, plus one Showcase per component
     ui/backgrounds/   canvas and WebGL background components
     dashboard/        the /components browser shell, sidebar and archive grid
-    landing/          landing and sponsor page sections
+    landing/          landing page sections
     docsRegistry.js   the component registry: categories, slugs, lazy imports
     componentDocs.js  per-component props, hints and interaction notes
     componentUsage.js per-component copy-paste usage examples
@@ -151,8 +151,7 @@ in [AGENTS.md](AGENTS.md) and apply to every change.
 ## Support
 
 The library is free and MIT licensed, and stays that way. If it saved you an
-evening: [buy me a coffee](https://buymeacoffee.com/palakonweb). Sponsorship
-slots, for a placement on the site, are at `/sponsor`.
+evening: [buy me a coffee](https://buymeacoffee.com/palakonweb).
 
 ## License
 

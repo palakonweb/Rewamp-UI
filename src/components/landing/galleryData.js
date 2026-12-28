@@ -9,32 +9,11 @@ export const REPO_URL = 'https://github.com/palakonweb/Rewamp-UI';
 export const X_URL = 'https://x.com/palakonweb';
 export const GITHUB_USER_URL = 'https://github.com/palakonweb';
 
-/* The small way to chip in. A slot is $50 a month and a commitment;
-   this is a one-off coffee, and it is the honest answer for the reader
-   who likes the components but is never going to buy a placement. It
-   goes in the footer, on /sponsor and in the docs rail - never dressed
-   in Buy Me a Coffee's yellow, since the chrome stays monochrome. */
+/* The one way to chip in: a coffee. There are no sponsorships or paid
+   placements. It sits in the landing nav and the docs rail - never
+   dressed in Buy Me a Coffee's yellow, since the chrome stays
+   monochrome. */
 export const COFFEE_URL = 'https://buymeacoffee.com/palakonweb';
-
-/* ── Sponsorship ────────────────────────────────────────────────────
-   Five slots, $50 a month each, billed through Dodo Payments.
-
-   Nothing on the site links to the checkout directly. Every "become a
-   sponsor" action goes to /sponsor (SPONSOR_PATH), the page that says
-   what a slot is, what it costs and where the money goes; the payment
-   page is one deliberate click further on, from that page only. A
-   reader who clicks "Sponsor" in the nav should land on a page, not on
-   somebody's card form. */
-export const SPONSOR_PRODUCT_ID = 'pdt_0NuR3vfXDyJIA8OSp0u6k';
-export const SPONSOR_SLOT_COUNT = 5;
-export const SPONSOR_PRICE = 50;
-export const SPONSOR_PRICE_LABEL = `$${SPONSOR_PRICE}/month`;
-export const SPONSOR_PATH = '/sponsor';
-export const SPONSOR_CHECKOUT_URL = `https://checkout.dodopayments.com/buy/${SPONSOR_PRODUCT_ID}?quantity=1`;
-
-/* What the rest of the site points at. Kept under the old name so every
-   existing sponsor action moved to the page in one edit. */
-export const SPONSOR_URL = SPONSOR_PATH;
 
 export const COMPONENT_COUNT = categories.reduce((n, c) => n + c.components.length, 0);
 export const CATEGORY_COUNT = categories.length;
@@ -132,8 +111,7 @@ export const STACK = [
    This array ships with nothing in it because RewampUI has no
    testimonials yet, and an invented one is not a placeholder - it is
    a fabricated endorsement from a person who did not say it. The
-   section renders open slots instead, the same way the sponsor band
-   renders open slots rather than borrowed logos.
+   section renders open slots instead.
 
    To fill one, add an object and it renders in place of a slot:
 

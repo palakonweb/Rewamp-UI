@@ -144,7 +144,6 @@ function sitemap(reg) {
     ['/components', '0.9'],
     ['/components/documentation', '0.7'],
     ...reg.categories.flatMap((c) => c.components.map((x) => [`/components/${x.slug}`, '0.8'])),
-    ['/sponsor', '0.3'],
   ];
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
