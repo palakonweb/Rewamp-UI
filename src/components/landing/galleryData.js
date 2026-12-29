@@ -71,7 +71,7 @@ export const CATEGORY_INDEX = categories.map((c) => ({
 const BENTO_PICKS = [
   { slug: 'pixel-cloud-background' },
   { slug: 'marbled-fluid-orb' },
-  { slug: 'traffic-globe', fit: 0.42 },
+  { slug: 'traffic-globe', fit: 0.37 },
   { slug: 'receipt-printer' },
   { slug: 'dither-reveal', fit: 0.56 },
   { slug: 'glass-stretch-nav', fit: 0.8 },
