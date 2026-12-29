@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, User, FolderKanban, Mail } from 'lucide-react';
+import { Home, Cat, Blocks, Mail } from 'lucide-react';
 
 const navItems = [
     { id: 'home', label: 'Home', icon: Home },
-    { id: 'about', label: 'About', icon: User },
-    { id: 'projects', label: 'Projects', icon: FolderKanban },
-    { id: 'contacts', label: 'Contacts', icon: Mail },
+    { id: 'cats', label: 'Cats', icon: Cat },
+    { id: 'library', label: 'Library', icon: Blocks },
+    { id: 'contact', label: 'Contact', icon: Mail },
 ];
 
 export default function PillExpandNavbarShowcase() {
@@ -56,11 +56,14 @@ export default function PillExpandNavbarShowcase() {
                             <motion.button
                                 key={item.id}
                                 onClick={() => setActive(item.id)}
+                                type="button"
                                 onMouseEnter={() => setHovered(item.id)}
+                                onFocus={() => setHovered(item.id)}
+                                onBlur={() => setHovered(null)}
                                 animate={{ width: isExpanded ? 110 : 38 }}
                                 transition={{ type: 'spring', stiffness: 220, damping: 24 }}
                                 whileTap={{ scale: 0.94 }}
-                                className={`h-9 flex items-center justify-center rounded-full overflow-hidden focus:outline-none transition-colors duration-200 cursor-pointer ${
+                                className={`h-9 flex items-center justify-center rounded-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--component-accent,#007aff)] transition-colors duration-200 cursor-pointer ${
                                     isExpanded
                                         ? isDark
                                             ? 'bg-white/15 gap-2 px-3'
@@ -76,9 +79,11 @@ export default function PillExpandNavbarShowcase() {
                                     size={17}
                                     strokeWidth={2.2}
                                     className={`shrink-0 transition-colors duration-200 ${
-                                        isDark
-                                            ? isExpanded ? 'text-white' : 'text-white/60 hover:text-white'
-                                            : isExpanded ? 'text-neutral-900' : 'text-neutral-500 hover:text-neutral-900'
+                                        isActive
+                                            ? 'text-[var(--component-accent-fill,#0071eb)] dark:text-[var(--component-accent,#4da3ff)]'
+                                            : isDark
+                                                ? isExpanded ? 'text-white' : 'text-white/60'
+                                                : isExpanded ? 'text-neutral-900' : 'text-neutral-500'
                                     }`}
                                 />
                                 <AnimatePresence initial={false}>
@@ -88,7 +93,9 @@ export default function PillExpandNavbarShowcase() {
                                             animate={{ opacity: 1, x: 0, transition: { duration: 0.25, delay: 0.1 } }}
                                             exit={{ opacity: 0, x: -4, transition: { duration: 0.1 } }}
                                             className={`text-[13px] font-semibold whitespace-nowrap ${
-                                                isDark ? 'text-white' : 'text-neutral-900'
+                                                isActive
+                                                    ? 'text-[var(--component-accent-fill,#0071eb)] dark:text-[var(--component-accent,#4da3ff)]'
+                                                    : isDark ? 'text-white' : 'text-neutral-900'
                                             }`}
                                         >
                                             {item.label}
@@ -100,11 +107,6 @@ export default function PillExpandNavbarShowcase() {
                     })}
                 </nav>
             </div>
-
-            {/* Centered Single-line Description */}
-            <p className="mt-8 text-center text-xs font-mono text-neutral-400 dark:text-neutral-500 select-none">
-                Hover or click tabs to expand
-            </p>
         </div>
     );
 }

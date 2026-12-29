@@ -1,5 +1,5 @@
 // perf: lazy-loaded component streaming with Suspense, zero-CLS per-component skeletons, isolated ErrorBoundary
-import React, { useState, useEffect, useMemo, useRef, Suspense } from 'react';
+import React, { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Plane,
@@ -19,58 +19,33 @@ import {
   FileText,
   Heart,
   Github,
-  Info
+  Info,
+  Pointer
 } from 'lucide-react';
-import { useNavigate, useParams } from 'react-router-dom';
-import ComponentGallery from './ComponentGallery';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { categories, findComponentBySlug } from '../docsRegistry';
 import SidebarNav from './SidebarNav';
 import { getSiteTheme, setSiteTheme, SITE_THEME_EVENT } from '../../lib/siteTheme';
 import ErrorBoundary from '../ui/ErrorBoundary';
-import CodeBlock from '../ui/CodeBlock';
 import LoadingDots from '../ui/LoadingDots';
-import DocumentationContent from '../ui/DocumentationContent';
 import ReadingProgressPill from '../ui/ReadingProgressPill';
 import { getComponentDoc } from '../componentDocs';
-import { getComponentUsage } from '../componentUsage';
-import { buildComponentPrompt } from '../componentPrompts';
+import { applyMeta, componentMeta, docsMeta, galleryMeta, missingMeta } from '../../lib/pageMeta';
 import {
   GlowTextChipSkeleton,
   FolderCardSkeleton,
   CardSkeleton
 } from '../ui/Skeleton';
 
+// Each is one view of this shell, and most visits open only one of them.
+const ComponentGallery = lazy(() => import('./ComponentGallery'));
+const CodeBlock = lazy(() => import('../ui/CodeBlock'));
+const DocumentationContent = lazy(() => import('../ui/DocumentationContent'));
+
 // Raw source text for every showcase/component file - lazily fetched per-file
 // only when the code drawer actually opens (Vite code-splits each glob entry).
 const RAW_JS_MODULES = import.meta.glob('../ui/**/*.{jsx,tsx,js,ts}', { query: '?raw', import: 'default' });
 const RAW_CSS_MODULES = import.meta.glob('../ui/**/*.css', { query: '?raw', import: 'default' });
-// The manifests `rewampui add` installs from. The prompt carries exactly these
-// files, so pasting it into an AI lands what the CLI would have.
-const REGISTRY = import.meta.glob('../../../registry/*.json', { import: 'default' });
-
-// Every file `rewampui add <slug>` writes, registry dependencies included (the
-// CLI resolves them recursively too), with the source text of each, plus the
-// npm packages the lot needs. Null when the slug has no manifest.
-async function loadRegistryFiles(slug, seen = new Set()) {
-  if (seen.has(slug)) return { files: [], packages: [] };
-  seen.add(slug);
-  const load = REGISTRY[`../../../registry/${slug}.json`];
-  if (!load) return null;
-  const item = await load();
-  const files = [];
-  const packages = [...(item.npmDependencies || [])];
-  for (const dep of item.registryDependencies || []) {
-    const sub = await loadRegistryFiles(dep, seen);
-    if (sub) { files.push(...sub.files); packages.push(...sub.packages); }
-  }
-  for (const f of item.files || []) {
-    const key = f.source.replace(/^src\/components\/ui\//, '../ui/');
-    const read = RAW_JS_MODULES[key] || RAW_CSS_MODULES[key];
-    if (read) files.push({ path: `src/components/ui/${f.target}`, code: await read() });
-  }
-  return { files, packages };
-}
-
 // Robust resolver for glob keys in Vite dev and production build
 function resolveRawPath(entry, slug) {
   const allKeys = Object.keys(RAW_JS_MODULES);
@@ -167,31 +142,13 @@ function extractSourceImportPaths(source, currentPath) {
     .map((p) => `${dir}/${p.replace(/^\.\//, '')}`);
 }
 
-// Parse exported template-literal strings (*Code, *Usage, *Prompt) from a raw Source file.
 // Source files export string constants as: export const fooCode = `...`;
-// Most Showcase files instead declare an unexported `const promptContent = \`...\`;`
-// right at the top — that's the component's one-line design description, so
-// it's treated as the prompt too even though it's neither exported nor
-// suffixed "Prompt".
 function parseSourceExports(rawText) {
-  const result = { code: '', usage: '', prompt: '' };
+  const result = { code: '', usage: '' };
   if (!rawText || typeof rawText !== 'string') return result;
-  const exportRegex = /export\s+const\s+(\w+(?:Code|Usage|Prompt))\s*=\s*`([\s\S]*?)`;/g;
-  let m;
-  while ((m = exportRegex.exec(rawText)) !== null) {
-    const name = m[1];
-    const value = m[2];
-    if (name.endsWith('Code')) result.code = value;
-    else if (name.endsWith('Usage')) result.usage = value;
-    else if (name.endsWith('Prompt')) result.prompt = value;
+  for (const [, name, value] of rawText.matchAll(/export\s+const\s+(\w+(?:Code|Usage))\s*=\s*`([\s\S]*?)`;/g)) {
+    result[name.endsWith('Code') ? 'code' : 'usage'] = value;
   }
-
-  if (!result.prompt) {
-    const localPromptRegex = /const\s+(\w*[Pp]rompt\w*)\s*=\s*`([\s\S]*?)`;/;
-    const localMatch = localPromptRegex.exec(rawText);
-    if (localMatch) result.prompt = localMatch[2];
-  }
-
   return result;
 }
 
@@ -246,6 +203,7 @@ function DockIcon({ children, label, onClick, theme, accent = false, active = fa
         whileTap={{ scale: 0.96 }}
         transition={{ type: 'spring', stiffness: 340, damping: 26 }}
         title={label}
+        aria-label={label}
         className={`relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full cursor-pointer transition-colors ${
           accent
             ? 'bg-[var(--accent)] text-[var(--accent-contrast)] shadow-[0_4px_14px_rgba(0,0,0,0.25)]'
@@ -263,21 +221,37 @@ function DockIcon({ children, label, onClick, theme, accent = false, active = fa
 }
 
 const EMPTY_SOURCE = Object.freeze({
-  code: '', css: '', usage: '', prompt: '', dependencies: [], fileName: '', loading: false,
+  code: '', css: '', usage: '', dependencies: [], fileName: '', loading: false,
 });
 
-export default function RewampShowcase() {
+function NotFound() {
+  return (
+    <div className="flex flex-col items-center gap-2 px-6 text-center">
+      <h1 className="g-gal-name text-[22px] font-semibold text-[var(--text-primary)]">This cat wandered off</h1>
+      <p className="max-w-[36ch] text-[14px] text-[var(--text-secondary)]">There is no component at this address.</p>
+      <Link
+        to="/components"
+        className="mt-3 rounded-full bg-[var(--component-accent-fill)] px-5 py-2.5 text-[14px] font-semibold text-white"
+      >
+        See all components
+      </Link>
+    </div>
+  );
+}
+
+export default function RewampShowcase({ missing = false }) {
   const { slug } = useParams();
   const navigate = useNavigate();
 
   // Derived from the route, not mirrored in state: every selection navigates,
   // so the URL is the single source of truth for which component is shown.
-  const activeSlug = slug || 'soft-aurora';
+  const activeSlug = missing ? 'not-found' : slug || 'soft-aurora';
   const [theme, setTheme] = useState(() => getSiteTheme());
   const [copiedCode, setCopiedCode] = useState(false);
   const [codeDrawerOpen, setCodeDrawerOpen] = useState(false);
   const [descDrawerOpen, setDescDrawerOpen] = useState(false);
   const [loadedSource, setLoadedSource] = useState(EMPTY_SOURCE);
+  const loadedFor = useRef(null);
   const [codeTab, setCodeTab] = useState('component'); // 'component' | 'css' | 'usage' | 'deps'
   const [codeTabSlug, setCodeTabSlug] = useState(slug || 'soft-aurora');
   const [windowWidth, setWindowWidth] = useState(() => (typeof window !== 'undefined' ? window.innerWidth : 1200));
@@ -298,7 +272,10 @@ export default function RewampShowcase() {
   const [query, setQuery] = useState('');
 
   // Derived: is any side panel open? Used to scale down the canvas component.
-  const panelOpen = codeDrawerOpen || descDrawerOpen;
+  // Only a component has code and a description. On the gallery, the docs and
+  // the not-found page an open drawer steps aside, and returns with the next one.
+  const hasPanels = !missing && slug !== 'documentation' && Boolean(slug && findComponentBySlug(slug));
+  const panelOpen = hasPanels && (codeDrawerOpen || descDrawerOpen);
 
   useEffect(() => {
     setSiteTheme(theme);
@@ -342,7 +319,7 @@ export default function RewampShowcase() {
 
   const handleOpenInstall = () => {
     setDescDrawerOpen(false);
-    setCodeDrawerOpen(true);
+    setCodeDrawerOpen((prev) => !prev || codeTab !== 'install');
     setCodeTab('install');
     if (!isDesktop) {
       setSidebarCollapsed(true);
@@ -351,7 +328,9 @@ export default function RewampShowcase() {
 
   const handleToggleCode = () => {
     setDescDrawerOpen(false);
-    setCodeDrawerOpen((prev) => !prev);
+    // From the install tab this button moves to the code, rather than closing.
+    setCodeDrawerOpen((prev) => !prev || codeTab === 'install');
+    setCodeTab('component');
     if (!isDesktop) {
       setSidebarCollapsed(true);
     }
@@ -386,46 +365,42 @@ export default function RewampShowcase() {
      running at once in a grid, rather than whichever one happens to be
      first in the registry. Picking one from the sidebar or a tile sets
      a slug and the canvas takes over again. */
-  const isGalleryView = !slug;
+  const isGalleryView = !slug && !missing;
 
   // Find active component for canvas
   const currentFound = useMemo(() => {
     if (isDocsView) {
       return { entry: { title: 'Documentation', Component: null } };
     }
-    return findComponentBySlug(activeSlug) || findComponentBySlug('soft-aurora') || {
-      entry: { title: 'Liquid Cursor Gradient', Component: () => null }
-    };
+    return findComponentBySlug(activeSlug) || { entry: { title: 'Not found', Component: NotFound } };
   }, [activeSlug, isDocsView]);
 
   // Structured documentation (description, interaction, props) for the active
   // component, if it's been written yet - null falls back to the older
   // auto-generated prompt text in the Description drawer.
   const activeDoc = useMemo(() => getComponentDoc(activeSlug), [activeSlug]);
-  const hint = isDocsView ? null : activeDoc?.hint ?? null;
+  // "Hover" is no help to a finger, so a touch screen gets its own wording.
+  // An empty hintTouch means there is nothing to do by touch: show nothing.
+  const [isTouch] = useState(() => window.matchMedia?.('(hover: none)').matches ?? false);
+  const hint = isDocsView ? null : (isTouch ? activeDoc?.hintTouch : null) ?? activeDoc?.hint ?? null;
 
   // Load real source (+ any CSS + dependency list) for active component.
-  // The no-source fallback below sets state synchronously inside this loader,
-  // which is what the rule flags; it is the loader's own miss branch, not
-  // derived render state, so it stays here.
   useEffect(() => {
     // The documentation view has no component source to load; sourceInfo is
     // derived as EMPTY_SOURCE for it, so there is nothing to reset here.
-    if (isDocsView) return;
+    // Nor is the source fetched before a drawer asks for it.
+    if (isDocsView || !panelOpen || loadedFor.current === activeSlug) return;
     const entry = currentFound?.entry;
     const mainPath = resolveRawPath(entry, activeSlug);
     if (!mainPath) {
       // Fallback usage
       const title = entry?.title || 'Component';
       const componentName = title.replace(/\s+/g, '');
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLoadedSource({
         code: `// Source for ${title}\n// Please see documentation for full props and configuration.`,
         css: '',
         usage:
-          getComponentUsage(activeSlug) ||
           `import ${componentName} from './${componentName}';\n\nexport default function Example() {\n  return (\n    <div className="w-full h-full flex items-center justify-center p-8">\n      <${componentName} />\n    </div>\n  );\n}`,
-        prompt: '',
         dependencies: [],
         loading: false,
       });
@@ -456,10 +431,9 @@ export default function RewampShowcase() {
           }
         }
 
-        // 2. Load *Source files and parse their *Code/*Usage/*Prompt exports
+        // 2. Load *Source files and parse their *Code/*Usage exports
         let sourceCode = '';
         let sourceUsage = '';
-        let sourcePrompt = '';
         for (const rawRel of sourcePaths) {
           const candidates = [`${rawRel}.ts`, `${rawRel}.js`, `${rawRel}.tsx`, `${rawRel}.jsx`, rawRel];
           const match = candidates.find((p) => RAW_JS_MODULES[p]);
@@ -468,14 +442,7 @@ export default function RewampShowcase() {
             const parsed = parseSourceExports(rawSourceText);
             if (parsed.code) sourceCode = parsed.code;
             if (parsed.usage) sourceUsage = parsed.usage;
-            if (parsed.prompt) sourcePrompt = parsed.prompt;
           }
-        }
-
-        // The Showcase file itself may inline-export a `*Prompt` constant
-        if (!sourcePrompt) {
-          const mainParsed = parseSourceExports(mainSource);
-          if (mainParsed.prompt) sourcePrompt = mainParsed.prompt;
         }
 
         // 3. Load CSS files from both the showcase and component paths
@@ -512,6 +479,7 @@ export default function RewampShowcase() {
         //    live in GraphKit.tsx, Health Stack in HealthStackV2.tsx, the
         //    Effort pair in ThinkingEffort.tsx, the backgrounds under
         //    ui/backgrounds/), so that code would not run if copied.
+        const { getComponentUsage } = await import('../componentUsage');
         const authoredUsage = getComponentUsage(activeSlug);
         const title = entry?.title || 'Component';
         const componentName = title.replace(/\s+/g, '');
@@ -526,16 +494,14 @@ export default function RewampShowcase() {
            told readers to install packages the component never imports. An
            empty list renders as "none", which is the truth. */
         const deps = extractDependencies(allRawSources);
-        const registryFiles = await loadRegistryFiles(activeSlug);
 
         if (!cancelled) {
+          loadedFor.current = activeSlug;
           setLoadedSource({
             code: finalCode,
             css: cssText,
             usage: sourceUsage,
-            prompt: sourcePrompt,
             dependencies: deps,
-            registry: registryFiles,
             // The file the shown code really came from, so the drawer's label
             // is not a filename guessed from the gallery title.
             fileName: (localFiles.length ? localFiles[0] : mainPath).split('/').pop(),
@@ -551,22 +517,28 @@ export default function RewampShowcase() {
     })();
 
     return () => { cancelled = true; };
-  }, [activeSlug, currentFound, isDocsView]);
+  }, [activeSlug, currentFound, isDocsView, panelOpen]);
 
-  // The paste-into-your-AI prompt, built from the same docs, source and
-  // packages the drawers show, so it cannot drift from them. Empty until the
-  // source has loaded: a prompt without the component in it is no use.
-  const prompt = useMemo(() => {
-    if (isDocsView || sourceInfo.loading || !sourceInfo.registry?.files.length) return '';
-    return buildComponentPrompt({
-      slug: activeSlug,
-      title: currentFound?.entry?.title,
-      doc: activeDoc,
-      files: sourceInfo.registry.files,
-      packages: sourceInfo.registry.packages,
-      usage: sourceInfo.usage,
+  // A brief that has an AI build this component from nothing. The construction
+  // notes for all fifty are a large file, so they load when a drawer opens.
+  const [buildPrompt, setBuildPrompt] = useState(null);
+  useEffect(() => {
+    if (!panelOpen || buildPrompt) return undefined;
+    let cancelled = false;
+    import('../componentPrompts').then((m) => {
+      if (!cancelled) setBuildPrompt(() => m.buildComponentPrompt);
     });
-  }, [isDocsView, activeSlug, currentFound, activeDoc, sourceInfo]);
+    return () => { cancelled = true; };
+  }, [panelOpen, buildPrompt]);
+  const prompt = buildPrompt?.({ slug: activeSlug, title: currentFound?.entry?.title, doc: activeDoc }) || '';
+
+  useEffect(() => {
+    const entry = currentFound.entry;
+    if (isGalleryView) applyMeta(galleryMeta(totalComponentCount));
+    else if (isDocsView) applyMeta(docsMeta());
+    else if (entry.slug) applyMeta(componentMeta({ slug: entry.slug, title: entry.title, doc: activeDoc }));
+    else applyMeta(missingMeta());
+  }, [isGalleryView, isDocsView, currentFound, activeDoc, totalComponentCount]);
 
   const renderSidebarInner = (isMobile = false) => (
     <div className="w-[300px] h-full flex flex-col justify-between py-3 pl-3 pr-2 shrink-0 overflow-hidden">
@@ -709,7 +681,7 @@ export default function RewampShowcase() {
               rewampui
             </span>
             <span className="text-[10px] text-[var(--text-subtle)] truncate max-w-[140px] leading-tight font-medium">
-              {currentFound?.entry?.title || 'Components'}
+              {isGalleryView ? 'All components' : currentFound?.entry?.title || 'Components'}
             </span>
           </div>
         </div>
@@ -797,6 +769,7 @@ export default function RewampShowcase() {
                     : '0 12px 32px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.12)',
                 }}
               >
+                {hasPanels && (<>
                 <DockIcon
                   label="Install"
                   onClick={handleOpenInstall}
@@ -810,7 +783,7 @@ export default function RewampShowcase() {
                   label="Code"
                   onClick={handleToggleCode}
                   theme={theme}
-                  active={codeDrawerOpen}
+                  active={codeDrawerOpen && codeTab !== 'install'}
                 >
                   <Code2 className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
                 </DockIcon>
@@ -823,6 +796,7 @@ export default function RewampShowcase() {
                 >
                   <Info className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
                 </DockIcon>
+                </>)}
 
                 <DockIcon
                   label={theme === 'dark' ? 'Light mode' : 'Dark mode'}
@@ -852,6 +826,7 @@ export default function RewampShowcase() {
                 theme === 'light' ? 'bg-white' : 'bg-[#121212]'
               }`}
             >
+              <Suspense fallback={<LoadingDots />}>
               <ComponentGallery
                 theme={theme}
                 query={query}
@@ -859,6 +834,7 @@ export default function RewampShowcase() {
                   navigate(`/components/${next}`);
                 }}
               />
+              </Suspense>
             </div>
           ) : isDocsView ? (
             /* The docs are a long read, so they get the reading furniture
@@ -877,7 +853,9 @@ export default function RewampShowcase() {
                 {/* The reading layout brings a contents rail beside the
                     column, so the pane is wider than the measure it sets. */}
                 <div className="max-w-[900px] mx-auto">
-                  <DocumentationContent />
+                  <Suspense fallback={<LoadingDots />}>
+                    <DocumentationContent />
+                  </Suspense>
                 </div>
               </div>
 
@@ -903,13 +881,19 @@ export default function RewampShowcase() {
               </div>
             </div>
           ) : (
-            <div className="w-full h-full flex items-center justify-center p-2 pt-14 pb-32 sm:p-6 sm:pr-20 sm:pb-6 lg:p-10 lg:pr-24 overflow-y-auto overflow-x-hidden no-scrollbar relative">
+            <div className="w-full h-full flex items-center justify-center p-2 pt-16 pb-28 sm:p-6 sm:pr-20 sm:pb-6 lg:p-10 lg:pr-24 overflow-y-auto overflow-x-hidden no-scrollbar relative">
+              {currentFound.entry.slug && (
+                <div className="sr-only">
+                  <h1>{currentFound.entry.title}</h1>
+                  <p>{activeDoc?.description}</p>
+                </div>
+              )}
               <motion.div
                 key={activeSlug}
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: panelOpen && isDesktop ? 0.76 : 1 }}
                 transition={{ type: 'spring', stiffness: 350, damping: 26 }}
-                className="canvas-stage relative flex items-center justify-center w-full max-w-full sm:max-w-[1080px] h-full max-h-[360px] sm:h-auto sm:aspect-[16/10] sm:max-h-[640px] rounded-[20px] sm:rounded-[24px] overflow-visible [&_.blur-3xl]:hidden [&_.shadow-sm:has(code)]:hidden"
+                className="canvas-stage relative flex items-center justify-center w-full max-w-full sm:max-w-[1080px] h-full sm:h-auto sm:aspect-[16/10] sm:max-h-[640px] rounded-[20px] sm:rounded-[24px] overflow-visible [&_.blur-3xl]:hidden [&_.shadow-sm:has(code)]:hidden"
                 style={{ transformOrigin: 'center center' }}
               >
                 <ErrorBoundary key={activeSlug}>
@@ -926,11 +910,14 @@ export default function RewampShowcase() {
                   themselves carry none - a hint under everything is a
                   hint under nothing. */}
               {hint && (
-                <p className={`pointer-events-none absolute inset-x-0 bottom-1 px-6 text-center text-[12px] sm:bottom-2 ${
-                  theme === 'light' ? 'text-neutral-400' : 'text-neutral-500'
-                }`}>
-                  {hint}
-                </p>
+                <div className="pointer-events-none absolute inset-x-0 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+58px)] sm:bottom-3 flex justify-center px-4">
+                  <p className={`flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] leading-snug ${
+                    theme === 'light' ? 'bg-white text-neutral-700' : 'bg-[#262626] text-neutral-200'
+                  }`}>
+                    <Pointer aria-hidden className="h-3.5 w-3.5 shrink-0 text-[var(--component-accent)]" />
+                    {hint}
+                  </p>
+                </div>
               )}
             </div>
           )}
@@ -954,7 +941,7 @@ export default function RewampShowcase() {
 
         {/* ── Side Code Panel ── */}
         <AnimatePresence>
-          {codeDrawerOpen && (
+          {hasPanels && codeDrawerOpen && (
             <motion.div
               initial={{ width: isDesktop ? 0 : undefined, x: isDesktop ? 0 : 40, opacity: 0 }}
               animate={{ width: isDesktop ? '46%' : undefined, x: 0, opacity: 1 }}
@@ -969,9 +956,12 @@ export default function RewampShowcase() {
                   tabs, its copy and its wrap, rather than two hundred lines
                   of panel here doing the same job less well. Styles only
                   appears for a component that ships CSS. */}
+              <Suspense fallback={<LoadingDots />}>
               <CodeBlock
+                key={codeTab}
+                initialTab={codeTab === 'install' ? 'Install' : 'Component'}
                 filename={sourceInfo.fileName || `${(currentFound?.entry?.title || 'Component').replace(/\s+/g, '')}.tsx`}
-                source={sourceInfo.code || '// Source unavailable for this component'}
+                source={sourceInfo.code || (sourceInfo.loading ? '// Fetching the source…' : '// Source unavailable for this component')}
                 usage={sourceInfo.usage}
                 styles={sourceInfo.css || undefined}
                 prompt={prompt || undefined}
@@ -981,13 +971,14 @@ export default function RewampShowcase() {
                 onClose={() => setCodeDrawerOpen(false)}
                 height="100%"
               />
+              </Suspense>
             </motion.div>
           )}
         </AnimatePresence>
 
         {/* ── Side Description Panel ── */}
         <AnimatePresence>
-          {descDrawerOpen && (
+          {hasPanels && descDrawerOpen && (
             <motion.div
               initial={{ width: isDesktop ? 0 : undefined, x: isDesktop ? 0 : 40, opacity: 0 }}
               animate={{ width: isDesktop ? '46%' : undefined, x: 0, opacity: 1 }}
@@ -1002,9 +993,9 @@ export default function RewampShowcase() {
               }`}
               style={{
                 minWidth: 0,
-                background: theme === 'light'
-                  ? 'linear-gradient(165deg, rgba(255,255,255,0.92) 0%, rgba(0,0,0,0.06) 100%)'
-                  : 'linear-gradient(165deg, rgba(26,26,26,0.92) 0%, rgba(255,255,255,0.05) 100%)',
+                // Solid: on a phone it lies over a dark backdrop, which a
+                // translucent sheet let through until the text was unreadable.
+                background: theme === 'light' ? '#FAFAFA' : '#1C1C1C',
                 borderColor: theme === 'light' ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.12)',
                 boxShadow: theme === 'light'
                   ? '0 24px 60px -20px rgba(0,0,0,0.22), inset 0 1px 1px rgba(255,255,255,0.9)'
@@ -1026,10 +1017,10 @@ export default function RewampShowcase() {
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  {(prompt || sourceInfo.prompt) && (
+                  {prompt && (
                     <button
                       onClick={() => {
-                        navigator.clipboard.writeText(prompt || sourceInfo.prompt || '');
+                        navigator.clipboard.writeText(prompt);
                         setCopiedCode(true);
                         setTimeout(() => setCopiedCode(false), 2000);
                       }}
@@ -1038,7 +1029,7 @@ export default function RewampShowcase() {
                           ? 'bg-neutral-100 hover:bg-neutral-200 text-neutral-700'
                           : 'bg-white/[0.06] hover:bg-white/[0.12] text-neutral-300'
                       }`}
-                      title="Copy an AI prompt that adds this component to your project"
+                      title="Copy a prompt that has your AI build this component from scratch"
                     >
                       {copiedCode ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                       <span>{copiedCode ? 'Copied' : 'Copy prompt'}</span>
@@ -1122,65 +1113,6 @@ export default function RewampShowcase() {
                         </p>
                       )}
                     </div>
-                  </div>
-                ) : sourceInfo.loading ? (
-                  <div className="flex items-center gap-2 text-neutral-400 font-mono text-xs">
-                    <RotateCw className="w-3.5 h-3.5 animate-spin" />
-                    Loading description…
-                  </div>
-                ) : sourceInfo.prompt ? (
-                  <div className="space-y-3">
-                    <div className={`flex items-center gap-2 pb-1 mb-1 border-b ${
-                      theme === 'light' ? 'border-neutral-100' : 'border-[#222222]'
-                    }`}>
-                      <span className={`text-[10px] font-mono uppercase tracking-widest font-semibold ${
-                        theme === 'light' ? 'text-neutral-400' : 'text-neutral-500'
-                      }`}>
-                        {currentFound?.entry?.title || 'Component'}
-                      </span>
-                    </div>
-                    {sourceInfo.prompt.split('\n').filter(Boolean).map((line, i) => {
-                      const trimmed = line.trim();
-                      const isBullet = trimmed.startsWith('-');
-                      const isSubBullet = /^\s{2,}-/.test(line);
-                      const text = isBullet ? trimmed.replace(/^-+\s*/, '') : trimmed;
-
-                      if (isBullet) {
-                        return (
-                          <div key={i} className={`flex items-start gap-2.5 ${isSubBullet ? 'ml-4' : ''}`}>
-                            <span className={`mt-[7px] w-1.5 h-1.5 rounded-full shrink-0 ${
-                              isSubBullet
-                                ? (theme === 'light' ? 'bg-neutral-300' : 'bg-neutral-600')
-                                : 'bg-[var(--accent)]'
-                            }`} />
-                            <p className={`text-[13px] leading-relaxed ${
-                              theme === 'light' ? 'text-neutral-700' : 'text-neutral-300'
-                            }`}>
-                              {text.split(/(`[^`]+`)/g).map((part, j) =>
-                                part.startsWith('`') && part.endsWith('`') ? (
-                                  <code
-                                    key={j}
-                                    className={`px-1 py-0.5 rounded font-mono text-[11.5px] ${
-                                      theme === 'light' ? 'bg-neutral-100 text-neutral-800' : 'bg-[#222222] text-neutral-200'
-                                    }`}
-                                  >
-                                    {part.slice(1, -1)}
-                                  </code>
-                                ) : (
-                                  <React.Fragment key={j}>{part}</React.Fragment>
-                                )
-                              )}
-                            </p>
-                          </div>
-                        );
-                      }
-
-                      return (
-                        <p key={i} className={`text-[14px] leading-relaxed font-medium ${
-                          theme === 'light' ? 'text-neutral-900' : 'text-neutral-100'
-                        }`}>{text}</p>
-                      );
-                    })}
                   </div>
                 ) : (
                   <div className="flex flex-col items-center justify-center gap-2 h-full text-center py-16">

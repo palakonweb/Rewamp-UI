@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, User, FolderKanban, Mail } from 'lucide-react';
+import { Home, Cat, Blocks, Mail } from 'lucide-react';
 
 const navItems = [
     { id: 'home', label: 'Home', icon: Home },
-    { id: 'about', label: 'About', icon: User },
-    { id: 'projects', label: 'Projects', icon: FolderKanban },
-    { id: 'contacts', label: 'Contacts', icon: Mail },
+    { id: 'cats', label: 'Cats', icon: Cat },
+    { id: 'library', label: 'Library', icon: Blocks },
+    { id: 'contact', label: 'Contact', icon: Mail },
 ];
 
 export default function DarkModeMobileNavbarShowcase() {
@@ -30,8 +30,11 @@ export default function DarkModeMobileNavbarShowcase() {
                             <button
                                 key={item.id}
                                 onClick={() => setActive(item.id)}
+                                type="button"
                                 onMouseEnter={() => setHovered(item.id)}
-                                className="relative w-11 h-11 flex items-center justify-center rounded-full focus:outline-none cursor-pointer"
+                                onFocus={() => setHovered(item.id)}
+                                onBlur={() => setHovered(null)}
+                                className="relative w-11 h-11 flex items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--component-accent,#007aff)] cursor-pointer"
                                 aria-label={item.label}
                                 aria-current={isActive ? 'page' : undefined}
                             >
@@ -43,7 +46,7 @@ export default function DarkModeMobileNavbarShowcase() {
                                             animate={{ opacity: 1, y: 0, scale: 1 }}
                                             exit={{ opacity: 0, y: 6, scale: 0.85 }}
                                             transition={{ type: 'spring', stiffness: 500, damping: 28 }}
-                                            className="absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg px-3 py-1.5 text-[11px] font-medium shadow-[0_4px_16px_rgba(0,0,0,0.18)] pointer-events-none z-30 bg-white dark:bg-[#222222] text-zinc-900 dark:text-white ring-1 ring-black/5 dark:ring-white/10"
+                                            className="absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg px-3 py-1.5 text-[11px] font-medium shadow-[0_4px_16px_rgba(0,0,0,0.18)] pointer-events-none z-30 bg-white dark:bg-[#222222] text-neutral-900 dark:text-white ring-1 ring-black/5 dark:ring-white/10"
                                         >
                                             {item.label}
                                             <span className="absolute left-1/2 top-full -translate-x-1/2 -mt-[3px] w-2 h-2 rotate-45 bg-white dark:bg-[#222222] ring-1 ring-black/5 dark:ring-white/10" />
@@ -65,7 +68,7 @@ export default function DarkModeMobileNavbarShowcase() {
                                 {isActive && (
                                     <motion.span
                                         layoutId="dark-nav-active"
-                                        className="absolute inset-0 rounded-full bg-zinc-900 dark:bg-white/20"
+                                        className="absolute inset-0 rounded-full bg-[var(--component-accent-fill,#0071eb)]"
                                         transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                                     />
                                 )}
@@ -76,7 +79,7 @@ export default function DarkModeMobileNavbarShowcase() {
                                     className={`relative z-10 transition-colors duration-200 ${
                                         isActive
                                             ? 'text-white'
-                                            : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                                            : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
                                     }`}
                                 />
                             </button>
@@ -84,11 +87,6 @@ export default function DarkModeMobileNavbarShowcase() {
                     })}
                 </nav>
             </div>
-
-            {/* Centered Single-line Description */}
-            <p className="mt-8 text-center text-xs font-mono text-neutral-400 dark:text-neutral-500 select-none">
-                Hover icon for tooltip, click to activate
-            </p>
         </div>
     );
 }

@@ -104,7 +104,7 @@ export default function LiquidMessage({onSend,pickDrive}:Props) {
           <Paperclip size={14}/><span>{file.name}</span><X size={14}/>
         </button>)}</div>}
       <input ref={input} disabled={busy} aria-label="Message" value={text}
-        onChange={e=>{setText(e.target.value);setNote("")}} placeholder="Follow palakonweb"/>
+        onChange={e=>{setText(e.target.value);setNote("")}} placeholder="Message the cat"/>
       <input hidden type="file" ref={picker} onChange={e=>attach(Array.from(e.target.files??[]))}/>
       <div className="lm-row">
         <div className="lm-tools" ref={bar} onPointerLeave={()=>setHover(null)}
@@ -148,15 +148,15 @@ export default function LiquidMessage({onSend,pickDrive}:Props) {
 const css=`
 .lm,.lm *{box-sizing:border-box}
 .lm{
- --ink:#232323;--muted:#545454;--blue:var(--component-accent,#007aff);
+ --fill:var(--component-accent-fill,#0071eb);--ink:#232323;--muted:#545454;--blue:var(--component-accent,#007aff);
  --glass:linear-gradient(145deg,#ffffffb8,#ffffff61 62%,#ffffff92);
  --lens:#ffffffa8;--pop:#f8f8f8eb;--line:#3333331a;
  --rim:inset 0 1.5px 1px #fffffff5,inset 1px 0 1px #fffb,inset -1px -1px 1px #fffc,inset 0 -4px 9px #5555550d;
  width:min(100%,570px);margin:auto;color:var(--ink);font:500 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
  letter-spacing:-.02em;container-type:inline-size
 }
-[data-theme=dark] .lm{
- --ink:#f9f9f9;--muted:#cccccc;--blue:#bebebe;--glass:linear-gradient(150deg,#2f2f2fdb,#131313bc);
+:is(.dark,[data-theme=dark]) .lm{
+ --ink:#f9f9f9;--muted:#cccccc;--blue:var(--component-accent,#4da3ff);--glass:linear-gradient(150deg,#2f2f2fdb,#131313bc);
  --lens:#ffffff24;--pop:#202020f5;--line:#ffffff21;--rim:inset 0 1px 1px #fff7,inset 0 -1px 2px #fff3
 }
 .lm-shell,.lm-popup,.lm-last{
@@ -191,8 +191,9 @@ const css=`
 .lm-popup button:hover,.lm-popup button:focus-visible{background:var(--lens);color:var(--blue)}
 .lm svg{flex-shrink:0}
 .lm .lm-send{position:relative;overflow:hidden;width:45px;height:45px;border-radius:50%;color:white;
- background:linear-gradient(145deg,#c2c2c2,#7f7f7f 44%,#515151 85%);box-shadow:inset 0 2px 2px #fffb,inset 0 -2px 3px #33333375,0 5px 12px -3px #63636383}
-.lm-send:disabled{filter:saturate(.72);opacity:.78}
+ background:linear-gradient(145deg,color-mix(in srgb,var(--fill) 70%,white),var(--fill) 44%,color-mix(in srgb,var(--fill) 80%,black) 90%);box-shadow:inset 0 2px 2px #fffb,inset 0 -2px 3px #33333375,0 5px 12px -3px color-mix(in srgb,var(--fill) 55%,transparent)}
+.lm .lm-send:disabled{background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--muted);box-shadow:none}
+.lm-send:disabled:after{display:none}
 .lm-send:hover:not(:disabled){transform:scale(1.06)}
 .lm-send:after{content:"";position:absolute;inset:-20% 28%;background:linear-gradient(90deg,transparent,#fff6,transparent);animation:lmShine 4s infinite}
 .lm-files{flex-wrap:wrap;gap:5px;padding:12px 7px 0}

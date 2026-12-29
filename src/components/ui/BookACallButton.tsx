@@ -145,7 +145,7 @@ const styles = `
 .bac{--curve:cubic-bezier(.22,.8,.22,1);--edge:#fff;display:inline-grid;place-items:center;position:relative;width:200px;height:56px;padding:0;border:1px solid #ffffffb3;border-radius:100px;box-sizing:border-box;appearance:none;vertical-align:middle;overflow:hidden;color:#19191e;background:linear-gradient(#ffffffed,#f7f7f8b3);box-shadow:inset 0 2px 2px #fff,inset 0 -4px 8px #1a1a1a0c,0 1px 2px #18181819,0 7px 16px -6px #1d1d1d30;backdrop-filter:blur(18px);font:600 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .25s var(--curve),box-shadow .3s}
 .bac[data-mode=dark]{--edge:#313136;color:#fff;background:linear-gradient(#303035ed,#17171af5);border-color:#ffffff26;box-shadow:inset 0 1px 1px #ffffff24,inset 0 -5px 9px #0005,0 6px 18px #0005}
 .bac:disabled{opacity:.5;cursor:not-allowed}
-.bac:focus-visible{outline:3px solid #8f8f8f;outline-offset:4px}
+.bac:focus-visible{outline:2px solid var(--component-accent,#007aff);outline-offset:4px}
 .bac:not(:disabled):active{transform:scale(.964);transition-duration:.12s}
 .bac-layer{display:block;position:relative;width:200px;height:56px;margin:-1px;pointer-events:none}
 .bac-layer>span{display:flex;align-items:center;justify-content:center;position:absolute;white-space:nowrap;transition:transform .46s var(--curve),opacity .2s ease,filter .24s ease}

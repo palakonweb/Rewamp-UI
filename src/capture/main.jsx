@@ -8,6 +8,7 @@ import '../index.css';
 import '../styles/gallery.css';
 
 import { categories, findComponentBySlug } from '../components/docsRegistry';
+import { stageReach } from '../lib/stageReach';
 import { BENTO } from '../components/landing/galleryData';
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -17,7 +18,7 @@ import { BENTO } from '../components/landing/galleryData';
    it. Two stages, matching the two places clips are shown:
 
      ?stage=bento    the landing page's bento recess, at card size, in
-                     light (the landing is locked light). ?fit= scales
+                     light (the landing is locked light). `fit` scales
                      a demo drawn at a fixed pixel size, as the card's
                      FIT table used to.
      ?stage=gallery  a /components gallery tile: the showcase at the
@@ -42,7 +43,7 @@ const params = new URLSearchParams(window.location.search);
 const slug = params.get('slug');
 const stage = params.get('stage') === 'gallery' ? 'gallery' : 'bento';
 const theme = stage === 'gallery' && params.get('theme') === 'dark' ? 'dark' : 'light';
-const fit = Number(params.get('fit')) || null;
+const fit = BENTO.find((b) => b.slug === slug)?.fit ?? null;
 /* The recorder films at device pixels by zooming the stage, since a
    headless screencast ignores the device scale: the viewport is the
    video's size, and the component lays out at card size inside it. */
@@ -174,16 +175,7 @@ function GalleryStage({ Demo }) {
     const box = boxRef.current;
     if (!box) return undefined;
     const fitNow = () => {
-      let width = TILE.w;
-      let height = TILE.h;
-      const walk = (el, depth) => {
-        for (const child of el.children) {
-          width = Math.max(width, child.offsetWidth || 0);
-          height = Math.max(height, child.offsetHeight || 0);
-          if (depth > 0) walk(child, depth - 1);
-        }
-      };
-      walk(box, 2);
+      const { width, height } = stageReach(box, TILE);
       setScale(Math.min(TILE.w / width, TILE.h / height));
     };
     const watch = new MutationObserver(() => requestAnimationFrame(fitNow));

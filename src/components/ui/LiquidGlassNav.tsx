@@ -1,12 +1,12 @@
 import { useState, type ReactNode } from 'react';
-import { Folder, Home, Images, Moon, PenLine, Sun } from 'lucide-react';
+import { Blocks, Home, Cat, Moon, BookOpen, Sun } from 'lucide-react';
 
 import { useLiquidGlass } from './liquidGlass';
 
 /**
- * A floating pill of refracted glass with a theme switch at the end. The
- * current page sits raised on a disc of its own, and every button names
- * itself in a small tooltip on hover and on keyboard focus.
+ * A floating pill of refracted glass with a theme switch at the end. One
+ * raised disc marks the current page and slides to whichever you pick, and
+ * every button names itself in a tooltip on hover and on keyboard focus.
  *
  * The glass is real refraction where the browser allows it: the rim bends
  * whatever scrolls behind the pill, with a faint colour fringe. Elsewhere
@@ -18,7 +18,7 @@ export type LiquidGlassNavItem = {
   label: string;
   /** An id you match against `active`. Defaults to the label. */
   id?: string;
-  /** Rendered at 22px, or 24px while it is the current page. */
+  /** Rendered at 22px. */
   icon?: (size: number) => ReactNode;
   href?: string;
 };
@@ -38,14 +38,21 @@ export type LiquidGlassNavProps = {
 
 const DEFAULT_ITEMS: LiquidGlassNavItem[] = [
   { label: 'Home', icon: (s) => <Home size={s} strokeWidth={1.6} aria-hidden /> },
-  { label: 'Projects', icon: (s) => <Folder size={s} strokeWidth={1.6} aria-hidden /> },
-  { label: 'Designs', icon: (s) => <Images size={s} strokeWidth={1.6} aria-hidden /> },
-  { label: 'Writing', icon: (s) => <PenLine size={s} strokeWidth={1.6} aria-hidden /> },
+  { label: 'Library', icon: (s) => <Blocks size={s} strokeWidth={1.6} aria-hidden /> },
+  { label: 'Cats', icon: (s) => <Cat size={s} strokeWidth={1.6} aria-hidden /> },
+  { label: 'Docs', icon: (s) => <BookOpen size={s} strokeWidth={1.6} aria-hidden /> },
 ];
+
+/** The current page's icon. Set --component-accent to use your own colour. */
+const ACCENT = { light: 'var(--component-accent, #007aff)', dark: 'var(--component-accent, #4da3ff)' };
+
+/** Button size and the gap between buttons, in px: the disc travels by their sum. */
+const SIZE = 44;
+const GAP = 2;
 
 /** Shared shape for everything inside the pill. */
 const BUTTON =
-  'grid h-11 w-11 place-items-center rounded-full transition-[background-color,color,box-shadow] duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current/60 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent';
+  'group relative grid h-11 w-11 place-items-center rounded-full transition-[color,opacity,transform] duration-200 ease-out active:scale-95 motion-reduce:transition-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--component-accent,#007aff)]';
 
 /** The tooltip: hidden until the button is hovered or focused. */
 function Tip({ children, mode }: { children: ReactNode; mode: 'light' | 'dark' }) {
@@ -83,9 +90,11 @@ export default function LiquidGlassNav({
     rim: 20,
     scale: 42,
     spread: 0.045,
-    tint: mode === 'dark' ? 'rgb(255 255 255 / 0.10)' : 'rgb(255 255 255 / 0.22)',
+    tint: mode === 'dark' ? 'rgb(255 255 255 / 0.07)' : 'rgb(255 255 255 / 0.22)',
+    mode,
   });
 
+  const at = items.findIndex((item) => idOf(item) === here);
   const ink = mode === 'dark' ? 'text-white' : 'text-neutral-900';
 
   return (
@@ -94,11 +103,22 @@ export default function LiquidGlassNav({
       <nav
         ref={ref as React.Ref<HTMLElement>}
         aria-label="Pages"
-        className={`relative inline-block rounded-full p-1 ${ink} ${className}`}
+        className={`relative inline-block rounded-full p-1 transition-colors duration-300 ${ink} ${className}`}
         style={style}
       >
         {sheen}
-        <ul className="relative flex items-center gap-0.5">
+        <ul className="relative flex items-center" style={{ gap: GAP }}>
+          {at >= 0 && (
+            <li
+              aria-hidden
+              className={`pointer-events-none absolute left-0 top-0 h-11 w-11 rounded-full ring-1 transition-transform duration-[420ms] ease-[cubic-bezier(0.3,1.3,0.5,1)] motion-reduce:transition-none ${
+                mode === 'dark'
+                  ? 'bg-white/14 ring-white/15 shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_6px_14px_-8px_rgb(0_0_0/0.6)]'
+                  : 'bg-white/90 ring-white/40 shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_1px_2px_rgb(0_0_0/0.10),0_6px_14px_-8px_rgb(0_0_0/0.35)]'
+              }`}
+              style={{ transform: `translateX(${at * (SIZE + GAP)}px)` }}
+            />
+          )}
           {items.map((item) => {
             const id = idOf(item);
             const isHere = here === id;
@@ -113,15 +133,10 @@ export default function LiquidGlassNav({
                     if (active === undefined) setOwnActive(id);
                     onSelect?.(id);
                   }}
-                  className={`group relative ${BUTTON} ${
-                    isHere
-                      ? mode === 'dark'
-                        ? 'bg-white/15 ring-1 ring-white/25 shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_6px_14px_-8px_rgba(0,0,0,0.6)]'
-                        : 'bg-white/90 ring-1 ring-white/40 shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_1px_2px_rgba(0,0,0,0.10),0_6px_14px_-8px_rgba(0,0,0,0.35)]'
-                      : 'opacity-80 hover:opacity-100 motion-safe:hover:bg-white/30'
-                  }`}
+                  className={`${BUTTON} ${isHere ? '' : 'opacity-70 hover:opacity-100'}`}
+                  style={isHere ? { color: ACCENT[mode] } : undefined}
                 >
-                  {(item.icon ?? DEFAULT_ITEMS[0].icon!)(isHere ? 24 : 22)}
+                  {(item.icon ?? DEFAULT_ITEMS[0].icon!)(22)}
                   <Tip mode={mode}>{item.label}</Tip>
                 </a>
               </li>
@@ -140,9 +155,10 @@ export default function LiquidGlassNav({
                     onToggleTheme?.(next);
                   }}
                   aria-label={mode === 'dark' ? 'Switch to light' : 'Switch to dark'}
-                  className={`group relative ${BUTTON} opacity-80 hover:opacity-100 motion-safe:hover:bg-white/30`}
+                  className={`${BUTTON} opacity-70 hover:opacity-100`}
                 >
-                  {mode === 'dark' ? <Moon size={22} strokeWidth={1.6} aria-hidden /> : <Sun size={22} strokeWidth={1.6} aria-hidden />}
+                  {/* The icon is where the switch goes, as its label says. */}
+                  {mode === 'dark' ? <Sun size={22} strokeWidth={1.6} aria-hidden /> : <Moon size={22} strokeWidth={1.6} aria-hidden />}
                   <Tip mode={mode}>{mode === 'dark' ? 'Light' : 'Dark'}</Tip>
                 </button>
               </li>

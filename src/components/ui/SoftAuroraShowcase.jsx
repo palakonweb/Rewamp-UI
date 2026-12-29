@@ -9,7 +9,7 @@ const vertexShaderSource = `
 `;
 
 const fragmentShaderSource = `
-  precision mediump float;
+  precision highp float;
   uniform vec2 u_resolution;
   uniform float u_time;
 
@@ -24,11 +24,11 @@ const fragmentShaderSource = `
     float wave2 = sin(p.y * 3.0 - t * 1.5 + wave1) * 0.5 + 0.5;
     float wave3 = sin((p.x + p.y) * 2.0 + t + wave2 * 2.0) * 0.5 + 0.5;
     
-    // Soft Aurora Palette (brand lilac tones, dark background)
+    // Soft Aurora Palette (blues and violet over near-black)
     vec3 bg = vec3(0.01, 0.02, 0.04);
-    vec3 auroraMain = vec3(0.894, 0.867, 0.941); // Lilac 400 #7697DD
-    vec3 auroraSec = vec3(0.831, 0.796, 0.898); // Lilac 500 #1D56CF (primary brand)
-    vec3 auroraAccent = vec3(0.612, 0.557, 0.722); // Lilac 700 #0F2E73
+    vec3 auroraMain = vec3(0.30, 0.64, 1.0);
+    vec3 auroraSec = vec3(0.0, 0.44, 0.92);
+    vec3 auroraAccent = vec3(0.48, 0.40, 1.0);
     
     vec3 currentLayer = mix(auroraMain, auroraSec, wave1);
     currentLayer = mix(currentLayer, auroraAccent, wave2);
@@ -38,14 +38,61 @@ const fragmentShaderSource = `
     mask *= sin(p.y * 3.14) * 1.2; // fade edges
     mask = clamp(mask, 0.0, 1.0);
     
-    vec3 finalColor = mix(bg, currentLayer, mask * 0.4); // 0.4 opacity on glow
+    vec3 finalColor = mix(bg, currentLayer, mask * 0.55); // held back, so text stays readable on top
     
     // Add additive ambient light
     finalColor += auroraMain * smoothstep(0.7, 1.0, wave2) * 0.2;
     
+    // A little grain, or gradients this dark show as bands.
+    finalColor += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 160.0;
+
     gl_FragColor = vec4(finalColor, 1.0);
   }
 `;
+
+/* Runs `draw(dt, now)` while the canvas is on screen. Keeps it sharp on dense
+   displays, follows its box, and paints one still frame for anyone who has
+   asked for less motion. `dt` is 1 at 60fps, so speed is the same at 120. */
+function animate(canvas, resize, draw) {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    let last = 0;
+    let seen = false;
+    const tick = (now) => {
+        const dt = last ? Math.min(3, (now - last) / 16.67) : 1;
+        last = now;
+        draw(dt, now);
+        frame = seen && !calm.matches ? requestAnimationFrame(tick) : 0;
+    };
+    const wake = () => {
+        cancelAnimationFrame(frame);
+        last = 0;
+        frame = requestAnimationFrame(tick);
+    };
+    const size = new ResizeObserver(() => {
+        const ratio = Math.min(2, window.devicePixelRatio || 1);
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        if (!w || !h) return;
+        canvas.width = Math.round(w * ratio);
+        canvas.height = Math.round(h * ratio);
+        resize(w, h, ratio);
+        wake();
+    });
+    const sight = new IntersectionObserver(([entry]) => {
+        seen = entry.isIntersecting;
+        if (seen) wake();
+    });
+    size.observe(canvas);
+    sight.observe(canvas);
+    calm.addEventListener('change', wake);
+    return () => {
+        cancelAnimationFrame(frame);
+        size.disconnect();
+        sight.disconnect();
+        calm.removeEventListener('change', wake);
+    };
+}
 
 export default function SoftAuroraShowcase() {
     const canvasRef = useRef(null);
@@ -91,42 +138,26 @@ export default function SoftAuroraShowcase() {
         const uTimeLocation = gl.getUniformLocation(program, "u_time");
         const uResolutionLocation = gl.getUniformLocation(program, "u_resolution");
 
-        const resize = () => {
-            canvas.width = canvas.parentElement.clientWidth;
-            canvas.height = canvas.parentElement.clientHeight;
+        const stop = animate(canvas, () => {
             gl.viewport(0, 0, canvas.width, canvas.height);
             gl.uniform2f(uResolutionLocation, canvas.width, canvas.height);
-        };
-        window.addEventListener('resize', resize);
-        resize();
-
-        let startTime = Date.now();
-        let animationFrameId;
-
-        const render = () => {
-            gl.uniform1f(uTimeLocation, (Date.now() - startTime) / 1000);
+        }, (_, now) => {
+            gl.uniform1f(uTimeLocation, now / 1000);
             gl.drawArrays(gl.TRIANGLES, 0, 6);
-            animationFrameId = requestAnimationFrame(render);
-        };
-        render();
+        });
 
         return () => {
-            window.removeEventListener('resize', resize);
-            cancelAnimationFrame(animationFrameId);
+            stop();
+            gl.deleteBuffer(buffer);
+            gl.deleteProgram(program);
+            gl.deleteShader(vs);
+            gl.deleteShader(fs);
         };
     }, []);
 
     return (
-        <div className="w-full h-full flex flex-col">
-            {/* PREVIEW SECTION */}
-            <div className="relative w-full flex-1 min-h-0 rounded-[24px] overflow-hidden border border-black/5 dark:border-white/10 bg-[#0a0a0a] shadow-2xl">
-                
-                {/* MOTION BACKGROUND */}
-                <canvas ref={canvasRef} className="absolute inset-0 z-0 w-full h-full" />
-
-            </div>
-
-            {/* PROMPT CARD */}
-</div>
+        <div className="relative h-full w-full overflow-hidden rounded-[24px] bg-[#0a0a0a]">
+            <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
+        </div>
     );
 }

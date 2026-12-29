@@ -1,11 +1,14 @@
 {
   "bento": [
     "pixel-cloud-background",
-    "book-a-call-button",
     "marbled-fluid-orb",
+    "traffic-globe",
+    "receipt-printer",
+    "dither-reveal",
+    "glass-stretch-nav",
     "liquid-todo",
-    "glass-action-dock",
-    "theme-sweep-toggle"
+    "long-press-react",
+    "glow-cash-chart"
   ],
   "gallery": {
     "light": [

@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Search, X } from "lucide-react";
 
 export default function AnimatedSearchDemo({
   mode = null, // 'light' | 'dark' | null (auto-detects)
-  placeholder = "Search for something...",
+  placeholder = "Search RewampUI…",
   onSearch = null,
   className = "",
 }) {
@@ -12,6 +12,18 @@ export default function AnimatedSearchDemo({
   const [isFocused, setIsFocused] = useState(false);
   const [query, setQuery] = useState("");
   const inputRef = useRef(null);
+
+  // ⌘K / Ctrl K, as the badge says.
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        inputRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const [detectedMode, setDetectedMode] = useState(() => {
     if (typeof document !== "undefined") {
@@ -35,6 +47,9 @@ export default function AnimatedSearchDemo({
   const activeMode = mode || detectedMode;
   const isDark = activeMode === "dark";
 
+  const accent = `var(--component-accent, ${isDark ? "#4da3ff" : "#007aff"})`;
+  // The ring is for typing, not for passing over.
+  const focusRing = isFocused ? accent : "transparent";
   const isExpanded = isHovered || isFocused || query.length > 0;
 
   const handleContainerClick = () => {
@@ -49,15 +64,16 @@ export default function AnimatedSearchDemo({
   };
 
   return (
-    <div className={`w-full flex flex-col items-center justify-center p-6 sm:p-12 select-none ${className}`}>
+    <div className={`w-full flex items-center justify-center p-2 sm:p-12 select-none ${className}`}>
       {/* Expandable Search Capsule */}
-      <div className="flex items-center justify-center">
+      <div className="flex w-full max-w-[420px] items-center justify-center">
         <motion.div
+          role="search"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           onClick={handleContainerClick}
           animate={{
-            width: isExpanded ? 420 : 64,
+            width: isExpanded ? "100%" : "64px",
           }}
           transition={{
             type: "spring",
@@ -72,45 +88,35 @@ export default function AnimatedSearchDemo({
           style={{
             boxShadow: isDark
               ? isExpanded
-                ? "0 20px 44px -12px rgba(0, 0, 0, 0.7), 0 0 0 1.5px rgba(207, 207, 207, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.15)"
+                ? `0 20px 44px -12px rgba(0, 0, 0, 0.7), 0 0 0 2px ${focusRing}, inset 0 1px 1px rgba(255, 255, 255, 0.15)`
                 : "0 12px 28px -8px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.12)"
               : isExpanded
-                ? "0 20px 40px -12px rgba(0, 0, 0, 0.12), 0 0 0 1.5px rgba(185, 185, 185, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.9)"
+                ? `0 20px 40px -12px rgba(0, 0, 0, 0.12), 0 0 0 2px ${focusRing}, inset 0 1px 1px rgba(255, 255, 255, 0.9)`
                 : "0 10px 25px -8px rgba(0, 0, 0, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9)",
           }}
         >
           {/* Left Search Icon */}
           <div className="relative w-5 h-5 flex-shrink-0 ml-[22px] flex items-center justify-center pointer-events-none">
             <motion.div
-              animate={{
-                scale: isExpanded ? 1.08 : 1,
-                color: isDark
-                  ? isExpanded
-                    ? "#CFCFCF"
-                    : "#868686"
-                  : isExpanded
-                    ? "#555555"
-                    : "#727272",
-              }}
+              animate={{ scale: isExpanded ? 1.08 : 1 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="transition-colors duration-200"
+              style={{ color: isFocused ? accent : isDark ? "#A3A3A3" : "#737373" }}
             >
               <Search size={20} strokeWidth={2.2} />
             </motion.div>
           </div>
 
           {/* Expandable Search Input Container */}
-          <AnimatePresence>
-            {isExpanded && (
-              <motion.div
-                initial={{ opacity: 0, x: -8 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -8 }}
+          <motion.div
+                animate={{ opacity: isExpanded ? 1 : 0, x: isExpanded ? 0 : -8 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
                 className="ml-3.5 mr-5 flex-1 flex items-center min-w-0"
               >
                 <input
                   ref={inputRef}
                   type="text"
+                  aria-label={placeholder}
                   value={query}
                   onChange={(e) => {
                     setQuery(e.target.value);
@@ -121,8 +127,8 @@ export default function AnimatedSearchDemo({
                   placeholder={placeholder}
                   className={`w-full bg-transparent text-[15px] font-medium outline-none border-none pr-2 cursor-text ${
                     isDark
-                      ? "text-white placeholder:text-neutral-500 caret-white"
-                      : "text-[#181818] placeholder:text-[#A2A2A2] caret-neutral-900"
+                      ? "text-white placeholder:text-neutral-400 caret-[var(--component-accent,#4da3ff)]"
+                      : "text-[#181818] placeholder:text-neutral-500 caret-[var(--component-accent,#007aff)]"
                   }`}
                 />
 
@@ -131,9 +137,10 @@ export default function AnimatedSearchDemo({
                   <motion.button
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
                     whileHover={{ scale: 1.15 }}
                     whileTap={{ scale: 0.9 }}
+                    type="button"
+                    aria-label="Clear search"
                     onClick={handleClear}
                     className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors cursor-pointer shrink-0 ml-1 ${
                       isDark
@@ -156,16 +163,9 @@ export default function AnimatedSearchDemo({
                     <span>K</span>
                   </div>
                 )}
-              </motion.div>
-            )}
-          </AnimatePresence>
+          </motion.div>
         </motion.div>
       </div>
-
-      {/* Centered Single-line Description */}
-      <p className="mt-8 text-center text-xs font-mono text-neutral-400 dark:text-neutral-500 select-none">
-        Hover or click to expand search
-      </p>
     </div>
   );
 }

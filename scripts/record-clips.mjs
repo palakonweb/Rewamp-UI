@@ -4,9 +4,10 @@
  * in place of live components.
  *
  *   npm run clips                       # everything
- *   npm run clips -- --only bento       # the six landing cards
+ *   npm run clips -- --only bento       # the nine landing cards
  *   npm run clips -- --only gallery     # every gallery tile, light + dark
- *   npm run clips -- --slug liquid-todo # one component, wherever it shows
+ *   npm run clips -- --slug liquid-todo # one component, wherever it shows (or a,b,c)
+ *   npm run clips -- --jobs 1           # film one at a time (default 4)
  *
  * How: starts Vite, opens /capture.html (src/capture/main.jsx) in the
  * installed Google Chrome through playwright-core, runs a short pointer
@@ -25,7 +26,7 @@
 /* The callbacks handed to page.evaluate, waitForFunction and
    addInitScript run in the browser, where these exist - not in Node. */
 /* global window, document */
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -45,7 +46,8 @@ const flag = (name) => {
   return i === -1 ? null : args[i + 1];
 };
 const ONLY = flag('--only'); // 'bento' | 'gallery' | null
-const SLUG = flag('--slug');
+const SLUG = flag('--slug')?.split(',');
+const JOBS = Math.max(1, Number(flag('--jobs')) || 4);
 
 /* ── Stages ───────────────────────────────────────────────────────────
    Bento: the card's recess is about 360x225 on a desktop; filmed at
@@ -130,10 +132,6 @@ const BENTO_TAKES = {
     await orbit(page, p, s, 6, 0.3);
   },
 
-  'marbled-fluid-orb': async (page, p, s) => {
-    await orbit(page, p, s, 6, 0.2);
-  },
-
   'book-a-call-button': async (page, p, { w, h }) => {
     const btn = page.locator('button, a').first();
     await p.jump(w * 0.88, h * 0.9);
@@ -152,8 +150,8 @@ const BENTO_TAKES = {
 
   'liquid-todo': async (page, p, { w, h }) => {
     const row = (label) => page.getByRole('checkbox', { name: label }).or(page.getByText(label, { exact: true }));
-    const a = row('Organize a user testing session').first();
-    const b = row('Prepare designs for client review').first();
+    const a = row('Feed the cat, again').first();
+    const b = row('Add one RewampUI component').first();
     await p.jump(w * 0.9, h * 0.92);
     await sleep(400);
     for (const target of [a, b, a, b]) {
@@ -198,20 +196,164 @@ const BENTO_TAKES = {
   },
 };
 
-/* Fixed-size demos the bento scales down to fit its recess. */
-const BENTO_FIT = { 'liquid-todo': 0.78 };
+/* Gallery tiles whose point is missed by the default take. */
+/** Rest on each target in turn, pressing it if asked, then leave. */
+const visit = (targets, { press = false, rest = 700 } = {}) => async (page, p, { w, h }) => {
+  await p.jump(w * 0.9, h * 0.92);
+  await sleep(400);
+  for (const target of targets(page)) {
+    await p.onto(target, 26);
+    if (press) await p.click();
+    await sleep(rest);
+  }
+  await p.to(w * 0.9, h * 0.92, 26);
+  await sleep(700);
+};
+const buttons = (order) => (page) => order.map((i) => page.locator('button').nth(i));
+
+/** Press a field, type into it, and leave the result on screen. */
+const typeInto = (find, text) => async (page, p, { w, h }) => {
+  await p.jump(w * 0.9, h * 0.92);
+  await sleep(400);
+  await p.onto(find(page), 28);
+  await sleep(500);
+  await p.click();
+  await sleep(700);
+  await page.keyboard.type(text, { delay: 130 });
+  await sleep(2400);
+};
+
+const GALLERY_TAKES = {
+  'glass-stretch-nav': async (page, p, { w, h }) => {
+    const plus = page.getByRole('button', { name: /actions/ });
+    await p.jump(w * 0.95, h * 0.95);
+    await sleep(400);
+    await p.onto(plus, 28);
+    await sleep(200);
+    await p.click();
+    await sleep(1000);
+    for (const name of ['Feed', 'Play', 'Brush']) {
+      await p.onto(page.getByRole('button', { name }), 20);
+      await sleep(350);
+    }
+    await p.onto(plus, 24);
+    await p.click();
+    await sleep(900);
+    for (const name of ['Cats', 'Home']) {
+      await p.onto(page.getByRole('button', { name }), 22);
+      await p.click();
+      await sleep(700);
+    }
+    await p.to(w * 0.95, h * 0.95, 26);
+    await sleep(500);
+  },
+
+  'traffic-globe': async (page, p, { w, h }) => {
+    await p.jump(w * 0.62, h * 0.62);
+    await sleep(500);
+    await page.mouse.down();
+    await p.to(w * 0.4, h * 0.6, 60);
+    await page.mouse.up();
+    await sleep(1600);
+    await p.onto(page.getByRole('button', { name: 'Next city' }), 28);
+    await p.click();
+    await sleep(2200);
+  },
+
+  'marbled-fluid-orb': async (page, p, { w, h }) => {
+    const orb = page.locator('canvas').first();
+    await p.jump(w * 0.9, h * 0.9);
+    await sleep(700);
+    await p.onto(orb, 30);
+    await sleep(900);
+    const { x, y } = p.at;
+    await page.mouse.down();
+    await p.to(x + w * 0.08, y - h * 0.03, 12);
+    await page.mouse.up();
+    await sleep(2200);
+    await p.to(w * 0.9, h * 0.9, 28);
+    await sleep(1400);
+  },
+
+  'animated-search-demo': typeInto((page) => page.getByRole('search'), 'orb'),
+  'command-search': typeInto((page) => page.getByRole('combobox'), 'nav'),
+  'liquid-message': typeInto((page) => page.getByLabel('Message', { exact: true }), 'Meow?'),
+  'dark-mode-mobile-navbar': visit(buttons([1, 2, 3, 0]), { press: true }),
+  'pill-expand-navbar': visit((page) => {
+    const items = page.locator('nav a, nav button');
+    return [1, 2, 3, 0].map((i) => items.nth(i));
+  }),
+  'copy-code-button': visit((page) => [page.getByRole('button').first()], { press: true, rest: 3600 }),
+
+  'liquid-color-picker': async (page, p, { w, h }) => {
+    const lens = page.getByRole('slider').first();
+    await p.jump(w * 0.9, h * 0.5);
+    await sleep(400);
+    await p.onto(lens, 28);
+    const { x, y } = p.at;
+    await page.mouse.down();
+    await p.to(x + w * 0.16, y, 60);
+    await sleep(300);
+    await p.to(x, y, 60);
+    await page.mouse.up();
+    await p.to(w * 0.9, h * 0.5, 26);
+    await sleep(700);
+  },
+
+  'long-press-react': async (page, p, { w, h }) => {
+    await p.jump(w * 0.9, h * 0.92);
+    await sleep(400);
+    await p.onto(page.locator('.lpr-msg').first(), 28);
+    await p.click(900);
+    await sleep(900);
+    await p.onto(page.locator('.lpr-bar button').nth(1), 24);
+    await sleep(300);
+    await p.click();
+    await sleep(1800);
+  },
+
+  'receipt-printer': async (page, p, { w, h }) => {
+    await p.jump(w * 0.9, h * 0.92);
+    await sleep(400);
+    await p.onto(page.getByText('Print receipt').first(), 30);
+    await sleep(300);
+    await p.click();
+    await sleep(400);
+    await p.to(w * 0.9, h * 0.8, 24);
+    await sleep(6500);
+  },
+
+  'reading-progress-pill': async (page, p, { w, h }) => {
+    await p.jump(w * 0.7, h * 0.5);
+    await sleep(400);
+    for (const dy of [14, -14]) {
+      for (let i = 0; i < 90; i++) {
+        await page.mouse.wheel(0, dy);
+        await sleep(30);
+      }
+      await sleep(500);
+    }
+  },
+};
 
 /* ── Encoding ─────────────────────────────────────────────────────── */
 
+/* Not spawnSync: that would freeze the pointer and drop frames in the
+   other takes being filmed at the same time. */
 function ffmpeg(argv) {
-  const run = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...argv], { encoding: 'utf8' });
-  if (run.status !== 0) throw new Error(`ffmpeg failed: ${run.stderr}`);
+  return new Promise((resolve, reject) => {
+    const run = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...argv]);
+    let err = '';
+    run.stderr.on('data', (d) => (err += d));
+    run.on('error', reject);
+    run.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`ffmpeg failed: ${err}`))));
+  });
 }
 
 /* Chrome only sends a screencast frame when the page repaints, so
    frames arrive unevenly: each one is held until the next arrives,
    by its own timestamp, which keeps the clip in real time. */
-function encode(frames, endAt, dir, mp4, poster, crf) {
+async function encode(frames, endAt, dir, mp4, poster, crf) {
   mkdirSync(dirname(mp4), { recursive: true });
   const lines = [];
   frames.forEach((f, i) => {
@@ -223,14 +365,14 @@ function encode(frames, endAt, dir, mp4, poster, crf) {
   const list = join(dir, 'frames.txt');
   writeFileSync(list, lines.join('\n'));
 
-  ffmpeg([
+  await ffmpeg([
     '-f', 'concat', '-safe', '0', '-i', list,
     '-an', '-vf', 'fps=30,scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p',
     '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf),
     '-profile:v', 'high', '-movflags', '+faststart',
     mp4,
   ]);
-  ffmpeg(['-i', join(dir, frames[0].file), '-q:v', '5', poster]);
+  await ffmpeg(['-i', join(dir, frames[0].file), '-q:v', '5', poster]);
 }
 
 /* ── Run ──────────────────────────────────────────────────────────── */
@@ -246,7 +388,14 @@ const base = server.resolvedUrls.local[0];
 const browser = await chromium.launch({
   channel: 'chrome',
   headless: true,
-  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--hide-scrollbars'],
+  args: [
+    // The real GPU on a Mac; software rendering cannot keep several WebGL takes smooth.
+    ...(process.platform === 'darwin'
+      ? ['--use-angle=metal', '--enable-gpu']
+      : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']),
+    '--ignore-gpu-blocklist',
+    '--hide-scrollbars',
+  ],
 });
 
 const scratch = mkdtempSync(join(tmpdir(), 'rewamp-clips-'));
@@ -265,7 +414,7 @@ async function slugsFromRegistry() {
   return slugs;
 }
 
-async function take({ stage, slug, theme, choreography, fit }) {
+async function take({ stage, slug, theme, choreography }) {
   const s = STAGES[stage];
   /* Headless Chrome films at CSS pixels whatever the device scale -
      Playwright's recordVideo and the raw CDP screencast alike - so a
@@ -292,7 +441,6 @@ async function take({ stage, slug, theme, choreography, fit }) {
     slug,
     zoom: String(s.dpr),
     ...(theme ? { theme } : null),
-    ...(fit ? { fit: String(fit) } : null),
   });
   const frameDir = mkdtempSync(join(scratch, `${slug}-`));
 
@@ -331,7 +479,7 @@ async function take({ stage, slug, theme, choreography, fit }) {
     const endAt = Math.max(ended, frames[frames.length - 1].t + 0.1);
 
     const dir = stage === 'bento' ? join(OUT, 'bento') : join(OUT, 'gallery', theme);
-    encode(frames, endAt, frameDir, join(dir, `${slug}.mp4`), join(dir, `${slug}.jpg`), s.crf);
+    await encode(frames, endAt, frameDir, join(dir, `${slug}.mp4`), join(dir, `${slug}.jpg`), s.crf);
     rmSync(frameDir, { recursive: true, force: true });
 
     const kb = Math.round(statSync(join(dir, `${slug}.mp4`)).size / 1024);
@@ -348,35 +496,39 @@ async function take({ stage, slug, theme, choreography, fit }) {
 
 try {
   const slugs = await slugsFromRegistry();
-  const pick = (list) => (SLUG ? list.filter((x) => x === SLUG) : list);
+  const pick = (list) => (SLUG ? list.filter((x) => SLUG.includes(x)) : list);
 
+  const jobs = [];
   if (ONLY !== 'gallery') {
-    console.log('Bento');
-    const done = new Set(manifest.bento);
     for (const slug of pick(slugs.bento)) {
-      const ok = await take({
-        stage: 'bento',
-        slug,
-        theme: 'light',
-        fit: BENTO_FIT[slug],
-        choreography: BENTO_TAKES[slug] ?? generic,
-      });
-      if (ok) done.add(slug);
+      jobs.push({ stage: 'bento', slug, theme: 'light', choreography: BENTO_TAKES[slug] ?? GALLERY_TAKES[slug] ?? generic });
     }
-    // Only clips for current picks stay listed.
-    manifest.bento = slugs.bento.filter((s) => done.has(s));
   }
-
   if (ONLY !== 'bento') {
     for (const theme of ['light', 'dark']) {
-      console.log(`Gallery, ${theme}`);
-      const done = new Set(manifest.gallery[theme]);
-      for (const slug of pick(slugs.gallery)) {
-        const ok = await take({ stage: 'gallery', slug, theme, choreography: generic });
-        if (ok) done.add(slug);
-      }
-      manifest.gallery[theme] = slugs.gallery.filter((s) => done.has(s));
+      for (const slug of pick(slugs.gallery)) jobs.push({ stage: 'gallery', slug, theme, choreography: GALLERY_TAKES[slug] ?? generic });
     }
+  }
+
+  const done = {
+    bento: new Set(manifest.bento),
+    light: new Set(manifest.gallery.light),
+    dark: new Set(manifest.gallery.dark),
+  };
+  console.log(`${jobs.length} takes, ${JOBS} at a time`);
+  await Promise.all(
+    Array.from({ length: JOBS }, async () => {
+      while (jobs.length) {
+        const job = jobs.shift();
+        if (await take(job)) done[job.stage === 'bento' ? 'bento' : job.theme].add(job.slug);
+      }
+    })
+  );
+
+  // Only clips for components that still exist stay listed.
+  manifest.bento = slugs.bento.filter((s) => done.bento.has(s));
+  for (const theme of ['light', 'dark']) {
+    manifest.gallery[theme] = slugs.gallery.filter((s) => done[theme].has(s));
   }
 
   mkdirSync(dirname(MANIFEST), { recursive: true });

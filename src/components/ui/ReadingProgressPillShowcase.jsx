@@ -1,6 +1,7 @@
-import React, { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import ReadingProgressPill from './ReadingProgressPill';
+import { getSiteTheme, SITE_THEME_EVENT } from '../../lib/siteTheme';
 
 /* ═══════════════════════════════════════════════════════════════════
    Reading Progress Pill - a long read, and the pill reading it.
@@ -29,6 +30,13 @@ const body = (i) => {
 
 export default function ReadingProgressPillShowcase() {
   const scroller = useRef(null);
+  const [theme, setTheme] = useState(getSiteTheme);
+
+  useEffect(() => {
+    const sync = () => setTheme(getSiteTheme());
+    window.addEventListener(SITE_THEME_EVENT, sync);
+    return () => window.removeEventListener(SITE_THEME_EVENT, sync);
+  }, []);
 
   return (
     /* The demo is the pane, so it takes the whole stage rather than
@@ -74,7 +82,7 @@ export default function ReadingProgressPillShowcase() {
       />
 
       <div className="absolute inset-x-0 bottom-5 flex justify-center px-6">
-        <ReadingProgressPill scrollRef={scroller} fallbackLabel="A thousand meows" />
+        <ReadingProgressPill scrollRef={scroller} fallbackLabel="A thousand meows" theme={theme} />
       </div>
     </div>
   );

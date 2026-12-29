@@ -485,5 +485,12 @@ const css = `
 .lcp-value .lcp-sample{background:var(--ink);width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px #0001}
 .lcp-value input{width:75px;font:500 14px ui-monospace,monospace;color:#41434a;text-align:center;user-select:text}
 .lcp-value button{color:#797c85;width:26px;height:28px}
+:is(.dark,[data-theme=dark]) .lcp{color:#f4f4f5}
+:is(.dark,[data-theme=dark]) .lcp section{background:#232325e0;box-shadow:0 16px 32px -14px #000c,inset 0 0 0 1px #ffffff14}
+:is(.dark,[data-theme=dark]) .lcp .lcp-done{color:#4da3ff}
+:is(.dark,[data-theme=dark]) .lcp-presets button[aria-pressed=true]{outline-color:#fffa}
+:is(.dark,[data-theme=dark]) .lcp-value{background:#2a2a2c;box-shadow:0 3px 12px #0006,inset 0 0 0 1px #ffffff17}
+:is(.dark,[data-theme=dark]) .lcp-value input{color:#ececee}
+:is(.dark,[data-theme=dark]) .lcp-value button{color:#a6a6ad}
 @media(prefers-reduced-motion:reduce){.lcp *{transition:none!important}}
 `;

@@ -51,7 +51,8 @@ export default function ReadingProgressPill({
     rim: 12,
     scale: 28,
     spread: 0.04,
-    tint: theme === 'dark' ? 'rgb(255 255 255 / 0.12)' : 'rgb(255 255 255 / 0.26)',
+    mode: theme,
+    tint: theme === 'dark' ? 'rgb(255 255 255 / 0.08)' : 'rgb(255 255 255 / 0.26)',
   });
 
   useEffect(() => {
@@ -118,7 +119,7 @@ export default function ReadingProgressPill({
         type="button"
         aria-label={`${label}. ${pct}% read. Back to top`}
         onClick={toTop}
-        className={`flex h-9 max-w-full items-center gap-2.5 rounded-full px-4 text-[13px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current/60 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent ${
+        className={`flex h-9 max-w-full items-center gap-2.5 rounded-full px-4 text-[13px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--component-accent,#007aff)] ${
           theme === 'dark' ? 'text-white' : 'text-neutral-900'
         } ${className}`}
         style={style}
@@ -127,7 +128,7 @@ export default function ReadingProgressPill({
         <svg aria-hidden viewBox="0 0 16 16" width="16" height="16" className="relative shrink-0 -rotate-90">
           <circle cx="8" cy="8" r={R} fill="none" stroke="currentColor" strokeOpacity="0.2" strokeWidth="1.8" />
           <circle
-            cx="8" cy="8" r={R} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"
+            cx="8" cy="8" r={R} fill="none" stroke={`var(--component-accent, ${theme === 'dark' ? '#4da3ff' : '#007aff'})`} strokeWidth="1.8" strokeLinecap="round"
             strokeDasharray={C} strokeDashoffset={C * (1 - progress)}
           />
         </svg>

@@ -13,7 +13,7 @@ import { GrowthChart } from './GraphKit';
 export default function GrowthChartShowcase() {
   return (
     <GraphKitFrame
-      width={430}
+      width={560}
       render={(theme) => <GrowthChart theme={theme} />}
     />
   );

@@ -3,12 +3,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import ParticleMorphOrb from './ParticleMorphOrb';
 
 const PHRASES = [
-    'deep thinking...',
-    'manifesting...',
-    'cooking in the dark...',
-    'hold up wait...',
-    'let him cook...',
-    'done bestie',
+    'staring at a wall...',
+    'plotting...',
+    'zoomies loading...',
+    'hold up, a bird...',
+    'let him nap...',
+    'done, treats please',
 ];
 
 export default function ParticleMorphOrbShowcase() {

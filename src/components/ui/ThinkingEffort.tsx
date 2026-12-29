@@ -198,12 +198,16 @@ const css=`
 /* Dark mode. The component was built against a white page: its type
    is #1c1c1c with a #747474 sub, which on the docs page's near-black
    stage left the title, the level and the four labels unreadable -
-   dark grey on dark grey. The track and the thumb are glass and
-   already read on either ground, so only the type is flipped here.
+   dark grey on dark grey. The track goes dark with it: left light, it
+   was the brightest thing on the page before anything was picked.
    The site sets both .dark and [data-theme=dark] (src/lib/siteTheme.js),
    so both are matched. */
-.dark .te,[data-theme=dark] .te{color:#f4f4f5;--sub:#a6a6ad}
-.dark .te[data-look=glass],[data-theme=dark] .te[data-look=glass]{color:#f8f8f9;--sub:#b0b0b8}
+.dark .te,[data-theme=dark] .te{color:#f4f4f5;--sub:#a8a8a8}
+.dark .te[data-look=glass],[data-theme=dark] .te[data-look=glass]{color:#f8f8f9;--sub:#b2b2b2}
+.dark .te-track,[data-theme=dark] .te-track{background:#2c2c2e}
+.dark .te[data-look=glass] .te-track,[data-theme=dark] .te[data-look=glass] .te-track{background:linear-gradient(150deg,#ffffff24,#ffffff0d 60%,#ffffff1a);
+  box-shadow:0 10px 27px -9px #000000a0,inset 0 1px 1px #ffffff4d,inset 0 -1px 2px #ffffff1a}
+.dark .te[data-look=glass] .te-marks i:before,[data-theme=dark] .te[data-look=glass] .te-marks i:before{background:#ffffff52;box-shadow:none}
 .dark .te-marks i:before,[data-theme=dark] .te-marks i:before{background:#ffffff38}
 
 @media(prefers-reduced-motion:reduce){.te *{animation:none!important;transition:none!important}}

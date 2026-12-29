@@ -90,7 +90,8 @@ export function DitherSurface({
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const host = canvas?.parentElement;
+    // The span clips the canvas; what it is dropped into is one further out.
+    const host = canvas?.parentElement?.parentElement;
     if (!canvas || !host) return undefined;
 
     const ctx = canvas.getContext('2d');
@@ -163,10 +164,14 @@ export function DitherSurface({
 
     function measure() {
       const rect = host!.getBoundingClientRect();
-      cols = Math.max(4, Math.round(rect.width / cell));
-      rows = Math.max(4, Math.round(rect.height / cell));
+      // Whole cells that run a little past the edge, where the span clips
+      // them. Fitting them to the box instead stretched every pixel.
+      cols = Math.max(4, Math.ceil(rect.width / cell));
+      rows = Math.max(4, Math.ceil(rect.height / cell));
       canvas!.width = cols;
       canvas!.height = rows;
+      canvas!.style.width = `${cols * cell}px`;
+      canvas!.style.height = `${rows * cell}px`;
       ctx!.imageSmoothingEnabled = false;
       draw();
     }
@@ -230,7 +235,11 @@ export function DitherSurface({
     };
   }, [palette, key, cell, bias, speed, reactive, ramp]);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className={`g-dsurf ${className}`.trim()} />;
+  return (
+    <span aria-hidden="true" className={`g-dsurf ${className}`.trim()}>
+      <canvas ref={canvasRef} />
+    </span>
+  );
 }
 
 export default DitherSurface;

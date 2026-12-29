@@ -30,6 +30,8 @@ export interface GlassOptions {
   spread?: number;
   /** A breath of colour, so the pane is not pure window. Any CSS colour. */
   tint?: string;
+  /** Which page the pane floats over. Dark takes a quieter rim and sheen. */
+  mode?: 'light' | 'dark';
 }
 
 /**
@@ -62,6 +64,7 @@ export function useLiquidGlass({
   scale = 64,
   spread = 0.07,
   tint = 'rgb(255 255 255 / 0.12)',
+  mode = 'light',
 }: GlassOptions = {}) {
   const id = useId().replace(/:/g, '');
   const ref = useRef<HTMLElement>(null);
@@ -116,6 +119,11 @@ export function useLiquidGlass({
     </svg>
   ) : null;
 
+  /* White light at full strength on a dark page draws a hard chrome outline
+     round the pane; it wants about a third of it. */
+  const dark = mode === 'dark';
+  const lit = (alpha: number) => `rgb(255 255 255 / ${dark ? +(alpha * 0.34).toFixed(3) : alpha})`;
+
   const style: CSSProperties = {
     background: tint,
     WebkitBackdropFilter: 'blur(6px) saturate(1.4)',
@@ -123,10 +131,10 @@ export function useLiquidGlass({
       ? `url(#liquid-${id}) saturate(1.22) brightness(1.03)`
       : 'blur(8px) saturate(1.5)',
     boxShadow: [
-      'inset 0 0 0 1px rgb(255 255 255 / 0.55)',
-      'inset 0 1.5px 1.5px -0.5px rgb(255 255 255 / 0.75)',
-      'inset 0 -1.5px 2px -0.5px rgb(255 255 255 / 0.35)',
-      'inset 0 0 14px -3px rgb(255 255 255 / 0.45)',
+      `inset 0 0 0 1px ${lit(0.55)}`,
+      `inset 0 1.5px 1.5px -0.5px ${lit(0.75)}`,
+      `inset 0 -1.5px 2px -0.5px ${lit(0.35)}`,
+      `inset 0 0 14px -3px ${lit(0.45)}`,
       '0 0 0 0.5px rgb(0 0 0 / 0.09)',
       '0 12px 28px -14px rgb(0 0 0 / 0.45)',
     ].join(', '),
@@ -139,7 +147,7 @@ export function useLiquidGlass({
       className="pointer-events-none absolute inset-0 rounded-[inherit]"
       style={{
         background:
-          'linear-gradient(180deg, rgb(255 255 255 / 0.38), rgb(255 255 255 / 0.06) 26%, transparent 55%, rgb(255 255 255 / 0.16))',
+          `linear-gradient(180deg, ${lit(0.38)}, ${lit(0.06)} 26%, transparent 55%, ${lit(0.16)})`,
       }}
     />
   );

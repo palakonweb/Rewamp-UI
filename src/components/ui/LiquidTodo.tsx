@@ -12,9 +12,9 @@ export type TodoListProps = {
 };
 
 const defaults: Todo[] = [
-  { id: "1", label: "Organize a user testing session" },
-  { id: "2", label: "Prepare designs for client review" },
-  { id: "3", label: "15-minute meditation" },
+  { id: "1", label: "Feed the cat, again" },
+  { id: "2", label: "Add one RewampUI component" },
+  { id: "3", label: "15-minute nap in the sun" },
 ];
 
 type Row = Todo & { rank: number; done: boolean; completed: number };

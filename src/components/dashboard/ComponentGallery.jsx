@@ -1,4 +1,5 @@
 import React, { Suspense, useEffect, useRef, useState } from 'react';
+import { stageReach } from '../../lib/stageReach';
 import { ArrowUpRight } from 'lucide-react';
 
 import { categories } from '../docsRegistry';
@@ -91,35 +92,17 @@ function Card({ entry, theme, onOpen }) {
      expensive - a thousand-span ASCII grid, a field of dots - sit
      deeper than this ever looks. */
   const stageRef = useRef(null);
-  const boxRef = useRef(null);
+  /* State, not a ref: WhenNear mounts the stage long after this card, and
+     the measuring has to start when it does. */
+  const [box, setBox] = useState(null);
   const [scale, setScale] = useState(0);
-  /* A tile playing a clip has no stage to measure. Keyed on this, so a
-     clip that fails after mount still gets its live stage fitted. */
-  const live = !clip;
 
   useEffect(() => {
     const tile = stageRef.current;
-    const box = boxRef.current;
-    if (!live || !tile || !box) return undefined;
-
-    const reach = () => {
-      let width = STAGE.w;
-      let height = STAGE.h;
-
-      const walk = (el, depth) => {
-        for (const child of el.children) {
-          width = Math.max(width, child.offsetWidth || 0);
-          height = Math.max(height, child.offsetHeight || 0);
-          if (depth > 0) walk(child, depth - 1);
-        }
-      };
-      walk(box, 2);
-
-      return { width, height };
-    };
+    if (!tile || !box) return undefined;
 
     const fit = () => {
-      const { width, height } = reach();
+      const { width, height } = stageReach(box, STAGE);
       setScale(Math.min(tile.clientWidth / width, tile.clientHeight / height));
     };
 
@@ -145,7 +128,7 @@ function Card({ entry, theme, onOpen }) {
       watch.disconnect();
       mounted.disconnect();
     };
-  }, [live]);
+  }, [box]);
 
   return (
     /* The writing cards on the portfolio: a thin tray with real padding
@@ -212,7 +195,7 @@ function Card({ entry, theme, onOpen }) {
                 centre wherever the overflow left it, and the scaled
                 result landed outside the tile entirely. */}
             <div
-              ref={boxRef}
+              ref={setBox}
               className="absolute left-1/2 top-1/2"
               style={{
                 width: STAGE.w,
@@ -298,7 +281,7 @@ export default function ComponentGallery({ theme = 'dark', onOpen, query = '', e
       className={
         embedded
           ? 'w-full'
-          : 'w-full h-full overflow-y-auto no-scrollbar px-4 pt-16 pb-16 sm:px-8 sm:pt-8 lg:px-12'
+          : 'w-full h-full overflow-y-auto no-scrollbar px-4 pt-16 pb-16 sm:pl-8 sm:pr-20 sm:pt-8 lg:pl-12 lg:pr-24'
       }
     >
       <div className="mx-auto w-full max-w-[1080px]">
@@ -315,10 +298,10 @@ export default function ComponentGallery({ theme = 'dark', onOpen, query = '', e
               dark ? 'text-white' : 'text-neutral-900'
             }`}
           >
-            {total} components, all running.
+            {total} animated React components
           </h1>
           <p className={`mt-2 text-[14px] ${dark ? 'text-neutral-400' : 'text-neutral-500'}`}>
-            Every tile is the real component, not a screenshot. Open one for its code.
+            Open one to try it, copy its code, or copy a prompt that builds it.
           </p>
         </header>
 

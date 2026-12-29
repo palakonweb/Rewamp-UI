@@ -248,7 +248,7 @@ const css = `
   -webkit-tap-highlight-color: transparent;
   transition: background-color 260ms cubic-bezier(.23, 1, .32, 1);
 }
-.tst[data-dark='true'] { background: #34c759; box-shadow: none; }
+.tst[data-dark='true'] { background: var(--component-accent, #4da3ff); box-shadow: none; }
 .tst:focus-visible { outline: 2px solid #0a84ff; outline-offset: 3px; }
 
 .tst-knob {

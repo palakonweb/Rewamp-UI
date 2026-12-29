@@ -13,7 +13,7 @@ import { GlowCashChart } from './GraphKit';
 export default function GlowCashChartShowcase() {
   return (
     <GraphKitFrame
-      width={430}
+      width={560}
       render={(theme) => <GlowCashChart theme={theme} />}
     />
   );

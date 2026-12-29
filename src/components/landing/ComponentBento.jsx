@@ -9,7 +9,7 @@ import { ClipVideo } from '../clips/ClipVideo';
 import { bentoClip } from '../clips/clips';
 
 /* ═══════════════════════════════════════════════════════════════════
-   The bento - six components, recorded, and one way through.
+   The bento - nine components, recorded, and one way through.
 
    Each card plays a clip of its component being used - pointer and
    all - rather than mounting it live (see src/components/clips). The
@@ -28,7 +28,7 @@ import { bentoClip } from '../clips/clips';
    Equal cells on purpose. The varied-cell version that was here
    before made the component in the big tile look more important
    than the one in the small tile, which is a claim about the library
-   that is not true. Six equal frames say the opposite.
+   that is not true. Equal frames say the opposite.
 
    This band replaced two: a filtered masonry wall and a bento under
    it were two grids making the same argument, and the wall's filter
@@ -41,34 +41,13 @@ const LAZY = BENTO.reduce((acc, item) => {
   return acc;
 }, {});
 
-/* ── Demos that do not fit ────────────────────────────────────────
-   Only for the live fallback, when a pick has no clip yet; the
-   recorder applies the same scale when it films (BENTO_FIT in
-   scripts/record-clips.mjs).
-
-   The preview stretches its demo to the frame, which is right for
-   anything that fills a surface and wrong for a demo drawn at a
-   fixed pixel size. Liquid Todo is the latter: three 54px rows with
-   16px type is about 210px tall before the showcase's own padding,
-   and the frame is 174px at the narrowest the three-column grid
-   gets - so the list ran past the recess and was cut off by it.
-
-   The card lays the demo out in a box this much larger than the
-   frame and scales the whole thing back down, so the demo keeps the
-   proportions it was designed with and still covers the recess. A
-   component only belongs here if its own layout cannot shrink -
-   anything that can be made to fit should be made to fit instead. */
-const FIT = {
-  'liquid-todo': 0.78,
-};
-
 function Card({ item }) {
   const ref = useRef(null);
   /* Mount a little before the card arrives, so the first frame of the
      component's animation is not what slides into view. */
   const inView = useInView(ref, { once: true, margin: '400px 0px' });
   const Demo = LAZY[item.slug];
-  const fit = FIT[item.slug];
+  const { fit } = item;
   const [clipFailed, setClipFailed] = useState(false);
   const clip = clipFailed ? null : bentoClip(item.slug);
 
@@ -154,7 +133,7 @@ export function ComponentBento() {
             <h2 className="g-bn-title">Built to be explored.</h2>
           </div>
           <p className="g-bn-lede">
-            Every one is running live, not a screenshot. Try it, then copy it.
+            Pick one, try it, then copy the code or the prompt.
           </p>
         </div>
       </Reveal>
@@ -169,7 +148,7 @@ export function ComponentBento() {
 
       <Reveal delay={140}>
         <div className="g-cb-act">
-          <Link to="/components" className="g-btn-3d g-spark">
+          <Link to="/components" className="g-btn-3d g-spark g-spark--rest">
             Browse more
           </Link>
           <p className="g-meta">All {COMPONENT_COUNT} components, in one place.</p>

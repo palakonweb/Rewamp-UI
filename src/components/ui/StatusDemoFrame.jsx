@@ -42,8 +42,8 @@ export function StatusDemoFrame({ states, render, columns = 1, gap = 'gap-4' }) 
   const lists = split(states, columns);
 
   return (
-    <div className="w-full h-full flex items-center justify-center px-6 py-8">
-      <div className="flex flex-wrap items-start justify-center gap-x-14 gap-y-4">
+    <div className="w-full h-full flex items-center justify-center px-1 sm:px-6 py-2 sm:py-8">
+      <div className="flex items-start justify-center gap-x-5 sm:gap-x-14">
         {lists.map((col, i) => (
           <ul key={i} className={`flex flex-col ${gap} list-none m-0 p-0`}>
             {col.map((s) => (

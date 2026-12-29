@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 import '../styles/gallery.css';
 
@@ -6,14 +6,17 @@ import { GalleryHero } from '../components/landing/GalleryHero';
 import { ComponentBento } from '../components/landing/ComponentBento';
 import { Faq } from '../components/landing/Faq';
 import { DitherFooter } from '../components/landing/DitherFooter';
+import { usePixelButtons } from '../components/landing/pixelButtons';
 import { useLightTheme } from '../lib/siteTheme';
+import { applyMeta, homeMeta } from '../lib/pageMeta';
+import { COMPONENT_COUNT } from '../components/landing/galleryData';
 
 /* ═══════════════════════════════════════════════════════════════════
    Landing page - two bands, the FAQ and the footer.
 
      hero         pill nav, the statement, one action - Pill Hover,
                   taken from the library itself
-     bento        six components running live on one grid, and the
+     bento        nine components running live on one grid, and the
                   way through to the rest
      faq          eight short answers to what people search for -
                   free?, commercial?, npm or copy-paste?, Next.js? -
@@ -65,9 +68,12 @@ export function LandingPage() {
   /* Light on <html> too, not only in the page's own tokens: the live
      demos in the bento read the theme off the root. See siteTheme.js. */
   useLightTheme();
+  const page = useRef(null);
+  usePixelButtons(page);
+  useEffect(() => applyMeta(homeMeta(COMPONENT_COUNT)), []);
 
   return (
-    <div className="rw-gallery min-h-dvh">
+    <div ref={page} className="rw-gallery min-h-dvh">
       <main>
         <GalleryHero />
         <ComponentBento />

@@ -1,9 +1,7 @@
 {
   "name": "gloss-button",
   "category": "buttons",
-  "npmDependencies": [
-    "framer-motion"
-  ],
+  "npmDependencies": [],
   "registryDependencies": [],
   "files": [
     {

@@ -196,140 +196,25 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   Dither hover - every action, on contact.
+   Pixel buttons - the canvas pixelButtons.js puts behind each label.
 
-   Read off the supplied recording frame by frame: the pixels
-   themselves do not move or twinkle. What moves is their edge. A
-   field of squares a shade lighter than the button is wiped across
-   it from the right, with a long soft boundary, and wipes back off
-   the same way when the pointer leaves.
-
-   So: two tiles of unit squares at three opacities, held still, and
-   one gradient mask that travels. No canvas and no JS - the mask's
-   position is a transition, which means it reverses from wherever it
-   got to if the pointer leaves halfway, instead of snapping or
-   finishing a loop.
-
-   The layer sits at z-index -1 inside the button's own stacking
-   context, which puts it over the button's background and under its
-   label - the one place a decorative layer can go without wrapping
-   the text in an element.
+   z-index -1 inside the button's own stacking context is over its
+   background and under its text, so nothing has to be wrapped.
    ═══════════════════════════════════════════════════════════════════ */
-.rw-gallery {
-  --g-spark-a: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2016%2016%22%20width=%2216%22%20height=%2216%22%20fill=%22%23fff%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20opacity=%22.09%22%20d=%22M8%2011h1v1h-1zM0%2014h1v1h-1zM7%201h1v1h-1zM5%203h1v1h-1zM11%2015h1v1h-1zM7%2012h1v1h-1zM3%207h1v1h-1zM0%206h1v1h-1zM13%208h1v1h-1zM5%2012h1v1h-1zM5%202h1v1h-1zM4%2014h1v1h-1zM4%204h1v1h-1zM0%200h1v1h-1zM6%206h1v1h-1zM5%205h1v1h-1zM9%2010h1v1h-1zM5%206h1v1h-1zM12%209h1v1h-1zM0%2011h1v1h-1zM13%205h1v1h-1zM4%208h1v1h-1zM2%2010h1v1h-1zM9%200h1v1h-1zM10%202h1v1h-1zM9%2011h1v1h-1zM9%2015h1v1h-1zM10%205h1v1h-1zM15%2015h1v1h-1zM5%201h1v1h-1z%22/%3E%3Cpath%20opacity=%22.06%22%20d=%22M8%200h1v1h-1zM11%2012h1v1h-1zM0%2013h1v1h-1zM1%205h1v1h-1zM6%203h1v1h-1zM7%2014h1v1h-1zM11%2011h1v1h-1zM8%2014h1v1h-1zM3%2011h1v1h-1zM9%201h1v1h-1zM13%202h1v1h-1zM6%2010h1v1h-1zM11%204h1v1h-1zM10%208h1v1h-1zM2%209h1v1h-1zM10%209h1v1h-1zM4%209h1v1h-1zM15%205h1v1h-1zM1%202h1v1h-1zM12%201h1v1h-1zM7%2011h1v1h-1zM13%204h1v1h-1zM1%201h1v1h-1zM15%2010h1v1h-1zM6%204h1v1h-1zM4%2013h1v1h-1zM3%205h1v1h-1zM13%2011h1v1h-1zM4%201h1v1h-1zM13%209h1v1h-1zM5%2014h1v1h-1zM15%208h1v1h-1zM12%204h1v1h-1zM3%2012h1v1h-1zM5%2015h1v1h-1zM2%2015h1v1h-1zM2%2011h1v1h-1zM1%209h1v1h-1zM11%208h1v1h-1zM5%200h1v1h-1zM14%209h1v1h-1zM11%2010h1v1h-1zM4%205h1v1h-1zM6%2011h1v1h-1zM15%209h1v1h-1zM2%2013h1v1h-1z%22/%3E%3Cpath%20opacity=%22.035%22%20d=%22M5%2013h1v1h-1zM9%208h1v1h-1zM5%207h1v1h-1zM15%207h1v1h-1zM4%203h1v1h-1zM15%206h1v1h-1zM1%2013h1v1h-1zM14%2011h1v1h-1zM12%202h1v1h-1zM6%207h1v1h-1zM11%200h1v1h-1zM8%2013h1v1h-1zM3%209h1v1h-1zM13%2013h1v1h-1zM11%2014h1v1h-1zM12%2015h1v1h-1zM0%2012h1v1h-1zM3%2010h1v1h-1zM4%2010h1v1h-1zM12%2013h1v1h-1zM13%207h1v1h-1zM15%2012h1v1h-1zM12%205h1v1h-1zM8%209h1v1h-1zM13%200h1v1h-1zM4%2015h1v1h-1zM0%203h1v1h-1zM14%207h1v1h-1zM4%2012h1v1h-1zM0%2015h1v1h-1zM8%207h1v1h-1zM15%201h1v1h-1zM7%2015h1v1h-1zM8%204h1v1h-1zM9%209h1v1h-1zM3%200h1v1h-1zM1%200h1v1h-1zM3%206h1v1h-1zM13%2015h1v1h-1zM12%206h1v1h-1z%22/%3E%3C/svg%3E");
-  --g-spark-b: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2012%2012%22%20width=%2212%22%20height=%2212%22%20fill=%22%23fff%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20opacity=%22.07%22%20d=%22M4%201h1v1h-1zM0%209h1v1h-1zM4%206h1v1h-1zM6%208h1v1h-1zM5%202h1v1h-1zM11%203h1v1h-1zM4%207h1v1h-1zM0%203h1v1h-1zM9%207h1v1h-1zM0%201h1v1h-1zM1%2011h1v1h-1zM7%206h1v1h-1zM0%208h1v1h-1zM10%2011h1v1h-1zM6%205h1v1h-1zM5%2010h1v1h-1z%22/%3E%3Cpath%20opacity=%22.04%22%20d=%22M2%209h1v1h-1zM3%2011h1v1h-1zM5%209h1v1h-1zM4%2010h1v1h-1zM1%207h1v1h-1zM2%2011h1v1h-1zM7%209h1v1h-1zM7%2010h1v1h-1zM10%202h1v1h-1zM2%202h1v1h-1zM8%205h1v1h-1zM10%208h1v1h-1zM3%209h1v1h-1zM1%201h1v1h-1zM1%206h1v1h-1zM4%209h1v1h-1zM5%201h1v1h-1zM5%204h1v1h-1zM8%204h1v1h-1zM7%208h1v1h-1zM3%204h1v1h-1zM2%201h1v1h-1zM9%201h1v1h-1zM11%207h1v1h-1zM3%205h1v1h-1zM8%202h1v1h-1z%22/%3E%3C/svg%3E");
-  --g-spark-dark-a: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2016%2016%22%20width=%2216%22%20height=%2216%22%20fill=%22%23000%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20opacity=%22.05%22%20d=%22M8%2011h1v1h-1zM0%2014h1v1h-1zM7%201h1v1h-1zM5%203h1v1h-1zM11%2015h1v1h-1zM7%2012h1v1h-1zM3%207h1v1h-1zM0%206h1v1h-1zM13%208h1v1h-1zM5%2012h1v1h-1zM5%202h1v1h-1zM4%2014h1v1h-1zM4%204h1v1h-1zM0%200h1v1h-1zM6%206h1v1h-1zM5%205h1v1h-1zM9%2010h1v1h-1zM5%206h1v1h-1zM12%209h1v1h-1zM0%2011h1v1h-1zM13%205h1v1h-1zM4%208h1v1h-1zM2%2010h1v1h-1zM9%200h1v1h-1zM10%202h1v1h-1zM9%2011h1v1h-1zM9%2015h1v1h-1zM10%205h1v1h-1zM15%2015h1v1h-1zM5%201h1v1h-1z%22/%3E%3Cpath%20opacity=%22.03%22%20d=%22M8%200h1v1h-1zM11%2012h1v1h-1zM0%2013h1v1h-1zM1%205h1v1h-1zM6%203h1v1h-1zM7%2014h1v1h-1zM11%2011h1v1h-1zM8%2014h1v1h-1zM3%2011h1v1h-1zM9%201h1v1h-1zM13%202h1v1h-1zM6%2010h1v1h-1zM11%204h1v1h-1zM10%208h1v1h-1zM2%209h1v1h-1zM10%209h1v1h-1zM4%209h1v1h-1zM15%205h1v1h-1zM1%202h1v1h-1zM12%201h1v1h-1zM7%2011h1v1h-1zM13%204h1v1h-1zM1%201h1v1h-1zM15%2010h1v1h-1zM6%204h1v1h-1zM4%2013h1v1h-1zM3%205h1v1h-1zM13%2011h1v1h-1zM4%201h1v1h-1zM13%209h1v1h-1zM5%2014h1v1h-1zM15%208h1v1h-1zM12%204h1v1h-1zM3%2012h1v1h-1zM5%2015h1v1h-1zM2%2015h1v1h-1zM2%2011h1v1h-1zM1%209h1v1h-1zM11%208h1v1h-1zM5%200h1v1h-1zM14%209h1v1h-1zM11%2010h1v1h-1zM4%205h1v1h-1zM6%2011h1v1h-1zM15%209h1v1h-1zM2%2013h1v1h-1z%22/%3E%3Cpath%20opacity=%22.018%22%20d=%22M5%2013h1v1h-1zM9%208h1v1h-1zM5%207h1v1h-1zM15%207h1v1h-1zM4%203h1v1h-1zM15%206h1v1h-1zM1%2013h1v1h-1zM14%2011h1v1h-1zM12%202h1v1h-1zM6%207h1v1h-1zM11%200h1v1h-1zM8%2013h1v1h-1zM3%209h1v1h-1zM13%2013h1v1h-1zM11%2014h1v1h-1zM12%2015h1v1h-1zM0%2012h1v1h-1zM3%2010h1v1h-1zM4%2010h1v1h-1zM12%2013h1v1h-1zM13%207h1v1h-1zM15%2012h1v1h-1zM12%205h1v1h-1zM8%209h1v1h-1zM13%200h1v1h-1zM4%2015h1v1h-1zM0%203h1v1h-1zM14%207h1v1h-1zM4%2012h1v1h-1zM0%2015h1v1h-1zM8%207h1v1h-1zM15%201h1v1h-1zM7%2015h1v1h-1zM8%204h1v1h-1zM9%209h1v1h-1zM3%200h1v1h-1zM1%200h1v1h-1zM3%206h1v1h-1zM13%2015h1v1h-1zM12%206h1v1h-1z%22/%3E%3C/svg%3E");
-  --g-spark-twinkle: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2016%2016%22%20width=%2216%22%20height=%2216%22%20fill=%22%23fff%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20opacity=%22.14%22%20d=%22M12%2010h1v1h-1zM7%205h1v1h-1zM12%209h1v1h-1zM8%2012h1v1h-1zM0%207h1v1h-1zM0%2014h1v1h-1z%22/%3E%3Cpath%20opacity=%22.08%22%20d=%22M4%204h1v1h-1zM10%205h1v1h-1zM8%201h1v1h-1zM3%201h1v1h-1zM13%209h1v1h-1zM6%202h1v1h-1zM11%2015h1v1h-1zM4%200h1v1h-1zM3%203h1v1h-1z%22/%3E%3C/svg%3E");
-  --g-spark-twinkle-dark: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2016%2016%22%20width=%2216%22%20height=%2216%22%20fill=%22%23000%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20opacity=%22.07%22%20d=%22M12%2010h1v1h-1zM7%205h1v1h-1zM12%209h1v1h-1zM8%2012h1v1h-1zM0%207h1v1h-1zM0%2014h1v1h-1z%22/%3E%3Cpath%20opacity=%22.04%22%20d=%22M4%204h1v1h-1zM10%205h1v1h-1zM8%201h1v1h-1zM3%201h1v1h-1zM13%209h1v1h-1zM6%202h1v1h-1zM11%2015h1v1h-1zM4%200h1v1h-1zM3%203h1v1h-1z%22/%3E%3C/svg%3E");
-  --g-spark-dark-b: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2012%2012%22%20width=%2212%22%20height=%2212%22%20fill=%22%23000%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20opacity=%22.035%22%20d=%22M4%201h1v1h-1zM0%209h1v1h-1zM4%206h1v1h-1zM6%208h1v1h-1zM5%202h1v1h-1zM11%203h1v1h-1zM4%207h1v1h-1zM0%203h1v1h-1zM9%207h1v1h-1zM0%201h1v1h-1zM1%2011h1v1h-1zM7%206h1v1h-1zM0%208h1v1h-1zM10%2011h1v1h-1zM6%205h1v1h-1zM5%2010h1v1h-1z%22/%3E%3Cpath%20opacity=%22.02%22%20d=%22M2%209h1v1h-1zM3%2011h1v1h-1zM5%209h1v1h-1zM4%2010h1v1h-1zM1%207h1v1h-1zM2%2011h1v1h-1zM7%209h1v1h-1zM7%2010h1v1h-1zM10%202h1v1h-1zM2%202h1v1h-1zM8%205h1v1h-1zM10%208h1v1h-1zM3%209h1v1h-1zM1%201h1v1h-1zM1%206h1v1h-1zM4%209h1v1h-1zM5%201h1v1h-1zM5%204h1v1h-1zM8%204h1v1h-1zM7%208h1v1h-1zM3%204h1v1h-1zM2%201h1v1h-1zM9%201h1v1h-1zM11%207h1v1h-1zM3%205h1v1h-1zM8%202h1v1h-1z%22/%3E%3C/svg%3E");
-}
-
 .g-spark {
   position: relative;
   isolation: isolate;
   overflow: hidden;
 }
 
-.g-spark::before {
-  content: '';
+.g-spark-px {
   position: absolute;
-  inset: -2px;
+  top: 0;
+  left: 0;
   z-index: -1;
-  background-image: var(--g-spark-a), var(--g-spark-b);
-  background-size: 64px 64px, 60px 60px;
+  max-width: none;
   image-rendering: pixelated;
   pointer-events: none;
-
-  /* The wipe. The mask is two and a half times the button wide and
-     mostly empty, so at rest the button sits over its clear end and
-     the field is nowhere; sliding it to the other end brings the
-     covered end in from the right, trailing a long feather. */
-  -webkit-mask-image: linear-gradient(to right, transparent 0 52%, #000 94%);
-  mask-image: linear-gradient(to right, transparent 0 52%, #000 94%);
-  -webkit-mask-size: 250% 100%;
-  mask-size: 250% 100%;
-  -webkit-mask-position: 0% 0;
-  mask-position: 0% 0;
-  transition: -webkit-mask-position 560ms cubic-bezier(0.23, 1, 0.32, 1),
-    mask-position 560ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-/* On a pale control the sparks are cut out of it rather than laid
-   on it, so the effect reads the same way round. */
-.g-spark--dark::before {
-  background-image: var(--g-spark-dark-a), var(--g-spark-dark-b);
-}
-
-/* ── The twinkle ──────────────────────────────────────────────────
-   A second, far sparser tile over the field, re-rolling four times
-   in a loop. It is a handful of cells at a tenth opacity: the field
-   is what the hover is, and this is only there so a held pointer
-   does not sit on something completely still. */
-.g-spark::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  z-index: -1;
-  background-image: var(--g-spark-twinkle);
-  background-size: 64px 64px;
-  image-rendering: pixelated;
-  opacity: 0;
-  transition: opacity 320ms ease;
-  pointer-events: none;
-}
-
-.g-spark--dark::after {
-  background-image: var(--g-spark-twinkle-dark);
-}
-
-@keyframes g-spark-twinkle {
-  to {
-    background-position: -64px 64px;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .g-spark:hover::before,
-  .g-spark:focus-visible::before {
-    -webkit-mask-position: 100% 0;
-    mask-position: 100% 0;
-  }
-
-  .g-spark:hover::after,
-  .g-spark:focus-visible::after {
-    opacity: 1;
-    /* Four offsets, a third of a second each: slow enough to read as
-       the field settling rather than as static. */
-    animation: g-spark-twinkle 1.4s steps(4) infinite;
-    transition-delay: 220ms;
-  }
-}
-
-/* Touch: the field is simply there for the press. */
-.g-spark:active::before {
-  -webkit-mask-position: 100% 0;
-  mask-position: 100% 0;
-}
-
-/* Reduced motion: the field arrives, it just does not travel, and
-   nothing re-rolls. */
-@media (prefers-reduced-motion: reduce) {
-  .g-spark::after {
-    display: none;
-  }
-
-  .g-spark::before {
-    transition: opacity 120ms linear;
-    opacity: 0;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .g-spark:hover::before,
-  .g-spark:focus-visible::before,
-  .g-spark:active::before {
-    opacity: 1;
-  }
 }
 
 
@@ -493,9 +378,15 @@
   z-index: 0;
   width: 100%;
   height: 100%;
+  overflow: hidden;
   border-radius: inherit;
-  image-rendering: pixelated;
   pointer-events: none;
+}
+
+.g-dsurf canvas {
+  display: block;
+  max-width: none;
+  image-rendering: pixelated;
 }
 
 /* The nav capsule: black, and nothing else. It hangs directly over
@@ -547,9 +438,6 @@
 
 /* The wipe has to clear the button's own layers, which sit at z-index
    0 to 2; -1 would put it under the glass. */
-.g-hero-cta::before {
-  z-index: 1;
-}
 
 /* ── The star pill - GitHubStars.tsx ──────────────────────────────
    Built to the supplied recording: the GitHub mark turns into a star
@@ -865,11 +753,22 @@
   padding-bottom: calc(var(--g-rhythm) / 2);
 }
 
-/* The hero closes on the same half-measure, so the first join is
-   the same size as the rest. Its top padding is nav clearance and
-   is not part of the rhythm. */
+/* The hero takes the first screen and centres its statement in it, so
+   there is no dead band under the action on a tall window. It stops at a
+   height the type can still fill, and leaves a strip for the next band
+   to show there is more. Its top padding is nav clearance. */
 .g-hero {
-  padding-bottom: calc(var(--g-rhythm) / 2);
+  display: grid;
+  align-items: center;
+  min-height: min(calc(100svh - 72px), 1180px);
+  padding: 124px 0 64px;
+}
+
+/* Sized by the window's height as well as its width: it fills a big
+   screen, and never pushes the action below the fold of a short one. */
+.g-hero-title {
+  font-size: clamp(2.55rem, min(8.2vw, 15.5vh), 9rem);
+  line-height: 1.06;
 }
 
 .g-bn-head {
@@ -1130,11 +1029,25 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
+
+  /* Nine cards leave one over in two columns, so the first runs across
+     both. It is a sky, and a sky can take the width. */
+  .g-cb-card:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .g-cb-card:first-child .g-cb-view {
+    aspect-ratio: 21 / 9;
+  }
 }
 
 @media (max-width: 599px) {
   .g-cb-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .g-cb-card:first-child .g-cb-view {
+    aspect-ratio: 16 / 10;
   }
 }
 
@@ -1574,7 +1487,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  height: clamp(440px, 52vw, 880px);
+  height: clamp(600px, 52vw, 1120px);
   /* DitherFooter draws the giant mark on a canvas with whatever font
      this element resolves to, so the display face is set here and the
      legal row below takes the body face back. */

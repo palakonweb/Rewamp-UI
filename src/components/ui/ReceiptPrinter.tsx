@@ -7,8 +7,8 @@ import * as THREE from "three";
 /*  ReceiptPrinter + PaymentStatusScreen                               */
 /*                                                                     */
 /*  Press "Print receipt" → a thermal printer feeds a real-looking     */
-/*  receipt out of its slot line by line (red LED blinking), confetti  */
-/*  pops when it's done (green LED). The receipt is a physical sheet:  */
+/*  receipt out of its slot line by line (blue LED blinking), confetti */
+/*  pops when it's done (LED steady). The receipt is a physical sheet:  */
 /*  cloth-simulated in WebGL, lit, cream thermal paper with grain.     */
 /*  Grab it and it bends; pull it DOWN firmly and it tears off at the  */
 /*  slot with a serrated edge, flutters away, and the printer prints   */
@@ -49,6 +49,8 @@ type ReceiptPrinterProps = {
   printCopyAfterTear?: boolean;
   /** ms per printed "line" step (default 60) */
   lineMs?: number;
+  /** Called when the first print begins. */
+  onStart?: () => void;
   onPrinted?: (isCopy: boolean) => void;
   onTear?: () => void;
   className?: string;
@@ -57,21 +59,21 @@ type ReceiptPrinterProps = {
 export const DEMO_INVOICE: Invoice = {
   merchant: "REWAMP UI",
   tagline: "COMPONENT LIBRARY",
-  address: "SHIBUYA, TOKYO · NEW DELHI",
-  invoiceNo: "JS-0626",
+  address: "THE SUNNY SPOT, BY THE WINDOW",
+  invoiceNo: "MEOW-0626",
   date: "01.12.2026  19:50",
-  trip: "JAPAN SUMMER 2026",
+  trip: "CAT SUPPLIES 2026",
   items: [
-    { label: "FLIGHTS DEL-NRT", note: "6 x RETURN ECONOMY", amount: 12600 },
-    { label: "HOTEL GRACERY", note: "7 NIGHTS · 3 ROOMS", amount: 9800 },
-    { label: "JR RAIL PASS", note: "6 x 7-DAY", amount: 3240 },
-    { label: "FOOD & ACTIVITIES", amount: 4360 },
+    { label: "SALMON TREATS", note: "6 x FAMILY BAG", amount: 54 },
+    { label: "SCRATCHING POST", note: "SOFA STILL PREFERRED", amount: 78 },
+    { label: "LASER POINTER", note: "NEVER CAUGHT", amount: 12 },
+    { label: "THE BOX IT CAME IN", amount: 0 },
   ],
   serviceFee: 0,
   members: [
-    { name: "Liquid Todo", paid: true },
-    { name: "Glass Dock", paid: true },
-    { name: "Liquid Message", paid: false },
+    { name: "Mochi", paid: true },
+    { name: "Biscuit", paid: true },
+    { name: "Luna", paid: false },
   ],
   card: "VISA **** 2122",
   auth: "7F21A0",
@@ -84,7 +86,7 @@ export const DEMO_INVOICE: Invoice = {
 
 const PAPER = "#F1F1F1";
 const INK = "#1b1b1c";
-const MONO = `"JetBrains Mono","IBM Plex Mono","SFMono-Regular",ui-monospace,Menlo,Consolas,monospace`;
+const MONO = `"SF Mono","SFMono-Regular",ui-monospace,Menlo,Consolas,monospace`;
 
 function money(n: number, cur = "USD") {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: cur, minimumFractionDigits: 2 }).format(n);
@@ -359,7 +361,7 @@ const FRAG = /* glsl */ `
     vec3 L = normalize(vec3(-0.35, 0.55, 0.85));
     float diff = max(dot(n, L), 0.0);
     float shade = 0.74 + 0.30 * diff;
-    float spec = pow(max(dot(reflect(-L, n), vec3(0.072, 0.072, 0.072)), 0.0), 28.0) * 0.07;
+    float spec = pow(max(reflect(-L, n).z, 0.0), 28.0) * 0.07;
     float e = abs(vUv.x - 0.5) * 2.0;
     shade *= 1.0 - 0.07 * smoothstep(0.78, 1.0, e);
     if (uTorn < 0.5) shade *= 1.0 - 0.22 * exp(-(uSlotY - vPos.y) / 22.0);
@@ -405,7 +407,8 @@ function makeCloth(W: number, H: number, cols: number, rows: number, topY: numbe
 /*  3b. Confetti                                                       */
 /* ================================================================== */
 
-const CONFETTI_COLORS = ["#9B9B9B", "#232323", "#BDBDBD", "#535353", "#898989", "#747474", "#F1F1F1"];
+/* The accent, its tints, and two neutrals that read on any page. */
+const CONFETTI_COLORS = ["#007aff", "#007aff", "#4da3ff", "#9cccff", "#8a8a8a", "#d4d4d4"];
 
 function burstConfetti(canvas: HTMLCanvasElement, originY: number) {
   const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -489,6 +492,7 @@ export function ReceiptPrinter({
   confetti = true,
   printCopyAfterTear = true,
   lineMs = 60,
+  onStart,
   onPrinted,
   onTear,
   className = "",
@@ -497,8 +501,10 @@ export function ReceiptPrinter({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const confettiRef = useRef<HTMLCanvasElement>(null);
   const api = useRef<{ print: () => void; feed: () => void }>({ print: () => {}, feed: () => {} });
-  const cb = useRef({ onPrinted, onTear });
-  cb.current = { onPrinted, onTear };
+  const cb = useRef({ onStart, onPrinted, onTear });
+  useEffect(() => {
+    cb.current = { onStart, onPrinted, onTear };
+  });
 
   const [phase, setPhase] = useState<Phase>("idle");
   const [started, setStarted] = useState(false);
@@ -836,7 +842,20 @@ export function ReceiptPrinter({
     let raf = 0;
     let last = performance.now();
     let acc = 0;
+    // Nothing to simulate or draw off screen, or with no paper out.
+    let onScreen = true;
+    let blank = false;
+    const watch = new IntersectionObserver(([en]) => {
+      onScreen = en.isIntersecting;
+    });
+    watch.observe(wrap);
     const frame = (now: number) => {
+      if (!onScreen || (!sheets.length && blank)) {
+        last = now;
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      blank = !sheets.length;
       const dt = Math.min(64, now - last);
       last = now;
 
@@ -896,6 +915,7 @@ export function ReceiptPrinter({
         ([en]) => {
           if (en.isIntersecting && !sheets.length && !printedOriginal) {
             setStarted(true);
+            cb.current.onStart?.();
             print(false);
           }
         },
@@ -908,6 +928,7 @@ export function ReceiptPrinter({
       disposed = true;
       cancelAnimationFrame(raf);
       io?.disconnect();
+      watch.disconnect();
       ro.disconnect();
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
@@ -926,29 +947,45 @@ export function ReceiptPrinter({
 
       <div className={`rp-printer ${phase === "printing" ? "is-printing" : ""}`} style={{ top: SLOT_TOP, width: W + 64 }}>
         <span className={`rp-led rp-led--${phase === "printing" ? "printing" : phase === "idle" ? "idle" : "done"}`} />
+      </div>
+
+      {/* Touches scroll the page until there is paper to hold. */}
+      <canvas
+        ref={canvasRef}
+        className="rp-canvas"
+        role="img"
+        aria-label="Receipt. Drag to bend it, pull down to tear it off."
+        style={{ touchAction: phase === "idle" ? "auto" : "none" }}
+      />
+
+      {/* Over the canvas, which would otherwise take its clicks. */}
+      <div className="rp-face" style={{ top: SLOT_TOP, width: W + 64 }}>
         <button
           type="button"
           className="rp-feed"
+          disabled={phase === "printing"}
           onClick={() => {
-            setStarted(true);
-            api.current.feed();
+            if (!started) {
+              setStarted(true);
+              cb.current.onStart?.();
+              api.current.print();
+            } else api.current.feed();
           }}
-          aria-label="Tear off and print a copy"
+          aria-label={started ? "Tear off and print a copy" : printLabel}
         >
           FEED
         </button>
       </div>
-
-      <canvas ref={canvasRef} className="rp-canvas" aria-label="Receipt — drag to bend, pull down to tear off" />
       <div className="rp-slot" style={{ top: SLOT_Y - 12, width: W + 22 }} />
 
-      <div className={`rp-start ${started ? "is-gone" : ""}`} style={{ top: "50%", transform: "translateY(-50%)" }}>
+      <div className={`rp-start ${started ? "is-gone" : ""}`} style={{ top: SLOT_TOP + 92 + 32 }}>
         <button
           type="button"
           className="rp-start-btn"
           disabled={started}
           onClick={() => {
             setStarted(true);
+            cb.current.onStart?.();
             api.current.print();
           }}
         >
@@ -1027,7 +1064,7 @@ export default function PaymentStatusScreen({
       />
 
       <div className={`ps-actions ${printed ? "is-on" : ""}`}>
-        <button type="button" className="ps-ghost ps-dark" onClick={() => (onRemind ? onRemind() : say("Reminder sent to unpaid members"))}>
+        <button type="button" className="ps-ghost ps-dark" onClick={() => (onRemind ? onRemind() : say("Reminder sent to unpaid cats"))}>
           Send reminder
         </button>
         <button type="button" className="ps-ghost" onClick={() => (onDownload ? onDownload() : say("Downloading invoice…"))}>
@@ -1059,18 +1096,22 @@ export default function PaymentStatusScreen({
 
 const CSS = `
 .rp-wrap{position:relative; width:100%; overflow:visible; user-select:none; -webkit-user-select:none}
-.rp-canvas{position:absolute; inset:0; z-index:2; touch-action:none; display:block;
+.rp-canvas{position:absolute; inset:0; z-index:2; display:block;
   filter:drop-shadow(0 14px 18px rgba(0,0,0,.10)) drop-shadow(0 2px 3px rgba(0,0,0,.06))}
 .rp-printer{position:absolute; left:50%; transform:translateX(-50%); height:92px; z-index:1; border-radius:12px;
   background:linear-gradient(180deg,#3a3a3c 0%,#262628 55%,#1d1d1f 100%);
   box-shadow:0 1px 0 rgba(255,255,255,.12) inset, 0 -1px 0 rgba(0,0,0,.6) inset, 0 12px 26px rgba(0,0,0,.25)}
 .rp-printer.is-printing{animation:rp-hum .09s linear infinite}
-.rp-led{position:absolute; right:16px; top:12px; width:6px; height:6px; border-radius:50%; background:#282828}
-.rp-led--printing{background:#646464; box-shadow:0 0 8px #646464; animation:rp-blink .5s steps(2) infinite}
-.rp-led--done{background:#AAAAAA; box-shadow:0 0 8px #AAAAAA}
+.rp-led{position:absolute; right:16px; top:12px; width:6px; height:6px; border-radius:50%; background:#4a4a4a}
+.rp-led--printing{background:var(--component-accent,#4da3ff); box-shadow:0 0 8px var(--component-accent,#4da3ff); animation:rp-blink .5s steps(2) infinite}
+.rp-led--done{background:var(--component-accent,#4da3ff); box-shadow:0 0 8px var(--component-accent,#4da3ff)}
+.rp-face{position:absolute; left:50%; transform:translateX(-50%); height:0; z-index:4}
 .rp-feed{all:unset; cursor:pointer; position:absolute; left:16px; top:9px; font:600 8px/1 ui-monospace,Menlo,monospace;
-  letter-spacing:.12em; color:#8e8e93; padding:3px 6px; border-radius:4px; background:#1a1a1c; box-shadow:0 1px 0 rgba(255,255,255,.08) inset}
-.rp-feed:hover{color:#d1d1d6}
+  letter-spacing:.12em; color:#b4b4b4; padding:3px 6px; border-radius:4px; background:#1a1a1c; box-shadow:0 1px 0 rgba(255,255,255,.08) inset}
+.rp-feed::after{content:""; position:absolute; inset:-9px -12px}
+.rp-feed:hover{color:#fff}
+.rp-feed:disabled{cursor:default; opacity:.5}
+.rp-feed:focus-visible{outline:2px solid var(--component-accent,#4da3ff); outline-offset:2px}
 .rp-slot{position:absolute; left:50%; transform:translateX(-50%); height:14px; z-index:3; border-radius:7px;
   background:linear-gradient(180deg,#000 0%,#0b0b0c 60%,#2a2a2c 100%); box-shadow:0 1px 0 rgba(255,255,255,.1), 0 -1px 0 rgba(0,0,0,.5)}
 .rp-confetti{position:absolute; left:-40px; top:-40px; width:calc(100% + 80px); height:calc(100% + 80px); z-index:6; pointer-events:none}
@@ -1078,24 +1119,25 @@ const CSS = `
   transition:opacity .3s ease, transform .35s cubic-bezier(.3,.7,.2,1)}
 .rp-start.is-gone{opacity:0; transform:translateY(12px); pointer-events:none}
 .rp-start-btn{all:unset; box-sizing:border-box; cursor:pointer; display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 22px;
-  border-radius:999px; font:500 15px/1 "Inter",ui-sans-serif,system-ui,sans-serif; color:#fff;
-  background:linear-gradient(180deg,#747474,#535353); box-shadow:0 8px 20px rgba(83, 83, 83,.28), 0 1px 0 rgba(255,255,255,.15) inset;
+  border-radius:999px; font:600 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:#fff;
+  background:var(--component-accent-fill,#0071eb); box-shadow:0 8px 20px -6px color-mix(in srgb,var(--component-accent-fill,#0071eb) 55%,transparent), 0 1px 0 rgba(255,255,255,.25) inset;
   transition:transform .15s ease, box-shadow .2s ease}
-.rp-start-btn:hover{box-shadow:0 10px 26px rgba(83, 83, 83,.36), 0 1px 0 rgba(255,255,255,.15) inset}
+.rp-start-btn:hover{filter:brightness(1.08)}
 .rp-start-btn:active{transform:scale(.97)}
-.rp-start-btn:focus-visible{outline:2px solid #959595; outline-offset:3px}
-.rp-start-hint{font:400 12.5px/1 "Inter",ui-sans-serif,system-ui,sans-serif; color:#9a9a9a}
+.rp-start-btn:focus-visible{outline:2px solid var(--component-accent,#007aff); outline-offset:3px}
+.rp-start-hint{font:400 12.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:#808080}
 .rp-hint{position:absolute; left:0; right:0; z-index:1; display:flex; justify-content:center; align-items:center; gap:5px;
-  font:500 11.5px/1 "Inter",ui-sans-serif,system-ui,sans-serif; color:#9a9a9a; opacity:0; transform:translateY(-4px);
+  font:500 11.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:#808080; opacity:0; transform:translateY(-4px);
   transition:opacity .4s ease .3s, transform .4s ease .3s; pointer-events:none}
 .rp-hint.is-on{opacity:1; transform:none}
 .rp-hint svg{animation:rp-nudge 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.rp-printer.is-printing,.rp-hint svg,.rp-led--printing{animation:none}}
 @keyframes rp-nudge{50%{transform:translateY(3px)}}
 @keyframes rp-blink{50%{opacity:.25}}
 @keyframes rp-hum{0%{transform:translate(-50%,0)}50%{transform:translate(calc(-50% + .4px),.3px)}100%{transform:translate(-50%,0)}}
 
 .ps-screen{position:relative; max-width:402px; margin:0 auto; min-height:100vh; background:#fff; overflow-x:hidden;
-  font-family:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; color:#111; -webkit-font-smoothing:antialiased; padding-bottom:28px}
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:#111; -webkit-font-smoothing:antialiased; padding-bottom:28px}
 .ps-head{display:flex; align-items:center; justify-content:space-between; padding:14px 22px 6px; position:relative; z-index:7; background:#fff}
 .ps-head h1{margin:0; font-size:20px; font-weight:700; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1.5px}
 .ps-icon{all:unset; cursor:pointer; width:28px; height:28px; display:grid; place-items:center; color:#222; border-radius:8px}
@@ -1106,14 +1148,14 @@ const CSS = `
 .ps-ghost{all:unset; cursor:pointer; height:34px; padding:0 16px; border-radius:999px; font-size:13px; font-weight:500; color:#111;
   background:#fff; box-shadow:0 0 0 1px #e4e4e4 inset, 0 2px 8px rgba(0,0,0,.05); transition:transform .15s ease}
 .ps-ghost:active{transform:scale(.97)}
-.ps-dark{background:#535353; color:#fff; box-shadow:0 4px 12px rgba(83, 83, 83,.25)}
+.ps-dark{background:#171717; color:#fff; box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .ps-method{display:flex; justify-content:space-between; align-items:center; padding:0 18px; font-size:13.5px; color:#8a8a8a}
 .ps-card{display:inline-flex; align-items:center; gap:8px}
 .ps-card i{width:30px; height:18px; border-radius:3px; background:linear-gradient(135deg,#111,#2b2b2b)}
 .ps-pay{all:unset; box-sizing:border-box; cursor:pointer; display:block; width:calc(100% - 80px); margin:24px auto 0; height:48px;
   border-radius:8px; text-align:center; line-height:48px; font-size:17px; font-weight:500; color:#fff;
-  background:linear-gradient(180deg,#747474,#535353); box-shadow:0 8px 20px rgba(83, 83, 83,.28); transition:transform .15s ease, box-shadow .2s ease}
-.ps-pay:hover{box-shadow:0 10px 26px rgba(83, 83, 83,.36)}
+  background:var(--component-accent-fill,#0071eb); box-shadow:0 8px 20px -6px color-mix(in srgb,var(--component-accent-fill,#0071eb) 55%,transparent), 0 1px 0 rgba(255,255,255,.25) inset; transition:transform .15s ease, box-shadow .2s ease}
+.ps-pay:hover{filter:brightness(1.08)}
 .ps-pay:active{transform:scale(.98)}
 .ps-toast{position:fixed; left:50%; bottom:28px; transform:translate(-50%,10px); opacity:0; pointer-events:none; z-index:20;
   background:#232323; color:#fff; font-size:12.5px; padding:8px 14px; border-radius:999px; transition:all .25s ease}

@@ -48,18 +48,20 @@ export const CATEGORY_INDEX = categories.map((c) => ({
 }));
 
 /* ── The bento ───────────────────────────────────────────────────────
-   Six components, and the cell each one takes.
+   Nine components, and the cell each one takes.
 
-   Six because the page now shows its work once. A masonry wall and a
+   Nine, on one grid, because the page shows its work once. A masonry wall and a
    bento under it were two grids making the same argument, and the
    wall's filter rail was a catalogue growing inside a landing page -
    /components is the catalogue.
 
-   One per category, so six cards show six different kinds of thing:
-   a backdrop, a button, an orb, a list, a dock and a switch.
+   Picked for range and for what they do when touched: a sky, an orb,
+   a globe, a printer, a picture, a dock, a list, a chat bubble and a
+   chart.
 
-   Every cell is the same size, so there is nothing to write here but
-   the slug - the title and the New flag come from docsRegistry, and a
+   Every cell is the same size. `fit` is for a component drawn larger
+   than its cell: it is laid out in a cell 1/fit as big and scaled down,
+   both live and when it is filmed. The title and the New flag come from docsRegistry, and a
    rename there cannot leave this page stale.
 
    The cards play recorded clips, not the live components: change a
@@ -67,19 +69,23 @@ export const CATEGORY_INDEX = categories.map((c) => ({
    scripts/record-clips.mjs). A pick with no clip yet falls back to
    its live component. */
 const BENTO_PICKS = [
-  'pixel-cloud-background',
-  'book-a-call-button',
-  'marbled-fluid-orb',
-  'liquid-todo',
-  'glass-action-dock',
-  'theme-sweep-toggle',
+  { slug: 'pixel-cloud-background' },
+  { slug: 'marbled-fluid-orb' },
+  { slug: 'traffic-globe', fit: 0.42 },
+  { slug: 'receipt-printer' },
+  { slug: 'dither-reveal', fit: 0.56 },
+  { slug: 'glass-stretch-nav', fit: 0.8 },
+  { slug: 'liquid-todo', fit: 0.78 },
+  { slug: 'long-press-react', fit: 0.85 },
+  { slug: 'glow-cash-chart', fit: 0.5 },
 ];
 
-export const BENTO = BENTO_PICKS.map((slug) => {
+export const BENTO = BENTO_PICKS.map(({ slug, fit }) => {
   const found = findComponentBySlug(slug);
   if (!found) throw new Error(`galleryData: unknown component slug "${slug}"`);
   return {
     slug,
+    fit,
     title: found.entry.title,
     isNew: Boolean(found.entry.isNew),
     category: found.category.id,

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
 import LiquidGlassNav from './LiquidGlassNav';
-import { getSiteTheme, SITE_THEME_EVENT } from '../../lib/siteTheme';
+import { getSiteTheme, setSiteTheme, SITE_THEME_EVENT } from '../../lib/siteTheme';
 
 /* ═══════════════════════════════════════════════════════════════════
    Liquid Glass Nav - the pill, and nothing else.
@@ -13,8 +13,9 @@ import { getSiteTheme, SITE_THEME_EVENT } from '../../lib/siteTheme';
    That made the nav's own mode matter: its ink is white on dark and
    near-black on light, and the demo was starting it on light whatever
    the page was doing, so on a dark stage the icons were dark on dark.
-   It starts from the site's theme now and follows it. The switch in
-   the pill still works, and still wins until the page itself changes.
+   It starts from the site's theme now and follows it, and the switch in
+   the pill sets the site's theme: a nav's theme switch changes the page,
+   and flipping only the pill put white icons on a white stage.
    ═══════════════════════════════════════════════════════════════════ */
 
 export default function LiquidGlassNavShowcase() {
@@ -36,7 +37,7 @@ export default function LiquidGlassNavShowcase() {
 
   return (
     <div className="flex h-full w-full items-center justify-center p-6">
-      <LiquidGlassNav theme={theme} onToggleTheme={setTheme} />
+      <LiquidGlassNav theme={theme} onToggleTheme={setSiteTheme} />
     </div>
   );
 }

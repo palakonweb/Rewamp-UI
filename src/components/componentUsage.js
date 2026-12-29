@@ -68,10 +68,10 @@ export default function Hero() {
   return (
     <section className="relative h-screen overflow-hidden">
       <GradientWaveBackground
-        deepColor="#070818"
-        midColor="#15143A"
-        lineColor="#E11D74"
-        edgeColor="#7C3AED"
+        deepColor="#0a0812"
+        midColor="#171421"
+        lineColor="#e6def2"
+        edgeColor="#7a6b9e"
         speed={0.4}
       />
     </section>
@@ -94,10 +94,10 @@ export default function Hero() {
 }`,
 
   // ── Buttons ──────────────────────────────────────────────────────────────
-  'gloss-button': `import GlossButtonShowcase from "@/components/ui/GlossButtonShowcase";
+  'gloss-button': `import { GlossButton } from "@/components/ui/GlossButtonShowcase";
 
 export default function Example() {
-  return <GlossButtonShowcase />;
+  return <GlossButton onClick={() => alert("Purr")}>Pet the cat</GlossButton>;
 }`,
   'book-a-call-button': `import BookACallButton from "@/components/ui/BookACallButton";
 
@@ -236,19 +236,19 @@ export default function Example() {
 export default function Example() {
   return (
     <div className="w-[520px]">
-      <DotPlanChart title="Plan usage" theme="light" onInspect={(point) => console.log(point)} />
+      <DotPlanChart title="Treats this month" theme="light" onInspect={(point) => console.log(point)} />
     </div>
   );
 }
 
 // Pass your own series:
-// <DotPlanChart data={[{ label: "Jan", value: 1200 }, { label: "Feb", value: 1850 }]} />`,
+// <DotPlanChart data={[{ label: "Mon", value: 12, compare: 10 }, { label: "Tue", value: 19, compare: 20 }]} />`,
   'area-chart': `import { AreaChart } from "@/components/ui/GraphKit";
 
 export default function Example() {
   return (
     <div className="w-[520px]">
-      <AreaChart title="Revenue" theme="light" onInspect={(point) => console.log(point)} />
+      <AreaChart title="Naps taken" theme="light" onInspect={(point) => console.log(point)} />
     </div>
   );
 }`,
@@ -257,7 +257,7 @@ export default function Example() {
 export default function Example() {
   return (
     <div className="w-[520px]">
-      <GrowthChart title="Growth" theme="dark" onInspect={(point) => console.log(point)} />
+      <GrowthChart title="Cat habits" theme="dark" onInspect={(point) => console.log(point)} />
     </div>
   );
 }`,
@@ -266,7 +266,7 @@ export default function Example() {
 export default function Example() {
   return (
     <div className="w-[520px]">
-      <GlowCashChart title="Cash flow" theme="dark" onInspect={(point) => console.log(point)} />
+      <GlowCashChart title="Treat jar" theme="dark" onInspect={(point) => console.log(point)} />
     </div>
   );
 }`,
@@ -275,7 +275,7 @@ export default function Example() {
 export default function Example() {
   return (
     <div className="w-[520px]">
-      <TrafficGlobe title="Global traffic" theme="dark" onChange={(city) => console.log(city)} />
+      <TrafficGlobe title="Cats online" theme="dark" onChange={(city) => console.log(city)} />
     </div>
   );
 }`,
@@ -359,7 +359,7 @@ import { useState } from "react";
 import LiquidGlassNav from "@/components/ui/LiquidGlassNav";
 
 export default function Example() {
-  const [active, setActive] = useState("home");
+  const [active, setActive] = useState("Home");
 
   return <LiquidGlassNav active={active} onSelect={setActive} showThemeToggle />;
 }`,

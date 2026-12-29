@@ -10,45 +10,38 @@
        their own - so that one is the same mark plated on the brand
        blue. See public/logos/butterfly-plate.svg. -->
   <link rel="icon" type="image/svg+xml" href="/logos/White-Butterfly.svg" />
-  <link rel="apple-touch-icon" href="/logos/butterfly-plate.svg" />
+  <link rel="apple-touch-icon" href="/logos/icon-180.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>RewampUI - Free Animated React Components, Copy &amp; Paste</title>
-  <!-- The RW_COUNT-style tokens below are filled at build time from the component registry
-       by scripts/vite-seo.mjs, which also injects the JSON-LD (WebSite,
-       SoftwareSourceCode, FAQPage) at the end of the head and emits robots.txt,
-       sitemap.xml and llms.txt. Do not hardcode the count here. -->
-  <meta
-    name="description"
-    content="%RW_COUNT% free animated React components: WebGL backgrounds, AI chat UI, charts and buttons. Tailwind CSS + Framer Motion. Copy, paste, own the code. MIT."
-  />
-  <meta name="keywords" content="%RW_KEYWORDS%" />
+  <!-- Every %RW_...% below is filled by scripts/vite-seo.mjs, which also writes
+       a page like this one for each component, with its own title, text and
+       structured data. Titles and descriptions live in src/lib/pageMeta.js. -->
+  <title>%RW_TITLE%</title>
+  <meta name="description" content="%RW_DESCRIPTION%" />
   <meta name="author" content="Palak (palakonweb)" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <link rel="canonical" href="https://rewampui.com/" />
-  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-  <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="robots" content="%RW_ROBOTS%" />
+  <link rel="canonical" href="%RW_URL%" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="text/markdown" title="Plain text for AI tools" href="%RW_MARKDOWN%" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
 
-  <!-- Open Graph / X. No image is declared: a card with a broken or
-       missing image is worse than a card without one, so add og:image
-       here once an asset exists at a stable URL. -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="RewampUI" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:url" content="https://rewampui.com/" />
-  <meta property="og:title" content="RewampUI - Make your interfaces feel alive." />
-  <meta
-    property="og:description"
-    content="A free collection of %RW_COUNT% animated React components. Live previews, copy-paste code and beautiful interactions."
-  />
+  <meta property="og:url" content="%RW_URL%" />
+  <meta property="og:title" content="%RW_TITLE%" />
+  <meta property="og:description" content="%RW_DESCRIPTION%" />
+  <meta property="og:image" content="%RW_IMAGE%" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="%RW_IMAGE_ALT%" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@palakonweb" />
   <meta name="twitter:creator" content="@palakonweb" />
-  <meta name="twitter:title" content="RewampUI - Make your interfaces feel alive." />
-  <meta
-    name="twitter:description"
-    content="A free collection of %RW_COUNT% animated React components. Live previews, copy-paste code and beautiful interactions."
-  />
+  <meta name="twitter:title" content="%RW_TITLE%" />
+  <meta name="twitter:description" content="%RW_DESCRIPTION%" />
+  <meta name="twitter:image" content="%RW_IMAGE%" />
+  %RW_JSONLD%
 
   <!-- Brand typeface is SF Pro (see AGENTS.md). SF Pro is an Apple system
        font and is not distributable via Google Fonts/CDN, so it cannot be
@@ -56,9 +49,9 @@
        picked up automatically via -apple-system on Mac/iOS/Safari; other
        platforms fall through to the documented fallback stack only
        (no Inter or other typefaces mixed in, per Agent.md). -->
-  <!-- One request, not two: every <link rel=stylesheet> here blocks the
-       first paint, and Google Fonts serves any number of families from
-       a single css2 URL. Geist Mono is the app-wide code face
+  <!-- Loaded without blocking the first paint: a print stylesheet is fetched
+       at low priority, then switched on. Text shows in the system font until
+       it arrives. Geist Mono is the app-wide code face
        (--font-mono); Outfit is the landing page's display face - its
        headings, the wordmark and the footer's giant mark - and part of
        the documented .rw-gallery exception in AGENTS.md. Body text on
@@ -71,8 +64,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'"
+    href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800;900&display=swap"
   />
 
   <!-- Satoshi, used only by the landing page (.rw-gallery scope) - see the
@@ -81,9 +74,17 @@
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link
-    rel="stylesheet"
+    rel="stylesheet" media="print" onload="this.media='all'"
     href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
   />
+  <!-- What a crawler reads: hidden as soon as scripts run, since the app
+       draws the same thing itself. -->
+  <script>document.documentElement.classList.add('js')</script>
+  <style>
+    .js .rw-static { display: none }
+    .rw-static { max-width: 720px; margin: 0 auto; padding: 32px 20px; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif }
+    .rw-static pre { overflow: auto; padding: 16px; background: #f5f5f5; white-space: pre-wrap }
+  </style>
 </head>
 
 <body>
@@ -102,17 +103,7 @@
       } catch (e) {}
     })();
   </script>
-  <div id="root"></div>
-  <!-- For readers that do not run JavaScript. The app replaces none of
-       this; it is simply not shown when scripts run. -->
-  <noscript>
-    <h1>RewampUI - free animated React components</h1>
-    <p>RewampUI is a free, open-source (MIT) library of %RW_COUNT% animated React
-      components in %RW_CATEGORY_COUNT% categories. Copy a component's source from
-      <a href="/components">the component browser</a> or run
-      <code>npx rewampui add &lt;slug&gt;</code>. Source on
-      <a href="https://github.com/palakonweb/Rewamp-UI">GitHub</a>.</p>
-  </noscript>
+  <div id="root">%RW_CONTENT%</div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

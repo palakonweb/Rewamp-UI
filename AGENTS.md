@@ -26,9 +26,11 @@ Rules:
 
 ---
 
-## Color - Monochrome v4.0 (FINAL)
+## Color - Black, white and one blue (v5.0)
 
-**There is no brand color.** The site itself - docs shell, `/components`, navigation, every page of chrome the library sits inside - is black, white and pure grey. This replaces every earlier palette (lilac/purple, the interim pink ramp, and the Monday Blues `#1D56CF` blue ramp). Do not reintroduce a hue into the chrome without explicit instruction.
+**Components use black, white, pure grey and one blue accent** (owner's instruction, 2026-12-29): `#007AFF` on light, `#4DA3FF` on dark, and `#0071EB` for a blue fill under white text. In code that is `var(--component-accent)` and `var(--component-accent-fill)`, with the same hex as the fallback so a copied component works alone. The blue marks one thing at a time: the active state, the primary action, progress, the focus ring, or the one chart series that matters. No other hue belongs in a UI widget.
+
+**The chrome has no brand color.** The site itself - docs shell, `/components`, navigation, every page of chrome the library sits inside - is black, white and pure grey. This replaces every earlier palette (lilac/purple, the interim pink ramp, and the Monday Blues `#1D56CF` blue ramp). Do not reintroduce another hue without explicit instruction.
 
 The library's own visual components are the documented exception: the ones whose **subject** is colour keep their designed palettes (see below). The site stays monochrome so the work on show in it can carry colour.
 
@@ -92,10 +94,11 @@ Scope and rules for it:
 - It covers three files per component where they exist: the component, its
   showcase, and the copy-paste source string (`*Source.{js,ts}`). Keep them in
   step - what a visitor copies must match what they saw.
-- UI widgets stay monochrome: buttons, navbars, sidebars, cards, task and todo
-  lists, inputs, toolbars. Hue there is decoration; hue in a background is the
-  component.
-- Everything outside this list and the landing page still answers to the rule
+- UI widgets use the grey ramp and the blue accent only: buttons, navbars,
+  sidebars, cards, charts, task and todo lists, inputs, toolbars. Any other hue
+  there is decoration; hue in a background is the component.
+- The checker accepts the accent and its tints and shades (hue 202 to 222).
+  Everything else outside this list and the landing page answers to the rule
   above, and `node scripts/check-monochrome.mjs` must exit 0.
 
 ---
@@ -109,3 +112,10 @@ Scope and rules for it:
 ## Enforcement
 - Any new component, page, or PR that introduces a font other than SF Pro (Regular/Semibold) or a color not sourced from the tokens above should be flagged and corrected before merge.
 - If SF Pro licensing/webfont delivery is not available in a given environment, note it explicitly and use the documented fallback stack - do not silently switch to a different typeface without flagging it.
+
+---
+
+## Demo content and prompts (added 2026-12-29, owner's instruction)
+- Sample text in every component is about the library or about cats. No office, travel or finance filler.
+- A component whose interaction is not obvious carries a `hint` in `componentDocs.js`, and a `hintTouch` where the wording differs on a touch screen.
+- The AI prompt for a component tells an agent how to **build it from scratch**, never how to add or install it. Construction notes live in `componentRecipes.js`; a new component needs an entry there.

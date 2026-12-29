@@ -13,7 +13,7 @@ import { DotPlanChart } from './GraphKit';
 export default function DotPlanChartShowcase() {
   return (
     <GraphKitFrame
-      width={430}
+      width={560}
       render={(theme) => <DotPlanChart theme={theme} />}
     />
   );

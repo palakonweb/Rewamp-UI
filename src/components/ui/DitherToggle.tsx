@@ -31,7 +31,7 @@ function mount(canvas: HTMLCanvasElement, initial: boolean) {
     }
     ctx.save();
     ctx.translate(2*night,-2*night);
-    ctx.fillStyle="#303137";
+    ctx.fillStyle="#323232";
     ctx.beginPath();
     for(let i=-7;i<=7;i++) for(let j=-7;j<=7;j++) {
       const outer=radius-Math.hypot(i,j);

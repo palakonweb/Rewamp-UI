@@ -1,72 +1,50 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import MarbledFluidOrb from './MarbledFluidOrb';
 
 const PHRASES = [
   'thinking...',
-  'weaving thoughts...',
-  'connecting sparks...',
-  'almost there...',
-  'crafting magic...',
+  'chasing yarn...',
+  'making biscuits...',
+  'almost purrfect...',
+  'one more stretch...',
   'all set for you',
 ];
 
 export default function MarbledFluidOrbShowcase() {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [index, setIndex] = useState(0);
+  const calm = useReducedMotion();
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % PHRASES.length);
-    }, 2400);
-
+    const interval = setInterval(() => setIndex((i) => (i + 1) % PHRASES.length), 2400);
     return () => clearInterval(interval);
   }, []);
 
-  const currentPhrase = PHRASES[currentIndex];
-
   return (
-    <div className="w-full h-full flex flex-col gap-6">
-      {/* ── Studio Canvas ── */}
-      <div
-        className="relative w-full h-full flex flex-col items-center justify-center p-8 sm:p-14 select-none"
-      >
-        {/* ── WHITE AI THINKING PILL: Marbled Glass Orb on LEFT, Shimmery Text on RIGHT ── */}
-        <motion.div
-          layout
-          transition={{ type: 'spring', stiffness: 350, damping: 28 }}
-          className="relative flex items-center gap-3.5 pl-3.5 pr-6 py-2.5 rounded-full border border-black/10 shadow-lg shadow-black/5 backdrop-blur-md bg-white cursor-default my-auto"
-        >
-          {/* LEFT: 3D Iridescent Marbled Silk Glass Orb */}
-          <div className="relative w-10 h-10 shrink-0 flex items-center justify-center rounded-full overflow-hidden filter drop-shadow-[0_2px_8px_rgba(255,100,140,0.25)]">
-            <MarbledFluidOrb size={40} speed={1.0} />
-          </div>
+    <div className="flex h-full w-full select-none items-center justify-center p-4 sm:p-10">
+      <div className="flex items-center gap-4 rounded-full border border-black/[0.06] bg-white py-3 pl-3 pr-8 shadow-[0_1px_2px_rgb(0_0_0/0.05),0_18px_40px_-18px_rgb(0_0_0/0.28)] dark:border-white/10 dark:bg-[#202020] dark:shadow-[0_18px_40px_-18px_rgb(0_0_0/0.9)]">
+        <MarbledFluidOrb size={64} className="drop-shadow-[0_6px_10px_rgba(250,38,84,0.28)]" />
 
-          {/* RIGHT: Shimmery Reasoning Text */}
-          <div className="flex items-center min-w-[140px] sm:min-w-[165px]">
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={currentPhrase}
-                initial={{ opacity: 0, y: 5, filter: 'blur(3px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, y: -5, filter: 'blur(3px)' }}
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="text-[15px] sm:text-[15.5px] font-sans font-medium tracking-normal select-none"
-                style={{
-                  backgroundImage: 'linear-gradient(90deg, #18181B 0%, #71717A 40%, #18181B 80%)',
-                  backgroundSize: '200% 100%',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  animation: 'text-shimmer 2.8s linear infinite',
-                }}
-              >
-                {currentPhrase}
-              </motion.span>
-            </AnimatePresence>
-          </div>
-        </motion.div>
+        {/* Every phrase is stacked here unseen, so the pill is always as wide
+            as the longest one and never jumps between them. */}
+        <div className="grid items-center text-[17px] font-semibold tracking-[-0.01em]" role="status">
+          {PHRASES.map((phrase) => (
+            <span key={phrase} aria-hidden="true" className="invisible col-start-1 row-start-1">{phrase}</span>
+          ))}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={index}
+              initial={calm ? { opacity: 0 } : { opacity: 0, y: 6, filter: 'blur(4px)' }}
+              animate={calm ? { opacity: 1 } : { opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={calm ? { opacity: 0 } : { opacity: 0, y: -6, filter: 'blur(4px)' }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="col-start-1 row-start-1 text-neutral-900 dark:text-neutral-100"
+            >
+              {PHRASES[index]}
+            </motion.span>
+          </AnimatePresence>
+        </div>
       </div>
-
-      {/* ── Prompt block ── */}
-</div>
+    </div>
   );
 }

@@ -3,16 +3,16 @@ import * as React from "react";
 import { MousePointerClick, Layers, Hand, Send, Gauge, ChevronDown } from "lucide-react";
 
 const faqs = [
-  { icon: MousePointerClick, title: "What is Interaction Design?",
-    description: "The practice of designing interactive digital products, environments, and services around how people actually engage with them." },
-  { icon: Layers, title: "Principles & Patterns",
-    description: "Core concepts and reusable solutions that keep an interface’s behavior consistent and predictable." },
-  { icon: Hand, title: "Usability & Accessibility",
-    description: "Making designs easy to use and accessible for everyone, including those with disabilities." },
-  { icon: Send, title: "Prototyping & Testing",
-    description: "Building quick interactive mockups and validating them with real users before anything ships." },
-  { icon: Gauge, title: "UX Optimisation",
-    description: "Improving the overall user experience by enhancing usability and satisfaction." },
+  { icon: MousePointerClick, title: "What is RewampUI?",
+    description: "A free, open-source library of animated React components. You copy the code into your project and it is yours to change." },
+  { icon: Layers, title: "How do I add a component?",
+    description: "Run the command on its page, copy the source by hand, or give the prompt to your AI and have it built from scratch." },
+  { icon: Hand, title: "Does it work on phones?",
+    description: "Yes. Every component is sized for small screens, works by touch and keyboard, and calms down when you prefer less motion." },
+  { icon: Send, title: "Can I use it at work?",
+    description: "Yes, in personal and commercial projects. A thank-you is welcome but not required." },
+  { icon: Gauge, title: "Does the cat write any code?",
+    description: "Only by walking across the keyboard. Those commits are reviewed twice." },
 ];
 
 export default function LiquidFAQ() {

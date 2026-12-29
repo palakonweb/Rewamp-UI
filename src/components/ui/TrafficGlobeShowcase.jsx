@@ -13,7 +13,7 @@ import { TrafficGlobe } from './GraphKit';
 export default function TrafficGlobeShowcase() {
   return (
     <GraphKitFrame
-      width={430}
+      width={560}
       render={(theme) => <TrafficGlobe theme={theme} />}
     />
   );

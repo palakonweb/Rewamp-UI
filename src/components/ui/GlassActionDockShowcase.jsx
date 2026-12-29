@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MessageCircle, Inbox, Eye, ScanEye, Share, Menu } from 'lucide-react';
+import { MessageCircle, Fish, Eye, ScanEye, Share, Menu } from 'lucide-react';
 
 const dockItems = [
-    { id: 'chat', label: 'Chat', icon: MessageCircle },
-    { id: 'inbox', label: 'Inbox', icon: Inbox, badge: true },
-    { id: 'preview', label: 'Preview', icon: Eye },
-    { id: 'focus', label: 'Focus', icon: ScanEye },
-    { id: 'share', label: 'Share', icon: Share },
+    { id: 'chat', label: 'Meow', icon: MessageCircle },
+    { id: 'treats', label: 'Treats', icon: Fish, badge: true },
+    { id: 'preview', label: 'Watch birds', icon: Eye },
+    { id: 'focus', label: 'Stalk', icon: ScanEye },
+    { id: 'share', label: 'Share a cat', icon: Share },
     { id: 'menu', label: 'Menu', icon: Menu, badge: true },
 ];
 
@@ -21,8 +21,11 @@ export default function GlassActionDockShowcase() {
     return (
         <div className="w-full h-full flex items-center justify-center py-10">
             <div
+                role="toolbar"
+                aria-label="Actions"
+                onBlur={() => setHovered(null)}
                 onMouseLeave={() => setHovered(null)}
-                className="relative flex items-center gap-1.5 p-2 rounded-full bg-[#0c0c0f]/90 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.55)]"
+                className="relative flex items-center gap-0.5 sm:gap-1.5 p-1.5 sm:p-2 rounded-full bg-[#0c0c0f]/90 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.55)]"
             >
                 {dockItems.map((item) => {
                     const Icon = item.icon;
@@ -33,8 +36,9 @@ export default function GlassActionDockShowcase() {
                             key={item.id}
                             type="button"
                             onMouseEnter={() => setHovered(item.id)}
+                            onFocus={() => setHovered(item.id)}
                             aria-label={item.label}
-                            className="relative h-11 w-11 shrink-0 flex items-center justify-center rounded-full cursor-pointer focus:outline-none"
+                            className="relative h-11 w-11 shrink-0 flex items-center justify-center rounded-full cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--component-accent,#007aff)]"
                         >
                             {/* Tooltip lives inside its own icon's box so it never
                                 needs manual pixel math for its position - this
@@ -65,9 +69,9 @@ export default function GlassActionDockShowcase() {
                                 />
                             )}
 
-                            <Icon size={18} strokeWidth={2} className="relative text-white/85" />
+                            <Icon aria-hidden size={18} strokeWidth={2} className="relative text-white/85" />
                             {item.badge && (
-                                <span className="absolute top-1.5 right-1.5 h-[7px] w-[7px] rounded-full bg-[#7B7B7B] ring-2 ring-[#0c0c0f]" />
+                                <span className="absolute top-1.5 right-1.5 h-[7px] w-[7px] rounded-full bg-[var(--component-accent,#4da3ff)] ring-2 ring-[#0c0c0f]" />
                             )}
                         </button>
                     );

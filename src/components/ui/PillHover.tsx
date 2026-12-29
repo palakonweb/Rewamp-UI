@@ -15,10 +15,8 @@ type PillHoverProps = {
  *  - a sheen passes over the label, the arrow swaps out/in
  * On leave everything eases back out to the right.
  *
- * Monochrome (AGENTS.md): the original's steel-blue specular system is
- * mapped to greys at matched perceptual luminance, so every highlight,
- * refraction band and rim light keeps its exact brightness and loses only the
- * hue. Specular light is the effect here, and light has no colour of its own.
+ * Black glass at rest. The accent blue is the light that sweeps in on hover;
+ * every specular highlight stays white, since light has no colour of its own.
  */
 export default function PillHover({
   label = "View components",
@@ -80,6 +78,8 @@ const css = `
   position: relative;
   isolation: isolate;
   display: inline-block;
+  flex: none;
+  max-width: 100%;
   height: 84px;
   padding: 0;
   border: 0;
@@ -108,10 +108,10 @@ const css = `
     inset 0 1px 0 rgba(216,216,216,.16),
     inset 0 -1px 0 rgba(0,0,0,.5),
     0 1px 1px rgba(0,0,0,.5),
-    18px 26px 60px -24px rgba(92,92,92,.6);
+    18px 26px 60px -24px rgba(0,92,200,.5);
 }
 .gp-pill:active { transform: translateY(0) scale(.98); transition-duration: .15s; }
-.gp-pill:focus-visible { outline: 2px solid rgba(185,185,185,.7); outline-offset: 3px; }
+.gp-pill:focus-visible { outline: 2px solid var(--component-accent,#007aff); outline-offset: 3px; }
 
 /* ---------- glass glow: sweeps right → left ---------- */
 .gp-tint {
@@ -121,11 +121,11 @@ const css = `
   -webkit-mask: linear-gradient(90deg, transparent 0%, #000 32%);
           mask: linear-gradient(90deg, transparent 0%, #000 32%);
   background:
-    radial-gradient(16% 110% at 100% 55%, rgba(171,171,171,.8), transparent 75%),
-    radial-gradient(55% 70% at 68% -20%, rgba(114,114,114,.5), transparent 70%),
-    radial-gradient(45% 80% at 75% 125%, rgba(66,66,66,.55), transparent 70%),
-    radial-gradient(30% 110% at 42% 40%, rgba(104,104,104,.55), transparent 70%),
-    linear-gradient(265deg, #363636 0%, #1F1F1F 30%, #212121 58%, #393939 100%);
+    radial-gradient(16% 110% at 100% 55%, rgba(77,163,255,.85), transparent 75%),
+    radial-gradient(55% 70% at 68% -20%, rgba(0,122,255,.55), transparent 70%),
+    radial-gradient(45% 80% at 75% 125%, rgba(0,72,160,.6), transparent 70%),
+    radial-gradient(30% 110% at 42% 40%, rgba(0,113,235,.45), transparent 70%),
+    linear-gradient(265deg, #0a3a78 0%, #101b2c 30%, #14181f 58%, #1f2a3a 100%);
   transition: opacity calc(var(--dur) * .6) var(--ease), transform var(--dur) var(--ease);
 }
 .gp-pill:hover .gp-tint, .gp-pill:focus-visible .gp-tint { opacity: 1; transform: translateX(0); }
@@ -186,14 +186,14 @@ const css = `
 .gp-content {
   position: relative; z-index: 3;
   height: 100%;
-  display: flex; align-items: center; gap: 18px;
-  padding: 0 12px 0 34px;
+  display: flex; align-items: center; gap: clamp(12px, 4vw, 18px);
+  padding: 0 12px 0 clamp(24px, 8vw, 34px);
 }
 
 /* label with a sheen that passes right → left */
 .gp-label {
   position: relative;
-  font-size: 22px; font-weight: 600; letter-spacing: -.01em;
+  font-size: clamp(17px, 5.6vw, 22px); font-weight: 600; letter-spacing: -.01em;
   white-space: nowrap;
   color: #f4f4f4;
 }
@@ -228,8 +228,8 @@ const css = `
   transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 .gp-pill:hover .gp-icon, .gp-pill:focus-visible .gp-icon {
-  background: linear-gradient(180deg, rgba(108,108,108,.9), rgba(67,67,67,.9));
-  box-shadow: inset 0 1px 0 rgba(222,222,222,.25), 0 4px 14px rgba(47,47,47,.45);
+  background: linear-gradient(180deg, #2b8cff, #0066d6);
+  box-shadow: inset 0 1px 0 rgba(222,222,222,.25), 0 4px 14px rgba(0,80,180,.5);
 }
 .gp-arrow {
   grid-area: 1 / 1;

@@ -1,9 +1,7 @@
 {
   "name": "marbled-fluid-orb",
   "category": "ai-ui",
-  "npmDependencies": [
-    "three"
-  ],
+  "npmDependencies": [],
   "registryDependencies": [],
   "files": [
     {

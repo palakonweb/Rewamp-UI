@@ -8,14 +8,14 @@
    keeping both off one array means the page and what gets quoted about
    it cannot drift apart.
 
-   This module imports nothing on purpose: vite.config imports it at
+   This module only imports the site's address: vite.config loads it at
    build time, outside the app's module graph.
 
    Every answer is checked against the repo (README, cli/, the
    registry). Do not add a claim here that the code does not back.
    ═══════════════════════════════════════════════════════════════════ */
 
-export const SITE_URL = 'https://rewampui.com';
+export { SITE_URL } from '../../lib/pageMeta.js';
 
 /* `count` and `categories` come from the component registry, so the
    numbers here are always the shipped ones. */
@@ -33,8 +33,12 @@ export function buildFaq({ count, categories }) {
     },
     {
       q: 'How do I add a component to my project?',
-      a: 'Copy the source from the component\u2019s page at rewampui.com/components, or run the CLI: npx rewampui add soft-aurora. pnpm dlx, bunx and yarn dlx work too. The CLI copies the component, any stylesheet it needs, and prints the npm packages it depends on.',
+      a: 'Copy the source from the component\u2019s page at rewampui.com/components, copy its prompt and have your AI build it, or run the CLI: npx rewampui add soft-aurora. pnpm dlx, bunx and yarn dlx work too. The CLI copies the component, any stylesheet it needs, and prints the npm packages it depends on.',
       code: 'npx rewampui add soft-aurora',
+    },
+    {
+      q: 'Can I build a component with AI instead of copying it?',
+      a: 'Yes. Every component has a prompt that describes how it looks, moves and is put together. Paste it into Claude, Cursor, v0 or another coding agent and it builds its own version from scratch, which you can change by editing the prompt first.',
     },
     {
       q: 'Is RewampUI an npm package I import?',
@@ -42,7 +46,7 @@ export function buildFaq({ count, categories }) {
     },
     {
       q: 'What does RewampUI need to run?',
-      a: 'React (the library is built on React 19), Tailwind CSS 4 and Framer Motion. The WebGL components also use three.js. Each component lists its own dependencies, and the CLI prints them when you add it.',
+      a: 'React (the library is built on React 19) and Tailwind CSS 4. Some components also use Framer Motion, Lucide icons or three.js. Each component lists its own dependencies, and the CLI prints them when you add it.',
     },
     {
       q: 'Does RewampUI work with Next.js?',
@@ -54,7 +58,7 @@ export function buildFaq({ count, categories }) {
     },
     {
       q: 'What kinds of components are there?',
-      a: `${count} components across ${categories.length} categories: ${cats}. Every one has a live preview, its props and copy-paste code at rewampui.com/components.`,
+      a: `${count} components across ${categories.length} categories: ${cats}. Every one has a live preview, its props, copy-paste code and an AI prompt at rewampui.com/components.`,
     },
   ];
 }

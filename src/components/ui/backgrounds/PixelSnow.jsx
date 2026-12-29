@@ -1,266 +1,317 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import './PixelSnow.css';
 
 /**
- * RealSnow Background
- * Generates organic, high-fidelity real snowfall:
- * - Multi-layer 3D depth field: foreground soft-focus bokeh flakes, midground crystalline flakes,
- *   and background fine snow dust.
- * - Soft feathered radial light falloff on every snowflake (no harsh square pixels).
- * - Natural aerodynamic wind turbulence, gentle flutter sway, and air resistance.
- * - Interactive air draft physics: flakes naturally react and drift away from cursor movement.
- * - Fully responsive HTML5 Canvas with sub-pixel rendering and 60fps physics loop.
- * - Seamless theme support: luminous frosty snowfall in dark mode, crisp winter flurries in light mode.
+ * Real snow, on one canvas.
+ *
+ * - Three depths: fine dust at the back, soft flakes in the middle, and a
+ *   few turning six-armed crystals and out-of-focus flakes up close. Near
+ *   flakes are bigger, brighter and faster, which is where the depth is.
+ * - Wind that gusts, and a cursor that stirs the air it moves through.
+ * - Flakes settle: they land on a drift that builds along the bottom,
+ *   slumps where it gets steep, and stops growing at a set depth.
+ * - Every flake is a sprite painted once, so a frame is only drawImage
+ *   calls. It stops when scrolled out of view, and with
+ *   prefers-reduced-motion it paints a single still frame.
  */
+
+const TAU = Math.PI * 2;
+/** Width of one column of the settled drift, in CSS px. */
+const COLUMN = 4;
+
+function makeCanvas(size) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  return c;
+}
+
+/** A feathered dot. `core` is how much of the radius stays solid. */
+function softSprite(color, core) {
+  const c = makeCanvas(64);
+  const g = c.getContext('2d');
+  const fade = g.createRadialGradient(32, 32, 32 * core, 32, 32, 32);
+  fade.addColorStop(0, 'rgba(0,0,0,1)');
+  fade.addColorStop(0.5, 'rgba(0,0,0,0.35)');
+  fade.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = fade;
+  g.fillRect(0, 0, 64, 64);
+  // Tint what was drawn, so any CSS colour works.
+  g.globalCompositeOperation = 'source-in';
+  g.fillStyle = color;
+  g.fillRect(0, 0, 64, 64);
+  return c;
+}
+
+/** A six-armed crystal with two pairs of branches on each arm. */
+function crystalSprite(color) {
+  const c = makeCanvas(96);
+  const g = c.getContext('2d');
+  g.translate(48, 48);
+  g.strokeStyle = color;
+  g.lineCap = 'round';
+  for (let arm = 0; arm < 6; arm++) {
+    g.lineWidth = 3.4;
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.lineTo(0, -40);
+    g.stroke();
+    g.lineWidth = 2.6;
+    for (const [at, reach] of [[17, 9], [28, 11]]) {
+      g.beginPath();
+      g.moveTo(-reach, -at - reach * 0.8);
+      g.lineTo(0, -at);
+      g.lineTo(reach, -at - reach * 0.8);
+      g.stroke();
+    }
+    g.rotate(TAU / 6);
+  }
+  return c;
+}
+
 export default function PixelSnow({
+  color = '#ffffff',
   density = 0.5,
-  speed = 1.2,
+  speed = 1,
   wind = 0.4,
   interactive = true,
+  settle = true,
   className = '',
 }) {
   const canvasRef = useRef(null);
-  const animationFrameRef = useRef(null);
-  const mouseRef = useRef({ x: -1000, y: -1000, vx: 0, vy: 0, lastX: 0, lastY: 0 });
-  const [isDark, setIsDark] = useState(() => {
-    if (typeof document !== 'undefined') {
-      return document.documentElement.classList.contains('dark');
-    }
-    return true;
-  });
-
-  useEffect(() => {
-    const checkTheme = () => {
-      setIsDark(document.documentElement.classList.contains('dark'));
-    };
-    checkTheme();
-    const observer = new MutationObserver(checkTheme);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const ctx = canvas?.getContext('2d');
+    if (!ctx) return undefined;
 
-    const ctx = canvas.getContext('2d', { alpha: true });
-    if (!ctx) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const soft = softSprite(color, 0.12);
+    const blurred = softSprite(color, 0);
+    const crystal = crystalSprite(color);
 
-    let width = (canvas.width = canvas.offsetWidth);
-    let height = (canvas.height = canvas.offsetHeight);
-    let dpr = window.devicePixelRatio || 1;
+    let width = 0;
+    let height = 0;
+    let flakes = [];
+    let drift = new Float32Array(0);
+    let sky = null;
+    let raf = 0;
+    let last = 0;
+    let clock = Math.random() * 100;
+    let visible = true;
+    const pointer = { x: -1e4, y: -1e4, vx: 0, vy: 0 };
 
-    const resize = () => {
-      if (!canvas) return;
-      const rect = canvas.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
-      dpr = window.devicePixelRatio || 1;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.scale(dpr, dpr);
-    };
-
-    resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(canvas);
-
-    // Flake count calibrated for atmospheric density
-    const flakeCount = Math.floor(Math.max(80, Math.min(260, (width * height) / 3800 * (density * 1.5))));
-
-    // Flake initialization with realistic optical depth layers
-    const flakes = [];
-    for (let i = 0; i < flakeCount; i++) {
-      // Depth layer z: 0.1 (far background) to 1.0 (close foreground)
-      const z = Math.random();
-      const isForegroundBokeh = Math.random() < 0.08; // 8% large soft-focus lens flakes
-
-      let radius;
-      if (isForegroundBokeh) {
-        radius = 7.0 + Math.random() * 8.0; // Large blurred bokeh foreground flakes
-      } else {
-        radius = 1.0 + z * 3.4 + Math.random() * 0.8; // Sharp to mid-soft flakes
-      }
-
-      flakes.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
+    const makeFlake = (anywhere) => {
+      const z = Math.random() ** 1.7; // most of them far away
+      const roll = Math.random();
+      const kind = z > 0.55 && roll < 0.42 ? 'crystal' : roll > 0.955 ? 'blurred' : 'soft';
+      const size =
+        kind === 'crystal' ? 11 + z * 10 : kind === 'blurred' ? 22 + Math.random() * 20 : 2.6 + z * 7.5;
+      return {
+        kind,
         z,
-        isForegroundBokeh,
-        radius,
-        baseSpeed: (0.7 + z * 1.8) * speed,
-        swayPhase: Math.random() * Math.PI * 2,
-        swaySpeed: 0.8 + Math.random() * 1.6,
-        swayAmp: 0.8 + z * 2.2,
-        twinklePhase: Math.random() * Math.PI * 2,
-        twinkleSpeed: 0.02 + Math.random() * 0.04,
-        baseOpacity: isForegroundBokeh 
-          ? (0.2 + Math.random() * 0.3) 
-          : (0.35 + z * 0.55),
+        size,
+        x: Math.random() * width,
+        y: anywhere ? Math.random() * height : -size,
+        fall: (26 + z * 62) * (0.85 + Math.random() * 0.3),
+        alpha: kind === 'blurred' ? 0.13 + Math.random() * 0.12 : 0.35 + z * 0.6,
+        phase: Math.random() * TAU,
+        sway: 0.5 + Math.random() * 1.1,
+        reach: 6 + z * 18,
+        angle: Math.random() * TAU,
+        spin: (Math.random() - 0.5) * 1.3,
         vx: 0,
         vy: 0,
+      };
+    };
+
+    const ceiling = () => Math.min(46, height * 0.1);
+
+    const resize = () => {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (!w || !h) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      width = w;
+      height = h;
+
+      sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, '#070B16');
+      sky.addColorStop(0.55, '#101A30');
+      sky.addColorStop(1, '#22314F');
+
+      const count = Math.round(Math.max(60, Math.min(900, ((w * h) / 820) * density * 1.5)));
+      flakes = Array.from({ length: count }, () => makeFlake(true));
+
+      // A little has fallen already, in long uneven swells.
+      const offset = Math.random() * 100;
+      drift = Float32Array.from({ length: Math.ceil(w / COLUMN) + 1 }, (_, i) => {
+        const x = i * COLUMN + offset;
+        return ceiling() * (0.42 + 0.16 * Math.sin(x * 0.008) + 0.08 * Math.sin(x * 0.021 + 2));
       });
-    }
+      if (!raf) draw(0);
+    };
 
-    let lastTime = performance.now();
-    let globalTime = 0;
+    const land = (f) => {
+      const at = Math.round(f.x / COLUMN);
+      const spread = Math.max(2, Math.round(f.size / COLUMN) + 1);
+      const top = ceiling();
+      for (let i = -spread; i <= spread; i++) {
+        const c = at + i;
+        if (c < 0 || c >= drift.length) continue;
+        const room = Math.max(0, 1 - drift[c] / top);
+        drift[c] += f.size * 0.035 * (1 - Math.abs(i) / (spread + 1)) * room;
+      }
+    };
 
-    const render = (time) => {
-      const dt = Math.min(32, time - lastTime) / 1000;
-      lastTime = time;
-      globalTime += dt;
+    /** Steep snow slides: each column eases toward its neighbours. */
+    const slump = () => {
+      for (let i = 1; i < drift.length - 1; i++) {
+        const mean = (drift[i - 1] + drift[i + 1]) / 2;
+        drift[i] += (mean - drift[i]) * 0.02;
+      }
+    };
 
-      ctx.clearRect(0, 0, width, height);
-
-      // Atmospheric deep winter night background gradient (dark only)
-      const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
-      bgGrad.addColorStop(0, '#05060C');
-      bgGrad.addColorStop(0.45, '#090C18');
-      bgGrad.addColorStop(1, '#0D1024');
-      ctx.fillStyle = bgGrad;
+    const draw = (dt) => {
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = sky;
       ctx.fillRect(0, 0, width, height);
 
-      // Ambient Winter Aurora Glow behind snow
-      const glowGrad = ctx.createRadialGradient(
-        width * 0.5, height * 0.25, 10,
-        width * 0.5, height * 0.25, width * 0.65
-      );
-      glowGrad.addColorStop(0, 'rgba(212, 203, 229, 0.09)');
-      glowGrad.addColorStop(0.55, 'rgba(156, 142, 184, 0.03)');
-      glowGrad.addColorStop(1, 'transparent');
-      ctx.fillStyle = glowGrad;
-      ctx.fillRect(0, 0, width, height);
+      // Gusts: two slow waves over the steady wind.
+      const gust = (wind + Math.sin(clock * 0.37) * 0.35 + Math.sin(clock * 0.13 + 1) * 0.25) * 34;
+      const damp = Math.exp(-3.4 * dt);
 
-      // Undulating natural global wind
-      const naturalWind = (Math.sin(globalTime * 0.6) * 0.6 + Math.cos(globalTime * 0.25) * 0.3 + wind) * 24;
-
-      // Mouse velocity dampening
-      mouseRef.current.vx *= 0.92;
-      mouseRef.current.vy *= 0.92;
-
-      // Render snow layers from back to front
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
 
-        // 1. Natural Aerodynamic Motion
-        f.swayPhase += f.swaySpeed * dt;
-        f.twinklePhase += f.twinkleSpeed;
-
-        const swayOffset = Math.sin(f.swayPhase) * f.swayAmp;
-        const currentSpeed = f.baseSpeed * (1 + Math.sin(f.swayPhase * 0.5) * 0.15);
-
-        // 2. Interactive air draft from cursor movement
         if (interactive) {
-          const dx = f.x - mouseRef.current.x;
-          const dy = f.y - mouseRef.current.y;
-          const distSq = dx * dx + dy * dy;
-          const interactionRadius = 95;
-          const radiusSq = interactionRadius * interactionRadius;
-
-          if (distSq < radiusSq && distSq > 4) {
-            const dist = Math.sqrt(distSq);
-            const force = (1 - dist / interactionRadius) * 220 * dt;
-            f.vx += (dx / dist) * force + mouseRef.current.vx * 0.2;
-            f.vy += (dy / dist) * force + mouseRef.current.vy * 0.2;
+          const dx = f.x - pointer.x;
+          const dy = f.y - pointer.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 130 * 130) {
+            // Carried along with the hand, and pushed a little aside.
+            const near = 1 - Math.sqrt(d2) / 130;
+            f.vx += (pointer.vx * 0.32 + dx * 1.6) * near * dt * 6;
+            f.vy += (pointer.vy * 0.32 + dy * 1.6) * near * dt * 6;
           }
         }
+        f.vx *= damp;
+        f.vy *= damp;
+        f.phase += f.sway * dt;
+        f.angle += f.spin * dt;
+        f.x += (gust * (0.3 + f.z) * speed + Math.cos(f.phase) * f.reach + f.vx) * dt;
+        f.y += (f.fall * speed + f.vy) * dt;
 
-        // Apply velocity with air resistance decay
-        f.vx *= 0.94;
-        f.vy *= 0.94;
-
-        f.x += (naturalWind * f.z * dt) + swayOffset * 15 * dt + f.vx;
-        f.y += currentSpeed * 42 * dt + f.vy;
-
-        // Wrap around boundaries
-        if (f.y > height + f.radius * 2) {
-          f.y = -f.radius * 2;
-          f.x = Math.random() * width;
-          f.vx = 0;
-          f.vy = 0;
-        } else if (f.y < -f.radius * 2) {
-          f.y = height + f.radius * 2;
+        const column = Math.max(0, Math.min(drift.length - 1, Math.round(f.x / COLUMN)));
+        const ground = settle ? height - drift[column] : height + f.size;
+        if (f.y > ground) {
+          if (settle && f.kind !== 'blurred') land(f);
+          flakes[i] = makeFlake(false);
+          continue;
         }
+        if (f.y < -f.size * 3) f.y = -f.size;
+        if (f.x > width + f.size) f.x = -f.size;
+        else if (f.x < -f.size) f.x = width + f.size;
 
-        if (f.x > width + f.radius * 2) {
-          f.x = -f.radius * 2;
-        } else if (f.x < -f.radius * 2) {
-          f.x = width + f.radius * 2;
-        }
-
-        // 3. Realistic Soft Radial Lighting
-        const twinkle = 0.85 + Math.sin(f.twinklePhase) * 0.15;
-        const alpha = Math.min(1.0, f.baseOpacity * twinkle);
-
-        const r = 255;
-        const g = 255;
-        const b = 255;
-
-        const flakeGrad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius);
-
-        if (f.isForegroundBokeh) {
-          // Soft bokeh circle with wide feathered blur
-          flakeGrad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${alpha * 0.75})`);
-          flakeGrad.addColorStop(0.35, `rgba(${r}, ${g}, ${b}, ${alpha * 0.45})`);
-          flakeGrad.addColorStop(0.7, `rgba(${r}, ${g}, ${b}, ${alpha * 0.15})`);
-          flakeGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.globalAlpha = f.alpha;
+        if (f.kind === 'crystal') {
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.angle);
+          ctx.drawImage(crystal, -f.size / 2, -f.size / 2, f.size, f.size);
+          ctx.restore();
         } else {
-          // Luminous real snowflake with sparkling crystalline core and soft plume
-          flakeGrad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${alpha})`);
-          flakeGrad.addColorStop(0.3, `rgba(${r}, ${g}, ${b}, ${alpha * 0.85})`);
-          flakeGrad.addColorStop(0.65, `rgba(${r}, ${g}, ${b}, ${alpha * 0.35})`);
-          flakeGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.drawImage(f.kind === 'soft' ? soft : blurred, f.x - f.size / 2, f.y - f.size / 2, f.size, f.size);
         }
-
-        ctx.fillStyle = flakeGrad;
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-        ctx.fill();
       }
 
-      animationFrameRef.current = requestAnimationFrame(render);
+      if (settle) {
+        slump();
+        ctx.fillStyle = color;
+        const trace = (rise) => {
+          ctx.beginPath();
+          ctx.moveTo(0, height);
+          for (let i = 0; i < drift.length; i++) ctx.lineTo(i * COLUMN, height - drift[i] - rise);
+          ctx.lineTo(width, height);
+          ctx.fill();
+        };
+        // A soft lip over the solid drift, so the edge is powder, not a line.
+        ctx.globalAlpha = 0.25;
+        trace(2.5);
+        ctx.globalAlpha = 0.92;
+        trace(0);
+      }
+      ctx.globalAlpha = 1;
+      pointer.vx *= damp;
+      pointer.vy *= damp;
     };
 
-    animationFrameRef.current = requestAnimationFrame(render);
-
-    // Mouse tracking for interactive wind
-    const handleMouseMove = (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.clientX - rect.left;
-      const clientY = e.clientY - rect.top;
-
-      mouseRef.current.vx = clientX - mouseRef.current.lastX;
-      mouseRef.current.vy = clientY - mouseRef.current.lastY;
-      mouseRef.current.x = clientX;
-      mouseRef.current.y = clientY;
-      mouseRef.current.lastX = clientX;
-      mouseRef.current.lastY = clientY;
+    const frame = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000 || 0);
+      last = now;
+      clock += dt;
+      draw(dt);
+      raf = requestAnimationFrame(frame);
+    };
+    const start = () => {
+      if (raf || still || !visible) return;
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
     };
 
-    const handleMouseLeave = () => {
-      mouseRef.current.x = -1000;
-      mouseRef.current.y = -1000;
-      mouseRef.current.vx = 0;
-      mouseRef.current.vy = 0;
+    // On the window, not the canvas: a background usually has content over it.
+    let lastMove = 0;
+    const onMove = (e) => {
+      const r = canvas.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      const gap = Math.max(8, e.timeStamp - lastMove) / 1000;
+      if (gap < 0.15) {
+        const clamp = (v) => Math.max(-900, Math.min(900, v));
+        pointer.vx = clamp((x - pointer.x) / gap);
+        pointer.vy = clamp((y - pointer.y) / gap);
+      }
+      lastMove = e.timeStamp;
+      pointer.x = x;
+      pointer.y = y;
+    };
+    const onLeave = () => {
+      pointer.x = pointer.y = -1e4;
     };
 
-    canvas.addEventListener('mousemove', handleMouseMove, { passive: true });
-    canvas.addEventListener('mouseleave', handleMouseLeave, { passive: true });
+    resize();
+    const sized = new ResizeObserver(resize);
+    sized.observe(canvas);
+    const seen = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) start();
+      else stop();
+    });
+    seen.observe(canvas);
+    if (interactive && !still) {
+      window.addEventListener('pointermove', onMove, { passive: true });
+      document.documentElement.addEventListener('pointerleave', onLeave);
+    }
+    start();
 
     return () => {
-      if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current);
-      ro.disconnect();
-      canvas.removeEventListener('mousemove', handleMouseMove);
-      canvas.removeEventListener('mouseleave', handleMouseLeave);
+      stop();
+      sized.disconnect();
+      seen.disconnect();
+      window.removeEventListener('pointermove', onMove);
+      document.documentElement.removeEventListener('pointerleave', onLeave);
     };
-  }, [density, speed, wind, interactive, isDark]);
+  }, [color, density, speed, wind, interactive, settle]);
 
   return (
-    <div className={`pixel-snow-container ${className}`}>
-      <canvas
-        ref={canvasRef}
-        className="w-full h-full block select-none pointer-events-auto"
-      />
+    <div className={`pixel-snow-container ${className}`} aria-hidden="true">
+      <canvas ref={canvasRef} />
     </div>
   );
 }

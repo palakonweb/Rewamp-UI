@@ -92,27 +92,31 @@ export default function DocumentationContent() {
           <header>
             <h1 className="text-[var(--text)]">Documentation</h1>
             <p className="!mt-3 !text-[18px] !leading-[1.6] !text-[var(--text-2)]">
-              Everything you need to build stunning, agency-grade React applications
-              using Rewamp UI.
+              How to put a RewampUI component in your React project, and make it yours.
             </p>
           </header>
 
       <section id="introduction" >
         <h2>Introduction</h2>
         <p>
-          Rewamp UI is not just a component library; it's a design system built for the modern web. Inspired by the absolute best in the industry (Aceternity, Linear, Vercel), Rewamp UI provides a set of highly interactive, physically-accurate, and beautifully styled components that you can drop directly into your React codebase.
+          RewampUI is a free, open-source library of animated React components. There is no package to import:
+          you copy a component's source into your project, and from then on it is your code to change.
+        </p>
+        <p>
+          There are three ways to get one. Run a command, copy the source from its page, or copy its prompt and have
+          your AI build it from scratch.
         </p>
 
         <div className="grid sm:grid-cols-2 gap-4 mt-8">
           <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
             <LayoutTemplate size={20} className="text-[var(--text-2)] mb-4" />
             <h3 className="text-sm font-semibold mb-2 text-[var(--text)]">Any Package Manager</h3>
-            <p>Install components with a single command via npm, pnpm, yarn, or bun. The CLI drops the source straight into your project.</p>
+            <p>One command with npm, pnpm, yarn or bun puts the source in your project.</p>
           </div>
           <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
             <Zap size={20} className="text-[var(--text-2)] mb-4" />
-            <h3 className="text-sm font-semibold mb-2 text-[var(--text)]">Framer Motion Physics</h3>
-            <p>Every interaction is built using mathematically accurate spring physics for a premium feel.</p>
+            <h3 className="text-sm font-semibold mb-2 text-[var(--text)]">Only What It Needs</h3>
+            <p>Many components need nothing but React. The rest list their packages on their own page.</p>
           </div>
         </div>
       </section>
@@ -120,34 +124,12 @@ export default function DocumentationContent() {
       <section id="installation" >
         <h2>Installation</h2>
         <p>
-          To use Rewamp UI components, you need a React environment with Tailwind CSS and Framer Motion installed.
+          You need a React project with Tailwind CSS 4. Some components also use Framer Motion, Lucide icons or
+          three.js. Each page lists exactly what that component imports, and the CLI prints it when you add one.
         </p>
-
-        <CodeCard
-          label="Terminal"
-          className="mb-8"
-          copyText="npm install framer-motion lucide-react clsx tailwind-merge"
-        >
-          <pre className="text-[13px] font-mono whitespace-pre">{highlightCode('npm install framer-motion lucide-react clsx tailwind-merge', codeTheme)}</pre>
-        </CodeCard>
-
-        <h3>Utility Setup</h3>
         <p>
-          Many of our advanced components use a `cn` utility to merge Tailwind classes cleanly. Create a `utils.js` file in your `lib` folder:
+          In the Next.js App Router, keep or add <code>"use client"</code> at the top of the file.
         </p>
-
-        <CodeCard
-          label="lib/utils.js"
-          copyText={`import { clsx } from "clsx";\nimport { twMerge } from "tailwind-merge";\n\nexport function cn(...inputs) {\n  return twMerge(clsx(inputs));\n}`}
-        >
-          <pre className="text-[13px] font-mono leading-[1.7] whitespace-pre">{highlightCode(
-`import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-export function cn(...inputs) {
-  return twMerge(clsx(inputs));
-}`, codeTheme)}</pre>
-        </CodeCard>
       </section>
 
       <section id="cli" >
@@ -193,10 +175,20 @@ ${activeCliRunner} rewampui add --all`, codeTheme)}</pre>
         </p>
       </section>
 
+      <section id="ai" >
+        <h2>Build it with AI</h2>
+        <p>
+          Every component has a prompt that describes how it looks, moves and is put together: the technique, the
+          measurements, the timing and what to check when it is done. Open a component, press the info or code button,
+          choose <strong>Copy prompt</strong>, and paste it into Claude, Cursor, v0 or any coding agent. It builds its own version from
+          nothing, so you can change the brief before you send it.
+        </p>
+      </section>
+
       <section id="framer-motion" >
         <h2>Framer Motion</h2>
         <p>
-          Every interactive component in Rewamp UI is driven by Framer Motion springs rather than CSS transitions.
+          Components whose parts trade places, such as the navbars, use Framer Motion springs.
           Spring physics (stiffness, damping, mass) react naturally to interruption: dragging, re-hovering, or
           toggling mid-animation never snaps or resets, it just retargets from the current velocity.
         </p>
@@ -217,14 +209,12 @@ ${activeCliRunner} rewampui add --all`, codeTheme)}</pre>
       <section id="tailwind" >
         <h2>Tailwind CSS</h2>
         <p>
-          Styling is utility-first with Tailwind CSS 4, with no separate stylesheet per component. Every reusable
-          token (background, surface, border, text, accent) is exposed as a CSS variable in <code>index.css</code>,
-          so components read <code>bg-[var(--surface)]</code> instead
-          of a hardcoded color, which is what lets the entire library switch between light and dark mode instantly.
+          Components are styled with Tailwind CSS 4, with a small stylesheet of their own where Tailwind cannot reach.
+          They follow your site's theme through a <code>.dark</code> class or a <code>data-theme</code> attribute on any parent.
         </p>
         <p>
-          Class strings are merged with the <code>cn()</code> utility
-          (see Installation above) so conditional and override classes never collide.
+          The one accent is a CSS variable. Set <code>--component-accent</code> on your root element to use your own
+          colour in place of the blue.
         </p>
       </section>
 
@@ -252,7 +242,7 @@ ${activeCliRunner} rewampui add --all`, codeTheme)}</pre>
         <h2>Credits & Attribution</h2>
         <p>
           Every component in this library is a study, remix, or homage - none of it is claimed as original work.
-          Rewamp UI exists because of the incredible open-source design work already out there from the goats of the
+          RewampUI exists because of the incredible open-source design work already out there from the goats of the
           internet. This project simply collects, adapts, and re-implements those ideas in one place for convenience.
         </p>
         <p>

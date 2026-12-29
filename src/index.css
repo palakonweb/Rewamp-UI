@@ -65,6 +65,9 @@
        pills, its nav and its focus rings, stays monochrome ink. Only the
        components listed in scripts/check-monochrome.mjs reach for it. */
     --component-accent: #007aff;
+    /* The same blue as a fill under white text: a shade deeper, so the
+       label clears 4.5:1. Constant in both themes. */
+    --component-accent-fill: #0071eb;
     /* Hover glow color for the liquid-metal chrome (ink at low alpha, never
        a colored halo). Was previously referenced but never defined, so those
        hover shadows silently did nothing. */

@@ -251,7 +251,7 @@ const css = `
 .dbcall[data-phase=picker] .db-body{background-color:var(--db-bg)}
 .dbcall button{position:relative;display:grid;place-items:center;cursor:pointer;appearance:none;touch-action:manipulation;border:0;margin:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit;border-radius:99px;background:none;transition:transform .25s var(--db-ease),opacity .18s,background-color .24s;white-space:nowrap}
 .dbcall button:disabled{cursor:default}
-.dbcall button:focus-visible,.db-read:focus-visible{outline:2px solid #8f8f8f;outline-offset:-3px}
+.dbcall button:focus-visible,.db-read:focus-visible{outline:2px solid var(--component-accent,#007aff);outline-offset:-3px}
 .dbcall .db-start,.db-picker,.db-done{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-weight:600;opacity:0;pointer-events:none;transform:translateY(6px) scale(.95);filter:blur(4px);transition:opacity .16s,filter .24s,transform .39s var(--db-ease)}
 .dbcall .db-start{font-size:17px}
 .dbcall[data-phase=idle] .db-start,.dbcall[data-phase=picker] .db-picker,.dbcall[data-phase=booked] .db-done{opacity:1;pointer-events:auto;transform:none;filter:none;transition-delay:.12s}
@@ -267,7 +267,7 @@ const css = `
 .db-steps button:disabled{opacity:.2}
 .dbcall .db-confirm{height:50px;width:36%;flex-shrink:0;background:var(--db-face);font-size:15px;font-weight:600;box-shadow:inset 0 1px 1px var(--db-edge),0 1px 3px #2222,0 4px 11px -5px var(--db-shade)}
 .db-done{gap:9px;font-size:17px}
-.db-check{width:24px;height:24px;color:white;background:#3f3f3f;border-radius:50%;display:grid;place-items:center;animation:db-pop .42s .11s both}
+.db-check{width:24px;height:24px;color:white;background:var(--component-accent-fill,#0071eb);border-radius:50%;display:grid;place-items:center;animation:db-pop .42s .11s both}
 .db-check path{stroke-width:2.3;stroke-dasharray:1;animation:db-draw .29s .23s both}
 .db-error{position:absolute;left:0;top:calc(100% + 12px);width:100%;text-align:center;font-size:13px;line-height:1.35}
 @media(hover:hover){.dbcall[data-phase=idle] .db-body:hover,.db-confirm:hover{transform:translateY(-1px)}.db-steps button:enabled:hover,.db-close:hover{background:#8c8c8c1b}}

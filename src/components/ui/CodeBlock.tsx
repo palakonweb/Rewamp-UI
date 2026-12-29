@@ -12,7 +12,9 @@ export type CodeBlockProps = {
   packages?: string[];
   /** A component that ships its own CSS gets a Styles tab; without it, none. */
   styles?: string;
-  /** An AI prompt for the component; with it, a Prompt tab. */
+  /** Which tab opens first. */
+  initialTab?: "Install" | "Component";
+  /** A prompt that builds the component with AI; with it, a Prompt tab. */
   prompt?: string;
   /** The registry name, for the CLI line: `npx rewampui@latest add <slug>`. */
   slug?: string;
@@ -31,19 +33,22 @@ const commands = ["npm install","pnpm add","yarn add","bun add"];
 const runners = ["npx","pnpm dlx","yarn dlx","bunx"];
 const tokenPattern = /("[^"]*"|'[^']*'|\/\/.*|\b(?:import|from|export|default|const|let|function|return|type|if|for|new|as|true|false|string|number|boolean|null)\b|\b\d+(?:\.\d+)?\b|\b[A-Z]\w*|\b\w+(?=\())/g;
 const CodeLines = React.memo(function CodeLines({text,plain}:{text:string;plain?:boolean}){
-  return <>{text.split("\n").map((line,i)=><span key={i} className="acb-line" data-number={i+1}>
-    {plain?line:line.split(tokenPattern).map((s,k)=>k%2===0?s:<span key={k}
+  return <>{text.split("\n").map((line,i)=>{
+    // Words inside a comment are prose, so none of them are keywords.
+    const prose=plain||/^\s*(\/\/|\/?\*|\{\/\*)/.test(line);
+    return <span key={i} className="acb-line" data-number={i+1}>
+    {prose?line:line.split(tokenPattern).map((s,k)=>k%2===0?s:<span key={k}
       className={/^["']/.test(s)?"string":/^\d/.test(s)?"number":/^[A-Z]/.test(s)?"type":/^(import|from|export|default|const|let|function|return|type|if|for|new|as|true|false|string|number|boolean|null)$/.test(s)?"keyword":"call"}>{s}</span>)}
-    {"\n"}</span>)}</>;
+    {"\n"}</span>})}</>;
 });
 
 export default function CodeBlock({
   filename="HyperspeedWarp.tsx", source=sample, usage=example, styles, prompt, slug,
   packages=["react","react-dom"], defaultTheme="light", theme, onThemeChange, onClose,
-  height="min(710px, 90dvh)"
+  height="min(710px, 90dvh)", initialTab="Component"
 }:CodeBlockProps){
   const [mode]=React.useState(defaultTheme);
-  const [active,setActive]=React.useState(1);
+  const [active,setActive]=React.useState(initialTab==="Install"?0:1);
   const [manager,setManager]=React.useState(0);
   const [wrap,setWrap]=React.useState(true);
   const [notice,setNotice]=React.useState("");
@@ -59,7 +64,7 @@ export default function CodeBlock({
     {name:"Usage",language:"TSX",kind:"code" as const,text:usage},
     ...(styles?[{name:"Styles",language:"CSS",kind:"code" as const,text:styles}]:[]),
     ...(prompt?[{name:"Prompt",language:"Markdown",kind:"prompt" as const,text:prompt}]:[]),
-    {name:"Dependencies",language:"Packages",kind:"packages" as const,text:packages.join("\n")},
+    {name:"Packages",language:"Packages",kind:"packages" as const,text:packages.join("\n")},
   ],[manager,packages,source,usage,styles,prompt,slug]);
   const current=tabs[Math.min(active,tabs.length-1)];
   const text=current.text;
@@ -103,14 +108,14 @@ export default function CodeBlock({
       {current.kind==="install"&&<div className="acb-install">
         <h3>{slug?"Add the component":"Install packages"}</h3>
         <p>{slug
-          ? <>The first line drops <b>{filename}</b> into your project. The second installs what it needs, if you do not have them already.</>
+          ? <>{packages.length?"The first line":"This"} puts <b>{filename}</b> in your project.{packages.length?" The second installs the packages it uses, if you do not have them yet.":" It needs no other packages."}</>
           : <>Run this command in your project if these packages are missing. Save the component as <b>{filename}</b>.</>}</p>
         <div>{["npm","pnpm","yarn","bun"].map((m,i)=><button key={m} type="button" aria-pressed={i===manager}
           onClick={()=>{setManager(i);setNotice("")}}>{m}</button>)}</div>
       </div>}
       {current.kind==="prompt"&&<div className="acb-install">
         <h3>Build it with AI</h3>
-        <p>Paste this into Claude, Cursor, v0 or any coding agent. It carries the component, its props, its packages and the steps to add it.</p>
+        <p>Paste this into Claude, Cursor, v0 or any coding agent. It describes how the component looks, moves and is put together, so your AI builds its own from scratch.</p>
       </div>}
       <div className="acb-card">
         {current.kind==="packages"?<div className="acb-pkgs">{packages.map(p=><div key={p}><Package/>{p}</div>)}</div>:
@@ -132,17 +137,17 @@ export default function CodeBlock({
 const css=`
 .acb,.acb *{box-sizing:border-box}
 .acb{
- --ink:#1d1d22;--sub:#63636d;--quiet:#83838d;--panel:#ffffffee;--bar:#f7f8fbd9;--track:#7676881a;--pill:white;
- --rim:#15153113;--accent:#0068df;--kw:#a42994;--type:#125997;--string:#b02930;--num:#5542c7;--fn:#684495;
+ --ink:#171717;--sub:#5c5c5c;--quiet:#757575;--panel:#ffffffee;--bar:#f8f8f8;--track:#7676761a;--pill:white;
+ --rim:#00000014;--accent:#0068d6;--kw:#0062cc;--type:#262626;--string:#5c5c5c;--num:#0062cc;--fn:#003a7a;
  container-type:inline-size;display:flex;flex-direction:column;min-height:265px;width:100%;
  font:500 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
  letter-spacing:-.02em;color:var(--ink);background:var(--bar);border-radius:26px;
  border:1px solid var(--rim);overflow:hidden;backdrop-filter:blur(30px) saturate(155%);
- -webkit-backdrop-filter:blur(30px) saturate(155%);box-shadow:0 22px 52px -22px #1f2d4b38,0 3px 8px #0b102009,inset 0 1px 1px #fff9;
+ -webkit-backdrop-filter:blur(30px) saturate(155%);box-shadow:0 22px 52px -22px #00000030,0 3px 8px #0000000a,inset 0 1px 1px #fff9;
  transition:background .28s,color .28s;-webkit-font-smoothing:antialiased
 }
-.acb[data-theme=dark]{color-scheme:dark;--bar:#212124ed;--ink:#f3f3f6;--sub:#b7b7c1;--quiet:#909098;--track:#0004;--pill:#48484e;
- --panel:#161618f5;--rim:#ffffff16;--accent:#69b4ff;--kw:#ff87bf;--type:#81cafa;--string:#ff9c88;--num:#dcc0ff;--fn:#c8a5ff;
+.acb[data-theme=dark]{color-scheme:dark;--bar:#222222;--ink:#f5f5f5;--sub:#b8b8b8;--quiet:#969696;--track:#0004;--pill:#4a4a4a;
+ --panel:#161616f5;--rim:#ffffff16;--accent:#69b4ff;--kw:#69b4ff;--type:#e5e5e5;--string:#a3a3a3;--num:#69b4ff;--fn:#b3d9ff;
  box-shadow:0 20px 54px -18px #0008,inset 0 1px 1px #ffffff0d}
 .acb-top,.acb-tabs,.acb button,.acb-foot,.acb-install>div,.acb-pkgs>div{display:flex;align-items:center}
 .acb button{cursor:pointer;justify-content:center;gap:6px;min-height:32px;min-width:32px;padding:0 7px;
@@ -189,7 +194,7 @@ const css=`
 .acb-foot svg{width:15px}
 .acb-install{flex:none;padding:18px 20px 14px}
 .acb-pkgs{padding:20px 24px}
-.acb-install h3{margin:0;font-size:17px}
+.acb-install h3{margin:0;font-size:17px;letter-spacing:-.02em;text-transform:none}
 .acb-install p{color:var(--sub);font-weight:400;line-height:1.6}
 .acb-install button{padding:0 14px;font-size:13px}
 .acb-install button[aria-pressed=true]{background:var(--track);color:var(--accent)}

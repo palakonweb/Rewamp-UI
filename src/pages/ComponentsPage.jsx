@@ -7,10 +7,10 @@ import RewampShowcase from '../components/dashboard/RewampShowcase'
    SidebarNav.jsx. DocsShell.jsx stays in place, unrouted, so this is one
    line to switch back. */
 
-export function ComponentsPage() {
+export function ComponentsPage({ missing = false }) {
   return (
     <main className="w-full min-h-screen">
-      <RewampShowcase />
+      <RewampShowcase missing={missing} />
     </main>
   )
 }

@@ -13,7 +13,7 @@ import { AreaChart } from './GraphKit';
 export default function AreaChartShowcase() {
   return (
     <GraphKitFrame
-      width={430}
+      width={560}
       render={(theme) => <AreaChart theme={theme} />}
     />
   );

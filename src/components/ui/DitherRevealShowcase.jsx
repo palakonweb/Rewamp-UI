@@ -23,9 +23,9 @@ export default function DitherRevealShowcase() {
       <div className="w-full max-w-[360px]">
         <DitherReveal
           key={run}
-          src="/images/arch/vase.jpg"
-          alt="A vase on a plinth, photographed against a plain wall"
-          caption="Developing…"
+          src="/images/cats/moon-cat.jpg"
+          alt="A black cat on a windowsill, watching a full moon"
+          caption="Waking the cat…"
           aspect={1}
           estimatedDuration={4200}
         />

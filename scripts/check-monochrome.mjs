@@ -2,8 +2,9 @@
 /**
  * Monochrome guard.
  *
- * AGENTS.md defines the project palette as black, white and pure grey:
- * every color must have equal R/G/B channels. This script walks the source
+ * AGENTS.md defines the project palette as black, white, pure grey and one
+ * blue accent: a colour must have equal R/G/B channels, or sit in the accent's
+ * own narrow band of hue (#007AFF and its tints and shades). This script walks the source
  * tree and reports anything that carries a hue - hex literals, rgb()/hsl()
  * values, Tailwind color utilities and GLSL vec3/vec4 constants.
  *
@@ -85,40 +86,16 @@ const ALLOWLIST = new Map([
     "a colour picker: the spectrum is the component - owner's decision (2026-12-16)",
   ],
   [
-    'src/components/ui/GraphKit.tsx',
-    "chart series colour carries which series is which - two greys cannot be read apart in a paired chart - owner's decision (2026-12-16)",
+    'src/components/ui/liquidGlass.tsx',
+    'the red and blue are the two axes of a displacement map, which the filter reads as offsets and nobody sees',
   ],
   [
-    'src/index.css',
-    "defines --component-accent, the blue a component's accent uses - owner's instruction (2026-12-18). The chrome's own --accent stays ink",
+    'src/components/componentUsage.js',
+    'usage snippets for the components listed above, passing them the colours they ship with',
   ],
   [
-    'src/components/ui/ThinkingEffort.tsx',
-    "the four levels ramp through blue, so the level reads from colour as well as length - owner's instruction (2026-12-18)",
-  ],
-  [
-    'src/components/ui/LiquidFAQ.tsx',
-    "accent blue on the open row - owner's instruction (2026-12-18)",
-  ],
-  [
-    'src/components/ui/LiquidBoost.tsx',
-    "accent blue on the fill and the bolt - owner's instruction (2026-12-18)",
-  ],
-  [
-    'src/components/ui/LiquidTodo.tsx',
-    "accent blue on the tick - owner's instruction (2026-12-18)",
-  ],
-  [
-    'src/components/ui/LiquidMessage.tsx',
-    "accent blue on the send and the focus ring - owner's instruction (2026-12-18)",
-  ],
-  [
-    'src/components/dashboard/SidebarNav.jsx',
-    "the rail's cursor, blue by the owner's instruction (2026-12-18); the links and their pills stay ink",
-  ],
-  [
-    'src/components/ui/EmojiBoard.tsx',
-    "accent blue on the focus ring and the live category - owner's instruction (2026-12-18)",
+    'src/components/componentRecipes.js',
+    'build prompts for the components listed above, naming the colours they ship with',
   ],
   [
     'src/styles/gallery.css',
@@ -156,6 +133,16 @@ function expandHex(h) {
   return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
 }
 
+/** The accent and anything mixed from it. #007AFF sits at 211 degrees; the band
+ *  is wide enough for its tints and shades, and too narrow for sky or indigo. */
+function isAccentBlue(r, g, b) {
+  const top = Math.max(r, g, b);
+  const range = top - Math.min(r, g, b);
+  if (b !== top || !range) return false;
+  const hue = 240 + ((r - g) / range) * 60;
+  return hue >= 202 && hue <= 222;
+}
+
 const spread = (a, b, c) => Math.max(a, b, c) - Math.min(a, b, c);
 
 function scan(text) {
@@ -168,12 +155,12 @@ function scan(text) {
     for (const m of line.matchAll(HEX_RE)) {
       const [r, g, b] = expandHex(m[1]);
       const s = spread(r, g, b);
-      if (s > TOLERANCE) at(m[0], `hex channel spread ${s}`);
+      if (s > TOLERANCE && !isAccentBlue(r, g, b)) at(m[0], `hex channel spread ${s}`);
     }
     for (const m of line.matchAll(RGB_RE)) {
       const [r, g, b] = [m[1], m[2], m[3]].map(Number);
       const s = spread(r, g, b);
-      if (s > TOLERANCE) at(m[0] + ')', `rgb channel spread ${s.toFixed(0)}`);
+      if (s > TOLERANCE && !isAccentBlue(r, g, b)) at(m[0] + ')', `rgb channel spread ${s.toFixed(0)}`);
     }
     for (const m of line.matchAll(HSL_RE)) {
       if (Number(m[2]) > 2) at(m[0] + ')', `hsl saturation ${m[2]}%`);

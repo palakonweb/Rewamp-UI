@@ -21,7 +21,7 @@ import { GitHubStars } from './GitHubStars';
    ═══════════════════════════════════════════════════════════════════ */
 
 const LINKS = [
-  { label: 'Gallery', href: '#gallery', hint: 'Six, running live' },
+  { label: 'Gallery', href: '#gallery', hint: 'Six to start with' },
   { label: 'Components', to: '/components', hint: 'The whole archive' },
   { label: 'Docs', to: '/components/documentation', hint: 'Install and usage' },
 ];

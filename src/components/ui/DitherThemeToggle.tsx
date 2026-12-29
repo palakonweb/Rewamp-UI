@@ -315,7 +315,7 @@ const css = `
   -webkit-tap-highlight-color: transparent;
   transition: background-color 260ms cubic-bezier(.23, 1, .32, 1);
 }
-.dtt[data-dark='true'] { background: #34c759; box-shadow: none; }
+.dtt[data-dark='true'] { background: var(--component-accent, #4da3ff); box-shadow: none; }
 .dtt:focus-visible { outline: 2px solid #0a84ff; outline-offset: 3px; }
 
 .dtt-knob {

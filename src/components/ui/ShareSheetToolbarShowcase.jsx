@@ -18,7 +18,7 @@ import {
 // Every toolbar icon is labeled the same way "share" was, and every icon
 // gets the same minimal 2-3 row popover - plain icon + label, no secondary
 // buttons, no footer. The delete panel's own "Delete" row is marked danger
-// so it renders red even before its parent button is highlighted.
+// and carries a heavier weight, not a colour.
 const toolbarItems = [
     {
         id: 'send',
@@ -90,15 +90,17 @@ function PanelRow({ row }) {
         setTimeout(() => setDone(false), 1100);
     };
 
-    const textColor = row.danger ? 'text-neutral-900 font-semibold' : 'text-neutral-700';
-    const hoverBg = row.danger ? 'hover:bg-neutral-200' : 'hover:bg-neutral-100';
+    const textColor = row.danger
+        ? 'text-neutral-900 dark:text-white font-semibold'
+        : 'text-neutral-700 dark:text-neutral-200';
+    const hoverBg = 'hover:bg-neutral-100 dark:hover:bg-white/10';
 
     return (
         <motion.button
             type="button"
             variants={rowVariants}
             onClick={handleClick}
-            className={`relative w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium ${textColor} ${hoverBg} cursor-pointer transition-colors overflow-hidden`}
+            className={`relative w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] font-medium ${textColor} ${hoverBg} cursor-pointer transition-colors overflow-hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--component-accent,#007aff)]`}
         >
             <AnimatePresence mode="wait" initial={false}>
                 {done ? (
@@ -115,7 +117,7 @@ function PanelRow({ row }) {
                             animate={{ scale: 1 }}
                             transition={{ type: 'spring', stiffness: 500, damping: 18 }}
                         >
-                            <Check size={15} strokeWidth={2.5} className={row.danger ? 'text-neutral-900' : 'text-neutral-700'} />
+                            <Check size={15} strokeWidth={2.5} className="text-[var(--component-accent-fill,#0071eb)] dark:text-[var(--component-accent,#4da3ff)]" />
                         </motion.span>
                         <span>{row.doneLabel}</span>
                     </motion.span>
@@ -128,7 +130,7 @@ function PanelRow({ row }) {
                         transition={{ duration: 0.14 }}
                         className="flex items-center gap-2.5"
                     >
-                        <RowIcon size={15} strokeWidth={2} className={row.danger ? 'text-neutral-600' : 'text-neutral-400'} />
+                        <RowIcon size={15} strokeWidth={2} className="text-neutral-500 dark:text-neutral-400" />
                         <span>{row.label}</span>
                     </motion.span>
                 )}
@@ -137,13 +139,22 @@ function PanelRow({ row }) {
     );
 }
 
-function ToolbarButton({ item, isHighlighted, isOpen, onEnter, onLeave, onClick }) {
+// Where a popover hangs from its button. The first and last ones line up with
+// the toolbar's ends, so neither reaches past the edge of a phone.
+const HANG = {
+    start: { panel: 'left-0', arrow: 'left-6', origin: 0.15 },
+    center: { panel: 'left-1/2 -translate-x-1/2', arrow: 'left-1/2 -translate-x-1/2', origin: 0.5 },
+    end: { panel: 'right-0', arrow: 'right-6', origin: 0.85 },
+};
+
+function ToolbarButton({ item, align, isHighlighted, isOpen, onEnter, onClick }) {
     const Icon = item.icon;
-    // Delete is destructive, so it stays red instead of following the
-    // normal neutral highlighted/unhighlighted coloring.
-    const color = item.id === 'delete' ? (isHighlighted ? '#4D4D4D' : '#AAAAAA') : isHighlighted ? '#171717' : '#9A9A9A';
+    const hang = HANG[align];
+    const color = isHighlighted
+        ? 'text-[var(--component-accent-fill,#0071eb)] dark:text-[var(--component-accent,#4da3ff)]'
+        : 'text-neutral-500 dark:text-neutral-400';
     return (
-        <div className="relative" onMouseEnter={onEnter} onMouseLeave={onLeave}>
+        <div className="relative" onMouseEnter={onEnter}>
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
@@ -151,20 +162,20 @@ function ToolbarButton({ item, isHighlighted, isOpen, onEnter, onLeave, onClick 
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.94, y: 6, transition: { duration: 0.12 } }}
                         transition={SPRING}
-                        style={{ originY: 1 }}
-                        className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-40 z-20"
+                        style={{ originX: hang.origin, originY: 1 }}
+                        className={`absolute bottom-full mb-3 w-40 z-20 ${hang.panel}`}
                     >
                         <motion.div
                             variants={panelVariants}
                             initial="hidden"
                             animate="visible"
-                            className="rounded-xl bg-white shadow-[0_16px_32px_-12px_rgba(0,0,0,0.25)] p-1.5"
+                            className="rounded-xl bg-white dark:bg-[#2a2a2a] shadow-[0_16px_32px_-12px_rgba(0,0,0,0.25)] dark:shadow-[0_16px_32px_-12px_rgba(0,0,0,0.7)] p-1.5"
                         >
                             {item.panel.map((row) => (
                                 <PanelRow key={row.id} row={row} />
                             ))}
                         </motion.div>
-                        <div className="absolute left-1/2 top-full -translate-x-1/2 -mt-1.5 h-2.5 w-2.5 rotate-45 bg-white shadow-[2px_2px_3px_-1px_rgba(0,0,0,0.08)]" />
+                        <div className={`absolute top-full -mt-1.5 h-2.5 w-2.5 rotate-45 bg-white dark:bg-[#2a2a2a] shadow-[2px_2px_3px_-1px_rgba(0,0,0,0.08)] ${hang.arrow}`} />
                     </motion.div>
                 )}
             </AnimatePresence>
@@ -172,27 +183,35 @@ function ToolbarButton({ item, isHighlighted, isOpen, onEnter, onLeave, onClick 
             <button
                 type="button"
                 onClick={onClick}
-                className="relative z-10 flex items-center gap-2 h-10 px-4 rounded-full cursor-pointer"
+                onFocus={onEnter}
+                aria-label={item.label}
+                aria-expanded={isOpen}
+                className="relative z-10 flex items-center h-10 px-3 lg:px-4 rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--component-accent,#007aff)]"
             >
                 {isHighlighted && (
                     <motion.span
                         layoutId="share-sheet-pill"
                         transition={SPRING}
-                        className="absolute inset-0 rounded-full bg-white"
-                        style={{ boxShadow: '0 4px 10px -4px rgba(0,0,0,0.2)' }}
+                        className="absolute inset-0 rounded-full bg-white dark:bg-[#3a3a3a] shadow-[0_4px_10px_-4px_rgba(0,0,0,0.25)]"
                     />
                 )}
+                {/* Below lg only the highlighted button keeps its label; the
+                    track closes to nothing for the rest. */}
                 <span
-                    className="relative text-[14px] font-semibold whitespace-nowrap transition-colors duration-150"
-                    style={{ color }}
+                    className={`relative grid transition-[grid-template-columns] duration-300 ease-out motion-reduce:transition-none lg:grid-cols-[1fr] ${
+                        isHighlighted ? 'grid-cols-[1fr]' : 'grid-cols-[0fr]'
+                    }`}
                 >
-                    {item.label}
+                    <span
+                        className={`overflow-hidden text-[14px] font-semibold whitespace-nowrap transition-colors duration-150 ${color}`}
+                    >
+                        <span className="pr-2">{item.label}</span>
+                    </span>
                 </span>
                 <Icon
                     size={16}
                     strokeWidth={2}
-                    className="relative shrink-0 transition-colors duration-150"
-                    style={{ color }}
+                    className={`relative shrink-0 transition-colors duration-150 ${color}`}
                 />
             </button>
         </div>
@@ -209,20 +228,21 @@ export default function ShareSheetToolbarShowcase() {
     const highlighted = hovered ?? active;
 
     return (
-        <div className="w-full h-full flex items-center justify-center p-6 sm:p-10">
+        <div className="w-full h-full flex items-center justify-center p-1 sm:p-10">
             <div
-                className="flex items-center gap-1 rounded-full px-2 py-2"
-                style={{ backgroundColor: '#EFEFEF' }}
+                role="toolbar"
+                aria-label="Item actions"
+                className="flex items-center gap-0.5 sm:gap-1 rounded-full p-1.5 sm:p-2 bg-[#f7f7f7] dark:bg-[#242424] ring-1 ring-black/5 dark:ring-white/10"
                 onMouseLeave={() => setHovered(null)}
             >
-                {toolbarItems.map((item) => (
+                {toolbarItems.map((item, i) => (
                     <ToolbarButton
                         key={item.id}
                         item={item}
+                        align={i === 0 ? 'start' : i === toolbarItems.length - 1 ? 'end' : 'center'}
                         isHighlighted={highlighted === item.id}
                         isOpen={highlighted === item.id}
                         onEnter={() => setHovered(item.id)}
-                        onLeave={() => {}}
                         onClick={() => setActive(item.id)}
                     />
                 ))}

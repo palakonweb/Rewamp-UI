@@ -64,20 +64,20 @@ const DEFAULT_GOTO: GotoItem[] = [
 // Tool marks step down the dark end of the ramp. Every step still clears 4.5:1
 // against the white initial sitting on it.
 const DEFAULT_TOOLS: Tool[] = [
-  { name: "Plexus Engine", category: "Backgrounds", color: "#0A0A0A" },
+  { name: "Soft Aurora", category: "Backgrounds", color: "#0A0A0A" },
   { name: "Expanding Nav", category: "Navbars", color: "#171717" },
-  { name: "Shimmer Button", category: "Buttons", color: "#262626" },
+  { name: "Gloss Button", category: "Buttons", color: "#262626" },
   { name: "Marbled Fluid Orb", category: "UI for AI", color: "#404040" },
   { name: "Receipt Printer", category: "Cards", color: "#525252" },
-  { name: "Dither Status", category: "UI for AI", color: "#6B6B6B" },
+  { name: "Cat Badge", category: "UI for AI", color: "#6B6B6B" },
 ];
 
 // Stand-ins for async results - a saved page, a section, a layout.
 const SAMPLE_PROJECTS: Project[] = [
-  { id: "1", name: "Landing page hero", color: "#E5E5E5" },
-  { id: "2", name: "Docs sidebar layout", color: "#D4D4D4" },
-  { id: "3", name: "Pricing section", color: "#EDEDED" },
-  { id: "4", name: "Dashboard shell", color: "#DBDBDB" },
+  { id: "1", name: "Cat of the day page", color: "#E5E5E5" },
+  { id: "2", name: "Nap tracker layout", color: "#D4D4D4" },
+  { id: "3", name: "Treat shop section", color: "#EDEDED" },
+  { id: "4", name: "Litter dashboard shell", color: "#DBDBDB" },
 ];
 
 const words = (q: string) => q.toLowerCase().split(/\s+/).filter((w) => w.length > 1);
@@ -290,7 +290,7 @@ export default function CommandSearch({
           aria-activedescendant={open ? `${listboxId}-${active}` : undefined}
           autoComplete="off"
           spellCheck={false}
-          className="h-full flex-1 bg-transparent text-base text-neutral-900 outline-none placeholder:text-neutral-400 dark:text-neutral-100"
+          className="h-full flex-1 bg-transparent text-base text-neutral-900 caret-[var(--component-accent,#007aff)] outline-none placeholder:text-neutral-400 dark:text-neutral-100"
         />
         {open && query && (
           <button
@@ -320,7 +320,7 @@ export default function CommandSearch({
                 <div {...rowProps(searchRow)}>
                   <SearchIcon />
                   <span className="truncate">Search for “{q}”</span>
-                  <span className="ml-auto text-neutral-500"><EnterIcon /></span>
+                  <span className="ml-auto text-[var(--component-accent,#007aff)]"><EnterIcon /></span>
                 </div>
               </Section>
 

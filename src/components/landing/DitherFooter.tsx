@@ -230,7 +230,7 @@ void main() {
   }
 
   /* Ground darkens under the legal row so its type always reads. */
-  float bed = smoothstep(uRes.y - uGround * 2.1, uRes.y - uGround * 0.92, c.y);
+  float bed = smoothstep(uRes.y - min(uGround * 2.1, uGround * 0.92 + 84.0), uRes.y - uGround * 0.92, c.y);
 
   for (int i = 0; i < ${FLIES}; i++) {
     vec2 d = c - uFlies[i].xy;
@@ -434,17 +434,17 @@ function createScene(
     gl!.viewport(0, 0, W, H);
 
     const ground = bar.offsetHeight;
-    const bottom = H - ground * 0.55;
+    // On a phone the row stacks into a tall block, so the ground ends above it.
+    const bottom = H - ground * (W < 600 ? 0.86 : 0.55);
     /* Cover, but a narrow screen asks for less height: filling a tall
        phone footer from a 16:9 painting would crop it to a strip of
        hillside with no sky for the mark to stand in. */
     const scale = Math.max(
       W / land.naturalWidth,
-      (bottom * (W < 600 ? 0.72 : 0.94)) / land.naturalHeight
+      (bottom * (W < 600 ? 0.8 : 0.94)) / land.naturalHeight
     );
     const w = land.naturalWidth * scale;
     const h = land.naturalHeight * scale;
-    painting = { x: clamp(W / 2 - w * 0.53, W - w, 0), y: bottom - h, w, h };
 
     cols = Math.ceil(W / FIELD_CELL);
     rows = Math.ceil(H / FIELD_CELL);
@@ -470,6 +470,11 @@ function createScene(
     };
     const span = ink.right - ink.left;
     fontSize = Math.min((W * (W < 600 ? 0.8 : 0.78)) / span, H * 0.33);
+    /* On a wide screen the painting is taller than the footer, and standing
+       it on the ground pushed its sky, and the mark in it, off the top. It
+       slides down until the whole mark has air above it. */
+    const y = Math.max(bottom - h, fontSize * 1.05 + H * 0.13 - h * BASELINE);
+    painting = { x: clamp(W / 2 - w * 0.53, W - w, 0), y, w, h };
     baseline = painting.y + painting.h * BASELINE;
     wordTop = Math.floor(baseline - fontSize * 1.05);
     const left = (W - span * fontSize) / 2 - ink.left * fontSize;
@@ -591,7 +596,8 @@ function createScene(
     flies.forEach((f, i) => {
       const beat = Math.abs(Math.sin(time * (7 + (i % 3)) + f.seed));
       flyData.set(
-        [f.x, f.y, 0.25 + 0.75 * beat, clamp(f.vx / 220, -0.7, 0.7) + 0.25 * Math.sin(f.seed)],
+        // Seven on a phone would hide the wordmark, so four stay off stage.
+        [W < 600 && i > 2 ? -999 : f.x, f.y, 0.25 + 0.75 * beat, clamp(f.vx / 220, -0.7, 0.7) + 0.25 * Math.sin(f.seed)],
         i * 4
       );
     });

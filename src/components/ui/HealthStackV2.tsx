@@ -40,11 +40,12 @@ const meta = [
     "M3 8h10a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2.5-2.5M5 16h9a3 3 0 1 1-3 3",
   ],
 ] as const;
-// Daily readings in chronological order, ending on endDate. Sleep uses decimal hours.
+// One cat. Daily readings in chronological order, ending on endDate. Sleep uses decimal hours.
 export const sampleHealth: HealthHistory = {
   heart: [
-    68, 70, 69, 74, 73, 76, 72, 71, 68, 69, 74, 78, 76, 80, 82, 75, 73, 74, 70,
-    66, 69, 71, 70, 75, 74, 81, 77, 76, 73, 72,
+    156, 158, 157, 162, 161, 164, 160, 159, 156, 157,
+    162, 166, 164, 168, 170, 163, 161, 162, 158, 154,
+    157, 159, 158, 163, 162, 169, 165, 164, 161, 160,
   ],
   steps: [
     5320, 7610, 8450, 4090, 6750, 6210, 9780, 8540, 6290, 4800, 7700, 9350,
@@ -52,20 +53,23 @@ export const sampleHealth: HealthHistory = {
     6440, 7740, 10430, 9810, 7540, 8426,
   ],
   sleep: [
-    7.8, 7.5, 6.2, 7, 8, 7.4, 8.2, 6.7, 7, 7.4, 7.1, 6.6, 8.2, 7.6, 6.4, 6.7,
-    7.3, 7.9, 8.1, 5.9, 7.7, 7.4, 6.8, 7.8, 6.5, 7.5, 8.3, 7.4, 7, 7.6,
+    13.8, 13.5, 12.2, 13, 14, 13.4, 14.2, 12.7, 13, 13.4,
+    13.1, 12.6, 14.2, 13.6, 12.4, 12.7, 13.3, 13.9, 14.1, 11.9,
+    13.7, 13.4, 12.8, 13.8, 12.5, 13.5, 14.3, 13.4, 13, 13.6,
   ],
   water: [
-    1.8, 1.6, 2.2, 2.5, 2, 1.6, 1.8, 2.2, 2.4, 1.5, 2, 2.3, 2.6, 1.8, 2, 2.2,
-    1.5, 1.9, 2.3, 2.6, 2.2, 1.8, 1.7, 2, 2.1, 1.9, 2.5, 2.1, 2, 2.4,
+    0.18, 0.16, 0.22, 0.25, 0.2, 0.16, 0.18, 0.22, 0.24, 0.15,
+    0.2, 0.23, 0.26, 0.18, 0.2, 0.22, 0.15, 0.19, 0.23, 0.26,
+    0.22, 0.18, 0.17, 0.2, 0.21, 0.19, 0.25, 0.21, 0.2, 0.24,
   ],
   breathing: [
-    15, 14, 14, 16, 17, 16, 15, 15, 14, 16, 17, 16, 15, 13, 14, 14, 15, 17, 16,
-    14, 15, 15, 14, 13, 14, 15, 16, 16, 14, 15,
+    24, 23, 23, 25, 26, 25, 24, 24, 23, 25,
+    26, 25, 24, 22, 23, 23, 24, 26, 25, 23,
+    24, 24, 23, 22, 23, 24, 25, 25, 23, 24,
   ],
 };
 const fmt = (v: number) =>
-  v.toLocaleString("en-US", { maximumFractionDigits: 1 });
+  v.toLocaleString("en-US", { maximumFractionDigits: v < 1 ? 2 : 1 });
 function plot(values: readonly number[], bars: boolean) {
   const low = bars ? 0 : Math.min(...values),
     high = Math.max(...values);
@@ -457,7 +461,7 @@ export default function HealthStackV2({
   );
 }
 const css = `
-.hv-stack{position:relative;width:min(92%,504px,80svh);aspect-ratio:100/114;container-type:inline-size;touch-action:pan-x;user-select:none;color:#1c2029;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hv-stack{position:relative;width:min(92%,504px,80svh);aspect-ratio:100/114;container-type:inline-size;touch-action:pan-x;user-select:none;color:#1c2029;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .hv-stack *{box-sizing:border-box}
 .hv-stack button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
 .hv-stack:focus-visible,.hv-stack :focus-visible{outline:2px solid #92baff;outline-offset:3px;border-radius:3cqw}

@@ -162,7 +162,7 @@ function useEmojiPress(
 }
 
 export default function LongPressReact({
-  children = "Are we still on for coffee?",
+  children = "Is the cat on your keyboard again?",
   emojis = defaults,
   holdMs = 380,
   onReact,
@@ -259,7 +259,7 @@ export default function LongPressReact({
       <style>{`
  .lpr-wrap{position:relative;display:inline-block;max-width:100%}
  .lpr-msg,.lpr-bar button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;border:0;transition:transform .18s ease}
- .lpr-msg{font:inherit;color:#1c1c1e;text-align:left;overflow-wrap:anywhere;background:#efeff2;border-radius:22px;padding:13px 18px;max-width:100%}
+ .lpr-msg{font:inherit;color:#1c1c1e;text-align:left;overflow-wrap:anywhere;background:#fff;box-shadow:0 0 0 1px #0000000d,0 2px 8px #0000000f;border-radius:22px;padding:13px 18px;max-width:100%}
  .lpr-msg:active{transform:scale(.97)}
  .lpr-bar{box-sizing:border-box;position:fixed;z-index:2147483645;display:flex;align-items:center;padding:6px 8px;height:62px;background:white;border-radius:34px;box-shadow:0 8px 28px #19191922,0 1px 4px #0001;animation:lpr-in .24s cubic-bezier(.2,.85,.25,1.24)}
  .lpr-bar button{background:none;flex:1;min-width:0;padding:0;height:46px;display:grid;place-items:center;font:normal clamp(20px,8vw,31px)/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
@@ -275,7 +275,7 @@ export default function LongPressReact({
     dark; the site sets .dark and [data-theme=dark] together - see
     src/lib/siteTheme.js. The bar is position:fixed but still a
     descendant of <html>, so the ancestor selector reaches it. */
- .dark .lpr-msg,[data-theme=dark] .lpr-msg{background:#2c2c2e;color:#f2f2f7}
+ .dark .lpr-msg,[data-theme=dark] .lpr-msg{background:#2c2c2e;box-shadow:none;color:#f2f2f7}
  .dark .lpr-bar,[data-theme=dark] .lpr-bar{background:#232326;box-shadow:0 8px 28px #00000066,0 1px 4px #00000040}
  .dark .lpr-badge,[data-theme=dark] .lpr-badge{background:#2c2c2e;border-color:#232326}
  @media(prefers-reduced-motion:reduce){.lpr-bar,.lpr-bar span,.lpr-badge,.lpr-msg,.lpr-bar button{animation:none;transition:none}}

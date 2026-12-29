@@ -171,11 +171,11 @@ export default function ParticleMorphOrb({
     group.add(points);
 
     let animationFrameId: number;
-    const clock = new THREE.Clock();
+    const born = performance.now();
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
-      const elapsedTime = clock.getElapsedTime() * speed;
+      const elapsedTime = ((performance.now() - born) / 1000) * speed;
 
       material.uniforms.uTime.value = elapsedTime * 1.25;
 

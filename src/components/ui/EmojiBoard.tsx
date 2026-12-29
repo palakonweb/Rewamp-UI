@@ -14,7 +14,7 @@ import {
   Search,
   SmilePlus,
   X,
-  Keyboard,
+  Grid3x3,
   Hand,
 } from "lucide-react";
 
@@ -60,6 +60,8 @@ function useEmojiPress(
   onPick: (emoji: string, strong: boolean) => void,
   holdMs: number,
   doubleTap = false,
+  /** Return true to take the hold over: no burst, and releasing picks nothing. */
+  onHold?: (el: HTMLButtonElement, emoji: string) => boolean,
 ) {
   const active = React.useRef<{
     el: HTMLButtonElement;
@@ -97,6 +99,10 @@ function useEmojiPress(
           return;
         }
         a.held = true;
+        if (onHold?.(el, emoji)) {
+          cancel();
+          return;
+        }
         set(emoji);
         burst(el, emoji);
         a.repeat = window.setInterval(() => {
@@ -1051,6 +1057,16 @@ const library: [string, string][][] = [
 ];
 const entries = library.flat();
 const names = new Map(entries);
+/** Emoji that take a skin tone. */
+const TONED = /\p{Emoji_Modifier_Base}/u;
+const toneNames = [
+  "Default",
+  "Light",
+  "Medium light",
+  "Medium",
+  "Medium dark",
+  "Dark",
+];
 const tones = ["", "🏻", "🏼", "🏽", "🏾", "🏿"];
 function read(key: string): string[] {
   try {
@@ -1074,7 +1090,10 @@ export default function EmojiBoard({
     [recent, save] = React.useState<string[]>([]);
   const [expanded, expand] = React.useState(false),
     [tone, setTone] = React.useState(""),
-    [tonesOpen, show] = React.useState(false);
+    [tonesOpen, show] = React.useState(false),
+    /* The hand being held, and where its tones open. */
+    [held, hold] = React.useState<{ base: string; x: number; y: number } | null>(null);
+  const root = React.useRef<HTMLElement>(null);
   const box = React.useRef<HTMLDivElement>(null),
     input = React.useRef<HTMLInputElement>(null);
   React.useEffect(() => save(read(storageKey)), [storageKey]);
@@ -1105,92 +1124,105 @@ export default function EmojiBoard({
     },
     holdMs,
     true,
+    (el, x) => {
+      const base = x.replace(/[🏻-🏿]/gu, "");
+      if (!TONED.test(base) || !root.current) return false;
+      const panel = root.current.getBoundingClientRect();
+      const at = el.getBoundingClientRect();
+      const half = Math.min(118, panel.width / 2 - 8);
+      const mid = at.left + at.width / 2 - panel.left;
+      show(false);
+      hold({
+        base,
+        x: Math.max(half + 8, Math.min(panel.width - half - 8, mid)),
+        y: at.top - panel.top,
+      });
+      return true;
+    },
   );
+  React.useEffect(() => {
+    if (held) root.current?.querySelector<HTMLButtonElement>(".emb-hold button")?.focus();
+  }, [held]);
   function change(i: number) {
     cancel();
     tab(i);
     search("");
     show(false);
+    hold(null);
   }
   return (
     <section
+      ref={root}
       aria-label="Emoji picker"
       className={`emb ${className || ""}`}
       data-wide={expanded}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
-          if (tonesOpen) show(false);
+          if (held) hold(null);
+          else if (tonesOpen) show(false);
           else if (query) search("");
           else onClose?.();
         }
       }}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) show(false);
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+          show(false);
+          hold(null);
+        }
       }}
     >
       <style>{`
     .emb,.emb *{box-sizing:border-box}
-    .emb{width:min(100%,364px);container-type:inline-size;color:#515255;background:#d9dadceF;backdrop-filter:blur(24px);border:1px solid #0002;border-radius:15px;font:15px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;box-shadow:0 14px 35px -12px #0003,0 2px 10px #0001,inset 0 1px #fff4;position:relative}
+    .emb{--e-ink:#171717;--e-soft:#525252;--e-faint:#737373;--e-face:#ffffff;--e-well:#f2f2f2;--e-line:rgb(0 0 0/.08);--e-hover:rgb(0 0 0/.06);--e-pop:#ffffff;--e-blue:var(--component-accent,#007aff);
+      width:min(100%,364px);container-type:inline-size;color:var(--e-soft);background:var(--e-face);border:1px solid var(--e-line);border-radius:22px;font:15px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;box-shadow:0 24px 48px -24px rgb(0 0 0/.28),0 2px 8px rgb(0 0 0/.05);position:relative;transition:width .28s cubic-bezier(.22,1,.36,1)}
+    :is(.dark,[data-theme=dark]) .emb{--e-ink:#fafafa;--e-soft:#b5b5b5;--e-faint:#8f8f8f;--e-face:#1c1c1c;--e-well:#2a2a2a;--e-line:rgb(255 255 255/.09);--e-hover:rgb(255 255 255/.09);--e-pop:#2e2e2e;--e-blue:var(--component-accent,#4da3ff);box-shadow:0 24px 48px -20px rgb(0 0 0/.7),inset 0 1px rgb(255 255 255/.05)}
     .emb[data-wide=true]{width:min(100%,486px)}
-    .emb button{border:0;color:inherit;background:none;cursor:pointer;padding:0;display:grid;place-items:center;border-radius:8px;transition:background .12s,transform .16s;-webkit-tap-highlight-color:transparent;min-width:0}
-    .emb button:hover{background:#0001}
-    .emb button:active{transform:scale(.89)}
-    .emb button:focus-visible{outline:2px solid var(--component-accent,#007aff);outline-offset:-2px}
-    .emb svg{width:18px;height:18px;stroke-width:1.8}
-    .emb header,.emb nav,.emb-search,.emb-search label,.emb-tones{display:flex;align-items:center}
-    .emb header{justify-content:space-between;padding:5px 8px 8px}
-    .emb header button{width:26px;height:26px}
-    .emb .emb-close svg{background:#56575a;border-radius:100%;color:#e4e5e7;stroke-width:3.5;padding:2px;width:16px;height:16px}
-    .emb-search{gap:10px;padding:4px 12px 11px;border-bottom:1px solid #0002}
-    .emb-search label{flex:1;min-width:0;background:#00000011;box-shadow:inset 0 1px 2px #00000009;border-radius:8px;padding:0 7px;height:34px;color:#222;gap:6px}
-    .emb input{color:#222;min-width:0;flex:1;outline:none;background:none;border:0;font:inherit;padding:0;font-size:16px}
-    .emb input::placeholder{color:#85868a}
-    .emb label:focus-within{box-shadow:0 0 0 2px color-mix(in srgb,var(--component-accent,#007aff) 53%,transparent)}
-    .emb .emb-plus{border-radius:50%;width:34px;height:34px;background:#0002}
-    .emb-tones{position:absolute;right:9px;top:84px;background:white;padding:6px;box-shadow:0 4px 14px #0002;border-radius:24px;z-index:2}
-    .emb-tones button{font-size:23px;width:12cqw;max-width:40px;height:36px}
-    .emb-grid{display:grid;align-content:start;padding:2.8cqw 3.1cqw;overflow-y:auto;overscroll-behavior:contain;height:min(85cqw,310px,52dvh);scrollbar-width:none}
-    .emb-grid button{font:normal min(9.2cqw,34px)/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;height:min(13.1cqw,48px)}
-    .emb[data-wide=true] .emb-grid button{font-size:min(7.1cqw,34px)}
-    .emb-grid button:hover{background:#ffffff78;transform:scale(1.12)}
+    .emb button{border:0;color:inherit;background:none;cursor:pointer;padding:0;display:grid;place-items:center;border-radius:10px;transition:background .12s,color .12s,transform .16s;-webkit-tap-highlight-color:transparent;min-width:0}
+    .emb button:hover{background:var(--e-hover)}
+    .emb button:active{transform:scale(.92)}
+    .emb button:focus-visible{outline:2px solid var(--e-blue);outline-offset:-2px}
+    .emb svg{width:18px;height:18px;stroke-width:1.8;flex:none}
+    .emb nav,.emb-search,.emb-search label,.emb-tones{display:flex;align-items:center}
+    .emb-search{gap:6px;padding:12px 12px 8px}
+    .emb-search label{flex:1;min-width:0;background:var(--e-well);border-radius:12px;padding:0 10px;height:38px;color:var(--e-faint);gap:8px;transition:box-shadow .15s}
+    .emb-search label button{width:24px;height:24px;margin-right:-4px}
+    .emb-search label button svg{width:14px;height:14px}
+    .emb-search>button{width:38px;height:38px;border-radius:12px;flex:none}
+    .emb input{color:var(--e-ink);min-width:0;flex:1;outline:none;background:none;border:0;font:inherit;padding:0;font-size:16px}
+    .emb input::placeholder{color:var(--e-faint);opacity:1}
+    .emb label:focus-within{box-shadow:0 0 0 2px var(--e-blue)}
+    .emb-title{margin:0;padding:4px 16px 6px;font-size:12px;line-height:16px;font-weight:600;color:var(--e-faint)}
+    .emb-tones{position:absolute;background:var(--e-pop);padding:5px;border:1px solid var(--e-line);box-shadow:0 12px 28px -10px rgb(0 0 0/.4);border-radius:20px;z-index:2;animation:emb-pop .18s cubic-bezier(.22,1,.36,1)}
+    .emb-set{right:10px;top:54px}
+    .emb-hold{transform:translate(-50%,calc(-100% - 4px))}
+    .emb-tones button{font:normal 23px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;width:11.4cqw;max-width:37px;height:37px;border-radius:14px}
+    .emb-grid{display:grid;align-content:start;padding:0 10px 14px;overflow-y:auto;overscroll-behavior:contain;height:min(82cqw,300px,46dvh);scrollbar-width:none;-webkit-mask:linear-gradient(#000 calc(100% - 26px),transparent);mask:linear-gradient(#000 calc(100% - 26px),transparent)}
+    .emb-grid::-webkit-scrollbar{display:none}
+    .emb-grid button{font:normal min(8.6cqw,32px)/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;height:min(13.4cqw,49px);border-radius:14px}
+    .emb[data-wide=true] .emb-grid button{font-size:min(6.8cqw,32px)}
     .emb-grid button{touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+    .emb-grid button:hover{transform:scale(1.1)}
     .emb-grid button:active{transform:scale(.94)}
-    .emb .emb-grid button.emoji-held{background:#ffffffad;transform:scale(1.22);z-index:1}
-    .emb-grid p{grid-column:1/-1;text-align:center;margin:24% 0 0;color:#616161}
-    .emb nav{border-top:1px solid #0002;padding:4px 7px}
+    .emb .emb-grid button.emoji-held{background:var(--e-hover);transform:scale(1.22);z-index:1}
+    .emb-grid p{grid-column:1/-1;text-align:center;margin:24% 0 0;font-size:14px;color:var(--e-faint)}
+    .emb nav{border-top:1px solid var(--e-line);padding:6px 8px}
     .emb nav button{height:36px;flex:1}
     .emb nav svg{width:min(5.2cqw,19px)}
-    .emb button[aria-pressed=true]{color:color-mix(in srgb,var(--component-accent,#007aff) 86%,black);background:#ffffff50}
-    @media(prefers-reduced-motion:reduce){.emb button{transition:none}}
+    .emb button[aria-pressed=true]{color:var(--e-blue);background:color-mix(in srgb,var(--e-blue) 13%,transparent)}
+    @keyframes emb-pop{from{opacity:0;scale:.92}}
+    @media(prefers-reduced-motion:reduce){.emb,.emb button{transition:none}.emb-tones{animation:none}}
     `}</style>
-      <header>
-        {onClose ? (
-          <button
-            type="button"
-            aria-label="Close"
-            className="emb-close"
-            onClick={onClose}
-          >
+      <div className="emb-search">
+        {onClose && (
+          <button type="button" aria-label="Close" title="Close" onClick={onClose}>
             <X />
           </button>
-        ) : (
-          <span />
         )}
-        <button
-          type="button"
-          aria-label="Compact grid"
-          aria-pressed={expanded}
-          onClick={() => expand(!expanded)}
-        >
-          <Keyboard />
-        </button>
-      </header>
-      <div className="emb-search">
         <label>
           <Search />
           <input
             ref={input}
-            placeholder="Describe an Emoji"
+            placeholder="Search emoji"
             aria-label="Search emoji"
             value={query}
             onFocus={() => show(false)}
@@ -1219,30 +1251,34 @@ export default function EmojiBoard({
         </label>
         <button
           type="button"
-          className="emb-plus"
           aria-label="Hand skin tone"
           title="Hand skin tone"
           aria-expanded={tonesOpen}
-          onClick={() => show(!tonesOpen)}
+          onClick={() => {
+            hold(null);
+            show(!tonesOpen);
+          }}
         >
           <SmilePlus />
         </button>
+        <button
+          type="button"
+          aria-label="Wide grid"
+          title="Wide grid"
+          aria-pressed={expanded}
+          onClick={() => expand(!expanded)}
+        >
+          <Grid3x3 />
+        </button>
         {tonesOpen && (
-          <div className="emb-tones">
+          <div className="emb-tones emb-set" role="group" aria-label="Skin tone for every hand">
             {tones.map((t, i) => (
               <button
                 type="button"
                 key={t}
                 aria-pressed={t === tone}
                 aria-label={
-                  [
-                    "Default",
-                    "Light",
-                    "Medium light",
-                    "Medium",
-                    "Medium dark",
-                    "Dark",
-                  ][i]
+                  toneNames[i]
                 }
                 onClick={() => {
                   setTone(t);
@@ -1255,10 +1291,43 @@ export default function EmojiBoard({
           </div>
         )}
       </div>
+      {held && (
+        <div
+          className="emb-tones emb-hold"
+          role="group"
+          aria-label="Skin tones"
+          style={{ left: held.x, top: held.y }}
+        >
+          {tones.map((t, i) => {
+            const char = t ? held.base.replace("\uFE0F", "") + t : held.base;
+            return (
+              <button
+                type="button"
+                key={t}
+                aria-label={toneNames[i]}
+                onClick={() => {
+                  hold(null);
+                  pick(char);
+                }}
+              >
+                {char}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      <p className="emb-title" aria-live="polite">
+        {words
+          ? `${results.length} ${results.length === 1 ? "result" : "results"}`
+          : tabs[category]}
+      </p>
       <div
         ref={box}
         className="emb-grid"
-        onScroll={cancel}
+        onScroll={() => {
+          cancel();
+          if (held) hold(null);
+        }}
         style={{ gridTemplateColumns: `repeat(${columns},1fr)` }}
         onKeyDown={(e) => {
           const step: Record<string, number> = {
@@ -1286,7 +1355,7 @@ export default function EmojiBoard({
         {results.map(([x, name]) => {
           const char =
             tone &&
-            /\p{Emoji_Modifier_Base}/u.test(x) &&
+            TONED.test(x) &&
             !/[🏻-🏿]/u.test(x) &&
             (category !== 0 || words)
               ? x.replace("️", "") + tone

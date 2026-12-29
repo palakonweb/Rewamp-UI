@@ -42,7 +42,7 @@ async function writeCode(code: string) {
 }
 
 export function CopyCodeButton({
-  code = "B3E45S7T",
+  code = "MEOW2026",
   ...props
 }: CopyCodeButtonProps) {
   return <CodePill key={code} code={code} {...props} />;
@@ -222,9 +222,9 @@ function CodePill({
   );
 }
 const light =
-  "--tray:#efeff2;--face:#fff;--ink:#202024;--edge:#fff;--border:#16161c0e;--shade:#1a1a1a1a;--glint:#ffffffa6;--green:#3f3f3f";
+  "--tray:#efeff2;--face:#fff;--ink:#202024;--edge:#fff;--border:#16161c0e;--shade:#1a1a1a1a;--glint:#ffffffa6;--done:var(--component-accent-fill,#0071eb)";
 const dark =
-  "--tray:#212124;--face:#39393d;--ink:#fafafa;--edge:#ffffff29;--border:#ffffff0e;--shade:#0005;--glint:#ffffff0b;--green:#d4d4d4";
+  "--tray:#212124;--face:#39393d;--ink:#fafafa;--edge:#ffffff29;--border:#ffffff0e;--shade:#0005;--glint:#ffffff0b;--done:var(--component-accent-fill,#0071eb)";
 const css = `
 .cc-pill{${light};position:relative;container-type:inline-size;width:min(100%,356px);height:66px;border-radius:999px;background:linear-gradient(170deg,var(--glint),transparent 65%),var(--tray);box-shadow:inset 0 1px 1px var(--edge),0 0 0 1px var(--border),0 7px 22px -10px var(--shade);color:var(--ink);font:500 16px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Arial,sans-serif;isolation:isolate;transition:background-color .3s,color .3s,box-shadow .3s}
 @media(prefers-color-scheme:dark){.cc-pill[data-theme=auto]{${dark}}}
@@ -238,7 +238,7 @@ const css = `
 .cc-letter{display:inline-block;animation:cc-arrive .5s cubic-bezier(.18,.88,.25,1) backwards}
 .cc-pill .cc-action{appearance:none;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 clamp(14px,6cqw,24px);height:52px;border:0;border-radius:99px;color:inherit;background:var(--face);letter-spacing:-.025em;font:600 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;box-shadow:inset 0 1px 1px var(--edge),0 1px 2px var(--border),0 4px 11px -3px var(--shade);cursor:pointer;touch-action:manipulation;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .24s,background-color .3s}
 .cc-action svg>*{transition:transform .3s cubic-bezier(.2,.85,.25,1)}
-.cc-action:focus-visible{outline:2px solid #8f8f8f;outline-offset:2px}
+.cc-action:focus-visible{outline:2px solid var(--component-accent,#007aff);outline-offset:2px}
 @media(hover:hover){
 .cc-action:hover{transform:translateY(-1px);box-shadow:inset 0 1px 1px var(--edge),0 2px 4px var(--border),0 7px 16px -4px var(--shade)}
 .cc-action:hover rect{transform:translate(1px,1px)}
@@ -248,7 +248,7 @@ const css = `
 .cc-status{pointer-events:none;justify-content:center;gap:9px;letter-spacing:-.03em;font-weight:600}
 .cc-pill[data-state=copied] .cc-row{opacity:0;transform:scale(.94);filter:blur(4px);pointer-events:none}
 .cc-pill[data-state=copied] .cc-status{animation:cc-arrive .4s .1s both}
-.cc-tick{width:24px;height:24px;border-radius:50%;background:var(--green);display:grid;place-items:center;animation:cc-pop .45s .12s both}
+.cc-tick{width:24px;height:24px;border-radius:50%;background:var(--done);display:grid;place-items:center;animation:cc-pop .45s .12s both}
 .cc-tick path{stroke-dasharray:1;animation:cc-check .28s .24s ease-out both}
 .cc-error{position:absolute;top:calc(100% + 12px);font-size:12px;font-weight:500;line-height:1.45;letter-spacing:0;text-align:center}
 .cc-sr{user-select:none;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
