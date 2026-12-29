@@ -12,9 +12,10 @@
  * How: starts Vite, opens /capture.html (src/capture/main.jsx) in the
  * installed Google Chrome through playwright-core, runs a short pointer
  * choreography per component while Playwright records the page, then
- * cuts the take with ffmpeg into an H.264 MP4 and a JPEG poster under
- * clips/ (gitignored; npm run clips:upload sends it to R2, and the dev
- * server serves it at /clips). src/components/clips/manifest.json lists what exists;
+ * cuts the take with ffmpeg into an H.264 MP4 and a JPEG poster. Landing
+ * clips go to public/clips/bento and ship with the site; gallery clips go
+ * to clips/ (gitignored; npm run clips:upload sends them to R2, and the dev
+ * server serves them at /clips). src/components/clips/manifest.json lists what exists;
  * a card whose clip is missing falls back to its live component.
  *
  * Needs: Google Chrome, and ffmpeg built with libx264 on PATH.
@@ -36,8 +37,10 @@ import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-// Not public/: clips live in R2 (npm run clips:upload), never in git or the build.
-const OUT = join(ROOT, 'clips');
+// The gallery's hundred clips live in R2 (npm run clips:upload), never in git
+// or the build. The landing page's nine ship with the site, so the first page
+// a visitor sees does not depend on R2.
+const OUT = { bento: join(ROOT, 'public', 'clips', 'bento'), gallery: join(ROOT, 'clips', 'gallery') };
 const MANIFEST = join(ROOT, 'src', 'components', 'clips', 'manifest.json');
 
 const args = process.argv.slice(2);
@@ -478,7 +481,7 @@ async function take({ stage, slug, theme, choreography }) {
     // Screencast timestamps are wall-clock seconds, so the take ends when the choreography did.
     const endAt = Math.max(ended, frames[frames.length - 1].t + 0.1);
 
-    const dir = stage === 'bento' ? join(OUT, 'bento') : join(OUT, 'gallery', theme);
+    const dir = stage === 'bento' ? OUT.bento : join(OUT.gallery, theme);
     await encode(frames, endAt, frameDir, join(dir, `${slug}.mp4`), join(dir, `${slug}.jpg`), s.crf);
     rmSync(frameDir, { recursive: true, force: true });
 

@@ -35,7 +35,7 @@
       ]
     },
     {
-      "source": "/(images|logos|og)/(.*)",
+      "source": "/(images|logos|og|clips/bento)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

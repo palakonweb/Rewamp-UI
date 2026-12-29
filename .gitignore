@@ -21,7 +21,8 @@ dist-ssr
 .env.*
 !.env.example
 
-# Recorded component clips (npm run clips). They live in R2, not in git:
+# Recorded gallery clips (npm run clips). They live in R2, not in git
+# (the landing page's nine are in public/clips/bento and are committed):
 # npm run clips:upload sends them to the bucket, the dev server serves
 # this folder at /clips, and production reads them through api/clip.js.
 /clips/

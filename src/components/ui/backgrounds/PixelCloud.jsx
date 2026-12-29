@@ -219,7 +219,7 @@ export default function PixelCloud({
       const h = container.offsetHeight;
       if (w === 0 || h === 0) return;
       renderer.setSize(w, h);
-      material.uniforms.uResolution.value.set(w, h);
+      renderer.getDrawingBufferSize(material.uniforms.uResolution.value);
     }, 100);
   }, []);
 
@@ -255,6 +255,9 @@ export default function PixelCloud({
     const dpr = Math.min(window.devicePixelRatio, 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(container.offsetWidth, container.offsetHeight);
+    // The shader works in the buffer's own pixels, which on a sharp screen
+    // are smaller than CSS pixels; both sizes it is given have to match.
+    const resolution = renderer.getDrawingBufferSize(new Vector2());
     container.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
@@ -263,12 +266,12 @@ export default function PixelCloud({
       fragmentShader,
       uniforms: {
         uTime: { value: 0 },
-        uResolution: { value: new Vector2(container.offsetWidth, container.offsetHeight) },
+        uResolution: { value: resolution },
         uCount: { value: count },
         uCloudColor: { value: cloudColorVector.clone() },
         uSkyTopColor: { value: skyTopColorVector.clone() },
         uSkyBottomColor: { value: skyBottomColorVector.clone() },
-        uPixelSize: { value: pixelSize }
+        uPixelSize: { value: pixelSize * dpr }
       }
     });
     materialRef.current = material;
@@ -319,7 +322,7 @@ export default function PixelCloud({
     if (!material) return;
 
     material.uniforms.uCount.value = count;
-    material.uniforms.uPixelSize.value = pixelSize;
+    material.uniforms.uPixelSize.value = pixelSize * (rendererRef.current?.getPixelRatio() ?? 1);
     material.uniforms.uCloudColor.value.copy(cloudColorVector);
     material.uniforms.uSkyTopColor.value.copy(skyTopColorVector);
     material.uniforms.uSkyBottomColor.value.copy(skyBottomColorVector);

@@ -20,9 +20,11 @@ export function clips() {
     configureServer(server) {
       const dir = join(server.config.root, 'clips');
 
-      server.middlewares.use('/clips', (req, res) => {
+      server.middlewares.use('/clips', (req, res, next) => {
         const path = normalize(join(dir, decodeURIComponent((req.url ?? '').split('?')[0])));
         const type = TYPES[path.slice(path.lastIndexOf('.'))];
+        // The landing page's clips are ordinary files in public/.
+        if ((req.url ?? '').startsWith('/bento/')) return next();
         if (!path.startsWith(dir + sep) || !type || !existsSync(path)) {
           res.statusCode = 404;
           res.end('Not found');
