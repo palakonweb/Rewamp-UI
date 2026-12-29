@@ -22,12 +22,12 @@ export default function MarbledFluidOrbShowcase() {
 
   return (
     <div className="flex h-full w-full select-none items-center justify-center p-4 sm:p-10">
-      <div className="flex items-center gap-4 rounded-full border border-black/[0.06] bg-white py-3 pl-3 pr-8 shadow-[0_1px_2px_rgb(0_0_0/0.05),0_18px_40px_-18px_rgb(0_0_0/0.28)] dark:border-white/10 dark:bg-[#202020] dark:shadow-[0_18px_40px_-18px_rgb(0_0_0/0.9)]">
-        <MarbledFluidOrb size={64} className="drop-shadow-[0_6px_10px_rgba(250,38,84,0.28)]" />
+      <div className="flex items-center gap-3 rounded-full border border-black/[0.06] bg-white py-2.5 pl-2.5 pr-6 shadow-[0_1px_2px_rgb(0_0_0/0.05),0_18px_40px_-18px_rgb(0_0_0/0.28)] dark:border-white/10 dark:bg-[#202020] dark:shadow-[0_18px_40px_-18px_rgb(0_0_0/0.9)]">
+        <MarbledFluidOrb size={40} className="drop-shadow-[0_3px_6px_rgba(250,38,84,0.24)]" />
 
         {/* Every phrase is stacked here unseen, so the pill is always as wide
             as the longest one and never jumps between them. */}
-        <div className="grid items-center text-[17px] font-semibold tracking-[-0.01em]" role="status">
+        <div className="grid items-center text-[15px] font-semibold tracking-[-0.01em]" role="status">
           {PHRASES.map((phrase) => (
             <span key={phrase} aria-hidden="true" className="invisible col-start-1 row-start-1">{phrase}</span>
           ))}

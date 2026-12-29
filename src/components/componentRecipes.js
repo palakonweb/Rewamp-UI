@@ -25,7 +25,7 @@ export const componentRecipes = {
     'Mix the colours along the bands: milk #FFF7F2, apricot #FFB080, rose #FF5C87, coral #FA2654 and violet #9945E6. Add a thin milky vein where one band crosses zero.',
     'Light it from the upper left. Deepen the shaded side by squaring its own colour rather than adding grey, then add a pale rose rim and one soft highlight with a small bright core.',
     'Turn it 0.22 radians a second at rest. Let a drag roll it, keep the throw\u2019s speed and ease that back to rest. Hovering makes the marble flow about twice as fast.',
-    'Show it at 64px in a pill beside a status phrase that changes every 2.4s with a short blur crossfade. Size the pill to the longest phrase, so it never jumps.',
+    'Show it at 40px in a pill beside a status phrase that changes every 2.4s with a short blur crossfade. Size the pill to the longest phrase, so it never jumps.',
   ], 'Pause off screen, draw a single still frame with prefers-reduced-motion, and show a radial gradient of the same colours where WebGL is missing.'),
   'particle-morph-orb': own('near-white points with a cold blue cast on a dark ground, brightest where the mesh folds over itself', THREE, [
     'Take about 1,900 vertices from a sphere of 54 by 36 segments, so the points sit in latitude rings, and draw them as one THREE.Points object tilted by about 30°.',

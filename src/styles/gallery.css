@@ -760,15 +760,13 @@
 .g-hero {
   display: grid;
   align-items: center;
-  min-height: min(calc(100svh - 72px), 1180px);
+  min-height: min(calc(100svh - 72px), 820px);
   padding: 124px 0 64px;
 }
 
-/* Sized by the window's height as well as its width: it fills a big
-   screen, and never pushes the action below the fold of a short one. */
 .g-hero-title {
-  font-size: clamp(2.55rem, min(8.2vw, 15.5vh), 9rem);
-  line-height: 1.06;
+  font-size: clamp(2.3rem, 5.6vw, 4.4rem);
+  line-height: 1.08;
 }
 
 .g-bn-head {

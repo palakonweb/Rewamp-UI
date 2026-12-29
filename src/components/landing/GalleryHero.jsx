@@ -66,7 +66,7 @@ export function GalleryHero() {
           <br /> Built for React.
         </h1>
 
-        <p className="mx-auto mt-[1.6em] max-w-[42ch] text-[clamp(16px,1.15vw,21px)] leading-relaxed text-[var(--g-ink-2)]">
+        <p className="mx-auto mt-6 max-w-[42ch] text-[16px] leading-relaxed text-[var(--g-ink-2)]">
           {COMPONENT_COUNT} animated React components. Copy the code, make it yours.
         </p>
 
