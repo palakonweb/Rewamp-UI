@@ -71,13 +71,13 @@ export const CATEGORY_INDEX = categories.map((c) => ({
 const BENTO_PICKS = [
   { slug: 'pixel-cloud-background' },
   { slug: 'marbled-fluid-orb' },
-  { slug: 'traffic-globe', fit: 0.37 },
+  { slug: 'traffic-globe', fit: 0.4 },
   { slug: 'receipt-printer' },
   { slug: 'dither-reveal', fit: 0.56 },
   { slug: 'glass-stretch-nav', fit: 0.8 },
   { slug: 'liquid-todo', fit: 0.78 },
   { slug: 'long-press-react', fit: 0.85 },
-  { slug: 'glow-cash-chart', fit: 0.5 },
+  { slug: 'glow-cash-chart', fit: 0.48 },
 ];
 
 export const BENTO = BENTO_PICKS.map(({ slug, fit }) => {

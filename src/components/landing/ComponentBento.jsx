@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Maximize2 } from 'lucide-react';
@@ -47,9 +47,20 @@ function Card({ item }) {
      component's animation is not what slides into view. */
   const inView = useInView(ref, { once: true, margin: '400px 0px' });
   const Demo = LAZY[item.slug];
-  const { fit } = item;
   const [clipFailed, setClipFailed] = useState(false);
   const clip = clipFailed ? null : bentoClip(item.slug);
+
+  /* `fit` is right for a recess 400px wide, the size it is filmed at. A
+     narrower one is shorter too, so the demo scales down with it. */
+  const [view, setView] = useState(null);
+  const [width, setWidth] = useState(400);
+  useEffect(() => {
+    if (!view || !item.fit) return undefined;
+    const watch = new ResizeObserver(() => setWidth(view.clientWidth));
+    watch.observe(view);
+    return () => watch.disconnect();
+  }, [view, item.fit]);
+  const fit = item.fit && item.fit * Math.min(1, width / 400);
 
   return (
     <article ref={ref} className="g-cb-card">
@@ -76,6 +87,7 @@ function Card({ item }) {
            prompt-embed hides the showcase's own copy-the-prompt
            footer, which belongs on the docs page, not here. */
         <div
+          ref={setView}
           className="g-cb-view prompt-embed preserve-bg"
           data-fit={fit ? '' : undefined}
           style={fit ? { '--cb-fit': fit } : undefined}
